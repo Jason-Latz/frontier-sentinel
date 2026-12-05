@@ -1,14 +1,49 @@
 # Frontier Sentinel
 
-**Sentinel is a voice-first assistant for community health workers in sub-Saharan Africa, powered by MedGemma 2. Every conversation becomes a structured case record, corrected at sync for outbreak detection.**
+**Offline voice triage for community health workers, with a live map that flags clusters of related cases.** Workers can speak a report and review the resulting case record on an iPhone, even without a signal. When connectivity returns, Sentinel syncs the report and uses a fine-tuned MedGemma 2 model to correct the transcript.
 
-[Live outbreak map](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run) · [Speech results and transcript comparisons](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run/results_page/) · [Assistant API (POST /consult)](https://jason-latz--frontier-sentinel-assistant.us-east.modal.run/consult)
+[Live outbreak map](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run) · [Speech results and transcript comparisons](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run/results_page/) · [Assistant API docs (POST /consult)](https://jason-latz--frontier-sentinel-assistant.us-east.modal.run/docs)
+
+[**94.29% medical-word recall**](results/ledger.json) on 1,000 held-out AfriSpeech clips, **4.36 percentage points above stock Whisper large-v3**. This measures transcription, not triage accuracy.
+
+## See it in action
+
+<p>
+  <a href="app-ios/screenshots/05_review.png"><img src="app-ios/screenshots/05_review.png" width="17%" alt="iPhone: review the structured case record before sending"></a>
+  <a href="app-ios/screenshots/08_queued_no_signal.png"><img src="app-ios/screenshots/08_queued_no_signal.png" width="17%" alt="iPhone: the case record is queued while offline"></a>
+  <a href="dashboard/screenshot.png"><img src="dashboard/screenshot.png" width="60%" alt="Outbreak dashboard: a map of linked synthetic cases and a cluster alert"></a>
+</p>
+
+Review the case on the phone, queue it when offline, and see linked cases on the map. All screenshots show synthetic cases; click any image to enlarge it.
 
 ## How it works
 
 ![The iPhone answers offline with MedGemma 2 and queues the audio and case record. On reconnect, the server drafts a transcript with Whisper large-v3, corrects it with fine-tuned MedGemma 2 and rebuilds the case record. Records feed the outbreak map and can be exported to DHIS2, Go.Data and FHIR.](docs/architecture.svg)
 
-The map links related cases and shows what Whisper heard next to the corrected transcript. If correction or forwarding fails, the app can send its locally built record directly to the dashboard.
+If correction or forwarding fails, the app can send the locally built record to the dashboard. The dashboard shows the original and corrected transcripts side by side.
+
+## Run it
+
+Use synthetic reports only. For a local preview, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js. From the repo root, start the map server:
+
+```sh
+cd server && uv run uvicorn sentinel.app:app
+```
+
+In a second terminal at the repo root, seed synthetic cases on the local server, open [localhost:8000](http://localhost:8000/), then send the case that triggers the alert:
+
+```sh
+node dashboard/tools/live-demo.mjs seed
+# Open the map and wait for "Watching linked cases".
+node dashboard/tools/live-demo.mjs arrive
+```
+
+| Also try | Quick start from the repo root |
+| --- | --- |
+| iPhone | On macOS, open `app-ios/FrontierSentinel.xcodeproj` in Xcode and run the FrontierSentinel scheme. Follow the [on-device setup](app-ios/ONDEVICE.md#build-and-run) to install the stock LiteRT-LM model. |
+| Local assistant | With FFmpeg installed and the local map running, run `cd assistant && DASHBOARD_URL=http://localhost:8000 uv run python scripts/serve_local.py`. This uses a stand-in, not the trained model. In another terminal, run `python3 assistant/scripts/call_consult.py http://localhost:8090` to send the bundled synthetic report. |
+| Exporters | Run `cd exporters && uv run fs-export samples/records/case-01.json` to print DHIS2, Go.Data and FHIR payloads without posting them. |
+| Local speech results | With the map server running, open [localhost:8000/results_page/](http://localhost:8000/results_page/). |
 
 ## Held-out speech results
 
@@ -30,19 +65,6 @@ All systems were scored on the same **1,000 held-out AfriSpeech clips**. For med
 | AfriSpeech-tuned Whisper medium | +0.15 (-3.70 to +4.32) | +2.30 (+0.75 to +3.86) | **+2.61 (+1.10 to +4.04)** |
 
 Sentinel recalls more medical words than either Whisper baseline. Overall word error rate shows no clear difference against tuned Whisper. [Raw scores](results/sentinel/scores.json) · [Results ledger](results/ledger.json)
-
-## Run it
-
-Run commands from the repo root in separate terminals as needed. Use synthetic reports only.
-
-| Part | Quick start |
-| --- | --- |
-| iPhone | On macOS, open `app-ios/FrontierSentinel.xcodeproj` in Xcode, select the FrontierSentinel scheme and run on an iPhone or simulator. Follow the [on-device setup](app-ios/ONDEVICE.md#build-and-run) to install the stock LiteRT-LM model. |
-| Outbreak map | `cd server && uv run uvicorn sentinel.app:app`, then open [localhost:8000](http://localhost:8000/). In another terminal, `cd server && uv run python -m sentinel.replay` streams synthetic cases. |
-| Assistant | With FFmpeg installed and the local map running: `cd assistant && DASHBOARD_URL=http://localhost:8000 uv run python scripts/serve_local.py`. This uses a stand-in, not the trained model. For GPU inference, use the live API or the [Modal setup](assistant/STATUS.md#deploy-hq-from-jasons-mac-repo-root) with the fixer adapter. |
-| Synthetic consult | `python assistant/scripts/call_consult.py http://localhost:8090` sends the bundled synthetic recording to the local assistant. |
-| Exporters | `cd exporters && uv run fs-export samples/records/case-01.json` prints DHIS2, Go.Data and FHIR payloads without posting them. |
-| Results browser | With the local map server running, open [localhost:8000/results_page/](http://localhost:8000/results_page/). |
 
 ## Limits
 
