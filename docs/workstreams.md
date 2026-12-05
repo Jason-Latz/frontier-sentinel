@@ -52,3 +52,9 @@
 - Facts already gathered: `docs/neglect-data.md`, `docs/problems.md`. Add: DHIS2 country count, Go.Data
   deployments, FHIR/OpenMRS use in Africa, AfriSpeech/AfriMed-QA citations, MedGemma 2 card facts.
 - Slide outline + timed 3:00 script following `docs/plan.md`; numbers from `results/` as placeholders.
+
+## Devin sessions (launched Fri 2026-12-04 ~10:25 pm ET, wrap up by midnight, each opens a PR)
+- Exporters (branch devin/exporters): https://app.devin.ai/sessions/c63d5434c9324b1582012760c50b4b92
+- Live dashboard + server (devin/dashboard), benchmark data + harness (devin/bench): see Devin sidebar.
+- Voice-first iPhone app on macOS (devin/ios-app): https://app.devin.ai/sessions/1689187d56c242fe92d154db5094072e
+- Secrets still missing in Devin: MODAL_TOKEN_ID, MODAL_TOKEN_SECRET, HF_TOKEN (add in Devin settings, not git).
