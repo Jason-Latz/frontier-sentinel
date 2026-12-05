@@ -178,7 +178,8 @@ def train_medgemma2_lora(
         torch_dtype=torch.bfloat16,
         device_map="auto",
     )
-    model.gradient_checkpointing_enable()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
 
     lora_cfg = LoraConfig(
         r=lora_r,
