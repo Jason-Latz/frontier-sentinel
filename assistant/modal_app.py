@@ -29,7 +29,7 @@ image = (
     modal.Image.debian_slim(python_version="3.12")
     .apt_install("ffmpeg")
     .pip_install(
-        "torch>=2.5.0",
+        "torch>=2.5.0", "torchvision", "pillow",
         "transformers>=5.15.0",
         "accelerate>=1.2.0",
         "peft>=0.14.0",
