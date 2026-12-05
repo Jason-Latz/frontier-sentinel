@@ -112,7 +112,14 @@ test("case panel opens and shows the transcript diff", async ({ page, request })
   const removed = await inspector.locator("del").allTextContents();
   const added = await inspector.locator("mark").allTextContents();
   await page.screenshot({ path: join(SHOTS, "case-panel-1440.png") });
-  saveMetric("case_panel", { opened: true, draft_words_struck: removed, corrected_words_highlighted: added });
+  const panelFit = await page.evaluate(() => {
+    const r = document.getElementById("inspector").getBoundingClientRect();
+    const zoom = document.querySelector(".leaflet-control-zoom")?.getBoundingClientRect();
+    const covers = zoom && zoom.left < r.right && r.left < zoom.right && zoom.top < r.bottom && r.top < zoom.bottom;
+    return { panel_right_px: Math.round(r.right), viewport_px: innerWidth, clipped_px: Math.max(0, Math.round(r.right - innerWidth)), zoom_control_overlaps_panel: Boolean(covers) };
+  });
+  // Recorded, not asserted: the live main build clips this panel; the sprint map PR fixes it.
+  saveMetric("case_panel", { opened: true, draft_words_struck: removed, corrected_words_highlighted: added, layout_1440: panelFit });
   expect(added.join(" ")).toMatch(/amoxicillin/);
   expect(added.join(" ")).toMatch(/Gueckedou/);
   expect(removed.join(" ")).toMatch(/Gwekido/);

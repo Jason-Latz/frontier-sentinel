@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-05T16:11:28.654Z",
+ "measured_at": "2026-12-05T16:13:12.939Z",
  "base_url": "http://localhost:8101",
  "browser": "chromium headless shell (Playwright 1.49.1), software rendering, no GPU",
  "metrics": {
@@ -133,7 +133,13 @@
    "corrected_words_highlighted": [
     "amoxicillin",
     "Gueckedou"
-   ]
+   ],
+   "layout_1440": {
+    "panel_right_px": 1420,
+    "viewport_px": 1440,
+    "clipped_px": 0,
+    "zoom_control_overlaps_panel": false
+   }
   },
   "layout_1440": {
    "dashboard": {

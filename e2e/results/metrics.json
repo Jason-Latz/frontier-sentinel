@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-05T16:12:28.828Z",
+ "measured_at": "2026-12-05T16:13:15.048Z",
  "base_url": "https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run",
  "browser": "chromium headless shell (Playwright 1.49.1), software rendering, no GPU",
  "metrics": {
@@ -133,7 +133,13 @@
    "corrected_words_highlighted": [
     "amoxicillin",
     "Gueckedou"
-   ]
+   ],
+   "layout_1440": {
+    "panel_right_px": 1447,
+    "viewport_px": 1440,
+    "clipped_px": 7,
+    "zoom_control_overlaps_panel": true
+   }
   },
   "layout_1440": {
    "dashboard": {
