@@ -2,7 +2,7 @@
 
 **Sentinel is a voice-first assistant for community health workers in sub-Saharan Africa, powered by MedGemma 2. Every conversation becomes a structured case record, corrected at sync for outbreak detection.**
 
-[Live outbreak map](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run) · [Speech results and transcript comparisons](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run/results_page/) · [Assistant API (POST /consult)](https://jason-latz--frontier-sentinel-assistant.us-east.modal.run/consult)
+[Live outbreak map](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run) · [Speech results and transcript comparisons](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run/results_page/) · [Assistant API docs (POST /consult)](https://jason-latz--frontier-sentinel-assistant.us-east.modal.run/docs)
 
 ## How it works
 

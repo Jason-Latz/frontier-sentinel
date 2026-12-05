@@ -1,6 +1,6 @@
 # Frontier Sentinel: Verified Pitch Facts
 
-Every number or claim Jason may say on stage, re-verified directly at the primary source on 2026-12-04 ET.
+External claims Jason may say on stage were checked against the cited primary sources on 2026-12-04 ET. Project benchmark scores are in the [results ledger](../results/ledger.json).
 Items that could not be confirmed at the primary source, or that carry an important caveat, are explicitly flagged.
 
 ---
@@ -204,10 +204,13 @@ Items that could not be confirmed at the primary source, or that carry an import
 - **URL:** https://arxiv.org/abs/2605.23465
 - **Date read:** 2026-12-04 ET
 
+### 5.5 Held-out AfriSpeech Results
+- **Claim:** On 1,000 held-out AfriSpeech clinical clips, medical-word recall was 89.93% for stock Whisper, 91.68% for AfriSpeech-tuned Whisper, and 94.29% for Sentinel (stock Whisper with our trained MedGemma fixer). These speech scores do not measure triage accuracy.
+- **Source:** `test_set_1000.what` and `head_to_head_scorer_v2.medical_word_recall_pct` in the results ledger.
+
 ---
 
 ## 6. Unverified / Flagged Items (Do Not Cite Without Verification)
 
 - **G-FINDER 2023 absolute dollar totals for pneumonia and diarrhoea:** Full report PDF returned 403 in earlier checks and was not re-verified here. Do not cite absolute G-FINDER dollar figures for pneumonia/diarrhoea on stage.
 - **WHO AFRO 2017-2019 296 outbreaks (median 8 days, IQR 2-28):** Mentioned in `docs/decisions.md` without a direct URL; not re-verified at the primary source in this pass. Use the verified 7-1-7 study (median 6 days, range 0-157, 54% within 7 days, PMC10156425) on stage instead.
-- **Benchmark results (`results/*.json`):** Modal stock/tuned evaluation runs are pending `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, and `HF_TOKEN`. All benchmark bars on the slide deck are explicitly marked `PLACEHOLDER` until `results/*.json` files land and `pitch/deck/build.py` is re-run.
