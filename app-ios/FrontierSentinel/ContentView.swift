@@ -39,7 +39,6 @@ struct ContentView: View {
                                 .sentinelCard(padding: 16)
                                 .accessibilityIdentifier("errorMessage")
                         }
-                        if showIntro { emptyState }
                         ForEach(model.turns) { turn in
                             TurnView(turn: turn).id(turn.id.uuidString)
                         }
@@ -86,7 +85,15 @@ struct ContentView: View {
                 }
             }
             .background(Theme.background.ignoresSafeArea())
-            .safeAreaInset(edge: .bottom) { talkBar }
+            .overlay {
+                if showIntro {
+                    talkBar
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Theme.background.ignoresSafeArea())
+                }
+            }
+            .safeAreaInset(edge: .bottom) { if !showIntro { talkBar } }
+            .navigationTitle("Sentinel")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !online {
@@ -124,8 +131,8 @@ struct ContentView: View {
     private var online: Bool { !simulateOffline && queue.networkAvailable }
 
     private var showIntro: Bool {
-        model.turns.isEmpty && queue.pending.isEmpty && model.liveTranscript == nil
-            && !model.isSending && !model.isThinkingOnDevice && model.recordingTarget == nil
+        model.turns.isEmpty && model.record == nil && model.liveTranscript == nil
+            && !model.isSending && !model.isThinkingOnDevice
     }
 
     private var otherRecordsWaiting: Int {
@@ -227,8 +234,7 @@ struct ContentView: View {
                         .font(.body)
                         .foregroundStyle(recorder.liveText.isEmpty ? .secondary : .primary)
                         .multilineTextAlignment(.center)
-                        .lineLimit(4)
-                        .truncationMode(.head)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity)
                         .accessibilityIdentifier("liveCaption")
                 }
@@ -261,7 +267,7 @@ struct ContentView: View {
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
         .padding(.bottom, 4)
-        .background(.bar)
+        .background(showIntro ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.bar))
         .animation(reduceMotion ? nil : .spring(duration: 0.3), value: model.record == nil)
         .animation(reduceMotion ? nil : .spring(duration: 0.25), value: answeringQuestion)
     }
