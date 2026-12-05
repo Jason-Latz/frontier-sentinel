@@ -1,4 +1,4 @@
-import { spiralOffset } from "./outbreak-model.mjs";
+import { placeKey, spiralOffset } from "./outbreak-model.mjs";
 
 const COLORS = {
   case: "#30b0c7", unusual: "#117c91", alert: "#ff2d55",
@@ -140,7 +140,7 @@ export function createOutbreakMap(onSelect) {
     for (const record of model.records) {
       const v = record.village;
       if (!Number.isFinite(v?.lat) || !Number.isFinite(v?.lon)) continue;
-      const key = v.osm_id || `${v.lat},${v.lon}`;
+      const key = placeKey(v);
       const index = villageCounts.get(key) || 0;
       villageCounts.set(key, index + 1);
       const [dx, dy] = spiralOffset(index), base = point(v.lat, v.lon);

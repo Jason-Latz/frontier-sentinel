@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { traceLink } from "./outbreak-map.mjs";
-import { caseLinks, createLiveState, loadSnapshot, QUIET, receiveRecord, replayFrame, spiralOffset, wordDiff } from "./outbreak-model.mjs";
+import { caseLinks, createLiveState, loadSnapshot, placeKey, QUIET, receiveRecord, replayFrame, spiralOffset, wordDiff } from "./outbreak-model.mjs";
 
 const replay = JSON.parse(readFileSync(new URL("./fixtures/outbreak_replay.json", import.meta.url), "utf8"));
 
@@ -83,6 +83,13 @@ test("word diff preserves punctuation and highlights medical terms and accented 
   assert.equal(diff.corrected.map((part) => part.text).join(""), corrected);
   assert.ok(replay.records.every((r) => r.transcript_draft && changed(wordDiff(r.transcript_draft, r.transcript).corrected).length));
   assert.deepEqual(changed(wordDiff("Méliandou", "Me\u0301liandou").corrected), []);
+});
+
+test("duplicate map entries share a place key without merging distant namesakes", () => {
+  const bandalo = { name: "Bandalo", lat: 8.63164, lon: -10.05856, osm_id: "node/2800228550" };
+  assert.equal(placeKey(bandalo), placeKey({ ...bandalo, osm_id: "node/2800232433" }));
+  assert.notEqual(placeKey(bandalo), placeKey({ ...bandalo, lat: 8.75647, lon: -10.20001, osm_id: "node/2756587716" }));
+  assert.equal(placeKey({ name: "Unmapped village" }), "Unmapped village");
 });
 
 test("shared village offsets are deterministic and distinct for individual case markers", () => {

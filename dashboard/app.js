@@ -1,5 +1,5 @@
 import { createOutbreakMap } from "./outbreak-map.mjs";
-import { caseLinks, createLiveState, loadSnapshot, receiveRecord, replayFrame, wordDiff } from "./outbreak-model.mjs";
+import { caseLinks, createLiveState, loadSnapshot, placeKey, receiveRecord, replayFrame, wordDiff } from "./outbreak-model.mjs";
 
 const $ = (id) => document.getElementById(id);
 const map = createOutbreakMap(selectCase);
@@ -62,7 +62,7 @@ function render(arrivals = [], alerts = [], reset = false) {
   }
   $("count").textContent = records.length;
   $("unusual-count").textContent = records.filter((r) => r.unusual).length;
-  $("village-count").textContent = new Set(records.map((r) => r.village?.osm_id || r.village?.name).filter(Boolean)).size;
+  $("village-count").textContent = new Set(records.map((r) => placeKey(r.village)).filter(Boolean)).size;
   $("timeline-mode").textContent = mode === "live" ? "Live surveillance" : "Synthetic outbreak replay";
   $("timeline-date").textContent = frame.date ? fmt(frame.date) : "Waiting for records";
   $("scrubber").value = day;
