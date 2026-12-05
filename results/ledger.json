@@ -1790,6 +1790,14 @@
   "consult_offline_sync_seconds": {
    "value": 66.13,
    "src": "results/demo_check_live_1125.json#consult_offline_sync_seconds"
+  },
+  "l4_warm_consult_seconds": {
+   "value": 62.04,
+   "src": "results/demo_check_live_1125.json#l4_warm_consult_seconds"
+  },
+  "l40s_warm_consult_seconds_run1": {
+   "value": 37.58,
+   "src": "results/demo_check_live_1125.json#l40s_warm_consult_seconds.0"
   }
  }
 }
