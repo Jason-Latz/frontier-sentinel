@@ -1,18 +1,28 @@
 import { spiralOffset } from "./outbreak-model.mjs";
 
 const COLORS = {
-  case: "#73edca", unusual: "#ffac63", alert: "#ff5767",
-  event: "#ffd88a", household: "#c7a4ff", travel: "#65d5ff", nearby: "#a2b5a9",
+  case: "#30b0c7", unusual: "#117c91", alert: "#ff2d55",
+  event: "#088da4", household: "#467486", travel: "#56aabc", nearby: "#87969c",
 };
 const KEY_PLACES = new Set(["guéckédou", "méliandou", "guélo", "tékoulo"]);
 const arc = (ctx, x, y, r) => { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 2 * Math.PI); };
 const zoomTransform = (el, offset, scale) => L.DomUtil.setTransform(el, offset, scale);
+const DROP_MS = 240, PULSE_MS = 1200, LINK_MS = 680, RING_MS = 1900;
+const linkKey = ({ a, b, kind }) => JSON.stringify([a < b ? a : b, a < b ? b : a, kind]);
+const easeOut = (t) => 1 - (1 - t) ** 3;
+const mix = (a, b, t) => a + (b - a) * t;
+
+export function traceLink(path, { from, control, to }, t = 1) {
+  const cx = mix(from.x, control.x, t), cy = mix(from.y, control.y, t);
+  path.moveTo(from.x, from.y);
+  path.quadraticCurveTo(cx, cy, mix(cx, mix(control.x, to.x, t), t), mix(cy, mix(control.y, to.y, t), t));
+}
 
 export function createOutbreakMap(onSelect) {
-  const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 16 });
+  const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 16, zoomSnap: .25 });
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)');
-  L.control.zoom({ position: "topright" }).addTo(map);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
   map.setView([8.57, -10.13], 10);
   const pane = map.createPane("cartography");
   pane.style.zIndex = 250;
@@ -30,7 +40,8 @@ export function createOutbreakMap(onSelect) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let features = [], places = [], model = { records: [], links: [], clusters: [] };
   let rings = new Map(), pulses = new Map(), alertIds = new Set();
-  let projected = new Map(), lines = new Map(), centers = [];
+  let projected = new Map(), lines = new Map(), drawingLinks = [], centers = [];
+  let linkKeys = new Set(), linkStarts = new Map();
   let ready = false, dirty = true, redraw = true, pending = 0, zooming = false, anchor;
   let hover = null, selection = null, width = 0, height = 0, resolution = 0;
 
@@ -80,9 +91,9 @@ export function createOutbreakMap(onSelect) {
         }
       }
       const district = properties.kind === "prefecture";
-      ctx.fillStyle = district ? "#102829" : "#132e2e";
+      ctx.fillStyle = district ? "#e2ebe6" : "#d9e7df";
       ctx.fill("evenodd");
-      ctx.strokeStyle = district ? "#47726a" : "#335b55";
+      ctx.strokeStyle = district ? "#9fb8ae" : "#b2c7bd";
       ctx.lineWidth = district ? 1.3 : .8;
       ctx.stroke();
     }
@@ -97,7 +108,7 @@ export function createOutbreakMap(onSelect) {
       const y = point(lat, 0).y;
       ctx.moveTo(0, y + .5); ctx.lineTo(width, y + .5);
     }
-    ctx.strokeStyle = "#a1cdc314"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = "#617e8611"; ctx.lineWidth = 1; ctx.stroke();
     const labels = [];
     ctx.beginPath();
     for (const { properties, geometry } of places) {
@@ -105,12 +116,12 @@ export function createOutbreakMap(onSelect) {
       if (x < -10 || x > width + 10 || y < -10 || y > height + 10) continue;
       const key = KEY_PLACES.has(properties.name.toLowerCase());
       const major = properties.place === "city" || properties.place === "town";
-      arc(ctx, x, y, key ? 2.8 : major ? 2.2 : 1.25);
+      arc(ctx, x, y, key ? 2.5 : major ? 2 : 1);
       if (key || (major && zoom >= 10) || (properties.place === "village" && zoom >= 12) || zoom >= 14) {
         labels.push({ x, y, label: properties.name, rank: key ? 2 : major ? 1 : 0 });
       }
     }
-    ctx.fillStyle = "#65968b"; ctx.fill();
+    ctx.fillStyle = "#82988f96"; ctx.fill();
     const occupied = [];
     for (const { x, y, label, rank } of labels.sort((a, b) => b.rank - a.rank)) {
       ctx.font = rank === 2 ? "600 13px system-ui" : "11px system-ui";
@@ -118,8 +129,8 @@ export function createOutbreakMap(onSelect) {
       const rect = [x + 5, y - 10, x + 11 + w, y + 4];
       if (occupied.some(([l, t, r, b]) => rect[0] < r && rect[2] > l && rect[1] < b && rect[3] > t)) continue;
       occupied.push(rect);
-      ctx.strokeStyle = "#092022"; ctx.lineWidth = 3; ctx.strokeText(label, x + 7, y + 2);
-      ctx.fillStyle = rank === 2 ? "#c4e7d9" : "#a3c3b9"; ctx.fillText(label, x + 7, y + 2);
+      ctx.strokeStyle = "#f6f9f7"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.strokeText(label, x + 7, y + 2);
+      ctx.fillStyle = rank === 2 ? "#334f4a" : "#586e66"; ctx.fillText(label, x + 7, y + 2);
     }
   }
 
@@ -137,18 +148,26 @@ export function createOutbreakMap(onSelect) {
       projected.set(record.record_id, { x: base.x + dx, y: base.y + dy, kind, record });
     }
     lines = new Map();
+    drawingLinks = [];
     const curve = { event: .22, household: -.24, travel: .39, nearby: -.13 };
-    for (const { a, b, kind } of model.links) {
+    for (const link of model.links) {
+      const { a, b, kind } = link;
       const first = projected.get(a), last = projected.get(b);
       if (!first || !last) continue;
       const from = a < b ? first : last, to = a < b ? last : first;
       const dx = to.x - from.x, dy = to.y - from.y, length = Math.hypot(dx, dy);
       if (!length) continue;
-      const bend = Math.sign(curve[kind]) * Math.min(100, Math.max(7, length * Math.abs(curve[kind])));
-      if (!lines.has(kind)) lines.set(kind, new Path2D());
-      const path = lines.get(kind);
-      path.moveTo(from.x, from.y);
-      path.quadraticCurveTo((from.x + to.x) / 2 - dy * bend / length, (from.y + to.y) / 2 + dx * bend / length, to.x, to.y);
+      const ratio = curve[kind] ?? curve.nearby;
+      const bend = Math.sign(ratio) * Math.min(100, Math.max(7, length * Math.abs(ratio)));
+      const control = { x: (from.x + to.x) / 2 - dy * bend / length, y: (from.y + to.y) / 2 + dx * bend / length };
+      const animation = linkStarts.get(linkKey(link));
+      if (animation) {
+        const reverse = animation.arrivals.has(from.record.record_id) && !animation.arrivals.has(to.record.record_id);
+        drawingLinks.push({ from: reverse ? to : from, to: reverse ? from : to, control, kind, start: animation.start });
+      } else {
+        if (!lines.has(kind)) lines.set(kind, new Path2D());
+        traceLink(lines.get(kind), { from, control, to });
+      }
     }
     centers = model.clusters.filter((cluster) => cluster.level === "alert").flatMap((cluster) => {
       const pts = cluster.record_ids.map((id) => projected.get(id)).filter(Boolean);
@@ -159,53 +178,68 @@ export function createOutbreakMap(onSelect) {
     });
   }
 
-  function drawCases(now, motion) {
+  function drawCases(now) {
     const { ctx } = cases;
     ctx.clearRect(0, 0, width, height);
     for (const { id, x, y, r } of centers) {
       if (x + r + 60 < 0 || x - r - 60 > width || y + r + 60 < 0 || y - r - 60 > height) continue;
       const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
-      glow.addColorStop(0, "#ff42553b"); glow.addColorStop(1, "#ff425500");
+      glow.addColorStop(0, "#ff2d5554"); glow.addColorStop(.55, "#ff2d552e"); glow.addColorStop(1, "#ff2d5500");
       circular(ctx, x, y, r, glow);
-      ctx.beginPath(); arc(ctx, x, y, r * .56); ctx.strokeStyle = "#ff576751"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); arc(ctx, x, y, r * .68); ctx.strokeStyle = "#ff2d5552"; ctx.lineWidth = 1; ctx.stroke();
       const started = rings.get(id);
-      if (motion && started === undefined) continue;
-      for (let i = 0; motion && i < 3; i++) {
-        const progress = (now - started - i * 320) / 1600;
+      if (started === undefined) continue;
+      for (let i = 0; i < 2; i++) {
+        const progress = (now - started - i * 300) / (RING_MS - 300);
         if (progress < 0 || progress >= 1) continue;
-        ctx.beginPath(); arc(ctx, x, y, 13 + progress * (r + 50));
-        ctx.strokeStyle = COLORS.alert; ctx.globalAlpha = (1 - progress) * .85; ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); arc(ctx, x, y, 14 + (1 - (1 - progress) ** 2) * (r + 50));
+        ctx.strokeStyle = COLORS.alert; ctx.globalAlpha = (1 - progress) * .68; ctx.lineWidth = 2; ctx.stroke();
       }
       ctx.globalAlpha = 1;
     }
     for (const [kind, path] of lines) {
-      ctx.strokeStyle = COLORS[kind]; ctx.globalAlpha = kind === "nearby" ? .22 : .44;
-      ctx.lineWidth = kind === "nearby" ? 1 : 1.35; ctx.stroke(path);
-      if (motion) {
-        ctx.setLineDash([4, 17]); ctx.lineDashOffset = -now / 26; ctx.globalAlpha *= 1.8; ctx.stroke(path); ctx.setLineDash([]);
-      }
+      ctx.strokeStyle = COLORS[kind] || COLORS.nearby; ctx.globalAlpha = kind === "nearby" ? .30 : .52;
+      ctx.lineWidth = kind === "nearby" ? 1 : 1.4; ctx.stroke(path);
     }
-    for (const kind of ["case", "unusual", "alert"]) {
+    ctx.lineCap = "round";
+    for (const link of drawingLinks) {
+      const progress = (now - link.start) / LINK_MS;
+      if (progress <= 0) continue;
       ctx.beginPath();
-      ctx.globalAlpha = kind === "case" ? .72 : 1;
-      for (const { x, y, kind: type } of projected.values()) {
-        if (kind === type && x > -5 && y > -5 && x < width + 5 && y < height + 5) arc(ctx, x, y, kind === "case" ? 2.65 : 4.45);
-      }
-      ctx.fillStyle = COLORS[kind]; ctx.fill();
+      traceLink(ctx, link, easeOut(Math.min(1, progress)));
+      ctx.strokeStyle = COLORS[link.kind] || COLORS.nearby;
+      ctx.globalAlpha = mix(.9, link.kind === "nearby" ? .30 : .52, progress);
+      ctx.lineWidth = mix(2, link.kind === "nearby" ? 1 : 1.4, progress);
+      ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    for (const [kind, size] of [["case", 3], ["unusual", 4.4], ["alert", 4.8]]) {
+      ctx.beginPath();
+      for (const [id, { x, y, kind: type }] of projected) {
+        if (kind !== type || x < -8 || y < -8 || x > width + 8 || y > height + 28) continue;
+        const start = pulses.get(id);
+        const drop = start === undefined ? 1 : easeOut(Math.max(0, Math.min(1, (now - start) / DROP_MS)));
+        arc(ctx, x, y - (1 - drop) * 22, size * mix(.6, 1, drop));
+      }
+      ctx.fillStyle = COLORS[kind]; ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = kind === "case" ? .8 : 1.25; ctx.stroke();
+    }
     for (const [id, started] of pulses) {
-      const progress = (now - started) / 1550, p = projected.get(id);
-      if (!motion || progress >= 1 || !p) { pulses.delete(id); continue; }
-      ctx.beginPath(); arc(ctx, p.x, p.y, 4 + progress * 24);
-      ctx.strokeStyle = COLORS[p.kind]; ctx.globalAlpha = 1 - Math.max(0, progress); ctx.lineWidth = 1.5; ctx.stroke();
+      const progress = (now - started - DROP_MS / 2) / PULSE_MS, p = projected.get(id);
+      if (!p || progress < 0 || progress >= 1) continue;
+      const r = 5 + (1 - (1 - progress) ** 2) * 27;
+      ctx.globalAlpha = (1 - progress) * .15;
+      circular(ctx, p.x, p.y, r, COLORS[p.kind]);
+      ctx.beginPath(); arc(ctx, p.x, p.y, r);
+      ctx.strokeStyle = COLORS[p.kind]; ctx.globalAlpha = (1 - progress) * .72; ctx.lineWidth = 1.5; ctx.stroke();
     }
     ctx.globalAlpha = 1;
     for (const id of new Set([hover, selection])) {
-      const p = projected.get(id);
+      const p = projected.get(id), start = pulses.get(id);
       if (!p) continue;
+      if (start !== undefined && now - start < DROP_MS) continue;
       ctx.beginPath(); arc(ctx, p.x, p.y, id === selection ? 9 : 7.5);
-      ctx.strokeStyle = "#e4fff4"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.strokeStyle = COLORS[p.kind]; ctx.lineWidth = 1.35; ctx.stroke();
     }
   }
 
@@ -213,10 +247,16 @@ export function createOutbreakMap(onSelect) {
     pending = 0;
     if (!ready || zooming) return;
     if (redraw) { resizeLayers(); drawGeography(); redraw = false; }
+    for (const [id, start] of pulses) if (now - start >= DROP_MS / 2 + PULSE_MS) pulses.delete(id);
+    for (const [id, start] of rings) if (now - start >= RING_MS) rings.delete(id);
+    for (const [key, { start }] of linkStarts) {
+      if (now - start < LINK_MS) continue;
+      linkStarts.delete(key);
+      dirty = true;
+    }
     if (dirty) { projectCases(); dirty = false; }
-    drawCases(now, !reduceMotion.matches);
-    for (const [id, started] of rings) if (now - started > 2300 || reduceMotion.matches) rings.delete(id);
-    if (!reduceMotion.matches && (pulses.size || rings.size || lines.size)) requestDraw();
+    drawCases(now);
+    if (pulses.size || rings.size || linkStarts.size) requestDraw();
   }
 
   function nearest(position) {
@@ -258,6 +298,14 @@ export function createOutbreakMap(onSelect) {
   map.on("zoomend", () => {
     zooming = false; requestDraw({ project: true, base: true });
   });
+  reduceMotion.addEventListener("change", () => {
+    if (reduceMotion.matches) {
+      pulses.clear();
+      rings.clear();
+      linkStarts.clear();
+      requestDraw({ project: true });
+    }
+  });
   ready = true;
   requestDraw();
 
@@ -269,19 +317,27 @@ export function createOutbreakMap(onSelect) {
       if (boundary) map.fitBounds(L.geoJSON(boundary).getBounds(), { paddingTopLeft: [74, 50], paddingBottomRight: [74, 100], animate: false });
       requestDraw({ project: true, base: true });
     },
-    update(next) {
+    update(next, { arrivals, alerts, reset }) {
+      const now = performance.now();
+      const arrived = new Set(arrivals);
+      const nextKeys = new Set(next.links.map(linkKey));
+      if (reset) {
+        pulses.clear();
+        rings.clear();
+        linkStarts.clear();
+      } else if (!reduceMotion.matches) {
+        for (const [key] of linkStarts) if (!nextKeys.has(key)) linkStarts.delete(key);
+        for (const key of nextKeys) if (!linkKeys.has(key)) linkStarts.set(key, { arrivals: arrived, start: now + DROP_MS / 2 });
+        for (const id of arrivals) {
+          const record = next.records.find((r) => r.record_id === id);
+          if (Number.isFinite(record?.village?.lat) && Number.isFinite(record?.village?.lon)) pulses.set(id, now);
+        }
+        for (const cluster of alerts) rings.set(cluster.id, now);
+      }
+      linkKeys = nextKeys;
       model = next;
       alertIds = new Set(next.clusters.filter((cluster) => cluster.level === "alert").flatMap((cluster) => cluster.record_ids));
       requestDraw({ project: true });
-    },
-    animate(ids, clusters, reset = false) {
-      if (reset) { pulses = new Map(); rings = new Map(); }
-      const now = performance.now();
-      if (!reduceMotion.matches) {
-        for (const id of ids) pulses.set(id, now);
-        for (const cluster of clusters) rings.set(cluster.id, now);
-      }
-      requestDraw();
     },
     select(id, jump = false) {
       selection = id;
@@ -289,8 +345,13 @@ export function createOutbreakMap(onSelect) {
         const record = model.records.find((r) => r.record_id === id);
         const v = record?.village;
         if (Number.isFinite(v?.lat) && Number.isFinite(v?.lon)) {
-          const target = map.project([v.lat, v.lon]).add([Math.min(width * .18, 185), 0]);
-          map.panTo(map.unproject(target), { animate: !reduceMotion.matches });
+          const drawer = document.getElementById("inspector");
+          const narrow = matchMedia("(max-width: 899px)").matches;
+          map.panInside([v.lat, v.lon], {
+            paddingTopLeft: L.point(narrow ? 34 : 64, narrow ? 90 : 100),
+            paddingBottomRight: L.point(narrow ? 34 : drawer.offsetWidth + 64, narrow ? drawer.offsetHeight + 50 : 145),
+            animate: !reduceMotion.matches,
+          });
         }
       }
       requestDraw();

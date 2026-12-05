@@ -2,6 +2,10 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Map sprint (Devin)
+
+- The light map, case arrival, case links, and cluster alert were verified against local FastAPI. The map uses bundled assets and the existing SSE contract. See [local demo steps and capture](../dashboard/STATUS.md). No deployment from this branch.
+
 ## Integrated product, 10:10 am (Claude)
 
 - **Merged:** Devin PRs #11 to #16 and the on-device branch (#17). Main has the Sentinel app with on-device MedGemma 2, the record pass, scorer v2, the results page, the outbreak map and the fact sheet.
