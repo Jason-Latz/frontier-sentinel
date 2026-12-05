@@ -2,7 +2,7 @@
 
 **Offline voice triage for community health workers, with a live map that flags clusters of related cases.** Workers can speak a report and review the resulting case record on an iPhone, even without a signal. When connectivity returns, Sentinel syncs the report and uses a fine-tuned MedGemma 2 model to correct the transcript.
 
-[Live outbreak map](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run) · [Speech results and transcript comparisons](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run/results_page/) · [Assistant API docs (POST /consult)](https://jason-latz--frontier-sentinel-assistant.us-east.modal.run/docs)
+[Why this is technically hard and what we measured](docs/technical-merit.md) · [Live outbreak map](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run) · [Speech results and transcript comparisons](https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run/results_page/) · [Assistant API docs (POST /consult)](https://jason-latz--frontier-sentinel-assistant.us-east.modal.run/docs)
 
 [**94.29% medical-word recall**](results/ledger.json) on 1,000 held-out AfriSpeech clips, **4.36 percentage points above stock Whisper large-v3**. This measures transcription, not triage accuracy.
 
