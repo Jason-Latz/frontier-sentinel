@@ -13,6 +13,11 @@ use a recent outbreak (Uganda 2022 Sudan Ebola, facts 2.4) for the workflow exam
 Slides: plain Google Slides, stats and bullets only, no full sentences. Built 14 slides from `pitch/slides/build.py`:
 https://docs.google.com/presentation/d/17QfMkhlbN2LJ_zeOT6iqM6_GU19TqEBNkV3iGNjAA6o/edit (sources in speaker notes).
 
+## Household flag from any follow-up, 1:15 pm (Claude)
+Cause: the talk button answers the first open follow-up, so "mother sick at home" was likely scored against another question
+(the phone only checked household answers to the household question). Now any on-device follow-up answer naming a family member
+(or "at home") plus a sickness word sets household_cluster; the server keeps the phone's signal at sync. Installed on Jason's iPhone.
+
 ## Jason rehearsal, 1:08 pm (Claude)
 Full flow worked: case reached the map tuned, alert fired. Corrections: Milianda -> Meliandou, "artemethyl lupoc..." ->
 artemether-lumefantrine. Missed: "Giduku" -> "Ikeduku" (not Gueckedou). The follow-up answer "mother sick at home" did not

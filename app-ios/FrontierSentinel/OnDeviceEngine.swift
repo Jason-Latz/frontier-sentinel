@@ -215,6 +215,14 @@ final class OnDeviceEngine: ObservableObject {
             break
         }
         if ClinicalRules.patientDied(answer) { context.patientDied = true; record.outcome = "died" }
+        // Any answer that names another sick person at home makes a household cluster, whichever question it answered
+        // (the talk button answers the first open question, which may not be the household one).
+        let said = answer.lowercased()
+        if context.othersSickAtHome != true, yes != false,
+           ClinicalRules.has("\\b(mother|mom|mum|father|dad|brother|sister|sibling|son|daughter|child|children|kids?|baby|wife|husband|grandmother|grandfather|aunt|uncle|cousin|family|household|neighbou?r|someone else|others)\\b|at home", said),
+           ClinicalRules.has("\\b(sick|ill|fever|feverish|vomiting|bleeding|diarrh?o?ea|coughing|same symptoms)\\b", said) {
+            context.othersSickAtHome = true
+        }
         contexts[record.recordId] = context
         record.signals = ClinicalRules.computeSignals(record, context: context)
         record.transcript = [record.transcript, "Q: \(question) A: \(answer)"].compactMap { $0 }.joined(separator: "\n")
