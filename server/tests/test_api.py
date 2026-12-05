@@ -25,9 +25,11 @@ def test_post_contract_record_and_state():
     r = client.post("/records", json=EXAMPLE)
     assert r.status_code == 201, r.text
     assert r.json()["village_resolved"]["osm_id"] == "node/2742838078"
-    assert client.post("/records", json=EXAMPLE).json()["duplicate"] is True
+    update = {**EXAMPLE, "signals": ["out_of_protocol", "household_cluster", "death"]}
+    assert client.post("/records", json=update).status_code == 201  # follow-up updates the same record
     state = client.get("/state").json()
     assert len(state["records"]) == 1 and state["records"][0]["live"] is True
+    assert "death" in state["records"][0]["signals"]
     kinds = {n["kind"] for n in state["nodes"]}
     assert kinds == {"village", "household", "event"}
     assert client.get("/").status_code == 200

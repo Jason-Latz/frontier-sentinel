@@ -118,6 +118,7 @@ class Engine:
     def add(self, record: dict) -> tuple[dict, list[dict]]:
         """Add a record. Returns (feed payload, newly fired alerts)."""
         rid = record["record_id"]
+        existing = rid in self.records  # follow-up answers update the same record
         village = self.gaz.resolve(record.get("village"))
         patient = record.get("patient") or {}
         hh = patient.get("household_ref")
@@ -158,11 +159,12 @@ class Engine:
             "transcript": (record.get("transcript") or "")[:400],
         }
         self.records[rid] = Rec(compact, parse_time(record.get("created_at")), village, household, event_ids, unusual)
-        self.order.append(rid)
+        if not existing:
+            self.order.append(rid)
         new_nodes = [self.nodes[n] for n in self.nodes if n not in new_nodes_before]
 
         fired = self._detect()
-        payload = {"record": compact, "nodes": new_nodes, "edges": edges, "alert": self.alert}
+        payload = {"record": compact, "nodes": new_nodes, "edges": edges, "alert": self.alert, "updated": existing}
         return payload, fired
 
     # detection ---------------------------------------------------------

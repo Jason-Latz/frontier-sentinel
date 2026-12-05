@@ -95,9 +95,6 @@ def create_app(engine: Engine | None = None) -> FastAPI:
         data = rec.model_dump(exclude_none=True)
         data.setdefault("record_id", str(uuid.uuid4()))
         data.setdefault("created_at", datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"))
-        if data["record_id"] in engine.records:
-            return JSONResponse({"record_id": data["record_id"], "duplicate": True,
-                                 "alert_level": engine.alert["level"]}, status_code=200)
         payload, fired = engine.add(data)
         payload["received_ms"] = time.time() * 1000
         hub.publish("record", payload)

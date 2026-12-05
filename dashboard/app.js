@@ -96,6 +96,7 @@
     const targets = recEdges.map((e) => simNodes.get(e.target)).filter(Boolean);
     const rn = ensureNode(rec.record_id, "record", targets[0], animate);
     for (const e of recEdges) {
+      if (simLinks.some((l) => (l.source.id ?? l.source) === rec.record_id && (l.target.id ?? l.target) === e.target)) continue;
       const ent = entities.get(e.target);
       ensureNode(e.target, ent ? ent.kind : e.kind, rn, animate);
       simLinks.push({ source: rec.record_id, target: e.target, kind: e.kind });
@@ -260,7 +261,14 @@
 
   // ---------------- feed ----------------
   function ingest(rec) {
-    records.set(rec.record_id, rec); order.push(rec.record_id);
+    const prev = records.get(rec.record_id);
+    records.set(rec.record_id, rec);
+    if (prev) {  // follow-up answer updated an existing record
+      const s = rec.village && villageStats.get(rec.village.osm_id);
+      if (s && rec.unusual && !prev.unusual) s.u++;
+      return;
+    }
+    order.push(rec.record_id);
     const v = rec.village;
     if (v && typeof v.lat === "number") {
       const s = villageStats.get(v.osm_id) || { lat: v.lat, lon: v.lon, name: v.name, n: 0, u: 0, ids: [] };
