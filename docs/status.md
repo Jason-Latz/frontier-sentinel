@@ -12,6 +12,11 @@ best practices. Added that scope to app-qa (sole owner of app-ios/) and map-qa (
 new wave 3: workflows (docs/workflows-qa.md, fixes in exporters/ and surveillance/), results-pretty, readme-pretty. Chief of
 staff merges waves 2 and 3 until a 12:10 freeze.
 
+## Assistant on L40S, 11:40 am (Claude)
+Warm /consult on L4 was 62 s, over the runbook's ~55 s sync window. Redeployed with ASSISTANT_GPU=L40S (MIN_CONTAINERS=1, fixer
+adapter): 37.6 s and 38.1 s warm. Keep L40S for the demo; redeploy command needs ASSISTANT_GPU=L40S or it reverts to L4.
+Jason (11:40): hand remaining work to Devin rather than Claude doing it hands-on.
+
 ## Devin wave 2, 11:17 am (Claude)
 All 15 sprint PRs (#18 to #32) are merged to main; only the chief of staff is still working. Launched 4 fix-only Fusion
 QA sessions on merged main, with PRs due by an 11:55 code freeze: demo-rehearsal (demo/check.py plus every gate), map-qa,
