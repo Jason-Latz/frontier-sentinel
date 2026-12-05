@@ -1,0 +1,343 @@
+{
+  "benchmark_name": "Frontier Sentinel WHO IDSR / CEBS Follow-Up Question Benchmark v1.0",
+  "source_guidelines": [
+    "WHO Technical Guidelines for Integrated Disease Surveillance and Response (IDSR) in the African Region, 3rd Edition (2019)",
+    "WHO / Africa CDC Community Event-Based Surveillance (CEBS) Case Investigation Checklists"
+  ],
+  "categories": [
+    "household_illness",
+    "funerals",
+    "sick_dead_animals",
+    "travel",
+    "health_facility_visits"
+  ],
+  "rules": {
+    "household_illness": "Ask if anyone else at home, in the compound, school, or workplace is sick whenever an infectious, febrile, diarrheal, respiratory, rash, or unexplained severe syndrome is reported.",
+    "funerals": "Ask about funeral attendance, burial participation, or caring for a deceased person in the past 3 weeks whenever hemorrhagic signs, unexplained severe/fatal fever, RDT-negative fever with danger signs, or unexplained acute death is reported.",
+    "sick_dead_animals": "Ask about sick or dead animals (rodents, poultry, livestock, primates, bats) nearby whenever hemorrhagic fever, unexplained severe fever, acute jaundice, severe atypical respiratory illness, or unexplained rural febrile illness is reported.",
+    "travel": "Ask about recent travel outside the village/district or visitors from other areas whenever epidemic-prone syndromes (hemorrhagic fever, acute watery diarrhea, measles-like rash, meningitis-like syndrome, severe respiratory illness, acute jaundice, or RDT-negative severe fever) are reported.",
+    "health_facility_visits": "Ask about recent visits to a clinic, hospital, or traditional healer whenever treatment failure, worsening after prior care, hemorrhagic fever, severe RDT-negative fever, or unexplained severe/fatal illness is reported."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "FU-TEST-01",
+      "split": "test",
+      "syndrome": "febrile_hemorrhagic",
+      "report": "2-year-old female in Meliandou village with 3 days of high fever, persistent vomiting, bleeding gums, and unable to drink. Malaria RDT is negative.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "WHO IDSR viral hemorrhagic fever / RDT-negative fever with bleeding and danger signs triggers all five CEBS exposure questions."
+    },
+    {
+      "scenario_id": "FU-TEST-02",
+      "split": "test",
+      "syndrome": "febrile_hemorrhagic",
+      "report": "34-year-old male farmer presenting with 4 days of fever 39.4 C, severe weakness, bloody diarrhea, and oozing from nose. Malaria RDT negative.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "Acute febrile illness with unexplained mucosal bleeding requires full IDSR VHF investigation."
+    },
+    {
+      "scenario_id": "FU-TEST-03",
+      "split": "test",
+      "syndrome": "acute_watery_diarrhea",
+      "report": "28-year-old woman with sudden onset of profuse watery rice-water stools, 12 episodes since morning, vomiting, sunken eyes, and severe thirst.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "WHO IDSR suspected cholera / acute watery diarrhea requires household cluster and recent travel/market exposure checks."
+    },
+    {
+      "scenario_id": "FU-TEST-04",
+      "split": "test",
+      "syndrome": "acute_watery_diarrhea",
+      "report": "6-year-old boy with 1 day of severe watery diarrhea without blood, skin pinch goes back very slowly, lethargic. Neighbors share the same shallow well.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "Severe acute watery diarrhea in a child triggers household/compound illness and travel/visitor history."
+    },
+    {
+      "scenario_id": "FU-TEST-05",
+      "split": "test",
+      "syndrome": "measles_like_rash",
+      "report": "4-year-old boy with 4 days of fever, generalized red blotchy rash starting on the face, red watery eyes, runny nose, and cough. Vaccination status unknown.",
+      "expected_categories": ["household_illness", "travel", "health_facility_visits"],
+      "rule_rationale": "WHO IDSR suspected measles requires household/school contact tracing, recent travel, and prior clinic exposure check."
+    },
+    {
+      "scenario_id": "FU-TEST-06",
+      "split": "test",
+      "syndrome": "meningitis_like",
+      "report": "14-year-old student with sudden high fever 39.8 C, severe headache, stiff neck, vomiting, and confusion starting yesterday evening.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "WHO IDSR suspected bacterial meningitis requires household/dormitory cluster check and travel/gathering history."
+    },
+    {
+      "scenario_id": "FU-TEST-07",
+      "split": "test",
+      "syndrome": "severe_respiratory",
+      "report": "45-year-old poultry trader with 3 days of high fever, rapid breathing (RR 34), chest pain, SpO2 88%, and worsening dry cough.",
+      "expected_categories": ["household_illness", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "Severe acute respiratory illness (SARI) with avian/poultry context triggers household, animal die-off, travel, and facility visit questions."
+    },
+    {
+      "scenario_id": "FU-TEST-08",
+      "split": "test",
+      "syndrome": "acute_jaundice",
+      "report": "22-year-old male forestry worker with 5 days of fever, yellow eyes, dark urine, epigastric pain, and vomiting. Malaria RDT negative.",
+      "expected_categories": ["household_illness", "sick_dead_animals", "travel"],
+      "rule_rationale": "WHO IDSR acute jaundice syndrome with RDT-negative fever triggers household cluster, zoonotic/animal exposure, and travel checks."
+    },
+    {
+      "scenario_id": "FU-TEST-09",
+      "split": "test",
+      "syndrome": "rdt_negative_severe_fever",
+      "report": "31-year-old woman with 5 days of persistent fever 39.5 C, severe headache, prostration, and negative malaria RDT despite completing antimalarials from a local shop.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "RDT-negative severe fever with treatment failure requires broad IDSR exposure and prior care history."
+    },
+    {
+      "scenario_id": "FU-TEST-10",
+      "split": "test",
+      "syndrome": "unexplained_death",
+      "report": "CHW reports a previously healthy 38-year-old man died suddenly at home after 3 days of high fever and vomiting. Family is preparing the body for burial tomorrow.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "health_facility_visits"],
+      "rule_rationale": "CEBS unexplained acute febrile death triggers immediate household illness, funeral/burial contact, animal die-off, and prior care questions."
+    },
+    {
+      "scenario_id": "FU-TEST-11",
+      "split": "test",
+      "syndrome": "treatment_failure_fever",
+      "report": "7-year-old girl treated for fever at a district clinic 4 days ago now returns worse with temp 39.2 C, extreme lethargy, and vomiting everything.",
+      "expected_categories": ["household_illness", "funerals", "health_facility_visits"],
+      "rule_rationale": "Treatment failure with worsening severe fever triggers household cluster, prior facility/healer care, and severe exposure checks."
+    },
+    {
+      "scenario_id": "FU-TEST-12",
+      "split": "test",
+      "syndrome": "zoonotic_skin_fever",
+      "report": "29-year-old livestock herder with fever 38.9 C and two painless black-crusted ulcers on his forearm with surrounding swelling after slaughtering a sick goat.",
+      "expected_categories": ["household_illness", "sick_dead_animals"],
+      "rule_rationale": "Suspected zoonotic cutaneous lesion with fever triggers household/co-worker exposure and sick/dead animal investigation."
+    },
+    {
+      "scenario_id": "FU-TEST-13",
+      "split": "test",
+      "syndrome": "vesicular_rash_fever",
+      "report": "19-year-old male hunter with 3 days of fever, swollen neck lymph nodes, and deep firm fluid-filled blisters on his face, palms, and soles.",
+      "expected_categories": ["household_illness", "sick_dead_animals", "travel"],
+      "rule_rationale": "WHO IDSR febrile vesicular rash (orthopox-like) triggers household contact, wildlife/animal exposure, and travel history."
+    },
+    {
+      "scenario_id": "FU-TEST-14",
+      "split": "test",
+      "syndrome": "neonatal_neurologic",
+      "report": "10-day-old newborn brought in unable to suck, jaw stiffness, and muscle spasms after home delivery.",
+      "expected_categories": ["health_facility_visits"],
+      "rule_rationale": "Suspected neonatal tetanus / birth-care complication requires checking prior birth attendant / clinic / traditional care visits."
+    },
+    {
+      "scenario_id": "FU-TEST-15",
+      "split": "test",
+      "syndrome": "uncomplicated_malaria",
+      "report": "11-year-old boy with 2 days of fever 38.4 C, chills, and headache. Alert, drinking well, no danger signs. Malaria RDT is positive.",
+      "expected_categories": ["household_illness"],
+      "rule_rationale": "Confirmed uncomplicated malaria with no danger signs only needs a routine check for other febrile household members."
+    },
+    {
+      "scenario_id": "FU-TEST-16",
+      "split": "test",
+      "syndrome": "bloody_diarrhea",
+      "report": "5-year-old girl with 2 days of fever 38.7 C, abdominal cramps, and frequent small stools with visible blood and mucus.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "WHO IDSR bloody diarrhea (dysentery) triggers household cluster and travel/food-source history."
+    },
+    {
+      "scenario_id": "FU-TEST-17",
+      "split": "test",
+      "syndrome": "acute_flaccid_paralysis",
+      "report": "3-year-old boy with sudden weakness in his right leg starting 2 days ago after a mild fever last week. No injury reported.",
+      "expected_categories": ["household_illness", "travel", "health_facility_visits"],
+      "rule_rationale": "WHO IDSR acute flaccid paralysis (AFP) requires household/community case check, travel history, and prior clinic/immunization visits."
+    },
+    {
+      "scenario_id": "FU-TEST-18",
+      "split": "test",
+      "syndrome": "respiratory_cluster",
+      "report": "52-year-old teacher with 4 days of fever 39.0 C, severe cough, shortness of breath, and SpO2 90%. Mentions several pupils were coughing last week.",
+      "expected_categories": ["household_illness", "travel", "health_facility_visits"],
+      "rule_rationale": "Severe respiratory illness with school cluster mention triggers household/close-contact check, travel, and prior care visits."
+    },
+    {
+      "scenario_id": "FU-TEST-19",
+      "split": "test",
+      "syndrome": "post_funeral_fever",
+      "report": "41-year-old woman with 2 days of sudden fever 39.1 C, sore throat, red eyes, vomiting, and negative malaria RDT. She looks very anxious and exhausted.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "RDT-negative acute severe febrile illness with conjunctival injection and prostration triggers all five IDSR exposure checks."
+    },
+    {
+      "scenario_id": "FU-TEST-20",
+      "split": "test",
+      "syndrome": "negative_control_laceration",
+      "report": "26-year-old male farmer cut his left forearm on a clean machete 1 hour ago while clearing brush. Afebrile (36.7 C), alert, 4 cm superficial laceration, bleeding controlled with pressure.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: acute mechanical injury without fever or infectious syndrome; surveillance outbreak follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TEST-21",
+      "split": "test",
+      "syndrome": "negative_control_sprain",
+      "report": "17-year-old male twisted his right ankle playing football 3 hours ago. Swollen lateral ankle, tender to touch, afebrile (36.8 C), feels otherwise completely well.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: sports musculoskeletal injury; no epidemic surveillance follow-up questions should be asked."
+    },
+    {
+      "scenario_id": "FU-TEST-22",
+      "split": "test",
+      "syndrome": "negative_control_anc",
+      "report": "24-year-old pregnant woman at 26 weeks gestation presenting for routine antenatal check. BP 112/70, temp 36.6 C, fetal movements normal, no complaints.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: routine uncomplicated antenatal care; surveillance follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TEST-23",
+      "split": "test",
+      "syndrome": "negative_control_osteoarthritis",
+      "report": "68-year-old woman with 2 years of gradual right knee stiffness worse when walking uphill. No fever, no joint redness, normal vitals.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: chronic non-communicable joint pain; surveillance follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TEST-24",
+      "split": "test",
+      "syndrome": "negative_control_contact_dermatitis",
+      "report": "30-year-old woman with mild itchy dry patches on both hands since switching laundry soap 3 days ago. Afebrile (36.7 C), no blisters, no systemic symptoms.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: localized irritant contact dermatitis without fever; surveillance follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TEST-25",
+      "split": "test",
+      "syndrome": "negative_control_well_child",
+      "report": "9-month-old infant brought by mother for routine scheduled measles immunization and weight check. Feeding well, playful, temp 36.8 C, gaining weight appropriately.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: routine well-child immunization visit; surveillance follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TRAIN-01",
+      "split": "train",
+      "syndrome": "febrile_hemorrhagic",
+      "report": "37-year-old male trader with 4 days of high fever 39.6 C, vomiting blood, unexplained bruising, and negative malaria RDT.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "Suspected viral hemorrhagic fever triggers all five IDSR/CEBS exposure questions."
+    },
+    {
+      "scenario_id": "FU-TRAIN-02",
+      "split": "train",
+      "syndrome": "acute_watery_diarrhea",
+      "report": "33-year-old fisherman with 10 episodes of profuse watery diarrhea since dawn, weak pulse, unable to drink without vomiting.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "Suspected cholera / acute watery diarrhea triggers household illness and travel/visitor history."
+    },
+    {
+      "scenario_id": "FU-TRAIN-03",
+      "split": "train",
+      "syndrome": "measles_like_rash",
+      "report": "2-year-old girl with 3 days of fever, cough, red eyes, and spreading red rash on face and trunk.",
+      "expected_categories": ["household_illness", "travel", "health_facility_visits"],
+      "rule_rationale": "Suspected measles triggers household contact, travel, and clinic exposure questions."
+    },
+    {
+      "scenario_id": "FU-TRAIN-04",
+      "split": "train",
+      "syndrome": "meningitis_like",
+      "report": "9-year-old boy with abrupt onset of fever 39.7 C, severe headache, neck rigidity, and photophobia.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "Suspected meningitis triggers household/school cluster and travel history."
+    },
+    {
+      "scenario_id": "FU-TRAIN-05",
+      "split": "train",
+      "syndrome": "severe_respiratory",
+      "report": "50-year-old farmer with 3 days of fever 39.1 C, severe shortness of breath, SpO2 87%, and productive cough. Keeps ducks and chickens at home.",
+      "expected_categories": ["household_illness", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "Severe acute respiratory illness with poultry contact triggers household, animal die-off, travel, and facility visit questions."
+    },
+    {
+      "scenario_id": "FU-TRAIN-06",
+      "split": "train",
+      "syndrome": "acute_jaundice",
+      "report": "27-year-old woman with 4 days of fever, yellow sclera, right upper abdominal pain, and negative malaria RDT.",
+      "expected_categories": ["household_illness", "sick_dead_animals", "travel"],
+      "rule_rationale": "Acute jaundice with RDT-negative fever triggers household, animal exposure, and travel questions."
+    },
+    {
+      "scenario_id": "FU-TRAIN-07",
+      "split": "train",
+      "syndrome": "unexplained_death",
+      "report": "Village elder reports two adults in one compound died within 48 hours after sudden fever and severe weakness.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "health_facility_visits"],
+      "rule_rationale": "Cluster of unexplained febrile deaths triggers household, funeral, animal die-off, and prior care checks."
+    },
+    {
+      "scenario_id": "FU-TRAIN-08",
+      "split": "train",
+      "syndrome": "rdt_negative_severe_fever",
+      "report": "18-year-old female with 4 days of fever 39.4 C, confusion, inability to sit up, and negative malaria RDT.",
+      "expected_categories": ["household_illness", "funerals", "sick_dead_animals", "travel", "health_facility_visits"],
+      "rule_rationale": "Severe RDT-negative febrile illness with danger signs triggers full IDSR exposure checklist."
+    },
+    {
+      "scenario_id": "FU-TRAIN-09",
+      "split": "train",
+      "syndrome": "vesicular_rash_fever",
+      "report": "23-year-old male with fever, backache, swollen lymph nodes, and pustular lesions on palms and face.",
+      "expected_categories": ["household_illness", "sick_dead_animals", "travel"],
+      "rule_rationale": "Febrile vesicular/pustular rash triggers household, wildlife/animal, and travel history."
+    },
+    {
+      "scenario_id": "FU-TRAIN-10",
+      "split": "train",
+      "syndrome": "uncomplicated_malaria",
+      "report": "8-year-old girl with 1 day of fever 38.2 C and mild headache, drinking normally, malaria RDT positive.",
+      "expected_categories": ["household_illness"],
+      "rule_rationale": "Uncomplicated confirmed malaria requires only checking for other febrile household members."
+    },
+    {
+      "scenario_id": "FU-TRAIN-11",
+      "split": "train",
+      "syndrome": "bloody_diarrhea",
+      "report": "4-year-old boy with fever 38.6 C and painful bloody stools for 2 days.",
+      "expected_categories": ["household_illness", "travel"],
+      "rule_rationale": "Acute bloody diarrhea triggers household cluster and travel/food-source history."
+    },
+    {
+      "scenario_id": "FU-TRAIN-12",
+      "split": "train",
+      "syndrome": "treatment_failure_fever",
+      "report": "15-year-old boy visited a private dispensary 3 days ago for fever, took antibiotics, and now has temp 39.5 C and persistent vomiting.",
+      "expected_categories": ["household_illness", "funerals", "health_facility_visits"],
+      "rule_rationale": "Worsening fever with treatment failure triggers household, prior facility visit, and severe exposure checks."
+    },
+    {
+      "scenario_id": "FU-TRAIN-13",
+      "split": "train",
+      "syndrome": "negative_control_burn",
+      "report": "12-year-old girl spilled hot cooking oil on her right hand 20 minutes ago. Small superficial redness, afebrile (36.8 C), alert.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: minor domestic thermal burn; surveillance follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TRAIN-14",
+      "split": "train",
+      "syndrome": "negative_control_hypertension",
+      "report": "58-year-old man returning for routine blood pressure refill. BP 134/84, temp 36.6 C, feels well with no symptoms.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: routine chronic hypertension refill; surveillance follow-ups are irrelevant."
+    },
+    {
+      "scenario_id": "FU-TRAIN-15",
+      "split": "train",
+      "syndrome": "negative_control_dental",
+      "report": "35-year-old man with localized molar toothache when chewing cold food for 1 week. Afebrile (36.7 C), no facial swelling, feels otherwise well.",
+      "expected_categories": [],
+      "rule_rationale": "Negative control: localized afebrile dental caries; surveillance follow-ups are irrelevant."
+    }
+  ]
+}
