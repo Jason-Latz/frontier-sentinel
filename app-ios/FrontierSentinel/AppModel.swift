@@ -84,7 +84,14 @@ final class AppModel: ObservableObject {
         recorder.useBundledClip = args.contains("-useBundledClip")
         speaker.muted = args.contains("-muteSpeech")
         queue.onNetworkRestored = { [weak self] in self?.flush() }
-        if defaults.bool(forKey: SettingsKey.onDeviceWhenOffline) { onDevice.prewarm() }
+        if defaults.bool(forKey: SettingsKey.onDeviceWhenOffline), OnDeviceEngine.findModel() != nil {
+            onDevice.prewarm()
+            Task {
+                if await OnDeviceSpeech.requestAuthorization() {
+                    OnDeviceSpeech.prepareVocabulary(village: UserDefaults.standard.string(forKey: SettingsKey.village))
+                }
+            }
+        }
     }
 
     var isOffline: Bool { defaults.bool(forKey: SettingsKey.simulateOffline) || !queue.networkAvailable }
@@ -100,7 +107,7 @@ final class AppModel: ObservableObject {
     private func shouldUseOnDevice(_ req: ConsultRequest) -> Bool {
         guard onDeviceAvailable else { return false }
         if isOffline { return true }
-        return req.question != nil && record?.modelId == OnDeviceEngine.modelId
+        return req.question != nil && record?.modelId?.hasSuffix("-litertlm-ondevice") == true
     }
 
     private var defaults: UserDefaults { .standard }
