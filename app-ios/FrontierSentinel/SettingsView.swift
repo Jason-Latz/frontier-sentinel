@@ -32,10 +32,11 @@ struct SettingsView: View {
                     Toggle("Built-in mock server", isOn: $mockMode)
                         .accessibilityIdentifier("mockModeToggle")
                     if !mockMode {
-                        TextField("Assistant server URL", text: $baseURL)
+                        TextField("Assistant server URL", text: $baseURL, axis: .vertical)
                             .keyboardType(.URL)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
+                            .frame(minHeight: 44)
                             .accessibilityIdentifier("baseURLField")
                     }
                 } header: {
@@ -81,10 +82,11 @@ struct SettingsView: View {
                     Text("With no signal, MedGemma 2 E4B answers on the phone (LiteRT-LM), Apple's on-device recognizer transcribes, and the case record waits here until signal returns.")
                 }
                 Section {
-                    TextField("Dashboard URL", text: $dashboardURL, prompt: Text("http://192.168.1.20:8000"))
+                    TextField("Dashboard URL", text: $dashboardURL, prompt: Text("http://192.168.1.20:8000"), axis: .vertical)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .frame(minHeight: 44)
                         .accessibilityLabel("Dashboard URL")
                         .accessibilityIdentifier("dashboardURLField")
                     LabeledContent("Records waiting", value: "\(recordSync.pending.count)")

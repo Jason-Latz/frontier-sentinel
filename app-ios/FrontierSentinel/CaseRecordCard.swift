@@ -402,7 +402,7 @@ struct EditFieldSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(key.label, text: $text, axis: key == .events ? .vertical : .horizontal)
+                    TextField(key.label, text: $text, axis: key.keyboard == .default ? .vertical : .horizontal)
                         .keyboardType(key.keyboard)
                         .focused($focused)
                         .frame(minHeight: 44)

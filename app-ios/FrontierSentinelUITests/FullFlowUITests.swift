@@ -88,9 +88,9 @@ final class FullFlowUITests: XCTestCase {
         scrollIntoView(symptoms)
         XCTAssertGreaterThanOrEqual(symptoms.frame.height, 44)
         symptoms.tap()
-        let tf = app.textFields["editFieldText"].firstMatch
+        let tf = el("editFieldText")
         XCTAssertTrue(tf.waitForExistence(timeout: 5))
-        tf.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        tf.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.9)).tap()
         let tip = app.buttons["Continue"].firstMatch
         if tip.waitForExistence(timeout: 2) { tip.tap() }
         tf.typeText(", red eyes")
@@ -166,7 +166,7 @@ final class FullFlowUITests: XCTestCase {
         snap("09_sent_after_reconnect")
 
         settings.tap()
-        let dashboard = app.textFields["dashboardURLField"]
+        let dashboard = el("dashboardURLField")
         revealInSettings(dashboard)
         XCTAssertEqual(dashboard.label, "Dashboard URL")
         snap("09a_settings_dashboard")
