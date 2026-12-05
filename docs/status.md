@@ -2,6 +2,15 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Poll opener added, 11 am (Claude)
+Jason wants the demo to open with "what killed the most people in the 20th century?" Answer: smallpox, about 300M
+(more than all the century's wars combined, about 231M, and about 6x the 1918 flu, about 50M). Added as `q0`, the first
+question in `poll/questions.json` (poll is now 5 questions; tests updated, 23 passed), fact 0.1 in `pitch/facts.md`, line
+in `pitch/script.md` Beat 1 (adds ~8s: trim elsewhere), ledger `poll_opener_20th_century_killers`. Do not claim it beat cancer or heart disease: heart disease (~600M, our rough estimate) clearly beat it and cancer (~200-300M) is too close
+to call; say "deadliest single disease". Jason (11 am): pitch script only, no slides yet; do not build or edit slides.
+Live poll redeployed with q0 at ~11:15 am and votes reset to 0 (Jason had not shared it yet). Motivation facts 0.2 (smallpox
+timeline, ~4M/yr) and 0.3 (R0s, H5N1 48% CFR, no human-to-human spread) added to pitch/facts.md.
+
 ## Integrated product, 10:10 am (Claude)
 
 - **Merged:** Devin PRs #11 to #16 and the on-device branch (#17). Main has the Sentinel app with on-device MedGemma 2, the record pass, scorer v2, the results page, the outbreak map and the fact sheet.
