@@ -73,6 +73,13 @@ export function caseLinks(records, nodes, edges, alert) {
   return [...links.values()];
 }
 
+export function placeKey(village) {
+  if (Number.isFinite(village?.lat) && Number.isFinite(village?.lon)) {
+    return JSON.stringify([village.name, village.lat, village.lon]);
+  }
+  return village?.osm_id || village?.name;
+}
+
 export function spiralOffset(index) {
   const radius = 13 * Math.sqrt(index);
   const angle = index * Math.PI * (3 - Math.sqrt(5));
