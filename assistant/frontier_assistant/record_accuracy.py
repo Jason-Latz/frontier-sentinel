@@ -6,6 +6,7 @@ import threading
 from typing import Any, Callable
 
 from .audio import TARGET_SAMPLE_RATE, chunk
+from .timing import stage
 
 WHISPER_MODEL_ID = "openai/whisper-large-v3"
 
@@ -43,8 +44,10 @@ class RecordAccuracyPass:
     def __call__(self, wav_16k: Any) -> Corrected:
         drafts, corrected = [], []
         for clip in chunk(wav_16k):
-            draft = self.draft(clip).strip()
-            text = self.fix(clip, draft).strip()
+            with stage("whisper"):
+                draft = self.draft(clip).strip()
+            with stage("fixer"):
+                text = self.fix(clip, draft).strip()
             if not text:
                 raise ValueError("fixer returned an empty transcript chunk")
             drafts.append(draft)

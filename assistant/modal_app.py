@@ -17,6 +17,7 @@ Secret: `huggingface-secret` with HF_TOKEN (license for google/medgemma-2-E4B-it
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 
@@ -68,6 +69,9 @@ class Assistant:
         from frontier_assistant.medgemma import BASE_MODEL_ID, MedGemma
         from frontier_assistant.pipeline import STOCK_MODEL_ID, TUNED_MODEL_ID, Assistant as Pipeline
         from frontier_assistant.record_accuracy import RecordAccuracyPass, Whisper
+
+        logging.basicConfig()
+        logging.getLogger("frontier_assistant.timing").setLevel(logging.INFO)
 
         adapter = os.environ.get("ADAPTER_PATH", f"{VOLUME_MOUNT}/adapters/latest")
         use_adapter = os.environ.get("USE_ADAPTER") == "1" and Path(adapter).exists()

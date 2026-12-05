@@ -15,8 +15,10 @@ from starlette.datastructures import UploadFile
 
 from . import clinical
 from .pipeline import Assistant, RecordSyncError
+from .timing import profile_request
 
 log = logging.getLogger("frontier_assistant.api")
+timing_log = logging.getLogger("frontier_assistant.timing")
 
 FIELDS = ("text", "record_id", "question", "reporter_id", "village")
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
@@ -41,6 +43,13 @@ def create_app(get_assistant: Callable[[], Assistant], info: Callable[[], dict[s
 
     @app.post("/consult")
     async def consult(request: Request):
+        with profile_request() as timings:
+            response = await consult_request(request)
+        timing_log.info("consult timing ms: %s", " ".join(f"{name}={value * 1000:.2f}"
+                                                         for name, value in timings.items()))
+        return response
+
+    async def consult_request(request: Request):
         try:
             fields: dict[str, str | None] = {}
             audio_bytes: bytes | None = None
