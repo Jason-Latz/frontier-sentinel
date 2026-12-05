@@ -1,5 +1,7 @@
 # Spec: Frontier Sentinel (written 2026-12-04 ~5 pm ET, before the build)
 
+Sharpened at 6:20 pm: `plan.md` replaces the Timeline and Cut list below and refines the idea; where they differ, `plan.md` wins.
+
 ## The problem
 - New diseases mostly spill over from animals in places where the first person to see a sick patient is a
   community health worker (CHW) with a cheap Android phone and often no signal.

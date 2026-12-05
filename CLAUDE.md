@@ -3,14 +3,16 @@
 Jason's solo build for the Health Frontier NYC hackathon (General Catalyst, 148 Lafayette St, 12th fl).
 **Submit the GitHub repo by 12:30 pm ET Sat Dec 5, 2026** (hard deadline 1:00 pm). 3-minute screen-share demo.
 
-Read before working: `docs/context.md` (the full spec), `docs/demo.md` (what we are building toward),
+Read before working: `docs/plan.md` (v2 product, benchmark, demo, timeline; wins over context.md),
+`docs/workstreams.md` (parallel sessions, gates), `docs/contracts.md` (shared JSON shapes),
+`docs/context.md` (the original spec), `docs/demo.md` (what we are building toward),
 `docs/decisions.md` (Jason's preferences and what was rejected and why), `docs/event.md` (rules, schedule, credits).
 
-## What it is
-A model distilled from Google's MedGemma 2 (released 2026-12-03) small enough to run offline on a cheap phone.
-It triages sick children by the WHO IMCI protocol AND flags cases that fit no known condition; flags pool into
-a district map that detects clusters of the unexplained early (natural spillover, "Disease X").
-Technical core: big model to tiny model (the size ladder). Demo core: phone in airplane mode.
+## What it is (v2, Fri 9:30 pm; see docs/plan.md)
+A voice-first medical assistant for aid workers in sub-Saharan Africa on MedGemma 2 (released 2026-12-03),
+fine-tuned and benchmarked to beat stock MedGemma 2 on African-accented medical speech and African clinical
+questions. Every conversation leaves a structured case record exported to Go.Data, DHIS2 and FHIR and pooled
+into an outbreak graph that flags clusters early (pandemic prevention). Phase 1 trust, phase 2 surveillance.
 
 ## How to work with Jason here
 - He dictates by voice; read for meaning. He is the speaker and owns the demo and pitch.
@@ -27,4 +29,5 @@ design or model specific pathogens' properties. Synthetic patients only, no real
 
 ## Layout
 - `docs/`: spec, demo script, decisions and preferences, prior work, event facts, handoff prompt.
-- No code yet; the build starts in the next chat.
+- This first chat is HQ: owns `docs/`, reads each workstream's `STATUS.md`. Workstream dirs: `bench/`, `results/`,
+  `app-ios/`, `exporters/`, `dashboard/`, `pitch/` (owners in `docs/workstreams.md`). Tools: `.venv/bin/modal`.

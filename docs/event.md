@@ -15,3 +15,9 @@
   Devin $200, ElevenLabs 1 month. Use the Luma registration Gmail.
 - Guide: Luma event page, participant guide Google Doc (Tools & Credits, Final Teams, Prizes & Judges tabs).
 - Jason's people page with notes on every attendee: https://claude.ai/artifact/QU7PDYV5LoeQbv2HFxzNf7
+
+## Devin coupon status (Dec 4, 2026)
+
+- Claimed the $200 hackathon coupon. It is saved under **My codes** on the [Devin hackathon page](https://www.trydevin.ai/health-frontier-nyc-hackathon).
+- Applied the coupon in Stripe checkout and verified **$0 for the first month of Devin Max**, then **$200/month starting the next month** unless canceled. Checkout requires a payment method.
+- Left checkout open in Chrome with the coupon applied. The subscription is unstarted and the account is still on Free.
