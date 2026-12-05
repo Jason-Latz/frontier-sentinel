@@ -2,6 +2,11 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Backup case button, 1:10 pm (Claude)
+Dashboard header has "Backup case": seeds the 4 linked cases if the map is empty, then posts the scripted Meliandou report
+(Whisper draft + Sentinel correction), firing the alert. If Modal is down, run the dashboard on the laptop:
+`cd server && uv run uvicorn sentinel.app:app --port 8765`, open http://localhost:8765, click Backup case. Verified locally.
+
 ## Drug-name lines, 1:05 pm (Claude)
 Live /consult, macOS `say`: Whisper "artem otherlu mephentrine" -> Sentinel "artemether-lumefantrine"; "bethamethasone" -> "betamethasone";
 "Dwekutu" -> "Gueckedou"; "Miliandao"/"Meliandao" -> "Meliandou". Cotrimoxazole, metronidazole, ceftriaxone, paracetamol were right in both.

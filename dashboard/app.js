@@ -280,6 +280,32 @@ document.addEventListener("keydown", (event) => { if (event.key === "Escape" && 
 render();
 localJson("geo/gueckedou.geojson").then(map.geography).catch((error) => console.error("Local geography could not be loaded", error));
 
+// Backup for the live demo: posts the scripted phone report (with Whisper's draft and Sentinel's correction) to this
+// server, seeding the four linked cases first if the map is empty. Works on a laptop server with Modal down.
+$("backup-case").addEventListener("click", async () => {
+  const post = (path, body) => fetch(base + path, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  let records = await (await fetch(base + "/records")).json();
+  if (records.length < 4) {
+    await post("/demo/seed");
+    records = await (await fetch(base + "/records")).json();
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+  const template = records.find((r) => /m.liandou/i.test(r.village?.name || "")) || records[0];
+  if (!template) return;
+  const { record_id, created_at, ...rest } = template;
+  await post("/records", {
+    ...rest,
+    reporter_id: "chw-014",
+    patient: { ...(rest.patient || {}), age_years: 4, sex: "M" },
+    symptoms: ["convulsions", "bleeding gums", "blood in stool"],
+    rdt_malaria: "negative",
+    model_id: "medgemma-2-e4b-tuned",
+    transcript_draft: "I'm at the health post in Dwekudu, near Miliandau. A four-year-old boy has convulsions, bleeding gums, and blood in his stool. Malaria rapid test negative. We gave artem otherlu mephentrine. His uncle died after a funeral in Kisadugu.",
+    transcript: "I am at the health post in Gueckedou near Meliandou. A 4 year old boy has convulsions, bleeding gums and blood in his stool. Malaria rapid test negative. We gave artemether-lumefantrine. His uncle died after a funeral in Kissidougou.",
+  });
+});
+
 const feed = new EventSource(base + "/feed");
 let receivedSnapshot = false;
 feed.addEventListener("open", () => {
