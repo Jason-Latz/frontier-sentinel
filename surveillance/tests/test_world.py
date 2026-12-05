@@ -68,7 +68,8 @@ def test_server_rule_fires_on_cluster(geo):
 
 
 def test_episodes_merge():
-    assert episodes([1, 2, 3, 20, 27, 40]) == 3
+    assert episodes([1, 2, 3, 20, 27, 40]) == 4
+    assert episodes(range(0, 70)) == 10
 
 
 def test_benchmark_deterministic_small(tmp_path, monkeypatch):

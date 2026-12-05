@@ -9,16 +9,38 @@ Run `uv run python bench.py`; numbers below are from `results/detection.json`
 
 | Detector | Median days, first case to alert | 90th pct | P(alert before 10 cases) | P(alert before 30 cases) | False alarms / district-month |
 |---|---|---|---|---|---|
-| A. Status quo: weekly facility aggregates, delayed and incomplete, EARS C2 | 48 | missed > 10% | 0.09 | 0.21 | 0.090 |
-| A'. Same aggregates, district count threshold | 55 | missed > 10% | 0.05 | 0.16 | 0.053 |
-| B. Weekly aggregates, no delay, complete, EARS C2 | 41 | missed > 10% | 0.12 | 0.32 | 0.080 |
-| C. Daily CHW records, server linked-cluster rule | **26** | 66 | **0.29** | **0.92** | 0.024 |
-| C'. Daily CHW records, space-time permutation scan | 46 | missed > 10% | 0.15 | 0.44 | 0.089 |
+| A. Status quo: weekly facility aggregates, delayed and incomplete, EARS C2 | 55 | missed > 10% | 0.08 | 0.20 | 0.095 |
+| A'. Same aggregates, district count threshold | 55 | missed > 10% | 0.05 | 0.14 | 0.053 |
+| B. Weekly aggregates, no delay, complete, EARS C2 | 41 | missed > 10% | 0.11 | 0.33 | 0.083 |
+| C. Daily CHW records, server linked-cluster rule | **28** | 74 | **0.26** | **0.92** | 0.052 |
+| C'. Daily CHW records, space-time permutation scan | 47 | missed > 10% | 0.15 | 0.43 | 0.092 |
 
-**Paired on the same worlds**, the server linked-cluster rule alerts a median **20 days earlier** than the
-status quo (IQR 8 to 39 days; earlier in 84% of worlds, a miss counted as day 120). Removing the
-reporting delay alone (B) recovers only 7 of those days: weekly aggregation, not just lateness, is the cost.
-The scan alone (C') is only 4 days earlier than A (IQR -14 to 24): linking records is what does the work.
+**Paired on the same worlds**, the server linked-cluster rule alerts a median **21 days earlier** than the
+status quo (IQR 9 to 38 days; earlier in 84% of worlds, a miss counted as day 120). Of the 27-day gap in
+medians, removing reporting delay and missing reports (B) recovers 14 days; the other 13 come from daily
+record-level reports grouped by a linking rule instead of one weekly district total. The scan alone (C') is
+only 7 days earlier than A (IQR -10 to 23).
+
+**What drives the gain (sensitivity, `results/sensitivity.json`, 300 cluster and 100 null worlds per row,
+one assumption changed at a time; rows that change a random draw re-draw the worlds, so A also moves by
+noise of about one week, the weekly review step):**
+
+| Scenario | A median | C median | Paired A minus C |
+|---|---|---|---|
+| Baseline | 55 | 27 | 20 |
+| Funeral mentioned by 40% (not 80%) | 55 | 27 | 20 |
+| Households recorded for 50% | 55 | 27 | 20 |
+| No household or event recorded at all | 55 | 28 | 19 |
+| CHW sees 40% of cases (not 70%) | 48 | 32.5 | 14.5 |
+| Faster status quo: 3-day review, 90% on time | 47.5 | 27 | 16 |
+| Twice the background unusual cases (8%) | 55 | 34 | 21 |
+
+Honest reading: in this simulator the explicit household and funeral fields add about one day, because
+cluster cases are close together and the server rule already links unusual cases seen within 7 days in the
+same or a nearby village (2 km). The gain comes from daily, per-patient reports with warning signals and a
+rule that chains nearby unusual cases. Household and event links would matter more when a shared event
+draws people from far apart; our funeral only draws from the home village and its 4 nearest neighbours.
+CHW coverage is the assumption that moves the result most.
 
 ![days to alert](results/detection.png)
 
@@ -67,15 +89,15 @@ The scan alone (C') is only 4 days earlier than A (IQR -14 to 24): linking recor
   so district-level A and B are not penalised for not locating the cluster). Follow-up 120 days; misses
   are plotted past the horizon and make the 90th percentile undefined.
 - P(alert before the cluster reaches 10 or 30 cases), counting all cluster cases, seen or not.
-- False alarms per district-month on null worlds (no cluster), counting alarm episodes (alarms 7 days or
-  less apart are one investigation). Every detector's threshold is set to the lowest value whose false
+- False alarms per district-month on null worlds (no cluster), counting investigations: an alarm counts
+  unless one was already counted in the previous 7 days, so an alarm that stays on is charged once a week. Every detector's threshold is set to the lowest value whose false
   alarm rate is at most the target; the full sweep (the ROC-style tradeoff) is in the json and the right panel.
 
 ## Limits (read before quoting)
 - Everything is synthetic. The numbers measure detectors under our assumptions, not field performance.
   The ranking is the claim, not the exact days.
-- The linked rule's advantage depends on CHWs recording households and funerals. Here 80% of funeral
-  attendees mention the funeral and households are always recorded; worse recall shrinks the gap.
+- The linked rule's advantage here does not depend on household or funeral recall (see sensitivity); it does
+  depend on CHW coverage and on cluster cases being geographically close.
 - Status-quo parameters (0.75 complete on time, 7-day review lag, 50% facility attendance, one weekly C2 at
   district level) are assumptions. Real 7-1-7 detection medians (6 to 8 days) are faster than our A
   because they count events that were detected, often by an alert clinician on a recognisable notifiable
@@ -83,8 +105,8 @@ The scan alone (C') is only 4 days earlier than A (IQR -14 to 24): linking recor
 - The scan alone underperforms here: the cluster spreads through households and a funeral across a few
   places, while background unusual cases are sparse across 927 places. Its expected advantage (finding
   clusters without links) is not exercised by this cluster shape.
-- Discrete thresholds: the linked rule's matched false alarm rate (0.024) sits below the target, which
-  only handicaps it.
+- Discrete thresholds: the linked rule's matched false alarm rate (0.052) sits below the 0.1 target, which
+  only handicaps it (its next threshold, 3, exceeds the target).
 - One district. Thresholds are tuned on the same null worlds they are scored on (one number per detector).
 
 ## Run
@@ -92,5 +114,6 @@ The scan alone (C') is only 4 days earlier than A (IQR -14 to 24): linking recor
 cd surveillance
 uv sync
 uv run pytest -q              # scan finds a planted cluster, null calibration, determinism by seed
-uv run python bench.py        # about 2.5 minutes on 8 CPU cores; writes results/
+uv run python bench.py        # about 2 minutes on 8 CPU cores; writes results/detection.*
+uv run python bench.py --sensitivity   # about 7 minutes; writes results/sensitivity.json
 ```

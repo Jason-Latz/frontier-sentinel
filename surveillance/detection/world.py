@@ -37,6 +37,7 @@ class Params:
     p_facility: float = 0.5  # case attends a health facility (counted in weekly aggregates)
     p_cluster_unusual: float = 0.7  # cluster case presents with a warning signal
     p_report_event: float = 0.8  # funeral attendee mentions the funeral to the CHW
+    p_report_household: float = 1.0  # CHW records the household so cases in one home link
     n_facilities: int = 15
     facility_report_on_time: float = 0.75  # facility weekly report reaches the district review
     review_lag_days: int = 7  # district reviews week w seven days after it ends
@@ -180,7 +181,8 @@ def _cluster(geo: Geography, p: Params, rng, start: int, n_days: int, r0: float,
         day = onset + _care_delay(rng)
         seen = rng.random() < p.p_chw
         events = [funeral] if at_funeral and rng.random() < p.p_report_event else []
-        cases.append(Case(day=day, place=place, household=hh, unusual=unusual,
+        recorded_hh = hh if rng.random() < p.p_report_household else f"{hh}-unrecorded-{len(cases)}"
+        cases.append(Case(day=day, place=place, household=recorded_hh, unusual=unusual,
                           chw_day=day + _upload_delay(rng) if seen else None,
                           facility=bool(rng.random() < p.p_facility), events=events, cluster=True,
                           signals=tuple(signals)))

@@ -61,9 +61,9 @@ def _geo():
 
 def run_world(job):
     """Simulate one world and return every detector's (days, scores) plus the cluster's case onsets."""
-    seed, r0, gen, null = job
+    seed, r0, gen, null, *rest = job
     geo, geom = _geo()
-    params = Params()
+    params = Params(**(rest[0] if rest else {}))
     if null:
         world = simulate(geo, seed, BURN_IN + NULL_DAYS, None, params=params)
     else:
@@ -81,13 +81,14 @@ def run_world(job):
             "n_days": world.n_days, "scores": {k: (np.asarray(a), np.asarray(b, dtype=float)) for k, (a, b) in out.items()}}
 
 
-def jobs(worlds_per_cell: int, null_worlds: int, seed0: int):
-    out = [(seed0 + i, None, None, True) for i in range(null_worlds)]
+def jobs(worlds_per_cell: int, null_worlds: int, seed0: int, overrides: dict | None = None):
+    o = overrides or {}
+    out = [(seed0 + i, None, None, True, o) for i in range(null_worlds)]
     s = seed0 + 100_000
     for r0 in GRID_R:
         for g in GRID_G:
             for _ in range(worlds_per_cell):
-                out.append((s, r0, g, False))
+                out.append((s, r0, g, False, o))
                 s += 1
     return out
 
@@ -208,6 +209,40 @@ def chart(report, n_cluster, n_null, path):
     fig.savefig(path, dpi=150)
 
 
+SENSITIVITY = {
+    "baseline": {},
+    "funeral_recall_40pct": {"p_report_event": 0.4},
+    "households_recorded_50pct": {"p_report_household": 0.5},
+    "no_household_or_event_recorded": {"p_report_event": 0.0, "p_report_household": 0.0},
+    "chw_coverage_40pct": {"p_chw": 0.4},
+    "status_quo_fast_3d_review_90pct_on_time": {"review_lag_days": 3, "facility_report_on_time": 0.9},
+    "background_unusual_8pct": {"background_unusual": 0.08},
+}
+
+
+def sensitivity(ex, worlds_per_cell, null_worlds, seed, out):
+    """Re-run the benchmark under one changed assumption at a time (smaller n), headline numbers only."""
+    h = str(HEADLINE)
+    rows = {}
+    for name, o in SENSITIVITY.items():
+        res = list(ex.map(run_world, jobs(worlds_per_cell, null_worlds, seed, o), chunksize=4))
+        rep = analyse(res, targets=[HEADLINE])
+        rows[name] = {"overrides": o, "median_days": {k: (d["matched"][h] or {}).get("median_days")
+                                                       for k, d in rep["detectors"].items()},
+                      "p_detect_before_30_cases": {k: (d["matched"][h] or {}).get("p_detect_before_30_cases")
+                                                   for k, d in rep["detectors"].items()},
+                      "paired_days_earlier": {k: v["median_days_earlier"]
+                                              for k, v in rep["paired_days_earlier"].items()}}
+        m = rows[name]["median_days"]
+        print(f"  {name:42s} A={m['A_status_quo_c2']} B={m['B_weekly_no_delay_c2']} "
+              f"C={m['C_records_server_rule']} C'={m['C_records_scan']} "
+              f"A-C paired={rows[name]['paired_days_earlier'].get('A_status_quo_c2_minus_C_records_server_rule')}")
+    payload = {"headline_false_alarms_per_district_month": HEADLINE, "worlds_per_cell": worlds_per_cell,
+               "n_cluster_worlds": worlds_per_cell * len(GRID_R) * len(GRID_G), "n_null_worlds": null_worlds,
+               "scenarios": rows}
+    (out / "sensitivity.json").write_text(json.dumps(payload, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--worlds-per-cell", type=int, default=150)
@@ -215,8 +250,15 @@ def main():
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--sensitivity", action="store_true", help="only run the one-assumption-at-a-time sweep")
     a = ap.parse_args()
     t0 = time.time()
+    if a.sensitivity:
+        a.out.mkdir(parents=True, exist_ok=True)
+        with ProcessPoolExecutor(a.jobs) as ex:
+            sensitivity(ex, max(20, a.worlds_per_cell // 3), max(60, a.null_worlds // 2), a.seed, a.out)
+        print(f"sensitivity done in {time.time() - t0:.0f} s")
+        return
     js = jobs(a.worlds_per_cell, a.null_worlds, a.seed)
     with ProcessPoolExecutor(a.jobs) as ex:
         results = list(ex.map(run_world, js, chunksize=4))

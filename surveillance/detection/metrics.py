@@ -6,12 +6,16 @@ DAYS_PER_MONTH = 30.44
 
 
 def episodes(alarm_days, merge_days: int = 7) -> int:
-    """Count alarm episodes: alarms no more than merge_days apart are one episode (one investigation)."""
+    """Count investigations: an alarm counts unless one was already counted in the previous merge_days.
+
+    A detector that stays on is charged one investigation per week, so a permanently raised alarm cannot
+    pass as a single false alarm; a weekly detector alarming two weeks running is charged twice.
+    """
     n, last = 0, None
     for d in alarm_days:
-        if last is None or d - last > merge_days:
+        if last is None or d - last >= merge_days:
             n += 1
-        last = d
+            last = d
     return n
 
 
