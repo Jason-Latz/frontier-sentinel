@@ -2,10 +2,12 @@
 
 import json
 import logging
+from itertools import count
 
 import numpy as np
 from fastapi.testclient import TestClient
 
+from frontier_assistant import timing
 from frontier_assistant.api import create_app
 from frontier_assistant.pipeline import Assistant
 from frontier_assistant.record_accuracy import RecordAccuracyPass
@@ -33,7 +35,9 @@ def swift_multipart(fields, audio_path=None, boundary="fs-1234"):
     return body, {"Content-Type": f"multipart/form-data; boundary={boundary}"}
 
 
-def test_consult_logs_one_stage_summary_without_changing_response(caplog):
+def test_consult_logs_one_stage_summary_without_changing_response(caplog, monkeypatch):
+    ticks = count()
+    monkeypatch.setattr(timing, "perf_counter", lambda: next(ticks) / 1000)
     correction = RecordAccuracyPass(lambda _: ["draft"], lambda *_: REPORT_TRANSCRIPT)
     assistant = Assistant(FakeModel(), {}, correct_transcript=correction, fix_consult_audio=True)
     client = TestClient(create_app(lambda: assistant))
@@ -51,8 +55,10 @@ def test_consult_logs_one_stage_summary_without_changing_response(caplog):
     assert set(audio) == set(empty) == {
         "decode", "whisper", "fixer", "transcribe", "extraction", "persist_forward", "total",
     }
-    assert float(audio["decode"]) > 0
-    assert float(audio["total"]) >= float(audio["decode"])
+    active = {"decode", "whisper", "fixer", "extraction", "persist_forward"}
+    assert all(float(audio[name]) == 1 for name in active)
+    assert float(audio["total"]) >= sum(float(audio[name]) for name in active)
+    assert float(audio["transcribe"]) == 0
     assert all(float(empty[name]) == 0 for name in empty if name != "total")
 
 

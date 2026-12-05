@@ -43,11 +43,12 @@ def create_app(get_assistant: Callable[[], Assistant], info: Callable[[], dict[s
 
     @app.post("/consult")
     async def consult(request: Request):
-        with profile_request() as timings:
-            response = await consult_request(request)
-        timing_log.info("consult timing ms: %s", " ".join(f"{name}={value * 1000:.2f}"
-                                                         for name, value in timings.items()))
-        return response
+        try:
+            with profile_request() as timings:
+                return await consult_request(request)
+        finally:
+            timing_log.info("consult timing ms: %s", " ".join(f"{name}={value * 1000:.2f}"
+                                                             for name, value in timings.items()))
 
     async def consult_request(request: Request):
         try:

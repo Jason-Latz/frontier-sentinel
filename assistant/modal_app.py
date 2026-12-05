@@ -4,7 +4,7 @@
   cd assistant && uv run --group deploy modal deploy modal_app.py    # https://<workspace>--frontier-sentinel-assistant.modal.run
 
 Deploy-time env vars (read on the machine that runs `modal deploy`, passed into the container):
-  ASSISTANT_GPU     L4 (default) or A10G
+  ASSISTANT_GPU     L4 (default), A10G or L40S
   MIN_CONTAINERS    0 (default); 1 keeps a warm GPU for the demo (billed while up)
   USE_ADAPTER       1 to load the LoRA adapter at ADAPTER_PATH (default /vol/adapters/latest) if it exists
   ADAPTER_PATH      override adapter dir on the volume
@@ -26,7 +26,7 @@ import modal
 APP_NAME = "frontier-sentinel-assistant"
 VOLUME_MOUNT = "/vol"
 PASS_ENV = ("USE_ADAPTER", "ADAPTER_PATH", "RECORD_FIXER_ADAPTER_PATH", "DASHBOARD_URL", "DASHBOARD_API_KEY",
-            "MAX_FOLLOW_UPS")
+            "MAX_FOLLOW_UPS", "ASSISTANT_GPU")
 
 image = (
     modal.Image.debian_slim(python_version="3.12")

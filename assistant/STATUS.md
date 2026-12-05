@@ -28,7 +28,8 @@ the uploaded audio. The record carries the corrected `transcript` and the Whispe
 
 If correction or extraction fails, nothing is forwarded. The sync caller should keep the record queued
 on a response with `record: null` and an `error`, even when the HTTP status is OK.
-Ordinary audio consults, text consults and follow-up requests without the `record` field are unchanged.
+With the fixer adapter configured, new audio reports also get the accuracy pass. Text consults and audio
+follow-ups skip it.
 The current iPhone on-device outbox posts records directly to the dashboard without audio. It does not
 invoke this pass until a client opts into the multipart sync request.
 
@@ -50,6 +51,33 @@ app in-process for the forward test).
 The record-sync tests use mocked models and the synthetic audio fixture. No GPU inference was run.
 Real GPU smoke call: NOT run yet. No MODAL_TOKEN_ID in the Devin VM, so HQ deploys from Jason's Mac (below).
 
+## Consult latency sprint
+
+The tuned first-report and record-sync paths batch the existing chunks in one fp16 Whisper call, preserve
+their order, and skip the fixer for blank drafts. All-blank consult audio still falls back to MedGemma
+transcription; all-blank sync fails without forwarding. The fixer uses
+`min(256, ceil(1.5 * draft_tokens) + 32)` without changing the training prompt. JSON extraction stays at 700 tokens.
+`ASSISTANT_GPU` defaults to L4; A10G and L40S are optional and the resolved setting is exposed in `/healthz`.
+Modal logs one timing line per request without changing the response.
+
+From `assistant/`, run `uv run --python 3.12 python scripts/profile_consult.py --runs 11`.
+Medians in milliseconds, with real ffmpeg decoding and mocked inference and forwarding.
+The three-chunk case includes one blank draft. The baseline uses sequential Whisper calls and fixes all chunks.
+
+| Stage | 1 chunk before | 1 chunk after | 3 chunks before | 3 chunks after |
+| --- | ---: | ---: | ---: | ---: |
+| Decode | 44.77 | 72.73 | 61.33 | 60.62 |
+| Whisper | 10.08 | 10.10 | 30.25 | 14.09 |
+| Fixer | 12.07 | 12.09 | 36.21 | 24.14 |
+| Fallback transcription | 0.00 | 0.00 | 0.00 | 0.00 |
+| Extraction | 15.13 | 15.17 | 15.13 | 15.12 |
+| Persist/forward | 2.07 | 2.07 | 2.07 | 2.06 |
+| Total | 84.78 | 112.69 | 146.15 | 116.76 |
+
+The one-chunk decode time varied between runs despite unchanged code. The mock uses fixed generation delays;
+it verifies which work runs, not GPU speed or model accuracy. No GPU was available in this VM; no deployment
+or hardware comparison was run.
+
 ## Deploy (HQ, from Jason's Mac, repo root)
 ```bash
 # 1. HF secret (skip if bench already created it); token must have accepted the MedGemma 2 license
@@ -70,7 +98,7 @@ python3 scripts/call_consult.py https://<workspace>--frontier-sentinel-assistant
 Env vars are read on the machine running `modal deploy` and passed into the container.
 Set `RECORD_FIXER_ADAPTER_PATH=/vol/sentinel/ckpt/fixer/final` to load the overnight fixer LoRA for the
 correction step only. Leave it unset to use stock MedGemma for correction. This option does not load
-separate audio tower weights. Whisper loads on the first audio sync, not on ordinary consults.
+separate audio tower weights. Whisper loads lazily on the first request that uses the accuracy pass.
 
 ## Next
 - Real smoke call on Modal and record the latency; tune prompts on the real E4B output.
