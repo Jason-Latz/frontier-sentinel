@@ -7,7 +7,7 @@ enum Theme {
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
     static let fill = Color(uiColor: .tertiarySystemFill)
     static let secondaryText = Color.secondary
-    static let alarm = Color(uiColor: .systemRed)
+    static let alarm = Color(red: 0.75, green: 0.15, blue: 0.19)
 
     static let cardRadius: CGFloat = 22
     static let spacing: CGFloat = 20

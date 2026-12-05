@@ -77,6 +77,9 @@ struct ContentView: View {
             .background(Theme.background.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { talkBar }
             .navigationTitle("Sentinel")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Theme.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { model.newCase() } label: { Image(systemName: "square.and.pencil") }
@@ -153,8 +156,8 @@ struct ContentView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 6)
-        .padding(.bottom, 2)
-        .background(.bar)
+        .padding(.bottom, 6)
+        .background(Theme.card)
         .overlay(alignment: .top) { Divider() }
         .animation(.spring(duration: 0.3), value: model.record == nil)
     }
@@ -264,7 +267,7 @@ struct HoldToTalkButton: View {
         ZStack {
             Circle()
                 .fill(Theme.accent.opacity(isRecording ? 0.18 : 0))
-                .frame(width: size + 16 + CGFloat(level) * 28, height: size + 16 + CGFloat(level) * 28)
+                .frame(width: pulseSize, height: pulseSize)
                 .animation(.easeOut(duration: 0.1), value: level)
             Circle()
                 .fill(Theme.accent)
@@ -277,7 +280,7 @@ struct HoldToTalkButton: View {
                 .foregroundStyle(.white)
                 .symbolEffect(.variableColor.iterative, isActive: isRecording)
         }
-        .frame(width: size + 40, height: size + 40)
+        .frame(width: size + 24, height: size + 24)
         .contentShape(Circle())
         .gesture(
             DragGesture(minimumDistance: 0)
@@ -295,6 +298,8 @@ struct HoldToTalkButton: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifier)
     }
+
+    private var pulseSize: CGFloat { size + 10 + CGFloat(level) * 14 }
 }
 
 /// "MedGemma 2 E4B on device" with the measured decode speed of the last answer.

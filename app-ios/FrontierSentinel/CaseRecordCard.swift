@@ -8,7 +8,7 @@ struct CaseRecordCard: View {
     private var other: [String] { (record.signals ?? []).filter { !Signal.urgent.contains($0) } }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 Label("Case record", systemImage: "doc.text.fill")
                     .font(.headline)
@@ -123,7 +123,7 @@ struct FieldRow: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
     }
 }
