@@ -122,7 +122,13 @@ malaria patterns. Refer to the health facility now and give the child a small dr
 gloves when handling the child and avoid body fluids." Then "I have 3 quick questions." (household, animals,
 travel; funerals skipped because the report already names a death).
 
-Sync: a record made on the phone with no signal (`record_id` f84b8bed) reached the live Modal dashboard as soon
+Real airplane-mode round trip (00:41 to 00:51 ET): with airplane mode on, the phone answered the report in
+5.9 s from release (14.1 tok/s, first token 1.27 s) and the follow-up in 3.5 s; record 3c76b8cc sat in the
+phone's outbox and not on the dashboard. When airplane mode went off the app posted it by itself (on the
+dashboard at 00:51:00, outbox empty) and the dashboard alert went from quiet to `watch` (cluster of 4 at
+Méliandou). The exact moment airplane mode was switched off was not logged, so the reconnect delay is unmeasured.
+
+Earlier sync check: a record made on the phone with no signal (`record_id` f84b8bed) reached the live Modal dashboard as soon
 as the app had signal again, with `model_id` `medgemma-2-e4b-it-litertlm-ondevice` and Méliandou on the map.
 
 ## Verified
