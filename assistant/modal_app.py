@@ -8,6 +8,7 @@ Deploy-time env vars (read on the machine that runs `modal deploy`, passed into 
   MIN_CONTAINERS    0 (default); 1 keeps a warm GPU for the demo (billed while up)
   USE_ADAPTER       1 to load the LoRA adapter at ADAPTER_PATH (default /vol/adapters/latest) if it exists
   ADAPTER_PATH      override adapter dir on the volume
+  RECORD_FIXER_ADAPTER_PATH  optional fixer LoRA dir, e.g. /vol/sentinel/ckpt/fixer/final
   DASHBOARD_URL     e.g. https://<workspace>--frontier-sentinel-dashboard-web.modal.run; each record is POSTed to /records
   DASHBOARD_API_KEY X-API-Key for the dashboard, if it was deployed with SENTINEL_USE_SECRET=1
   MAX_FOLLOW_UPS    3 (default)
@@ -23,7 +24,8 @@ import modal
 
 APP_NAME = "frontier-sentinel-assistant"
 VOLUME_MOUNT = "/vol"
-PASS_ENV = ("USE_ADAPTER", "ADAPTER_PATH", "DASHBOARD_URL", "DASHBOARD_API_KEY", "MAX_FOLLOW_UPS")
+PASS_ENV = ("USE_ADAPTER", "ADAPTER_PATH", "RECORD_FIXER_ADAPTER_PATH", "DASHBOARD_URL", "DASHBOARD_API_KEY",
+            "MAX_FOLLOW_UPS")
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -65,12 +67,14 @@ class Assistant:
         from frontier_assistant.dashboard import make_forwarder
         from frontier_assistant.medgemma import BASE_MODEL_ID, MedGemma
         from frontier_assistant.pipeline import STOCK_MODEL_ID, TUNED_MODEL_ID, Assistant as Pipeline
+        from frontier_assistant.record_accuracy import RecordAccuracyPass, Whisper
 
         adapter = os.environ.get("ADAPTER_PATH", f"{VOLUME_MOUNT}/adapters/latest")
         use_adapter = os.environ.get("USE_ADAPTER") == "1" and Path(adapter).exists()
         self.model_id = TUNED_MODEL_ID if use_adapter else STOCK_MODEL_ID
         self.adapter = adapter if use_adapter else None
-        self.model = MedGemma(BASE_MODEL_ID, lora_adapter_path=self.adapter)
+        self.fixer_adapter = os.environ.get("RECORD_FIXER_ADAPTER_PATH")
+        self.model = MedGemma(BASE_MODEL_ID, lora_adapter_path=self.adapter, fixer_adapter_path=self.fixer_adapter)
         audio_dir = Path(VOLUME_MOUNT) / "assistant" / "audio"
 
         def save_audio(data: bytes, filename: str, rid: str) -> str:
@@ -83,6 +87,8 @@ class Assistant:
 
         self.pipeline = Pipeline(
             self.model, records, model_id=self.model_id, forward=make_forwarder(), audio_saver=save_audio,
+            correct_transcript=RecordAccuracyPass(Whisper().transcribe, self.model.fix_transcript),
+            record_sync_model_id=TUNED_MODEL_ID if self.fixer_adapter else self.model_id,
             max_follow_ups=int(os.environ.get("MAX_FOLLOW_UPS", "3")))
 
     @modal.asgi_app(label=APP_NAME)

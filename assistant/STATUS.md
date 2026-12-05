@@ -16,6 +16,22 @@ Spoken answers drop any sentence naming a specific pathogen and always add a ref
 If the model output is garbage or the GPU call fails, the app still gets HTTP 200 with a safe answer and a
 minimal keyword-built record. `answer_audio_url` is empty (the app speaks on device).
 
+## Sync a record with audio
+Send multipart `POST /consult` with `record` (a JSON case record as a form text field) and `audio` (the
+recording for that case). The server needs the original `record_id` and retains the case's timestamp and
+reporter, location and pseudonymous identity metadata. It drafts the transcript with
+[Whisper large-v3](https://huggingface.co/openai/whisper-large-v3), then MedGemma listens to the same audio
+and fixes the draft using the [overnight benchmark prompt](../bench/modal_scripts/sentinel_overnight.py).
+It extracts the clinical fields and recalculates the signals from the corrected transcript before saving
+and forwarding the rebuilt record. The response has the usual consult shape. The sync path does not save
+the uploaded audio or expose the draft. The corrected transcript is part of the returned and forwarded record.
+
+If correction or extraction fails, nothing is forwarded. The sync caller should keep the record queued
+on a response with `record: null` and an `error`, even when the HTTP status is OK.
+Ordinary audio consults, text consults and follow-up requests without the `record` field are unchanged.
+The current iPhone on-device outbox posts records directly to the dashboard without audio. It does not
+invoke this pass until a client opts into the multipart sync request.
+
 ## Done
 - `frontier_assistant/`: audio.py (ffmpeg, chunking), jsonfix.py (fences, trailing commas, Python literals,
   smart quotes, truncated output), clinical.py (signals, IDSR follow-up rules, answer safety), prompts.py,
@@ -31,7 +47,7 @@ minimal keyword-built record. `answer_audio_url` is empty (the app speaks on dev
 ## Gate
 `cd assistant && uv run --python 3.12 pytest -q` (model mocked; real m4a through ffmpeg; real server/ dashboard
 app in-process for the forward test).
-Last output: `58 passed in 1.50s` (Sat 2026-12-05 ~00:00 ET).
+The record-sync tests use mocked models and the synthetic audio fixture. No GPU inference was run.
 Real GPU smoke call: NOT run yet. No MODAL_TOKEN_ID in the Devin VM, so HQ deploys from Jason's Mac (below).
 
 ## Deploy (HQ, from Jason's Mac, repo root)
@@ -52,6 +68,9 @@ python3 scripts/call_consult.py https://<workspace>--frontier-sentinel-assistant
 ```
 `modal serve modal_app.py` gives a temporary `...-frontier-sentinel-assistant-dev.modal.run` URL instead.
 Env vars are read on the machine running `modal deploy` and passed into the container.
+Set `RECORD_FIXER_ADAPTER_PATH=/vol/sentinel/ckpt/fixer/final` to load the overnight fixer LoRA for the
+correction step only. Leave it unset to use stock MedGemma for correction. This option does not load
+separate audio tower weights. Whisper loads on the first audio sync, not on ordinary consults.
 
 ## Next
 - Real smoke call on Modal and record the latency; tune prompts on the real E4B output.

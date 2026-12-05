@@ -7,6 +7,7 @@ The model is anything with `transcribe(wav_16k) -> str` and `generate(prompt) ->
 from __future__ import annotations
 
 import logging
+import math
 import re
 import secrets
 import uuid
@@ -36,6 +37,14 @@ ACK = {
 class Model(Protocol):
     def transcribe(self, wav_16k: Any) -> str: ...
     def generate(self, prompt: str) -> str: ...
+
+
+class RecordSyncError(Exception):
+    pass
+
+
+def _metadata_string(value: Any) -> str | None:
+    return (value.strip() or None) if isinstance(value, str) else None
 
 
 def now_iso() -> str:
@@ -162,12 +171,16 @@ class Assistant:
     def __init__(self, model: Model, store: MutableMapping[str, Any], *, model_id: str = STOCK_MODEL_ID,
                  forward: Callable[[dict[str, Any]], Any] | None = None,
                  audio_saver: Callable[[bytes, str, str], str | None] | None = None,
+                 correct_transcript: Callable[[Any], str] | None = None,
+                 record_sync_model_id: str | None = None,
                  max_follow_ups: int = 3, today: Callable[[], date] | None = None):
         self.model = model
         self.store = store
         self.model_id = model_id
         self.forward = forward or (lambda record: None)
         self.audio_saver = audio_saver
+        self.correct_transcript = correct_transcript
+        self.record_sync_model_id = record_sync_model_id or model_id
         self.max_follow_ups = max_follow_ups
         self.today = today or (lambda: datetime.now(timezone.utc).date())
 
@@ -208,6 +221,28 @@ class Assistant:
             return self._follow_up(entry, question, transcript, audio_bytes, audio_filename)
         return self._new_case(fields, transcript, audio_bytes, audio_filename, record_id, question)
 
+    def sync_record(self, source: dict[str, Any], audio_bytes: bytes | None) -> dict[str, Any]:
+        """Rebuild a phone-generated case from audio without persisting the upload."""
+        record_id = _metadata_string(source.get("record_id"))
+        if not record_id or not audio_bytes:
+            raise RecordSyncError("record sync requires record.record_id and an audio upload")
+        if self.correct_transcript is None:
+            raise RecordSyncError("record accuracy pass is unavailable")
+        try:
+            wav = audio_mod.decode_to_16k_mono(audio_bytes)
+            transcript = self.correct_transcript(wav).strip()
+        except Exception:  # noqa: BLE001
+            log.exception("record transcript correction failed")
+            raise RecordSyncError("record transcript correction failed") from None
+        if not transcript:
+            raise RecordSyncError("record transcript correction returned no text")
+        village = source.get("village")
+        fields = {
+            "reporter_id": _metadata_string(source.get("reporter_id")),
+            "village": _metadata_string(village.get("name")) if isinstance(village, dict) else None,
+        }
+        return self._new_case(fields, transcript, None, None, record_id, None, source=source)
+
     # ---------- steps ----------
 
     def _transcribe(self, audio_bytes: bytes) -> str:
@@ -226,9 +261,12 @@ class Assistant:
             log.warning("model returned unparseable JSON: %r", (raw or "")[:300])
         return parsed
 
-    def _new_case(self, fields, transcript, audio_bytes, audio_filename, record_id, question) -> dict[str, Any]:
+    def _new_case(self, fields, transcript, audio_bytes, audio_filename, record_id, question, *,
+                  source: dict[str, Any] | None = None) -> dict[str, Any]:
         village = (fields.get("village") or "").strip() or None
         parsed = self._ask_model(consult_prompt(transcript, village))
+        if source is not None and not parsed:
+            raise RecordSyncError("could not extract a corrected record")
         p = parsed or {}
         rid = record_id or str(uuid.uuid4())
 
@@ -243,23 +281,46 @@ class Assistant:
         if danger and outcome in (None, "advised", "treated_at_home"):
             outcome = "referred"
 
+        created_at = now_iso()
+        event_day = self.today()
+        village_data = {"name": village} if village else None
+        if source is not None:
+            source_patient = source.get("patient")
+            if isinstance(source_patient, dict):
+                for key in ("ref", "household_ref"):
+                    patient[key] = _metadata_string(source_patient.get(key)) or patient[key]
+            source_village = source.get("village")
+            if village_data is not None and isinstance(source_village, dict):
+                if osm_id := _metadata_string(source_village.get("osm_id")):
+                    village_data["osm_id"] = osm_id
+                for key in ("lat", "lon"):
+                    coord = source_village.get(key)
+                    if type(coord) is int or (type(coord) is float and math.isfinite(coord)):
+                        village_data[key] = coord
+            if reported_at := _metadata_string(source.get("created_at")):
+                try:
+                    event_day = datetime.fromisoformat(reported_at).date()
+                    created_at = reported_at
+                except ValueError:
+                    pass
+
         record: dict[str, Any] = {
             "record_id": rid,
-            "created_at": now_iso(),
+            "created_at": created_at,
             "reporter_id": (fields.get("reporter_id") or "").strip() or None,
-            "village": {"name": village} if village else None,
+            "village": village_data,
             "patient": patient,
             "symptoms": symptoms,
             "onset_days_ago": _int(p.get("onset_days_ago")),
             "danger_signs": danger,
             "rdt_malaria": _rdt(p.get("rdt_malaria")) or clinical.keyword_rdt(transcript),
-            "events": _events(p.get("events"), village, self.today()),
+            "events": _events(p.get("events"), village, event_day),
             "animal_deaths_nearby": _bool(p.get("animal_deaths_nearby")),
             "outcome": outcome,
             "signals": [],
             "transcript": transcript if not question else f"Q: {question} A: {transcript}",
             "audio_uri": self._save_audio(audio_bytes, audio_filename, rid),
-            "model_id": self.model_id,
+            "model_id": self.record_sync_model_id if source is not None else self.model_id,
         }
         context = {"others_sick_at_home": _bool(p.get("others_sick_at_home")),
                    "patient_died": _bool(p.get("patient_died")), "asked": []}
