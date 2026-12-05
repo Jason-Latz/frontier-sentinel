@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan to vote</title>
+<style>
+  html,body { margin:0; height:100%; background:#fff; color:#0b0f14; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.5vh; text-align:center; padding:2vh; box-sizing:border-box; }
+  h1 { font-size:min(7vh,9vw); margin:0; font-weight:800; }
+  p { margin:0; font-size:min(3.4vh,5vw); color:#3a4656; }
+  img { height:min(62vh,86vw); width:auto; image-rendering:pixelated; }
+  .url { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:min(3vh,4vw); color:#0b0f14; word-break:break-all; }
+  @media print { main { height:auto; padding-top:10mm; } img { height:150mm; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Scan to vote</h1>
+  <p>4 quick guesses about global health. Anonymous, 20 seconds.</p>
+  <img src="/qr.svg" alt="QR code for the poll">
+  <div class="url" id="url"></div>
+</main>
+<script>
+fetch("/api/vote-url").then((r) => r.json()).then((d) => { document.getElementById("url").textContent = d.url; });
+</script>
+</body>
+</html>

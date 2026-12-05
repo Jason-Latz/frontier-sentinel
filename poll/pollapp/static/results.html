@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poll results</title>
+<style>
+  :root { --u:min(1vw, 1.7778vh); --bg:#0b0f14; --card:#131a22; --line:#243041; --fg:#f2f5f8; --mute:#8d9bad;
+    --bar:#4a6286; --top:#7aa2e3; --ok:#4fd1a5; --warn:#ffb454; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:#000; color:var(--fg); overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  body { display:flex; align-items:center; justify-content:center; }
+  .stage { width:calc(100 * var(--u)); height:calc(56.25 * var(--u)); background:var(--bg); padding:calc(2 * var(--u)) calc(2.4 * var(--u));
+    display:flex; flex-direction:column; gap:calc(1.4 * var(--u)); position:relative; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:calc(2 * var(--u)); }
+  .title { font-size:calc(2.2 * var(--u)); font-weight:800; margin:0; }
+  .title small { display:block; font-size:calc(1.05 * var(--u)); font-weight:500; color:var(--mute); margin-top:calc(.3 * var(--u)); }
+  .right { display:flex; align-items:center; gap:calc(1.4 * var(--u)); }
+  .count { text-align:right; }
+  .count b { display:block; font-size:calc(3.6 * var(--u)); line-height:1; font-variant-numeric:tabular-nums; }
+  .count span { font-size:calc(1 * var(--u)); color:var(--mute); text-transform:uppercase; letter-spacing:.08em; }
+  .qr { background:#fff; border-radius:calc(.4 * var(--u)); padding:calc(.3 * var(--u)); height:calc(6.2 * var(--u)); }
+  .qr img { height:100%; display:block; }
+  .grid { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:calc(1.2 * var(--u)); min-height:0; }
+  .grid.focus { grid-template-columns:1fr; grid-template-rows:1fr; }
+  .grid.focus .card:not(.active) { display:none; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:calc(.8 * var(--u)); padding:calc(1.2 * var(--u)) calc(1.4 * var(--u));
+    display:flex; flex-direction:column; gap:calc(.6 * var(--u)); min-height:0; position:relative; }
+  .q { font-size:calc(1.3 * var(--u)); font-weight:700; line-height:1.25; margin:0; padding-right:calc(6 * var(--u)); }
+  .q i { font-style:normal; color:var(--mute); margin-right:calc(.5 * var(--u)); }
+  .bars { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:calc(.25 * var(--u)); min-height:0; }
+  .row { display:grid; grid-template-columns:calc(14.5 * var(--u)) 1fr calc(5.4 * var(--u)); align-items:center; gap:calc(.7 * var(--u)); }
+  .lab { font-size:calc(1 * var(--u)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .track { height:calc(1.5 * var(--u)); background:#0e141b; border-radius:calc(.3 * var(--u)); overflow:hidden; }
+  .fill { height:100%; width:0; background:var(--bar); border-radius:calc(.3 * var(--u)); transition:width .6s ease, background .4s; }
+  .row.top .fill { background:var(--top); }
+  .row.ans .fill { background:var(--ok); }
+  .row.ans .lab { color:var(--ok); font-weight:800; }
+  .num { font-size:calc(1 * var(--u)); color:var(--mute); text-align:right; font-variant-numeric:tabular-nums; }
+  .gap { min-height:calc(2.2 * var(--u)); font-size:calc(1.35 * var(--u)); font-weight:800; color:var(--warn); }
+  .gap small { display:block; font-size:calc(.78 * var(--u)); font-weight:500; color:var(--mute); margin-top:calc(.2 * var(--u)); }
+  .rv { position:absolute; top:calc(1 * var(--u)); right:calc(1.2 * var(--u)); font-size:calc(.85 * var(--u)); color:var(--mute);
+    background:transparent; border:1px solid var(--line); border-radius:calc(.4 * var(--u)); padding:calc(.3 * var(--u)) calc(.7 * var(--u)); cursor:pointer; opacity:.55; }
+  .rv:hover { opacity:1; }
+  .grid.focus .q { font-size:calc(2.4 * var(--u)); }
+  .grid.focus .row { grid-template-columns:calc(24 * var(--u)) 1fr calc(9 * var(--u)); }
+  .grid.focus .lab, .grid.focus .num { font-size:calc(1.9 * var(--u)); }
+  .grid.focus .track { height:calc(3 * var(--u)); }
+  .grid.focus .gap { font-size:calc(2.6 * var(--u)); }
+  .grid.focus .gap small { font-size:calc(1.2 * var(--u)); }
+  .help { position:absolute; bottom:calc(.5 * var(--u)); right:calc(2.4 * var(--u)); font-size:calc(.75 * var(--u)); color:#4b5869; }
+  .live { display:inline-block; width:calc(.7 * var(--u)); height:calc(.7 * var(--u)); border-radius:50%; background:var(--ok); margin-right:calc(.4 * var(--u)); vertical-align:middle; }
+  .live.off { background:var(--warn); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <header>
+    <h1 class="title" id="title">We asked this room<small><span class="live" id="live"></span>Live results</small></h1>
+    <div class="right">
+      <div class="count"><b id="count">0</b><span>people answered</span></div>
+      <div class="qr"><img src="/qr.svg" alt=""></div>
+    </div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <div class="help">1-4 reveal &middot; A reveal all &middot; H hide all &middot; F focus / arrows &middot; G grid</div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const key = params.get("key") || "";
+  let data = null, focus = params.get("q") ? Math.max(0, parseInt(params.get("q"), 10) - 1) : -1;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function build(d) {
+    const grid = $("grid");
+    if (grid.children.length !== d.questions.length) {
+      grid.innerHTML = d.questions.map((q, qi) => `
+        <section class="card" data-q="${qi}">
+          <p class="q"><i>${qi + 1}</i>${esc(q.prompt)}</p>
+          <button class="rv" type="button" data-id="${q.id}">Reveal</button>
+          <div class="bars">${q.options.map((o) => `
+            <div class="row"><div class="lab">${esc(o.label)}</div><div class="track"><div class="fill"></div></div><div class="num"></div></div>`).join("")}
+          </div>
+          <div class="gap"></div>
+        </section>`).join("");
+      grid.querySelectorAll(".rv").forEach((b) => b.addEventListener("click", () => {
+        const q = data.questions.find((x) => x.id === b.dataset.id); reveal({ id: q.id, on: !q.revealed });
+      }));
+    }
+  }
+  function render(d) {
+    data = d; build(d);
+    $("count").textContent = d.count;
+    const cards = $("grid").children;
+    d.questions.forEach((q, qi) => {
+      const card = cards[qi], max = Math.max(1, ...q.options.map((o) => o.count));
+      card.querySelectorAll(".row").forEach((row, oi) => {
+        const o = q.options[oi];
+        row.querySelector(".fill").style.width = (100 * o.count / max) + "%";
+        row.querySelector(".num").textContent = q.answered ? `${o.pct}% (${o.count})` : "";
+        row.classList.toggle("top", q.room_guess_index === oi && q.answered > 0);
+        row.classList.toggle("ans", q.revealed && q.answer_index === oi);
+      });
+      card.querySelector(".rv").textContent = q.revealed ? "Hide" : "Reveal";
+      card.querySelector(".gap").innerHTML = q.revealed
+        ? `${esc(q.gap)}<small>${esc(q.detail)}. ${q.correct_pct}% of the room got it. Source: ${esc(q.source)}</small>` : "";
+    });
+    applyFocus();
+  }
+  function applyFocus() {
+    const grid = $("grid"), n = grid.children.length;
+    grid.classList.toggle("focus", focus >= 0 && focus < n);
+    [...grid.children].forEach((c, i) => c.classList.toggle("active", i === focus));
+  }
+  async function reveal(body) {
+    const r = await fetch("/api/reveal" + (key ? "?key=" + encodeURIComponent(key) : ""), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (r.status === 403) alert("Reveal needs the admin key: open /results?key=YOUR_KEY");
+    else refresh();
+  }
+  function refresh() { fetch("/results.json").then((r) => r.json()).then(render).catch(() => {}); }
+
+  document.addEventListener("keydown", (e) => {
+    if (!data) return;
+    const n = data.questions.length, k = e.key.toLowerCase();
+    if (/^[1-9]$/.test(k) && +k <= n) { const q = data.questions[+k - 1]; reveal({ id: q.id, on: !q.revealed }); }
+    else if (k === "r" || k === "a") reveal({ all: true });
+    else if (k === "h") reveal({ all: false });
+    else if (k === "f") { focus = focus < 0 ? 0 : -1; applyFocus(); }
+    else if (k === "g" || k === "escape") { focus = -1; applyFocus(); }
+    else if (k === "arrowright" || k === " ") { focus = (focus + 1) % n; applyFocus(); }
+    else if (k === "arrowleft") { focus = (focus - 1 + n) % n; applyFocus(); }
+  });
+
+  let poll = null;
+  function connect() {
+    const es = new EventSource("/results/stream");
+    es.onmessage = (ev) => { $("live").classList.remove("off"); render(JSON.parse(ev.data)); };
+    es.onopen = () => { $("live").classList.remove("off"); if (poll) { clearInterval(poll); poll = null; } };
+    es.onerror = () => { $("live").classList.add("off"); if (!poll) poll = setInterval(refresh, 3000); };
+  }
+  refresh(); connect();
+})();
+</script>
+</body>
+</html>
