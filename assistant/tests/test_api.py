@@ -34,7 +34,7 @@ def swift_multipart(fields, audio_path=None, boundary="fs-1234"):
 
 
 def test_consult_logs_one_stage_summary_without_changing_response(caplog):
-    correction = RecordAccuracyPass(lambda _: "draft", lambda *_: REPORT_TRANSCRIPT)
+    correction = RecordAccuracyPass(lambda _: ["draft"], lambda *_: REPORT_TRANSCRIPT)
     assistant = Assistant(FakeModel(), {}, correct_transcript=correction, fix_consult_audio=True)
     client = TestClient(create_app(lambda: assistant))
     body, headers = swift_multipart({}, REPORT_M4A)
