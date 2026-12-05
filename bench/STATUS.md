@@ -52,7 +52,7 @@ uv run --python 3.12 --extra modal modal run modal_scripts/eval_stock.py --tasks
 uv run --python 3.12 --extra modal modal run modal_scripts/finetune_lora.py --epochs 2
 
 # 5. Evaluate fine-tuned adapter on all 4 held-out test sets and generate results/benchmark.png
-uv run --python 3.12 --extra modal modal run modal_scripts/eval_tuned.py --tasks all
+uv run --python 3.12 --extra modal modal run modal_scripts/eval_tuned.py::eval_tuned_main --tasks all
 ```
 
 ## Gate Command and Last Output

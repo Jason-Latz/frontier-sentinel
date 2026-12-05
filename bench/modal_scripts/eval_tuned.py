@@ -1,7 +1,7 @@
 """Evaluate LoRA fine-tuned google/medgemma-2-E4B-it on all 4 held-out test sets and plot results.
 
 Usage (after running finetune_lora.py):
-  uv run --python 3.12 modal run modal_scripts/eval_tuned.py --tasks all
+  uv run --python 3.12 modal run modal_scripts/eval_tuned.py::eval_tuned_main --tasks all
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from modal_scripts.finetune_lora import LORA_OUTPUT_DIR
 
 
 @app.local_entrypoint()
-def main(
+def eval_tuned_main(
     tasks: str = "all",
     smoke_test: bool = False,
     adapter_path: str = LORA_OUTPUT_DIR,
