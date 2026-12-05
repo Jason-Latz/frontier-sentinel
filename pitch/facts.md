@@ -5,6 +5,28 @@ Items that could not be confirmed at the primary source, or that carry an import
 
 ---
 
+## 0. Poll Opener: What Killed the Most People in the 20th Century
+
+### 0.1 Smallpox vs wars vs the 1918 flu
+- **Claim:** Smallpox killed about 300 million people in the 20th century alone (WHO range 300 to 500 million). That is more than every war of the century combined (about 231 million, Leitenberg, a total that already includes war-caused famine and disease) and about 6x the 1918 H1N1 flu (about 50 million; estimates run 17 to 100 million).
+- **Status:** Smallpox and war figures from secondary summaries of the primary sources (Henderson's review quoted by Our World in Data; Leitenberg 2006 UMD CISSM page). 1918 figure is CDC's standard estimate.
+- **Caveat for stage:** Say "the deadliest single disease" and "more than every war of the century combined". Do NOT say it beat heart disease or cancer. About 4.13 billion people died of all causes in the 20th century ("The Deadly Century" table). Our rough estimate, not a published figure: heart disease averaged roughly 15% of deaths over the century (about 30% by 2000), so about 600M, clearly more than smallpox; cancer averaged roughly 5 to 7%, so about 200 to 300M, too close to call. They are categories of many diseases, while smallpox is one virus, which is why "single disease" is the honest claim. Lower war tallies (Matthew White, 64M) only widen the war gap.
+- **URLs:** https://ourworldindata.org/smallpox ; https://cissm.umd.edu/node/5821 ; https://www.cdc.gov/flu/pandemic-resources/1918-pandemic-h1n1.html
+- **Date read:** 2026-12-05 ET
+
+### 0.2 Smallpox did it in 77 years, with a vaccine already 100 years old
+- **Claim:** Jenner's vaccine dates from 1796, yet smallpox still killed about 2 million people in 1967, when WHO's intensified eradication program began (10 to 15 million cases that year, only 132,000 reported). Last natural case 1977 (Somalia); declared eradicated May 1980. So its ~300M deaths came in about 77 years: roughly 4M a year, ahead of cancer for most of the century (cancer reached ~7M a year only by 2000).
+- **Status:** 2M (1967) is WHO's final eradication report as quoted by Our World in Data. Per-year figure is our arithmetic (300M / 77 years).
+- **URL:** https://ourworldindata.org/smallpox-is-the-only-human-disease-to-be-eradicated-heres-how-the-world-achieved-it
+- **Date read:** 2026-12-05 ET
+
+### 0.3 Smallpox vs flu vs H5N1 (motivation, published figures only)
+- **Claim:** Smallpox R0 was about 3.5 to 6 in historical outbreaks (Gani and Leach, Nature 2001: 4.3 Boston 1721, 3.4 Burford 1758). The 1918 flu's R0 was about 2 to 3 (Mills, Robins and Lipsitch, Nature 2004), yet it killed about 50M in two years. H5N1 avian flu has killed 477 of 993 known human cases since 2003 (48%, WHO to 19 Dec 2025), but it has no sustained human-to-human spread, so it has no human R0 at all. Egypt reported more human H5N1 cases than any country but Indonesia (about 359 cases, 120 deaths: NEEDS CHECK against WHO cumulative table).
+- **Stage line:** "H5N1 kills about half the people it infects. It just can't spread between people yet. If that changes, the first person to see it will be a health worker with a cheap phone."
+- **Scope:** Quote only published figures. Do not speculate on what would make H5N1 transmissible or model its spread (project guardrail).
+- **URLs:** https://www.nature.com/articles/414748a ; https://cdn.who.int/media/docs/default-source/influenza/h5n1-human-case-cumulative-table/2026_table_h5n1_march.pdf
+- **Date read:** 2026-12-05 ET
+
 ## 1. Funding Neglect Contrast
 
 ### 1.1 NIH RCDC Categorical Spending (FY2023 to FY2025)

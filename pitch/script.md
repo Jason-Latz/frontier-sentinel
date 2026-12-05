@@ -10,6 +10,8 @@ External facts trace to `pitch/facts.md`. Benchmark results trace to `results/le
 *[Show Slide 1: live poll results from Saturday morning breakfast.]*
 
 "Before we started, we polled this room.
+We asked what killed the most people in the 20th century. You said **[POLL_GUESS_KILLER]**.
+It was smallpox: about 300 million people. More than every war of that century combined. An epidemic.
 We asked how much NIH spends on cancer research versus pneumonia.
 You guessed **[POLL_GUESS_RATIO]**.
 We also asked how long Ebola spread in Guinea before anyone knew what it was.
