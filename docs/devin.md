@@ -56,3 +56,7 @@ Make the dashboard map the most striking thing on screen, for a 3-minute live de
   record, and the transcript with corrected medical words highlighted (Whisper draft vs Sentinel), from the record.
 - Smooth on a laptop at 60 fps with a few hundred points; works offline from local assets (no CDN at demo time).
 Keep the existing server contract and tests green; add a screen recording or screenshots to the PR.
+
+## Training backstop on request
+
+Sol owns the live Modal training, the checkpoint selection and the $150 cumulative ceiling. The detached coordinator handles training progress and scoring if the chat pauses. If a recovery or scoring stage fails, give Devin the current code diff and a sanitized error excerpt. Devin can reproduce the failure on small fixtures, check split and prediction integrity, and prepare a tested patch on its own branch. Sol checks live checkpoint state and budget before applying a recovery. The new training changes are local until Jason asks to publish them.

@@ -3,7 +3,7 @@
 Jason's solo build for the Health Frontier NYC hackathon (General Catalyst, 148 Lafayette St, 12th fl).
 **Submit the GitHub repo by 12:30 pm ET Sat Dec 5, 2026** (hard deadline 1:00 pm). 3-minute screen-share demo.
 
-Read before working: `docs/status.md` (current state, live URLs, decisions; read first), `docs/plan.md` (v2 product, benchmark, demo, timeline; wins over context.md),
+Read before working: `docs/status.md` (current state, live URLs, decisions; read first), `docs/results.md` + `results/ledger.json` (every number, with sources), `docs/plan.md` (v2 product, benchmark, demo, timeline; wins over context.md),
 `docs/workstreams.md` (parallel sessions, gates), `docs/contracts.md` (shared JSON shapes),
 `docs/context.md` (the original spec), `docs/demo.md` (what we are building toward),
 `docs/decisions.md` (Jason's preferences and what was rejected and why), `docs/event.md` (rules, schedule, credits).
@@ -22,6 +22,16 @@ into an outbreak graph that flags clusters early (pandemic prevention). Phase 1 
 - Usage matters: compact commands, load only what the task needs. Subagents use `model: "sonnet"`.
 - Do not git commit unless he asks. No em dashes in prose.
 - Protect his sleep: he slept badly Thu; bed ~9:30-10 pm Fri at Josh's. Long jobs run on Modal overnight.
+
+## Write it down as you go (P0, Claude and Codex alike)
+A chat can die at any moment (usage limit, crash, compaction), so nothing may live only in chat. Codex's overnight
+session (Dec 5) ran out of usage with half its numbers unsaved.
+- Every number you report (score, cost, credit balance, run time, loss) goes into `results/ledger.json` in the same
+  turn you report it, with `src` pointing at the result file and field it came from. Save the result file first; use
+  `src: "chat"` only when no file exists. `python3 results/check_ledger.py` must pass.
+- Every decision, instruction from Jason (budgets, targets, approvals), run launched or failed, and lesson goes into
+  `docs/status.md` (or `docs/decisions.md`) as it happens. `docs/results.md` is the readable view of the ledger.
+- Write before you reply, not at the end of the session. If you would lose it when the chat stopped, it isn't done.
 
 ## Scope guardrail
 Defensive public-health tool only. Detect "doesn't fit known patterns" from symptoms; never characterize,

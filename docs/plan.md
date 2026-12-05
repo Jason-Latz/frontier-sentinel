@@ -1,6 +1,6 @@
 # Plan v3: Sentinel (Sat 2026-12-05, 2:45 am ET). Supersedes v2 (in git history) and context.md's idea section.
 
-Launched 2:45 am after Jason said to build a robust plan and spend the credits; the $120 cap below is stated here for his review. Submit the repo by 12:30 pm, hard deadline 1:00, 3-minute screen-share demo.
+Launched 2:45 am after Jason said to build a robust plan and spend the credits; Jason subsequently set the cumulative overnight usage cap at $150, with $60 reserved for tomorrow. Submit the repo by 12:30 pm, hard deadline 1:00, 3-minute screen-share demo.
 
 ## The claim we are testing
 African health workers' speech is where medical AI breaks: drug names, diseases and village names get misheard,
@@ -35,8 +35,8 @@ anatomy, names); a proxy, not entity labels. These 300 clips are now dev data an
 5. Eval on the 1,000 test clips: stock MedGemma 2, stock fixer, every final checkpoint (mid checkpoints on 250),
    a community AfriSpeech-fine-tuned Whisper (`Professor/whisper-medium-afrispeech`) as the fine-tuned-Whisper
    reference. Per-token log-probs saved for the confidence AUROC (read-back feature).
-Hard Modal cap for this plan: $120 (estimate $40 to $70). Modal's own usage limit $220 and spend limit $0 stay.
-No extra rounds of tuning while Jason sleeps: only relaunch what crashes.
+Cumulative Modal workspace usage through tonight is capped at $150, including earlier jobs (original training estimate $40 to $70). Modal's own usage limit $220 and spend limit $0 stay.
+Jason expanded the overnight mandate. Aim for $120 to $140 of useful cumulative experimentation under the $150 hard ceiling. Queue matched speech experiments, the paired clinical assessment and the offline compatibility test. Preserve enough budget and time for final verification.
 
 ## Outcomes and the story for each (decided before results)
 - Fine-tuned MedGemma 2 (ear) beats Whisper on rare words: lead with it.

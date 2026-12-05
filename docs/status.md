@@ -1,6 +1,75 @@
-# Status: review point (Sat 2026-12-05, ~12:05 am ET)
+# Frontier Sentinel morning handoff, December 5 at 9:10 am ET
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
+
+## Integrated product, 10:10 am (Claude)
+
+- **Merged:** Devin PRs #11 to #16 and the on-device branch (#17). Main has the Sentinel app with on-device MedGemma 2, the record pass, scorer v2, the results page, the outbreak map and the fact sheet.
+- **Live `/consult` runs the trained fixer** (`RECORD_FIXER_ADAPTER_PATH=/vol/sentinel/ckpt/fixer/final`, one warm L4). Every live report and every offline sync now runs Whisper large-v3, then our MedGemma 2 fixer, then record extraction. The record carries `transcript_draft` (Whisper) next to `transcript` (Sentinel). The map's case panel shows the word diff. Example from the bundled report: Whisper "Miliandao", Sentinel "Meliandou". A live consult takes about 40 s on the L4.
+- **Offline to sync, verified in the iPhone 17 Pro simulator with the real on-device model:** offline report, on-device answer, a follow-up added household_cluster, then on reconnect the phone posted record plus recording to `/consult`. 38 s later the dashboard showed the record rebuilt by `medgemma-2-e4b-tuned`, with the follow-up facts (funeral, household cluster) kept. If the pass fails, the phone posts its own record to the dashboard, so no record is lost.
+- **App defaults now point at the live server** (mock off). A fresh install on the iPhone needs no Settings change. Not yet run on the physical iPhone, which was not connected.
+- **Results page** lives at `<dashboard>/results_page/` and is linked as "Speech results" on the map. It shows the held-out table with a medical-word column, the head-to-head against both Whispers, the learning curve, and per-clip held-out transcripts. Scores come from `bench/scripts/score_speech.py`, which reproduced Codex's WER and rare-word numbers exactly (`results/sentinel/scores.json`).
+- **Head to head on 1,000 held-out clips, paired 95% intervals:** against stock Whisper, medical-word recall +4.4 (+3.2 to +5.5), rare-word +10.8, WER -16.0. Against the AfriSpeech-tuned Whisper, medical-word +2.6 (+1.1 to +4.0), rare-word +2.3 (+0.7 to +3.9), WER +0.2 (-3.7 to +4.3, no clear difference).
+- **Review fixes (Sonnet reviewer):** a sync now fails if the server cannot forward to the dashboard, so the phone keeps the record and posts its own copy. A slow `/consult` keeps the record queued instead of racing the corrected copy. Merged events are deduplicated. Follow-up answers skip the fixer, which runs only on first reports. Rerun in the simulator: offline record in 12 s, synced in 37 s, rebuilt by the tuned model with the follow-up facts kept.
+- **Dashboard gotcha:** a redeploy while a browser holds the live feed open left the dashboard hanging. Fix: `.venv/bin/modal container list`, then `.venv/bin/modal container stop -y <dashboard container>`. Do not redeploy during the demo. Reset test records before presenting (`POST /reset`).
+
+## Final speech result
+
+Whisper large-v3 plus the trained MedGemma 2 fixer won the development selection. The frozen adapter completed 2,250 steps on 16,000 AfriSpeech human clips and 2,000 ElevenLabs synthetic clips. A fresh worker reloaded the saved weights and ran the full two-pass inference path. The synthetic load check reused a training example and establishes operability. Quality numbers below come from 1,000 distinct held-out clinical clips with matching predictions from every model.
+
+| Model | Word error rate ↓ | Rare-word recall ↑ | Medical lexicon errors ↓ |
+|---|---:|---:|---:|
+| Stock Whisper large-v3 | 33.15% | 67.55% | 56/565 |
+| Stock MedGemma 2 | 41.29% | 63.24% | 64/565 |
+| Stock Whisper plus stock MedGemma 2 | 26.30% | 70.76% | 45/565 |
+| AfriSpeech-tuned Whisper medium | 17.04% | 76.06% | 40/565 |
+| Stock Whisper plus our trained MedGemma 2 | 17.19% | 78.36% | 36/565 |
+
+Rare-word recall gained 10.8 percentage points over stock Whisper (paired 95% interval +9.6 to +12.1). Negation errors were 9/102 for our system and 8/102 for stock Whisper. The tuned Whisper comparison gives two different leaders across the primary recall metric and overall WER. The matched synthetic-data ablation reported below did not show a development rare-recall gain from synthetic augmentation alone.
+
+The checkpoint is at `/vol/sentinel/ckpt/fixer/final` on `frontier-sentinel-vol`. From `bench/`, reproduce the load check with `../.venv/bin/modal run modal_scripts/sentinel_overnight.py::verify --variant fixer --adapter /vol/sentinel/ckpt/fixer/final`. The frozen model revisions, weight hashes and decoding settings are in [selection.json](../results/sentinel/selection.json). The complete five-model comparison is in [test_scores.json](../results/sentinel/test_scores.json). The tuned inference path is verified on Modal. The iPhone simulator check below used stock mobile weights.
+
+Modal reported $56.03 metered and $0 billed at 9:10 am. The detached selection and scoring finished while Sol's chat was usage-limited. The earlier snapshots below describe overnight work in progress.
+
+## Additional clinical and offline checks
+
+- The existing clinical adapter completed 380 optimizer steps on 2,878 AfriMed-QA training questions, 15 follow-up examples and 154 conversational speech segments. Full paired evaluation on 712 African medical questions, 200 synthetic triage vignettes and 25 follow-up scenarios launched in Modal app `ap-CkemDXvO5nXmgBwJQPMLIg`. Previous clinical JSONs from single-item smoke checks do not establish accuracy.
+- In the booted iPhone 17 Pro iOS 26.3 Simulator, the stock 4.7 GB mobile MedGemma bundle with its audio encoder on CPU transcribed the bundled synthetic field recording directly. The transcript preserved “bleeding gums,” “malaria rapid test is negative,” and “she cannot drink.” This probe bypassed Apple Speech and used no network inference. The shipping offline app uses Apple Speech. The physical iPhone was unavailable, and the trained speech adapter still needs device-format conversion and verification.
+
+## Speech training handoff (Dec 5, 5:18 am ET)
+
+- **Current development leader verified.** The hard-draft fixer reached **70.7% rare-word recall and 22.6% WER** on all 300 development clips. It missed **13/175 medical lexicon occurrences** and made one negation error, with zero deleted negation words. Wrong-word AUROC was 0.711 across 4,024 emitted words. The 122 omitted reference words had no token confidence. Both training count and sampling differ from the 1,000-example ablation. The domain-matched random control used 2,400 human clips per arm, domain mix, seed, and 300 optimizer steps (`ap-WDmAsvFEHRhASRvd0YFMgF`). It reached 68.6% rare-word recall and 26.6% WER, with 19/175 medical lexicon misses and two negation errors. The hard-draft arm gained 2.2 recall points over random (speaker-paired 95% interval 0.6 to 3.8). The hard-draft terms were chosen on these development clips, so this comparison is exploratory.
+- The current leader loads from `/vol/sentinel/ckpt/fixer_hard/final`. From `bench/`, run `../.venv/bin/modal run modal_scripts/sentinel_overnight.py::verify --variant fixer_hard --adapter /vol/sentinel/ckpt/fixer_hard/final`. Fresh app `ap-TAzlDBdLRZq5b5G1tFZbEe` loaded and drafted in 25.36 s, and decoded in 3.05 s. It preserved Yetunde and amoxicillin on `synth0` but still rendered Gueckedou as “Gwekido.”
+
+- **Earlier tuned fallback verified.** LoRA weights are at `/vol/sentinel/ckpt/fixer_ablation_human/final` on `frontier-sentinel-vol`. From `bench/`, run `../.venv/bin/modal run modal_scripts/sentinel_overnight.py::verify --variant fixer_ablation_human --adapter /vol/sentinel/ckpt/fixer_ablation_human/final`. Fresh app `ap-1i0CatzwCpDlhgydHTGnbG` loaded the adapter, drafted in 22.75 s including model loads, and decoded in 3.14 s. It preserved Yetunde and amoxicillin on `synth0` and still transcribed Gueckedou as “Gwekido.”
+- Both 125-step ablation arms consumed 1,000 examples. On the same 300 development clips, both reached **67.4% rare-word recall**. Human-only had **24.9% WER**, human plus synthetic had **27.2%**, and the stock combination had **35.2%**. The human-only recall gain over stock combination was **3.7 points** (speaker-paired 95% interval **1.6 to 6.1**). The synthetic swap changed rare-word recall by **0.0 points** (95% interval **−1.4 to +1.5**).
+- Human-only and mixed arms missed 24/175 and 20/175 medical lexicon occurrences, respectively. They made three and two negation errors, respectively, with zero deleted negation words in both. Wrong-word detection AUROC was 0.722 and 0.695. Confidence covered all 4,049 and 4,136 emitted words, respectively. The 121 and 115 omitted reference words had no confidence score.
+
+- **Usable fallback verified in a fresh Modal worker.** `openai/whisper-large-v3` drafts the English transcript, then `google/medgemma-2-E4B-it` receives the same audio and the draft. The fixer uses the prompt in `bench/modal_scripts/sentinel_overnight.py`, greedy decoding and a 200-token cap. From `bench/`, run `../.venv/bin/modal run modal_scripts/sentinel_overnight.py::verify`.
+- Synthetic clip `synth0` read back “We referred Yetunde to the health center in Gwekido for a cough, started amoxicillin before transfer.” The reference place is Gueckedou. Load plus draft ran in 27.91 s, and MedGemma decoding took 2.50 s on an A100-40GB. Modal app `ap-VfcBo3OijusB6nbb9iWPcQ`.
+- On the 300 development clips, Whisper plus stock MedGemma reported **63.8% rare-word recall and 35.2% WER**, versus **60.8% and 39.2%** for stock Whisper. The paired recall gain was **3.0 percentage points** (95% interval **1.7 to 4.3**). Rare words are a frequency-based proxy. The separate medical lexicon marked 175 reference occurrences, of which the fixer missed 27 (15.4%) and Whisper missed 30 (17.1%). The fixer made 593 insertions versus 689, with three negation errors each. These clips informed development.
+- The original training app `ap-zZLg1UM7eopLdyiGL55ofS` started at 2:27 am and stopped at 2:31 am on a clip-ID overlap. The smoke app `ap-PL1lSminP7pQ4MZ2g3smNn` stopped at 2:34 am after saving smoke weights and hitting a warm-worker volume reload error. The split rebuild `ap-XOrmnUbbcGUsky8Ob2rc3d` finished at 2:41 am from 22 cached files.
+- Verified splits contain 16,000 human training clips (9,703 clinical), 2,000 previously generated synthetic clips used only for training, 300 development clips and 1,000 clinical test clips. Training overlaps neither evaluation split by clip ID or speaker. Development and test use distinct clip IDs and share 61 speakers.
+- Recovery app `ap-bsYVYsYcgdzbKYVR3ngGh0` started at 2:41 am. The audio-only ear reached step 25 at 154 s with finite mean loss of 1.2033. A fresh worker reloaded the step-1 LoRA checkpoint and all 272 saved audio-tower tensors (`ap-q06t93JNZwQ0C6h8pmb8zA`). It transcribed the synthetic example in 5.59 s after a 62.74 s load. The step-1 transcript preserved amoxicillin and missed Gueckedou and Yetunde. The stock fallback has evidence across 300 clips.
+- Batch-16 Whisper hit GPU memory limits. The 20-clip batch-4 smoke wrote predictions (`ap-0a9rW9vMF2CXtp8HzqHnco`). Retry app `ap-HXk47SHMwNb8Qm53ZnzyC6` committed all 22 missing draft shards at 3:39 am with five beams, matching the development drafts. Both full fixer runs entered training. Stock MedGemma and community Whisper each wrote four test prediction shards.
+- Matched fixer ablation `ap-DjPw0GwXae6bjfuMsf4ScR` started both GPU arms after the original CPU wait expired on a final pending shard. The arms each use 800 identical human clips. One adds 200 human clinical clips and the other adds 200 synthetic field reports. Both use the same seed and 125 optimizer steps.
+- A bounded fixer run `ap-OD59gwNCd1YPRJiGYfNigq` trains on 2,400 human clips, emphasizing input drafts with missed clinical terms, names, places or negations. It uses development errors to choose terms, then selects only from training clips.
+- Development selection and fresh-worker verification run in `ap-UkYXeVZ0RbabCnwq7kWUC7`. It has verified all 300 development reference IDs. The chosen checkpoint, model revisions and decoding settings will be recorded in `sentinel/selection.json` on `frontier-sentinel-vol` before scoring the held-out comparison to `sentinel/test_scores.json`. Held-out scores are pending.
+- At 5:04 am, Modal reported $41.11 metered and $0 billed. The conservative cumulative bound is approximately $105 including unposted usage, the matched control, remaining production of development and held-out scores, verification, and CPU and storage margin. The overnight ceiling is $150, the workspace usage limit is $220, and paid spend stays at $0.
+
+## Clinical and device checks
+
+- The iPhone simulator ran the stock MedGemma 2 E4B mobile model on the bundled synthetic audio and preserved the negative rapid-test result and danger signs. A physical iPhone was unavailable for this speech check. The existing iPhone latency figures below are for local answer generation.
+The clinical comparison uses the existing 380-step adapter and batch-8 greedy decoding. Its weights are separate from the speech candidates. Aggregates are in `frontier-sentinel-vol/results/medgemma-2-e4b-clinical-*.json`.
+
+| Held-out task | Stock MedGemma 2 | Clinical adapter |
+|---|---:|---:|
+| AfriMed-QA MCQ (712) | 208/712 (29.2%) | 473/712 (66.4%) |
+| IyawoBench triage (200) | 143/200 (71.5%) | 141/200 (70.5%) |
+| IyawoBench critical undertriage (100 urgent cases) | 0/100 | 0/100 |
+| Protocol follow-up questions (25), micro F1 | 23.9% | 70.3% |
+
+AfriMed-QA had 209 unparsed stock responses and zero unparsed tuned responses with this prompt and parser. The accuracy gain includes improved answer formatting. Follow-up recall rose from 13.8% to 67.2%, and precision fell from 88.9% to 73.6%. Exact scenario match fell from 28% to 24%.
 
 ## Live now (Modal, workspace jason-latz)
 | What | URL | State |
@@ -81,3 +150,5 @@ iPhone: Settings, turn off mock server, base URL = the assistant URL.
 - Benchmark numbers are not in yet; the 1-clip smoke result is not evidence.
 - Coverage: GSMA verified 10% (2025 ed.) / 9% (2026 ed.) of SSA with no mobile broadband; nothing verified about Meliandou itself.
 - Fine-tuned weights run on the server only; the phone runs stock MedGemma 2.
+
+- 2026-12-05 (Claude, outbreak words): built `results/outbreak_words/lexicon.json` (1,015 places, 101 diseases, written from knowledge before looking at test text) and `bench/scripts/score_outbreak_words.py`. The 1,000-clip test set has only 2 place and 10 disease occurrences, so the score is too small to quote as evidence. Numbers in ledger key `outbreak_words`. Score a new system: `uv run --with jiwer --with wordfreq python bench/scripts/score_outbreak_words.py "LABEL=PATH" ...`.
