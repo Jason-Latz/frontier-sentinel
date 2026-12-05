@@ -7,7 +7,7 @@
   explanation Jason can say on stage. Done = gate passes and STATUS.md shows it.
 - No git commits (Jason commits). No em dashes in prose. Synthetic or public research data only, never real
   patients. Subagents use `model: "sonnet"`. Verify facts at the source before writing them down.
-- Modal spend cap for the whole project: $60. Use the project venv: `.venv/bin/modal`, `.venv/bin/python`.
+- Modal: usage cap $220 and spend limit $0 set in the dashboard (credits $230; Jason must never be charged). Use the project venv: `.venv/bin/modal`, `.venv/bin/python`.
 
 | # | Workstream | Dir | Gate |
 |---|---|---|---|

@@ -51,3 +51,11 @@ video and audio on device (audio only in E4B). https://huggingface.co/google/med
   https://www.who.int/news-room/spotlight/one-year-into-the-ebola-epidemic/origins-of-the-2014-ebola-epidemic
 - DHIS2: national HMIS in 75+ LMICs, ~40% of world population (DHIS2's own figure, https://dhis2.org/invest-in-routine-systems/).
 - Modal credits: redeemed to workspace jason-latz (Modal email, Fri). This Mac still needs `modal setup`.
+
+## Connectivity (verified in GSMA PDFs, Fri 2026-12-04 ~11:55 pm ET)
+- 2025 edition (2024 data), Overview p.12: "Sub-Saharan Africa remains the region with the lowest mobile internet usage, with only 25% of the population using it and the largest coverage gap at 10%."
+  https://www.gsma.com/somic/wp-content/uploads/2025/09/The-State-of-Mobile-Internet-Connectivity-2025-Overview-Report.pdf
+- 2026 edition, p.16: SSA "has both the largest usage gap and largest coverage gap, at 66% and 9% respectively."
+  https://www.gsma.com/somic/wp-content/uploads/2026/09/The-State-of-Mobile-Internet-Connectivity-2026.pdf
+- Slide-safe line: "About 1 in 10 people in sub-Saharan Africa live with no mobile internet coverage at all (GSMA 2026: 9%)."
+- NOT verified, do not say: any coverage figure for Meliandou or Gueckedou in 2013-14 (no primary source exists); a rural vs urban SSA split; Guinea national 4G coverage (only a secondary 78% figure).
