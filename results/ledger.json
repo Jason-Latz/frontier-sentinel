@@ -1,0 +1,844 @@
+{
+ "schema": "frontier-sentinel-ledger/1",
+ "updated": "2026-12-05T09:55-05:00",
+ "how_to_read": "Every number we quote. 'src' is file#dotted.path (relative to repo root); results/check_ledger.py recomputes each from that file and fails on mismatch. 'scale' multiplies the file value (100 = percent). src 'chat' means the number exists only in a chat transcript (named in chat_sources) and cannot be recomputed: recompute it before quoting it publicly.",
+ "chat_sources": {
+  "codex-2026-12-05-astra": "~/.codex/sessions/2026/12/05/rollout-2026-12-05T02-36-17-01a24521-e0a1-7702-b635-658f88c07cba.jsonl (Astra; Sol was its overnight steward sub-agent). Hit its usage limit at 09:43 ET right after Jason asked for this ledger.",
+  "claude-2026-12-05-integration": "~/.claude/projects/-Users-jason-code-frontier-sentinel/65a22822-f848-445d-964e-2013596c58b0.jsonl (Claude Code integration session: Devin merges, live /consult with the fixer, results page, app sync). Source of integration_timings."
+ },
+ "test_set_1000": {
+  "what": "1,000 held-out AfriSpeech clinical clips, 183 speakers, 90 accents, 565 medical-term occurrences, 3,868 rare-word occurrences, 102 negations. Same clips for every row.",
+  "models": {
+   "whisper-large-v3 (stock)": {
+    "wer_pct": {
+     "value": 33.15,
+     "src": "results/sentinel/test_scores.json#models.whisper.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 67.55,
+     "src": "results/sentinel/scores.json#whisper-large-v3.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_565": {
+     "value": 56,
+     "src": "results/sentinel/test_scores.json#models.whisper.medical_term_errors"
+    },
+    "negation_errors_of_102": {
+     "value": 8,
+     "src": "results/sentinel/test_scores.json#models.whisper.negation_errors"
+    }
+   },
+   "medgemma-2-e4b (stock, audio only)": {
+    "wer_pct": {
+     "value": 41.29,
+     "src": "results/sentinel/test_scores.json#models.medgemma2-stock.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 63.24,
+     "src": "results/sentinel/scores.json#medgemma2-stock-alone.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_565": {
+     "value": 64,
+     "src": "results/sentinel/test_scores.json#models.medgemma2-stock.medical_term_errors"
+    },
+    "negation_errors_of_102": {
+     "value": 14,
+     "src": "results/sentinel/test_scores.json#models.medgemma2-stock.negation_errors"
+    }
+   },
+   "whisper-large-v3 + stock medgemma fixer": {
+    "wer_pct": {
+     "value": 26.3,
+     "src": "results/sentinel/test_scores.json#models.stock_fixer.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 70.76,
+     "src": "results/sentinel/scores.json#whisper+stock-medgemma2.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_565": {
+     "value": 45,
+     "src": "results/sentinel/test_scores.json#models.stock_fixer.medical_term_errors"
+    },
+    "negation_errors_of_102": {
+     "value": 8,
+     "src": "results/sentinel/test_scores.json#models.stock_fixer.negation_errors"
+    }
+   },
+   "Professor/whisper-medium-afrispeech (third-party tuned)": {
+    "wer_pct": {
+     "value": 17.04,
+     "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 76.06,
+     "src": "results/sentinel/scores.json#whisper-medium-afrispeech-tuned.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_565": {
+     "value": 40,
+     "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.medical_term_errors"
+    },
+    "negation_errors_of_102": {
+     "value": 11,
+     "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.negation_errors"
+    }
+   },
+   "whisper-large-v3 + our trained fixer (overnight winner)": {
+    "wer_pct": {
+     "value": 17.19,
+     "src": "results/sentinel/test_scores.json#models.fixer.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 78.36,
+     "src": "results/sentinel/scores.json#whisper+sentinel-medgemma2.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_565": {
+     "value": 36,
+     "src": "results/sentinel/test_scores.json#models.fixer.medical_term_errors"
+    },
+    "negation_errors_of_102": {
+     "value": 9,
+     "src": "results/sentinel/test_scores.json#models.fixer.negation_errors"
+    }
+   },
+   "Professor/whisper-medium-afrispeech + our trained fixer (current best)": {
+    "wer_pct": {
+     "value": 13.06,
+     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 81.23,
+     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_565": {
+     "value": 34,
+     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.medical_term_errors"
+    },
+    "negation_errors_of_102": {
+     "value": 8,
+     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.negation_errors"
+    },
+    "note": "Post-hoc draft swap: the fixer was trained on stock large-v3 drafts, not these. No retraining. Launched 09:12 ET without Jason's approval."
+   }
+  },
+  "paired": {
+   "best_vs_tuned_medium_rare_recall_gain_pp": {
+    "value": 5.17,
+    "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.rare_recall_gain",
+    "scale": 100
+   },
+   "best_vs_tuned_medium_rare_gain_ci95_lo_pp": {
+    "value": 4.02,
+    "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.speaker_paired_95ci.0",
+    "scale": 100
+   },
+   "best_vs_tuned_medium_rare_gain_ci95_hi_pp": {
+    "value": 6.31,
+    "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.speaker_paired_95ci.1",
+    "scale": 100
+   },
+   "best_vs_tuned_medium_relative_wer_reduction_pct": {
+    "value": 23,
+    "src": "chat",
+    "chat_source": "codex-2026-12-05-astra",
+    "note": "(17.04 - 13.06) / 17.04"
+   },
+   "dedup_check_992_clips": {
+    "value": {
+     "tuned_medium_wer_pct": 17.14,
+     "tuned_medium_plus_fixer_wer_pct": 13.16
+    },
+    "src": "chat",
+    "chat_source": "codex-2026-12-05-astra",
+    "note": "8 test clips shared a normalized reference sentence with a training clip; dropping them leaves the gain intact. Not saved to a file."
+   }
+  }
+ },
+ "medical_error_audit": {
+  "what": "Tuned medium alone vs tuned medium + fixer, per medical-term occurrence (565).",
+  "both_right": {
+   "value": 514,
+   "src": "results/sentinel/medical_error_audit.json#paired.both_right"
+  },
+  "fixer_fixed": {
+   "value": 17,
+   "src": "results/sentinel/medical_error_audit.json#paired.fixed"
+  },
+  "fixer_broke": {
+   "value": 11,
+   "src": "results/sentinel/medical_error_audit.json#paired.regressed"
+  },
+  "both_wrong": {
+   "value": 23,
+   "src": "results/sentinel/medical_error_audit.json#paired.both_wrong"
+  },
+  "error_reduction_ci95_lo_pp": {
+   "value": -1.09,
+   "src": "results/sentinel/medical_error_audit.json#paired_error_reduction_percentage_points_speaker_bootstrap_95.0"
+  },
+  "error_reduction_ci95_hi_pp": {
+   "value": 3.18,
+   "src": "results/sentinel/medical_error_audit.json#paired_error_reduction_percentage_points_speaker_bootstrap_95.1"
+  },
+  "fixer_errors_word_seen_in_human_training": {
+   "value": 34,
+   "src": "results/sentinel/medical_error_audit.json#fixer_error_exposure.errors_seen_in_human"
+  },
+  "fixer_errors_word_seen_10plus_times": {
+   "value": 32,
+   "src": "results/sentinel/medical_error_audit.json#fixer_error_exposure.errors_seen_at_least_10_human"
+  },
+  "error_types": {
+   "value": {
+    "substitutions": 28,
+    "omissions": 6,
+    "spelling_or_inflection_variants": 4
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "medical_accuracy_pct": {
+   "value": {
+    "tuned_medium": 92.9,
+    "tuned_medium_plus_fixer": 94.0
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  }
+ },
+ "dev_set_300": {
+  "what": "300 development clips, 175 medical-term occurrences. Used for checkpoint selection, so not a clean test.",
+  "models": {
+   "stock whisper-large-v3": {
+    "wer_pct": {
+     "value": 39.16,
+     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 60.79,
+     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 30,
+     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.medical_term_errors"
+    }
+   },
+   "stock whisper + stock medgemma": {
+    "wer_pct": {
+     "value": 35.17,
+     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 63.76,
+     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 27,
+     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.medical_term_errors"
+    }
+   },
+   "Professor/whisper-large-v3-afrispeech (third-party, full weights)": {
+    "wer_pct": {
+     "value": 39.16,
+     "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 52.23,
+     "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 50,
+     "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.medical_term_errors"
+    },
+    "note": "Worse than stock large-v3. The chat never reported this one."
+   },
+   "robello/whisper-large-v3-dora-r64-afrispeech-clinical (third-party adapter)": {
+    "wer_pct": {
+     "value": 16.05,
+     "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.wer",
+     "scale": 100
+    },
+    "rare_recall_pct": {
+     "value": 75.37,
+     "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.rare_recall",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 15,
+     "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.medical_term_errors"
+    },
+    "note": "Best recognizer tested on dev. Not yet run on the 1,000 test clips or paired with our fixer."
+   },
+   "fixer (overnight winner)": {
+    "wer_pct": {
+     "value": 20.91,
+     "src": "results/sentinel/selection.json#development.fixer.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 22,
+     "src": "results/sentinel/selection.json#development.fixer.medical_term_errors"
+    }
+   },
+   "fixer_ear (encoder also trained)": {
+    "wer_pct": {
+     "value": 20.68,
+     "src": "results/sentinel/selection.json#development.fixer_ear.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 22,
+     "src": "results/sentinel/selection.json#development.fixer_ear.medical_term_errors"
+    }
+   },
+   "ear (audio-only medgemma)": {
+    "wer_pct": {
+     "value": 19.94,
+     "src": "results/sentinel/selection.json#development.ear.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 20,
+     "src": "results/sentinel/selection.json#development.ear.medical_term_errors"
+    }
+   },
+   "fixer_hard": {
+    "wer_pct": {
+     "value": 22.63,
+     "src": "results/sentinel/selection.json#development.fixer_hard.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 13,
+     "src": "results/sentinel/selection.json#development.fixer_hard.medical_term_errors"
+    }
+   },
+   "fixer_random_2400": {
+    "wer_pct": {
+     "value": 26.62,
+     "src": "results/sentinel/selection.json#development.fixer_random_2400.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 19,
+     "src": "results/sentinel/selection.json#development.fixer_random_2400.medical_term_errors"
+    }
+   },
+   "fixer_ablation_human (1,000 human)": {
+    "wer_pct": {
+     "value": 24.88,
+     "src": "results/sentinel/selection.json#development.fixer_ablation_human.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 24,
+     "src": "results/sentinel/selection.json#development.fixer_ablation_human.medical_term_errors"
+    }
+   },
+   "fixer_ablation_mixed (800 human + 200 ElevenLabs)": {
+    "wer_pct": {
+     "value": 27.23,
+     "src": "results/sentinel/selection.json#development.fixer_ablation_mixed.wer",
+     "scale": 100
+    },
+    "medical_term_errors_of_175": {
+     "value": 20,
+     "src": "results/sentinel/selection.json#development.fixer_ablation_mixed.medical_term_errors"
+    }
+   }
+  },
+  "elevenlabs_ablation_rare_recall_pct": {
+   "value": {
+    "human_only": 67.42,
+    "mixed": 67.42
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra",
+   "note": "Same-size swap, not a supplement. The supplement test (16k human vs 16k human + 2k ElevenLabs) was never run."
+  }
+ },
+ "training_runs": {
+  "what": "Overnight 2026-12-05 on Modal, one GPU per run, runs overlapped. Fixer = MedGemma 2 E4B LoRA that reads the audio plus a Whisper draft and outputs the corrected transcript.",
+  "fixer (winner)": {
+   "value": {
+    "examples": "16,000 human AfriSpeech + 2,000 ElevenLabs",
+    "steps": 2250,
+    "duration": "2h 23m 36s",
+    "checkpoint": "/vol/sentinel/ckpt/fixer/final"
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "fixer_ear": {
+   "value": {
+    "examples_processed": 8256,
+    "duration": "3h 00m 05s (hit time cap)"
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "ear": {
+   "value": {
+    "examples_processed": 14816,
+    "duration": "3h 00m 03s (hit time cap)"
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "fixer_hard": {
+   "examples": {
+    "value": 2400,
+    "src": "results/sentinel/run_meta/hard_fixer_status.json#training.examples"
+   },
+   "minutes": {
+    "value": 46,
+    "src": "results/sentinel/run_meta/hard_fixer_status.json#training.minutes"
+   }
+  },
+  "fixer_random_2400": {
+   "examples": {
+    "value": 2400,
+    "src": "results/sentinel/run_meta/random_fixer_status.json#training.examples"
+   },
+   "minutes": {
+    "value": 31,
+    "src": "results/sentinel/run_meta/random_fixer_status.json#training.minutes"
+   }
+  },
+  "fixer_ablation_human": {
+   "examples": {
+    "value": 1000,
+    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_human.examples"
+   },
+   "minutes": {
+    "value": 12,
+    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_human.minutes"
+   }
+  },
+  "fixer_ablation_mixed": {
+   "examples": {
+    "value": 1000,
+    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_mixed.examples"
+   },
+   "minutes": {
+    "value": 10,
+    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_mixed.minutes"
+   }
+  },
+  "winner_training_loss_250step_windows": {
+   "value": {
+    "steps_1_250": 0.564,
+    "steps_1001_1250": 0.441,
+    "steps_1751_2000": 0.409,
+    "steps_2001_2250": 0.382
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra",
+   "raw": "results/sentinel/scores.json#learning_curves.fixer",
+   "note": "Still falling. Validation loss never measured. Checkpoints saved at steps 750, 1500, 2250."
+  },
+  "winner_final_logged_loss": {
+   "value": 0.385,
+   "src": "results/sentinel/scores.json#learning_curves.fixer.89.loss"
+  },
+  "timeline_et": {
+   "value": {
+    "first_launch": "02:27",
+    "winner_selected": "06:48:57",
+    "final_scores_saved": "07:05:36",
+    "wall_clock": "4h 38m",
+    "test_scoring_pass": "16m 39s",
+    "tuned_medium_swap_launched": "09:12",
+    "tuned_medium_swap_done": "~09:30"
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "overnight_failures": {
+   "value": [
+    "first run aborted: a clip was in both train and eval (overlap check caught it)",
+    "Whisper draft generation ran out of GPU memory; restarted with smaller batches",
+    "scoring crash on volume reload in a reused container; patched to log and continue",
+    "Sol hit its Codex usage limit; detached Modal jobs finished on their own"
+   ],
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "fresh_worker_verification": {
+   "load_and_draft_s": {
+    "value": 22.84,
+    "src": "results/sentinel/selection.json#verification.load_and_draft_seconds"
+   },
+   "medgemma_decode_s": {
+    "value": 3.25,
+    "src": "results/sentinel/selection.json#verification.medgemma_decode_seconds"
+   }
+  }
+ },
+ "synthetic_elevenlabs_data": {
+  "composition": {
+   "value": {
+    "clips": 2000,
+    "voices": 24,
+    "sentence_templates": 8,
+    "drugs_listed": 16,
+    "symptom_phrases": 19,
+    "accent_labels": "generic only, no per-country breakdown"
+   },
+   "src": "chat",
+   "chat_source": "codex-2026-12-05-astra"
+  },
+  "lexicon_entries_covered": {
+   "value": 31,
+   "src": "results/sentinel/medical_error_audit.json#lexicon_entries_in_synthetic"
+  },
+  "lexicon_size": {
+   "value": 269,
+   "src": "results/sentinel/medical_error_audit.json#lexicon_size"
+  },
+  "mentions_malaria": {
+   "value": 270,
+   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.malaria"
+  },
+  "mentions_amoxicillin": {
+   "value": 86,
+   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.amoxicillin"
+  },
+  "mentions_artesunate": {
+   "value": 78,
+   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.artesunate"
+  },
+  "mentions_ebola": {
+   "value": 0,
+   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.ebola"
+  }
+ },
+ "clinical_text_adapter": {
+  "what": "A separate MedGemma 2 E4B LoRA (380 steps) for answering clinical questions. Not part of the speech system. Not the robello Whisper DoRA adapter, which is a third-party speech recognizer.",
+  "afrimedqa_v2_mcq_accuracy_pct_stock": {
+   "value": 29.21,
+   "src": "results/clinical/medgemma-2-e4b-clinical-stock_afrimedqa_v2_mcq.json#value",
+   "scale": 100
+  },
+  "afrimedqa_v2_mcq_accuracy_pct_tuned": {
+   "value": 66.43,
+   "src": "results/clinical/medgemma-2-e4b-clinical-tuned_afrimedqa_v2_mcq.json#value",
+   "scale": 100,
+   "note": "n=712 held-out; part of the gain is answer formatting."
+  },
+  "who_idsr_followups_f1_pct_stock": {
+   "value": 23.88,
+   "src": "results/clinical/medgemma-2-e4b-clinical-stock_who_idsr_followups.json#value",
+   "scale": 100
+  },
+  "who_idsr_followups_f1_pct_tuned": {
+   "value": 70.27,
+   "src": "results/clinical/medgemma-2-e4b-clinical-tuned_who_idsr_followups.json#value",
+   "scale": 100,
+   "note": "n=25, our own synthetic benchmark."
+  },
+  "iyawobench_v1_triage_accuracy_pct_stock": {
+   "value": 71.5,
+   "src": "results/clinical/medgemma-2-e4b-clinical-stock_iyawobench_v1_triage.json#value",
+   "scale": 100
+  },
+  "iyawobench_v1_triage_accuracy_pct_tuned": {
+   "value": 70.5,
+   "src": "results/clinical/medgemma-2-e4b-clinical-tuned_iyawobench_v1_triage.json#value",
+   "scale": 100,
+   "note": "n=200, independent benchmark; no gain."
+  }
+ },
+ "budget": {
+  "value": {
+   "modal": {
+    "starting_credits_usd": 230,
+    "workspace_cap_usd": 220,
+    "used_usd_at_0921": 57.45,
+    "billed_usd": 0,
+    "remaining_credits_usd": 172.55,
+    "usable_under_cap_usd": 162.42
+   },
+   "elevenlabs": {
+    "plan": "Creator",
+    "used": 48882,
+    "quota": 131000,
+    "remaining": 82118,
+    "overages": "disabled"
+   },
+   "devin": {
+    "coupon_usd": 200,
+    "balance": "unverified",
+    "role": "standby backstop, see docs/devin.md"
+   }
+  },
+  "src": "chat",
+  "chat_source": "codex-2026-12-05-astra",
+  "jason_direction": "Overnight: $120-140 target, $150 ceiling (overnight only, now expired). Overnight actually spent about $56. Morning of 2026-12-05: spend all remaining Modal credits by the end of the hackathon; time is the constraint, not money."
+ },
+ "open_questions": [
+  "robello large-v3 DoRA alone, and robello + our fixer, on the 1,000 test clips (dev says it is the strongest recognizer).",
+  "Validation loss and dev WER at the step 750, 1500 and 2250 fixer checkpoints: does more training help?",
+  "Supplement ablation: 16k human vs 16k human + 2k ElevenLabs (never run).",
+  "Fixer trained on tuned-recognizer drafts (current best is a post-hoc swap).",
+  "Independent benchmarks: AfriSpeech-Dialog (held-out split), AfriSpeech-MultiBench medical, named-entity and hallucination tasks.",
+  "Trained speech system not yet verified on a physical iPhone.",
+  "ElevenLabs terms for training on generated audio: Jason says not a blocker for the hackathon; matters for a public Hugging Face release."
+ ],
+ "head_to_head_scorer_v2": {
+  "what": "1,000 held-out clips scored by bench/scripts/score_speech.py (Devin scorer v2, independent of Codex's scorer; it reproduces Codex's WER and rare-word recall exactly). Paired bootstrap, 2,000 resamples of clips. Medical words = 2,387-word lexicon (WHO EML, ICD-10 titles, MeSH anatomy).",
+  "medical_word_recall_pct": {
+   "whisper-large-v3": {
+    "value": 89.93,
+    "src": "results/sentinel/scores.json#whisper-large-v3.lexicon_recall",
+    "scale": 100
+   },
+   "whisper-medium-afrispeech-tuned": {
+    "value": 91.68,
+    "src": "results/sentinel/scores.json#whisper-medium-afrispeech-tuned.lexicon_recall",
+    "scale": 100
+   },
+   "whisper+stock-medgemma2": {
+    "value": 91.83,
+    "src": "results/sentinel/scores.json#whisper+stock-medgemma2.lexicon_recall",
+    "scale": 100
+   },
+   "medgemma2-stock-alone": {
+    "value": 86.07,
+    "src": "results/sentinel/scores.json#medgemma2-stock-alone.lexicon_recall",
+    "scale": 100
+   },
+   "whisper+sentinel-medgemma2": {
+    "value": 94.29,
+    "src": "results/sentinel/scores.json#whisper+sentinel-medgemma2.lexicon_recall",
+    "scale": 100
+   }
+  },
+  "paired": {
+   "sentinel_minus_whisper-large-v3_wer_pts": {
+    "diff": {
+     "value": -15.96,
+     "src": "results/sentinel/scores.json#paired.20.diff",
+     "scale": 100
+    },
+    "ci_lo": {
+     "value": -22.21,
+     "src": "results/sentinel/scores.json#paired.20.ci_lo",
+     "scale": 100
+    },
+    "ci_hi": {
+     "value": -10.58,
+     "src": "results/sentinel/scores.json#paired.20.ci_hi",
+     "scale": 100
+    }
+   },
+   "sentinel_minus_whisper-large-v3_rare_recall_pts": {
+    "diff": {
+     "value": 10.81,
+     "src": "results/sentinel/scores.json#paired.21.diff",
+     "scale": 100
+    },
+    "ci_lo": {
+     "value": 9.58,
+     "src": "results/sentinel/scores.json#paired.21.ci_lo",
+     "scale": 100
+    },
+    "ci_hi": {
+     "value": 11.95,
+     "src": "results/sentinel/scores.json#paired.21.ci_hi",
+     "scale": 100
+    }
+   },
+   "sentinel_minus_whisper-large-v3_lexicon_recall_pts": {
+    "diff": {
+     "value": 4.36,
+     "src": "results/sentinel/scores.json#paired.23.diff",
+     "scale": 100
+    },
+    "ci_lo": {
+     "value": 3.18,
+     "src": "results/sentinel/scores.json#paired.23.ci_lo",
+     "scale": 100
+    },
+    "ci_hi": {
+     "value": 5.49,
+     "src": "results/sentinel/scores.json#paired.23.ci_hi",
+     "scale": 100
+    }
+   },
+   "sentinel_minus_whisper-medium-afrispeech-tuned_wer_pts": {
+    "diff": {
+     "value": 0.15,
+     "src": "results/sentinel/scores.json#paired.24.diff",
+     "scale": 100
+    },
+    "ci_lo": {
+     "value": -3.7,
+     "src": "results/sentinel/scores.json#paired.24.ci_lo",
+     "scale": 100
+    },
+    "ci_hi": {
+     "value": 4.32,
+     "src": "results/sentinel/scores.json#paired.24.ci_hi",
+     "scale": 100
+    }
+   },
+   "sentinel_minus_whisper-medium-afrispeech-tuned_rare_recall_pts": {
+    "diff": {
+     "value": 2.3,
+     "src": "results/sentinel/scores.json#paired.25.diff",
+     "scale": 100
+    },
+    "ci_lo": {
+     "value": 0.75,
+     "src": "results/sentinel/scores.json#paired.25.ci_lo",
+     "scale": 100
+    },
+    "ci_hi": {
+     "value": 3.86,
+     "src": "results/sentinel/scores.json#paired.25.ci_hi",
+     "scale": 100
+    }
+   },
+   "sentinel_minus_whisper-medium-afrispeech-tuned_lexicon_recall_pts": {
+    "diff": {
+     "value": 2.61,
+     "src": "results/sentinel/scores.json#paired.27.diff",
+     "scale": 100
+    },
+    "ci_lo": {
+     "value": 1.1,
+     "src": "results/sentinel/scores.json#paired.27.ci_lo",
+     "scale": 100
+    },
+    "ci_hi": {
+     "value": 4.04,
+     "src": "results/sentinel/scores.json#paired.27.ci_hi",
+     "scale": 100
+    }
+   }
+  }
+ },
+ "integration_timings": {
+  "what": "Live Modal timings, Sat Dec 5 morning (Claude, integration session). One warm L4, fixer adapter loaded.",
+  "live_consult_seconds_through_fixer": {
+   "value": 45,
+   "src": "chat"
+  },
+  "offline_record_sync_seconds_simulator_to_dashboard": {
+   "value": 38,
+   "src": "chat"
+  }
+ },
+ "outbreak_words": {
+  "what": "Outbreak-words score on the 1,000 held-out clips: recall of African place names and priority diseases from an independent lexicon (results/outbreak_words/lexicon.json, written before looking at test text). Scored by bench/scripts/score_outbreak_words.py. n is TINY (2 place and 10 disease occurrences), so these recalls are anecdotes, not evidence.",
+  "reference_occurrences": {
+   "places": {
+    "occurrences": {
+     "value": 2,
+     "src": "results/outbreak_words/scores.json#reference_occurrences.places.occurrences"
+    },
+    "clips": {
+     "value": 2,
+     "src": "results/outbreak_words/scores.json#reference_occurrences.places.clips"
+    }
+   },
+   "diseases": {
+    "occurrences": {
+     "value": 10,
+     "src": "results/outbreak_words/scores.json#reference_occurrences.diseases.occurrences"
+    },
+    "clips": {
+     "value": 6,
+     "src": "results/outbreak_words/scores.json#reference_occurrences.diseases.clips"
+    }
+   }
+  },
+  "recall_pct": {
+   "whisper-large-v3 (stock)": {
+    "places": {
+     "value": 0.0,
+     "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).places.recall",
+     "scale": 100
+    },
+    "diseases": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).diseases.recall",
+     "scale": 100
+    },
+    "all": {
+     "value": 83.33,
+     "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).all.recall",
+     "scale": 100
+    }
+   },
+   "whisper-medium-afrispeech-tuned": {
+    "places": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.places.recall",
+     "scale": 100
+    },
+    "diseases": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.diseases.recall",
+     "scale": 100
+    },
+    "all": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.all.recall",
+     "scale": 100
+    }
+   },
+   "whisper+sentinel-medgemma2": {
+    "places": {
+     "value": 0.0,
+     "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.places.recall",
+     "scale": 100
+    },
+    "diseases": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.diseases.recall",
+     "scale": 100
+    },
+    "all": {
+     "value": 83.33,
+     "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.all.recall",
+     "scale": 100
+    }
+   },
+   "tuned-whisper-medium+fixer": {
+    "places": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.places.recall",
+     "scale": 100
+    },
+    "diseases": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.diseases.recall",
+     "scale": 100
+    },
+    "all": {
+     "value": 100.0,
+     "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.all.recall",
+     "scale": 100
+    }
+   }
+  }
+ }
+}

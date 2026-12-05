@@ -1,0 +1,371 @@
+{
+  "choice": "fixer",
+  "matched_clips": 1000,
+  "expected_clips": 1000,
+  "complete": true,
+  "coverage": {
+    "whisper": 1000,
+    "medgemma2-stock": 1000,
+    "stock_fixer": 1000,
+    "whisper-medium-afrispeech": 1000,
+    "fixer": 1000
+  },
+  "medical_lexicon": "lexicons.json",
+  "models": {
+    "fixer": {
+      "rare_hits": 3031,
+      "rare_words": 3868,
+      "emitted_words": 14146,
+      "reference_words": 13808,
+      "insertions": 674,
+      "substitutions": 1364,
+      "deletions": 336,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 36,
+      "negation_errors": 9,
+      "dropped_negations": 2,
+      "clips": 1000,
+      "wer": 0.17192931633835457,
+      "rare_recall": 0.7836091003102379,
+      "medical_term_error_rate": 0.06371681415929203,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "blood",
+          2
+        ],
+        [
+          "tablet",
+          2
+        ],
+        [
+          "cardiac",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "flagyl",
+          1
+        ],
+        [
+          "temperature",
+          1
+        ],
+        [
+          "benign",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7191721796925479,
+        "scored_emitted_words": 14146,
+        "emitted_words": 14146,
+        "omitted_reference_words": 336
+      },
+      "paired_rare_recall_gain": 0.10806618407445712,
+      "paired_rare_recall_gain_95ci": [
+        0.09551020408163265,
+        0.12076053442959918
+      ]
+    },
+    "whisper": {
+      "rare_hits": 2613,
+      "rare_words": 3868,
+      "emitted_words": 15635,
+      "reference_words": 13808,
+      "insertions": 2162,
+      "substitutions": 2081,
+      "deletions": 335,
+      "medical_terms": 565,
+      "medical_term_errors": 56,
+      "negations": 102,
+      "negation_errors": 8,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.33154692931633833,
+      "rare_recall": 0.6755429162357808,
+      "medical_term_error_rate": 0.09911504424778761,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          11
+        ],
+        [
+          "patient",
+          5
+        ],
+        [
+          "stool",
+          4
+        ],
+        [
+          "pain",
+          2
+        ],
+        [
+          "tumour",
+          2
+        ],
+        [
+          "drip",
+          2
+        ],
+        [
+          "chest",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "cardiac",
+          1
+        ],
+        [
+          "sinusitis",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 15635,
+        "omitted_reference_words": 335
+      },
+      "paired_rare_recall_gain": 0.0,
+      "paired_rare_recall_gain_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "medgemma2-stock": {
+      "rare_hits": 2446,
+      "rare_words": 3868,
+      "emitted_words": 15975,
+      "reference_words": 13808,
+      "insertions": 2536,
+      "substitutions": 2797,
+      "deletions": 369,
+      "medical_terms": 565,
+      "medical_term_errors": 64,
+      "negations": 102,
+      "negation_errors": 14,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.41294901506373116,
+      "rare_recall": 0.6323681489141675,
+      "medical_term_error_rate": 0.11327433628318584,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          9
+        ],
+        [
+          "patient",
+          5
+        ],
+        [
+          "pain",
+          3
+        ],
+        [
+          "capsule",
+          3
+        ],
+        [
+          "stool",
+          3
+        ],
+        [
+          "cardiac",
+          2
+        ],
+        [
+          "edema",
+          2
+        ],
+        [
+          "diagnosis",
+          2
+        ],
+        [
+          "tumour",
+          2
+        ],
+        [
+          "surgery",
+          2
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7707096316006126,
+        "scored_emitted_words": 15975,
+        "emitted_words": 15975,
+        "omitted_reference_words": 369
+      },
+      "paired_rare_recall_gain": -0.043174767321613294,
+      "paired_rare_recall_gain_95ci": [
+        -0.060342146189735615,
+        -0.025977504017139795
+      ]
+    },
+    "stock_fixer": {
+      "rare_hits": 2737,
+      "rare_words": 3868,
+      "emitted_words": 14838,
+      "reference_words": 13808,
+      "insertions": 1392,
+      "substitutions": 1878,
+      "deletions": 362,
+      "medical_terms": 565,
+      "medical_term_errors": 45,
+      "negations": 102,
+      "negation_errors": 8,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.2630359212050985,
+      "rare_recall": 0.7076008273009308,
+      "medical_term_error_rate": 0.07964601769911504,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          11
+        ],
+        [
+          "stool",
+          3
+        ],
+        [
+          "patient",
+          3
+        ],
+        [
+          "pain",
+          2
+        ],
+        [
+          "tumour",
+          2
+        ],
+        [
+          "drip",
+          2
+        ],
+        [
+          "chest",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "cardiac",
+          1
+        ],
+        [
+          "drug",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7473728010625114,
+        "scored_emitted_words": 14838,
+        "emitted_words": 14838,
+        "omitted_reference_words": 362
+      },
+      "paired_rare_recall_gain": 0.03205791106514999,
+      "paired_rare_recall_gain_95ci": [
+        0.0241977906365071,
+        0.04038727524204703
+      ]
+    },
+    "whisper-medium-afrispeech": {
+      "rare_hits": 2942,
+      "rare_words": 3868,
+      "emitted_words": 14033,
+      "reference_words": 13808,
+      "insertions": 562,
+      "substitutions": 1454,
+      "deletions": 337,
+      "medical_terms": 565,
+      "medical_term_errors": 40,
+      "negations": 102,
+      "negation_errors": 11,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.17040845886442643,
+      "rare_recall": 0.7605997931747673,
+      "medical_term_error_rate": 0.07079646017699115,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "blood",
+          2
+        ],
+        [
+          "edema",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drug",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "sinusitis",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "bleeding",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 14033,
+        "omitted_reference_words": 337
+      },
+      "paired_rare_recall_gain": 0.08505687693898656,
+      "paired_rare_recall_gain_95ci": [
+        0.065298974230673,
+        0.10541044776119403
+      ]
+    }
+  }
+}

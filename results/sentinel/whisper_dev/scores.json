@@ -1,0 +1,302 @@
+{
+  "split": "dev",
+  "complete": true,
+  "matched_clips": 300,
+  "expected_clips": 300,
+  "coverage": {
+    "stock-whisper": 300,
+    "stock-whisper-plus-medgemma": 300,
+    "professor-large": 300,
+    "robello-dora": 300
+  },
+  "baseline": "stock-whisper",
+  "medical_lexicon": "lexicons.json",
+  "ranked": [
+    "robello-dora",
+    "stock-whisper-plus-medgemma",
+    "stock-whisper",
+    "professor-large"
+  ],
+  "models": {
+    "stock-whisper": {
+      "rare_hits": 696,
+      "rare_words": 1145,
+      "emitted_words": 4496,
+      "reference_words": 3907,
+      "insertions": 689,
+      "substitutions": 741,
+      "deletions": 100,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 30,
+      "negation_errors": 3,
+      "clips": 300,
+      "wer": 0.3916048118761198,
+      "rare_recall": 0.6078602620087337,
+      "medical_term_error_rate": 0.17142857142857143,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "weight",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "stool",
+          1
+        ],
+        [
+          "metronidazole",
+          1
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "breath",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 4496,
+        "omitted_reference_words": 100
+      },
+      "paired_rare_recall_gain": 0.0,
+      "paired_rare_recall_gain_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "stock-whisper-plus-medgemma": {
+      "rare_hits": 730,
+      "rare_words": 1145,
+      "emitted_words": 4400,
+      "reference_words": 3907,
+      "insertions": 593,
+      "substitutions": 681,
+      "deletions": 100,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 27,
+      "negation_errors": 3,
+      "clips": 300,
+      "wer": 0.3516764781162017,
+      "rare_recall": 0.6375545851528385,
+      "medical_term_error_rate": 0.15428571428571428,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "weight",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "stool",
+          1
+        ],
+        [
+          "metronidazole",
+          1
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 4400,
+        "omitted_reference_words": 100
+      },
+      "paired_rare_recall_gain": 0.029694323144104806,
+      "paired_rare_recall_gain_95ci": [
+        0.01592356687898089,
+        0.044585987261146494
+      ]
+    },
+    "professor-large": {
+      "rare_hits": 598,
+      "rare_words": 1145,
+      "emitted_words": 3501,
+      "reference_words": 3907,
+      "insertions": 275,
+      "substitutions": 574,
+      "deletions": 681,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 50,
+      "negation_errors": 7,
+      "dropped_negations": 5,
+      "clips": 300,
+      "wer": 0.3916048118761198,
+      "rare_recall": 0.5222707423580786,
+      "medical_term_error_rate": 0.2857142857142857,
+      "frequent_medical_term_errors": [
+        [
+          "pain",
+          4
+        ],
+        [
+          "tumor",
+          3
+        ],
+        [
+          "patient",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "renal",
+          3
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "diagnosis",
+          2
+        ],
+        [
+          "cancer",
+          2
+        ],
+        [
+          "chronic",
+          2
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3501,
+        "omitted_reference_words": 681
+      },
+      "paired_rare_recall_gain": -0.08558951965065509,
+      "paired_rare_recall_gain_95ci": [
+        -0.14055080721747387,
+        -0.04060509554140127
+      ]
+    },
+    "robello-dora": {
+      "rare_hits": 863,
+      "rare_words": 1145,
+      "emitted_words": 3969,
+      "reference_words": 3907,
+      "insertions": 135,
+      "substitutions": 419,
+      "deletions": 73,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 15,
+      "clips": 300,
+      "wer": 0.1604811876119785,
+      "rare_recall": 0.7537117903930131,
+      "medical_term_error_rate": 0.08571428571428572,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "hypertension",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "benign",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "candidiasis",
+          1
+        ],
+        [
+          "cough",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3969,
+        "omitted_reference_words": 73
+      },
+      "paired_rare_recall_gain": 0.1458515283842794,
+      "paired_rare_recall_gain_95ci": [
+        0.10363247863247864,
+        0.181
+      ]
+    }
+  }
+}

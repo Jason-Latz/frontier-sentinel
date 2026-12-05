@@ -1,0 +1,24 @@
+{
+  "model_id": "medgemma-2-e4b-clinical-tuned",
+  "task": "who_idsr_followups",
+  "metric": "f1",
+  "value": 0.702703,
+  "n_items": 25,
+  "split": "test",
+  "notes": "WHO IDSR (3rd ed) and CEBS rule-labelled follow-up question benchmark (25 synthetic scenarios including 6 negative controls; 5 canonical exposure categories).",
+  "extra_metrics": {
+    "micro_precision": 0.735849,
+    "micro_recall": 0.672414,
+    "macro_f1": 0.51764,
+    "exact_match_rate": 0.24,
+    "negative_control_n": 6,
+    "irrelevant_question_rate": 0.0,
+    "per_category_f1": {
+      "household_illness": 0.973,
+      "funerals": 0.6,
+      "sick_dead_animals": 0.0,
+      "travel": 0.8485,
+      "health_facility_visits": 0.1667
+    }
+  }
+}

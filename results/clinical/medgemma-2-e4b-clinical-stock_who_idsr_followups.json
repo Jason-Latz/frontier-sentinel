@@ -1,0 +1,24 @@
+{
+  "model_id": "medgemma-2-e4b-clinical-stock",
+  "task": "who_idsr_followups",
+  "metric": "f1",
+  "value": 0.238806,
+  "n_items": 25,
+  "split": "test",
+  "notes": "WHO IDSR (3rd ed) and CEBS rule-labelled follow-up question benchmark (25 synthetic scenarios including 6 negative controls; 5 canonical exposure categories).",
+  "extra_metrics": {
+    "micro_precision": 0.888889,
+    "micro_recall": 0.137931,
+    "macro_f1": 0.23502,
+    "exact_match_rate": 0.28,
+    "negative_control_n": 6,
+    "irrelevant_question_rate": 0.166667,
+    "per_category_f1": {
+      "household_illness": 0.2727,
+      "funerals": 0.2857,
+      "sick_dead_animals": 0.2,
+      "travel": 0.25,
+      "health_facility_visits": 0.1667
+    }
+  }
+}

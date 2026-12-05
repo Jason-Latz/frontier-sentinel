@@ -1,0 +1,221 @@
+{
+  "design": "Post-hoc draft swap with frozen adapter and original decoding",
+  "checkpoint": "/vol/sentinel/ckpt/fixer/final",
+  "draft_model": "Professor/whisper-medium-afrispeech",
+  "clips": 1000,
+  "models": {
+    "tuned_pair": {
+      "rare_hits": 3142,
+      "rare_words": 3868,
+      "emitted_words": 13865,
+      "reference_words": 13808,
+      "insertions": 360,
+      "substitutions": 1141,
+      "deletions": 303,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 34,
+      "negation_errors": 8,
+      "clips": 1000,
+      "wer": 0.130648899188876,
+      "rare_recall": 0.812306101344364,
+      "medical_term_error_rate": 0.06017699115044248,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "blood",
+          3
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "temperature",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "tablet",
+          1
+        ],
+        [
+          "benign",
+          1
+        ],
+        [
+          "inflammatory",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.8000995939081699,
+        "scored_emitted_words": 13865,
+        "emitted_words": 13865,
+        "omitted_reference_words": 303
+      }
+    },
+    "tuned_whisper": {
+      "rare_hits": 2942,
+      "rare_words": 3868,
+      "emitted_words": 14033,
+      "reference_words": 13808,
+      "insertions": 562,
+      "substitutions": 1454,
+      "deletions": 337,
+      "medical_terms": 565,
+      "medical_term_errors": 40,
+      "negations": 102,
+      "negation_errors": 11,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.17040845886442643,
+      "rare_recall": 0.7605997931747673,
+      "medical_term_error_rate": 0.07079646017699115,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "blood",
+          2
+        ],
+        [
+          "edema",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drug",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "sinusitis",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "bleeding",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 14033,
+        "omitted_reference_words": 337
+      }
+    },
+    "original_pair": {
+      "rare_hits": 3031,
+      "rare_words": 3868,
+      "emitted_words": 14146,
+      "reference_words": 13808,
+      "insertions": 674,
+      "substitutions": 1364,
+      "deletions": 336,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 36,
+      "negation_errors": 9,
+      "dropped_negations": 2,
+      "clips": 1000,
+      "wer": 0.17192931633835457,
+      "rare_recall": 0.7836091003102379,
+      "medical_term_error_rate": 0.06371681415929203,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "blood",
+          2
+        ],
+        [
+          "tablet",
+          2
+        ],
+        [
+          "cardiac",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "flagyl",
+          1
+        ],
+        [
+          "temperature",
+          1
+        ],
+        [
+          "benign",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7191721796925479,
+        "scored_emitted_words": 14146,
+        "emitted_words": 14146,
+        "omitted_reference_words": 336
+      }
+    }
+  },
+  "paired": {
+    "original_pair": {
+      "rare_recall_gain": 0.02869700103412609,
+      "speaker_paired_95ci": [
+        0.017986510117411942,
+        0.03920118343195266
+      ]
+    },
+    "tuned_whisper": {
+      "rare_recall_gain": 0.05170630816959665,
+      "speaker_paired_95ci": [
+        0.04023802776990649,
+        0.06307249411148914
+      ]
+    }
+  }
+}

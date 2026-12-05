@@ -1,0 +1,15 @@
+{
+  "training": {
+    "variant": "fixer_random_2400",
+    "steps": 300,
+    "of": 300,
+    "examples": 2400,
+    "minutes": 31
+  },
+  "development": {
+    "dev_0": 100,
+    "dev_1": 100,
+    "dev_2": 100
+  },
+  "adapter": "/vol/sentinel/ckpt/fixer_random_2400/final"
+}

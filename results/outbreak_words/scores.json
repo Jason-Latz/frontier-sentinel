@@ -1,0 +1,252 @@
+{
+ "clips": 1000,
+ "speakers": 304,
+ "lexicon": {
+  "places": 1015,
+  "diseases": 101
+ },
+ "reference_occurrences": {
+  "places": {
+   "occurrences": 2,
+   "clips": 2,
+   "distinct_words": 2,
+   "by_word": {
+    "nandi": 1,
+    "goma": 1
+   }
+  },
+  "diseases": {
+   "occurrences": 10,
+   "clips": 6,
+   "distinct_words": 4,
+   "by_word": {
+    "hepatitis": 6,
+    "malaria": 2,
+    "meningitis": 1,
+    "tetanus": 1
+   }
+  }
+ },
+ "models": {
+  "whisper-large-v3 (stock)": {
+   "places": {
+    "hits": 0,
+    "occurrences": 2,
+    "recall": 0.0,
+    "recall_95ci_speaker_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "speakers_with_occurrences": 2,
+    "by_word": {
+     "nandi": [
+      0,
+      1
+     ],
+     "goma": [
+      0,
+      1
+     ]
+    }
+   },
+   "diseases": {
+    "hits": 10,
+    "occurrences": 10,
+    "recall": 1.0,
+    "recall_95ci_speaker_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "speakers_with_occurrences": 6,
+    "by_word": {
+     "hepatitis": [
+      6,
+      6
+     ],
+     "malaria": [
+      2,
+      2
+     ],
+     "meningitis": [
+      1,
+      1
+     ],
+     "tetanus": [
+      1,
+      1
+     ]
+    }
+   },
+   "all": {
+    "hits": 10,
+    "occurrences": 12,
+    "recall": 0.8333333333333334
+   }
+  },
+  "whisper-medium-afrispeech-tuned": {
+   "places": {
+    "hits": 2,
+    "occurrences": 2,
+    "recall": 1.0,
+    "recall_95ci_speaker_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "speakers_with_occurrences": 2,
+    "by_word": {
+     "nandi": [
+      1,
+      1
+     ],
+     "goma": [
+      1,
+      1
+     ]
+    }
+   },
+   "diseases": {
+    "hits": 10,
+    "occurrences": 10,
+    "recall": 1.0,
+    "recall_95ci_speaker_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "speakers_with_occurrences": 6,
+    "by_word": {
+     "hepatitis": [
+      6,
+      6
+     ],
+     "malaria": [
+      2,
+      2
+     ],
+     "meningitis": [
+      1,
+      1
+     ],
+     "tetanus": [
+      1,
+      1
+     ]
+    }
+   },
+   "all": {
+    "hits": 12,
+    "occurrences": 12,
+    "recall": 1.0
+   }
+  },
+  "whisper+sentinel-medgemma2": {
+   "places": {
+    "hits": 0,
+    "occurrences": 2,
+    "recall": 0.0,
+    "recall_95ci_speaker_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "speakers_with_occurrences": 2,
+    "by_word": {
+     "nandi": [
+      0,
+      1
+     ],
+     "goma": [
+      0,
+      1
+     ]
+    }
+   },
+   "diseases": {
+    "hits": 10,
+    "occurrences": 10,
+    "recall": 1.0,
+    "recall_95ci_speaker_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "speakers_with_occurrences": 6,
+    "by_word": {
+     "hepatitis": [
+      6,
+      6
+     ],
+     "malaria": [
+      2,
+      2
+     ],
+     "meningitis": [
+      1,
+      1
+     ],
+     "tetanus": [
+      1,
+      1
+     ]
+    }
+   },
+   "all": {
+    "hits": 10,
+    "occurrences": 12,
+    "recall": 0.8333333333333334
+   }
+  },
+  "tuned-whisper-medium+fixer": {
+   "places": {
+    "hits": 2,
+    "occurrences": 2,
+    "recall": 1.0,
+    "recall_95ci_speaker_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "speakers_with_occurrences": 2,
+    "by_word": {
+     "nandi": [
+      1,
+      1
+     ],
+     "goma": [
+      1,
+      1
+     ]
+    }
+   },
+   "diseases": {
+    "hits": 10,
+    "occurrences": 10,
+    "recall": 1.0,
+    "recall_95ci_speaker_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "speakers_with_occurrences": 6,
+    "by_word": {
+     "hepatitis": [
+      6,
+      6
+     ],
+     "malaria": [
+      2,
+      2
+     ],
+     "meningitis": [
+      1,
+      1
+     ],
+     "tetanus": [
+      1,
+      1
+     ]
+    }
+   },
+   "all": {
+    "hits": 12,
+    "occurrences": 12,
+    "recall": 1.0
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "repo": "Professor/whisper-large-v3-afrispeech",
+  "revision": "18b651549bf1e272fd96783c3bb152d30d72aecf",
+  "weights": "full",
+  "underlying_checkpoint": "Professor/whisper-large-v3-afrispeech",
+  "underlying_revision": "18b651549bf1e272fd96783c3bb152d30d72aecf",
+  "verified_snapshot_revision": "18b651549bf1e272fd96783c3bb152d30d72aecf",
+  "decoder": {
+    "language": "en",
+    "task": "transcribe",
+    "num_beams": 5
+  },
+  "batch_size": 1,
+  "frontend_repo": "openai/whisper-large-v3",
+  "frontend_revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+}

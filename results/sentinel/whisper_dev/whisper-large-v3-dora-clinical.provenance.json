@@ -1,0 +1,20 @@
+{
+  "repo": "robello2/whisper-large-v3-dora-r64-afrispeech-clinical",
+  "revision": "fdd28c0aee5b647705fa3b235a2b73e97ea3bebc",
+  "weights": "DoRA adapter",
+  "underlying_checkpoint": "openai/whisper-large-v3",
+  "underlying_revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+  "verified_snapshot_revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+  "dora_rank": 64,
+  "adapted_modules": 512,
+  "merge_probe_max_abs_delta": 0.039306640625,
+  "adapter_sha256": "bd13ce99a09deeaf237b6957619f493e2cbfa63a61e02682a62c27908f032318",
+  "decoder": {
+    "language": "en",
+    "task": "transcribe",
+    "num_beams": 5
+  },
+  "batch_size": 1,
+  "frontend_repo": "openai/whisper-large-v3",
+  "frontend_revision": "06f233fe06e710322aca913c1bc4249a0d71fce1"
+}

@@ -1,0 +1,26 @@
+{
+  "training": {
+    "fixer_ablation_human": {
+      "variant": "fixer_ablation_human",
+      "steps": 125,
+      "of": 125,
+      "examples": 1000,
+      "minutes": 12
+    },
+    "fixer_ablation_mixed": {
+      "variant": "fixer_ablation_mixed",
+      "steps": 125,
+      "of": 125,
+      "examples": 1000,
+      "minutes": 10
+    }
+  },
+  "development": {
+    "fixer_ablation_human:dev_0": 100,
+    "fixer_ablation_human:dev_1": 100,
+    "fixer_ablation_human:dev_2": 100,
+    "fixer_ablation_mixed:dev_0": 100,
+    "fixer_ablation_mixed:dev_1": 100,
+    "fixer_ablation_mixed:dev_2": 100
+  }
+}

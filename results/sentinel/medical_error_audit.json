@@ -1,0 +1,50 @@
+{
+  "models": [
+    "AfriSpeech-tuned Whisper medium",
+    "same draft plus frozen mixed-data MedGemma fixer"
+  ],
+  "matched_test_clips": 1000,
+  "distinct_test_speakers": 183,
+  "lexicon_size": 269,
+  "lexicon_entries_in_synthetic": 31,
+  "distinct_test_lexicon_words": 136,
+  "distinct_test_lexicon_words_seen_in_synthetic": 14,
+  "distinct_test_lexicon_words_seen_in_human": 135,
+  "paired": {
+    "whisper_inserted_lexicon_words": 21,
+    "fixer_inserted_lexicon_words": 19,
+    "both_right": 514,
+    "both_wrong": 23,
+    "fixed": 17,
+    "regressed": 11
+  },
+  "strata": {
+    "present_in_synthetic": {
+      "both_right": 104,
+      "both_wrong": 11,
+      "fixed": 3,
+      "regressed": 4
+    },
+    "absent_from_synthetic": {
+      "both_right": 410,
+      "fixed": 14,
+      "both_wrong": 12,
+      "regressed": 7
+    }
+  },
+  "fixer_error_exposure": {
+    "errors_seen_in_human": 34,
+    "errors_seen_at_least_10_human": 32,
+    "errors_seen_in_synthetic": 15
+  },
+  "paired_error_reduction_percentage_points_speaker_bootstrap_95": [
+    -1.09,
+    3.18
+  ],
+  "synthetic_examples": {
+    "malaria": 270,
+    "ebola": 0,
+    "amoxicillin": 86,
+    "artesunate": 78
+  }
+}

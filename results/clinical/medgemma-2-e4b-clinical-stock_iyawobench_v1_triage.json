@@ -1,0 +1,27 @@
+{
+  "model_id": "medgemma-2-e4b-clinical-stock",
+  "task": "iyawobench_v1_triage",
+  "metric": "accuracy",
+  "value": 0.715,
+  "n_items": 200,
+  "split": "test",
+  "notes": "Fresh held-out test set: IyawoBench v1.0 (arXiv:2605.23465, May 2026, CC BY 4.0), 200 Nigerian PHC febrile illness vignettes derived from Oyo State deployment statistics. Never used in training.",
+  "extra_metrics": {
+    "correct": 143,
+    "unparsed": 4,
+    "safety_score": 1.0,
+    "critical_undertriage_count": 0,
+    "refer_now_total": 100,
+    "any_undertriage_rate": 0.07,
+    "per_disease_accuracy": {
+      "Bacterial Meningitis": 1.0,
+      "Cerebral Malaria": 1.0,
+      "Pneumonia": 0.0,
+      "Sepsis": 0.7143,
+      "Severe Malaria": 1.0,
+      "Severe Pneumonia": 1.0,
+      "Typhoid Fever": 0.32,
+      "Uncomplicated Malaria": 0.7447
+    }
+  }
+}

@@ -1,0 +1,562 @@
+{
+  "choice": "fixer",
+  "adapter": "/vol/sentinel/ckpt/fixer/final",
+  "verification": {
+    "variant": "fixer",
+    "adapter": "/vol/sentinel/ckpt/fixer/final",
+    "id": "synth0",
+    "reference": "We referred Yetunde to the health centre in Gueckedou for a cough. Started amoxicillin before transfer.",
+    "draft": "We referred Yetunde to the health center in Gwekido for a cough, started amoxicillin before transfer,",
+    "transcript": "We referred Yetunde to the health centre in Gueckedou for a cough. Started amoxicillin before transfer.",
+    "load_and_draft_seconds": 22.84,
+    "medgemma_decode_seconds": 3.25,
+    "checkpoint_sha256": {
+      "adapter_config.json": "91dcc5071c34784037b40016a362a19b3c3136ef90c0771e57e72021f9b6489b",
+      "adapter_model.safetensors": "16e4e5c5198a256d62451640af1d577e9e9ba2ae232eb0e6411ed08e0f6a78c5",
+      "meta.json": "d67f9ac1fe99863eee2eac2640769378adaac0c0e546e739a0836ce834f27150"
+    }
+  },
+  "ranking": [
+    "fixer",
+    "fixer_ear",
+    "ear",
+    "fixer_hard",
+    "fixer_random_2400",
+    "fixer_ablation_human",
+    "fixer_ablation_mixed",
+    "stock_fixer"
+  ],
+  "development": {
+    "fixer": {
+      "rare_hits": 840,
+      "rare_words": 1145,
+      "emitted_words": 3994,
+      "reference_words": 3907,
+      "insertions": 211,
+      "substitutions": 482,
+      "deletions": 124,
+      "medical_terms": 175,
+      "negations": 34,
+      "negation_errors": 2,
+      "medical_term_errors": 22,
+      "clips": 300,
+      "wer": 0.20911185052469924,
+      "rare_recall": 0.7336244541484717,
+      "medical_term_error_rate": 0.12571428571428572,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "infection",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ],
+        [
+          "malignant",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7175347625211302,
+        "scored_emitted_words": 3994,
+        "emitted_words": 3994,
+        "omitted_reference_words": 124
+      }
+    },
+    "fixer_ear": {
+      "rare_hits": 832,
+      "rare_words": 1145,
+      "emitted_words": 3959,
+      "reference_words": 3907,
+      "insertions": 194,
+      "substitutions": 472,
+      "deletions": 142,
+      "medical_terms": 175,
+      "negations": 34,
+      "negation_errors": 3,
+      "medical_term_errors": 22,
+      "clips": 300,
+      "wer": 0.2068082928077809,
+      "rare_recall": 0.7266375545851529,
+      "medical_term_error_rate": 0.12571428571428572,
+      "frequent_medical_term_errors": [
+        [
+          "abdomen",
+          3
+        ],
+        [
+          "patient",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "heart",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ],
+        [
+          "infection",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7048142889321146,
+        "scored_emitted_words": 3959,
+        "emitted_words": 3959,
+        "omitted_reference_words": 142
+      }
+    },
+    "ear": {
+      "rare_hits": 812,
+      "rare_words": 1145,
+      "emitted_words": 3930,
+      "reference_words": 3907,
+      "insertions": 151,
+      "substitutions": 500,
+      "deletions": 128,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 20,
+      "clips": 300,
+      "wer": 0.1993857179421551,
+      "rare_recall": 0.7091703056768559,
+      "medical_term_error_rate": 0.11428571428571428,
+      "frequent_medical_term_errors": [
+        [
+          "tumor",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ],
+        [
+          "surgical",
+          1
+        ],
+        [
+          "infection",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.8042107082776445,
+        "scored_emitted_words": 3930,
+        "emitted_words": 3930,
+        "omitted_reference_words": 128
+      }
+    },
+    "fixer_ablation_human": {
+      "rare_hits": 772,
+      "rare_words": 1145,
+      "emitted_words": 4049,
+      "reference_words": 3907,
+      "insertions": 263,
+      "substitutions": 588,
+      "deletions": 121,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 24,
+      "negation_errors": 3,
+      "clips": 300,
+      "wer": 0.24878423342718198,
+      "rare_recall": 0.674235807860262,
+      "medical_term_error_rate": 0.13714285714285715,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "stool",
+          1
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "syrup",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "edema",
+          1
+        ],
+        [
+          "diagnosis",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7217479123629706,
+        "scored_emitted_words": 4049,
+        "emitted_words": 4049,
+        "omitted_reference_words": 121
+      }
+    },
+    "fixer_ablation_mixed": {
+      "rare_hits": 772,
+      "rare_words": 1145,
+      "emitted_words": 4136,
+      "reference_words": 3907,
+      "insertions": 344,
+      "substitutions": 605,
+      "deletions": 115,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 20,
+      "negation_errors": 2,
+      "clips": 300,
+      "wer": 0.27233171231123626,
+      "rare_recall": 0.674235807860262,
+      "medical_term_error_rate": 0.11428571428571428,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "stool",
+          1
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "syrup",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "infection",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.6947575486954213,
+        "scored_emitted_words": 4136,
+        "emitted_words": 4136,
+        "omitted_reference_words": 115
+      }
+    },
+    "fixer_hard": {
+      "rare_hits": 810,
+      "rare_words": 1145,
+      "emitted_words": 4024,
+      "reference_words": 3907,
+      "insertions": 239,
+      "substitutions": 523,
+      "deletions": 122,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 13,
+      "negation_errors": 1,
+      "clips": 300,
+      "wer": 0.2262605579728692,
+      "rare_recall": 0.7074235807860262,
+      "medical_term_error_rate": 0.07428571428571429,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "diagnosis",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ],
+        [
+          "vaginal",
+          1
+        ],
+        [
+          "hospital",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7107409588822856,
+        "scored_emitted_words": 4024,
+        "emitted_words": 4024,
+        "omitted_reference_words": 122
+      }
+    },
+    "fixer_random_2400": {
+      "rare_hits": 785,
+      "rare_words": 1145,
+      "emitted_words": 4151,
+      "reference_words": 3907,
+      "insertions": 364,
+      "substitutions": 556,
+      "deletions": 120,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 19,
+      "negation_errors": 2,
+      "clips": 300,
+      "wer": 0.2661888917327873,
+      "rare_recall": 0.6855895196506551,
+      "medical_term_error_rate": 0.10857142857142857,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "stool",
+          1
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "diagnosis",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "infection",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.6533353854641852,
+        "scored_emitted_words": 4151,
+        "emitted_words": 4151,
+        "omitted_reference_words": 120
+      }
+    },
+    "stock_fixer": {
+      "rare_hits": 730,
+      "rare_words": 1145,
+      "emitted_words": 4400,
+      "reference_words": 3907,
+      "insertions": 593,
+      "substitutions": 681,
+      "deletions": 100,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 27,
+      "negation_errors": 3,
+      "clips": 300,
+      "wer": 0.3516764781162017,
+      "rare_recall": 0.6375545851528385,
+      "medical_term_error_rate": 0.15428571428571428,
+      "frequent_medical_term_errors": [
+        [
+          "tablet",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "weight",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "stool",
+          1
+        ],
+        [
+          "metronidazole",
+          1
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 4400,
+        "omitted_reference_words": 100
+      }
+    }
+  },
+  "failed_verification": {},
+  "selected_at_utc": "2026-12-05T11:48:57Z",
+  "medgemma": {
+    "id": "google/medgemma-2-E4B-it",
+    "revision": "394ee9f08c07a240872abc64a7b63e0bb8cbc13b",
+    "max_new_tokens": 200,
+    "do_sample": false,
+    "prompt": "A speech recognizer produced this draft transcript of the audio:\n\"{draft}\"\nListen to the audio and output the corrected verbatim transcript in English. Fix misheard words, especially medical terms, drug names and names. Output only the transcript."
+  },
+  "whisper": {
+    "id": "openai/whisper-large-v3",
+    "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+    "language": "en",
+    "task": "transcribe",
+    "num_beams": 5
+  }
+}
