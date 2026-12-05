@@ -7,7 +7,7 @@ One page for Jason. Read this first in the morning; HQ updates it when overnight
 |---|---|---|
 | Dashboard (map, linked-case graph, cluster alert) | https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run | deployed, 200 OK |
 | Breakfast poll (`/vote`, `/results`, `/qr`) | https://jason-latz--frontier-sentinel-poll-web.us-east.modal.run | deployed, 200 OK; admin key in `.env` (`POLL_ADMIN_KEY`) |
-| Assistant `POST /consult` (MedGemma 2 E4B, forwards records to the dashboard) | see `assistant/STATUS.md` once deploy finishes | deploying, no warm GPU overnight |
+| Assistant `POST /consult` (MedGemma 2 E4B, forwards records to the dashboard) | https://jason-latz--frontier-sentinel-assistant.us-east.modal.run | deployed, no warm GPU overnight (cold start) |
 
 Modal spend guard: usage limit $220, spend limit $0, credits $230. Jason's card cannot be charged.
 
