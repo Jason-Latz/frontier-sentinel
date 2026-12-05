@@ -162,7 +162,10 @@ final class OnDeviceEngine: ObservableObject {
         Field report from a community health worker in \(villageName):
         "\(transcript)"
         \(facts.joined(separator: " "))
-        Reply with 2 or 3 short spoken sentences for the health worker.
+        Reply with exactly 3 short spoken sentences for the health worker. Sentence 1: what these signs mean, \
+        and say plainly if they do not fit malaria or common childhood illness. Sentence 2: what to do now \
+        (refer if there is any danger sign) and one thing to do on the way. Sentence 3: how to stay safe or \
+        what to watch for.
         """
         let raw = try await generate(system: Self.systemPrompt, user: user, maxTokens: 110, onPartial: onPartial)
         var answer = ClinicalRules.safeAnswer(raw, dangerSigns: record.dangerSigns ?? [])
