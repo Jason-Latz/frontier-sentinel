@@ -163,12 +163,13 @@ def test_text_task_prediction_records(tmp_path: Path) -> None:
 
 
 def test_modal_eval_cli_flags_unchanged() -> None:
-    def get_main_args(rel_path: str) -> list[str]:
+    # Entrypoints have unique names so scripts can import each other on one Modal app.
+    def get_main_args(rel_path: str, name: str = "main") -> list[str]:
         tree = ast.parse((BENCH_ROOT / rel_path).read_text(encoding="utf-8"))
         for node in tree.body:
-            if isinstance(node, ast.FunctionDef) and node.name == "main":
+            if isinstance(node, ast.FunctionDef) and node.name == name:
                 return [arg.arg for arg in node.args.args]
-        raise AssertionError(f"main() not found in {rel_path}")
+        raise AssertionError(f"{name}() not found in {rel_path}")
 
     assert get_main_args("modal_scripts/eval_stock.py") == [
         "tasks",
@@ -176,7 +177,7 @@ def test_modal_eval_cli_flags_unchanged() -> None:
         "include_whisper",
         "results_dir",
     ]
-    assert get_main_args("modal_scripts/eval_tuned.py") == [
+    assert get_main_args("modal_scripts/eval_tuned.py", "eval_tuned_main") == [
         "tasks",
         "smoke_test",
         "adapter_path",
