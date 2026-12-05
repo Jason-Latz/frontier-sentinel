@@ -114,6 +114,15 @@ Items that could not be confirmed at the primary source, or that carry an import
 
 ---
 
+### 2.3 Outbreaks reported in Africa per year (Africa CDC, Jan 2025)
+- **Claim:** Africa CDC's Director General reported 213 public health events (outbreaks) on the continent in 2024, up from 166 in 2023 (about 4 a week). A joint Africa CDC/WHO briefing summary (BlueDot) gives 242 for 2024; counting rules differ, so say "over 200".
+- **Source:** news report of the Africa CDC briefing (Xinhua via The Star, 18 Jan 2025): https://www.thestar.com.my/news/world/2025/01/18/africa-reports-over-200-disease-outbreaks-in-2024 . Not read at an Africa CDC primary page.
+- **Codex stat check (2026-12-05):** "46% miss the 7-day detection target" = 19/41 in 2.2 (fine). "61% of bottlenecks at community or facility level": the source says health facility level only. "~29% of routine reports late" has no source here: do not use.
+
+### 2.4 Uganda 2022 Sudan ebolavirus (recent detection-delay example)
+- **Claim:** Case onsets ran 8 Aug to 27 Nov 2022; the index case tested positive 19 Sep and the outbreak was declared 20 Sep (~6 weeks after the first known case). Community deaths from Ebola-like illness went back to August. 164 cases (142 confirmed, 22 probable), 77 deaths (deaths figure from Claude's recall of WHO's end-of-outbreak count: CHECK). 60% (26/43) of early case-patients first sought care at private facilities.
+- **Sources:** WHO DON410 https://www.who.int/emergencies/disease-outbreak-news/item/2022-DON410 ; Lancet Glob Health 2024 descriptive study https://pmc.ncbi.nlm.nih.gov/articles/PMC11413514 ; BMC Infect Dis 2024 IDSR gaps https://bmcinfectdis.biomedcentral.com/articles/10.1186/s12879-024-09659-5 (via web search summaries, 2026-12-05).
+
 ## 3. Why Community Health Workers Need Voice-First Tools
 
 ### 3.1 Senegal Community-Based Surveillance Study (WHO TDR, Oct 2025)

@@ -2,6 +2,22 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+
+## Slides plan, 1:05 pm (Claude)
+Jason (1:00 pm): start the actual slides. Structure follows the rubric step by step. No live poll form; maybe a show-of-hands
+poll on the deadliest single disease (smallpox). Intro adds a recent-epidemics stat (Africa CDC: 213 outbreaks in 2024, 166
+in 2023; facts 2.3). Then: the reporting workflow and why it fails, our model vs stock, the live demo, and ~15 s on how it
+fits real workflows (Percepta prize: DHIS2/Go.Data/FHIR). Codex's 29% late-reports stat is unsourced: dropped.
+Jason (1:07 pm): keep the intro as "epidemics kill a lot and are underfunded" (smallpox vs wars, NIH cancer vs pneumonia);
+use a recent outbreak (Uganda 2022 Sudan Ebola, facts 2.4) for the workflow example; keep literacy barriers, drop "better tools".
+Slides: plain Google Slides, stats and bullets only, no full sentences. Built 14 slides from `pitch/slides/build.py`:
+https://docs.google.com/presentation/d/17QfMkhlbN2LJ_zeOT6iqM6_GU19TqEBNkV3iGNjAA6o/edit (sources in speaker notes).
+
+## Jason rehearsal, 1:08 pm (Claude)
+Full flow worked: case reached the map tuned, alert fired. Corrections: Milianda -> Meliandou, "artemethyl lupoc..." ->
+artemether-lumefantrine. Missed: "Giduku" -> "Ikeduku" (not Gueckedou). The follow-up answer "mother sick at home" did not
+add a household_cluster signal to the synced record (signals: out_of_protocol only; events: funeral).
+
 ## Backup case button, 1:10 pm (Claude)
 Dashboard header has "Backup case": seeds the 4 linked cases if the map is empty, then posts the scripted Meliandou report
 (Whisper draft + Sentinel correction), firing the alert. If Modal is down, run the dashboard on the laptop:
