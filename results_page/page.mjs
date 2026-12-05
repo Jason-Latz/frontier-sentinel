@@ -1,4 +1,5 @@
 import { joinClips, matchRare, parsePredictions, parseScores, tokenize } from "./loaders.mjs";
+import { confidenceLevel, recallChart } from "./recall.mjs";
 
 const results = new URL("../results/", import.meta.url);
 const twin = new URL("twin/", results);
@@ -13,6 +14,7 @@ const heldOutColumns = [
   ["whisper-medium-afrispeech-tuned", "Whisper tuned on AfriSpeech"],
   ["whisper+sentinel-medgemma2", "Sentinel (Whisper + our MedGemma 2)"],
 ];
+const SENTINEL = "whisper+sentinel-medgemma2";
 let columns = twinColumns;
 const labels = new Map([...twinColumns, ...heldOutColumns, ["gemma-4-e4b", "Gemma 4 E4B (MedGemma 2's general sibling)"],
   ["medgemma2-stock-alone", "MedGemma 2 E4B alone"], ["whisper+stock-medgemma2", "Whisper + stock MedGemma 2"]]);
@@ -43,7 +45,7 @@ async function json(url) {
 const ORDER = ["whisper-large-v3", "medgemma2-stock-alone", "medgemma-2-e4b", "gemma-4-e4b", "whisper+stock-medgemma2",
   "combo-whisper+medgemma", "whisper-medium-afrispeech-tuned", "whisper+sentinel-medgemma2"];
 
-function renderTable(target, rows, checkpoints = false) {
+function renderTable(target, rows, checkpoints = false, ci = "CI") {
   if (!rows.length) return;
   const wrap = el("div", undefined, "table-wrap");
   const table = el("table");
@@ -54,9 +56,9 @@ function renderTable(target, rows, checkpoints = false) {
   const showStep = checkpoints && rows.some(row => Number.isFinite(row.step));
   const showLexicon = rows.some(row => row.lexicon_recall !== null);
   for (const title of ["Model", ...(checkpoints ? ["Checkpoint"] : []),
-    ...(showStep ? ["Optimizer step"] : []), ...(showLexicon ? ["Medical-word recall", "Medical-word 95% CI"] : []),
-    "Rare-word recall", "Rare-word 95% CI", "Everyday-word recall",
-    ...(showEverydayCI ? ["Everyday-word 95% CI"] : []), "WER", ...(showWerCI ? ["WER 95% CI"] : []),
+    ...(showStep ? ["Optimizer step"] : []), ...(showLexicon ? ["Medical-word recall", `Medical-word ${ci}`] : []),
+    "Rare-word recall", `Rare-word ${ci}`, "Everyday-word recall",
+    ...(showEverydayCI ? [`Everyday-word ${ci}`] : []), "WER", ...(showWerCI ? [`WER ${ci}`] : []),
     ...(checkpoints || rows.some(row => row.n !== null) ? ["n"] : [])]) {
     const cell = el("th", title);
     cell.scope = "col";
@@ -67,8 +69,9 @@ function renderTable(target, rows, checkpoints = false) {
   if (!checkpoints) rows = [...rows].sort((a, b) => rank(a.label) - rank(b.label));
   for (const row of rows) {
     const tr = body.insertRow();
-    if (row.label === "whisper+sentinel-medgemma2") tr.className = "ours";
-    const label = el("th", checkpoints ? row.variant : labels.get(row.label) ?? row.label);
+    if (row.label === SENTINEL) tr.className = "ours";
+    const name = row.label === SENTINEL ? "Sentinel" : labels.get(row.label) ?? row.label;
+    const label = el("th", checkpoints ? row.variant : name);
     label.scope = "row";
     tr.append(label);
     if (checkpoints) tr.insertCell().textContent = row.tag.replaceAll("_", " ");
@@ -99,6 +102,62 @@ function svgEl(tag, attrs, content) {
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
   if (content !== undefined) node.textContent = content;
   return node;
+}
+
+function renderRecall(models, n, confidence) {
+  const caption = byId("recall-caption");
+  const chart = recallChart(models);
+  if (!chart) {
+    caption.textContent = "Medical-word recall is not reported for this test.";
+    return;
+  }
+  caption.textContent = `Share of reference medical words recovered${n === null ? "" : ` · ${number.format(n)} clips`}`;
+  const key = byId("recall-key");
+  key.textContent = `Dot: recall · Whiskers: ${confidence ? `${confidence} ` : ""}confidence interval`;
+  key.hidden = false;
+
+  const { rows, ticks, position } = chart;
+  const list = el("ul", undefined, "recall-rows");
+  list.setAttribute("role", "list");
+  for (const { label, estimate, bounds } of rows) {
+    const ours = label === SENTINEL;
+    const row = el("li", undefined, ours ? "recall-row ours" : "recall-row");
+    const name = el("span", ours ? "Sentinel" : labels.get(label) ?? label, "recall-label");
+    if (ours) name.append(el("span", "Whisper + tuned MedGemma 2", "recall-system"));
+    const plot = svgEl("svg", { class: "recall-plot", "aria-hidden": "true" });
+    const line = (x1, y1, x2, y2, className) => svgEl("line", { x1, y1, x2, y2, class: className });
+    for (const tick of ticks) {
+      const x = position(tick);
+      plot.append(line(x, "0%", x, "100%", "recall-grid"));
+    }
+    if (bounds.length) {
+      const [left, right] = bounds.map(position);
+      plot.append(line(left, "50%", right, "50%", "recall-whisker"),
+        ...[left, right].map(x => line(x, "38%", x, "62%", "recall-whisker")));
+    }
+    plot.append(svgEl("circle", { class: "recall-dot", cx: position(estimate), cy: "50%", r: ours ? 6 : 5 }));
+
+    const values = el("span", undefined, "recall-values");
+    const range = bounds.length ? interval(...bounds) : "CI not reported";
+    const ci = el("span", range, "recall-ci");
+    if (bounds.length) ci.setAttribute("aria-label", `${confidence ? `${confidence} ` : ""}confidence interval: ${range}`);
+    values.append(el("span", value(estimate), "recall-estimate"), ci);
+    row.append(name, plot, values);
+    list.append(row);
+  }
+  const axis = el("div", undefined, "recall-axis");
+  axis.setAttribute("aria-hidden", "true");
+  const tickLabels = el("div", undefined, "recall-ticks");
+  const tickFormat = new Intl.NumberFormat("en", { style: "percent" });
+  for (const tick of ticks) {
+    const label = el("span", tickFormat.format(tick), "recall-tick");
+    label.style.left = position(tick);
+    tickLabels.append(label);
+  }
+  axis.append(tickLabels);
+  const target = byId("recall-chart");
+  target.replaceChildren(list, axis);
+  target.hidden = false;
 }
 
 function renderCurves(curves) {
@@ -135,16 +194,15 @@ function renderCurves(curves) {
   byId("curves").hidden = false;
 }
 
-const SENTINEL = "whisper+sentinel-medgemma2";
 const RIVALS = ["whisper-large-v3", "whisper-medium-afrispeech-tuned"];
 const METRIC_NAMES = [["lexicon_recall", "Medical-word recall"], ["rare_recall", "Rare-word recall"], ["wer", "Word error rate"]];
 const points = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "always" });
 
-function renderPaired(paired) {
+function renderPaired(paired, confidence) {
   if (!Array.isArray(paired)) return;
   const rows = [];
-  for (const rival of RIVALS) {
-    for (const [metric, name] of METRIC_NAMES) {
+  for (const [metric, name] of METRIC_NAMES) {
+    for (const rival of RIVALS) {
       const hit = paired.find(r => r.metric === metric && [r.a, r.b].includes(SENTINEL) && [r.a, r.b].includes(rival));
       if (!hit) continue;
       const flip = hit.a !== SENTINEL;
@@ -154,8 +212,9 @@ function renderPaired(paired) {
   }
   if (!rows.length) return;
   const table = el("table");
+  table.setAttribute("aria-describedby", "paired-caption");
   const head = table.createTHead().insertRow();
-  for (const title of ["Compared with", "Metric", "Sentinel minus it (points)", "95% interval", "Better?"]) {
+  for (const title of ["Compared with", "Metric", "Sentinel difference (pp)", confidence ? `${confidence} interval (pp)` : "Confidence interval (pp)", "Result"]) {
     const cell = el("th", title);
     cell.scope = "col";
     head.append(cell);
@@ -163,6 +222,7 @@ function renderPaired(paired) {
   const body = table.createTBody();
   for (const row of rows) {
     const tr = body.insertRow();
+    if (row.metric === "lexicon_recall") tr.className = "medical";
     const label = el("th", labels.get(row.rival) ?? row.rival);
     label.scope = "row";
     tr.append(label);
@@ -171,29 +231,38 @@ function renderPaired(paired) {
     tr.insertCell().textContent = `${points.format(row.lo * 100)} to ${points.format(row.hi * 100)}`;
     const better = row.metric === "wer" ? row.hi < 0 : row.lo > 0;
     const worse = row.metric === "wer" ? row.lo > 0 : row.hi < 0;
-    tr.insertCell().textContent = better ? "Yes" : worse ? "No, worse" : "No clear difference";
+    tr.insertCell().textContent = better ? "Sentinel leads" : worse ? "Whisper leads" : "No clear difference";
   }
   const wrap = el("div", undefined, "table-wrap");
   wrap.append(table);
   byId("paired-table").replaceChildren(wrap);
-  byId("paired-caption").textContent = `Same held-out clips scored for both systems · n = ${number.format(rows[0].n)} clips.`;
+  byId("paired-caption").textContent = `Differences in percentage points (pp) on the same held-out clips · ${nText(rows[0].n ?? null)}.`;
   byId("paired").hidden = false;
 }
 
-async function loadScores(run, nFallback = Promise.resolve(null)) {
+async function loadScores(run) {
   const caption = byId(`${run}-caption`);
   try {
     const raw = await json(new URL(`${run}/scores.json`, results));
     const { models, checkpoints, curves, n } = parseScores(raw);
-    if (run === "sentinel") renderPaired(raw.paired);
-    const title = run === "twin" ? "Development set (300 clips, used to choose the model)"
+    const confidence = confidenceLevel(raw.meta);
+    const ci = confidence ? `${confidence} CI` : "CI";
+    if (run === "sentinel") {
+      renderRecall(models, n, confidence);
+      renderPaired(raw.paired, confidence);
+      const { lexicon_size, bootstrap, rare_zipf_below } = raw.meta ?? {};
+      if (Number.isSafeInteger(lexicon_size)) byId("lexicon-size").textContent = ` of ${number.format(lexicon_size)} words`;
+      if (Number.isSafeInteger(bootstrap)) byId("bootstrap-count").textContent = ` with ${number.format(bootstrap)} resamples`;
+      if (Number.isFinite(rare_zipf_below)) byId("rare-threshold").textContent = ` (below ${number.format(rare_zipf_below)})`;
+    }
+    const title = run === "twin" ? "Development clips used to choose the model"
       : "Held-out test set: clinical clips from speakers never seen in training";
-    caption.textContent = models.length ? `${title} · ${nText(n ?? await nFallback)}.`
+    caption.textContent = models.length ? `${title}${n === null ? "" : ` · ${nText(n)}`}.`
       : "See the checkpoint table for available scores.";
-    renderTable(byId(`${run}-table`), models);
+    renderTable(byId(`${run}-table`), models, false, ci);
     if (run === "sentinel") {
       if (checkpoints.length) {
-        renderTable(byId("checkpoint-table"), checkpoints, true);
+        renderTable(byId("checkpoint-table"), checkpoints, true, ci);
         byId("checkpoints").hidden = false;
       }
       if (curves.length) renderCurves(curves);
@@ -201,6 +270,7 @@ async function loadScores(run, nFallback = Promise.resolve(null)) {
   } catch (error) {
     caption.textContent = run === "sentinel" && error.status === 404
       ? "Held-out test results are not available yet." : "Model scores could not be loaded.";
+    if (run === "sentinel") byId("recall-caption").textContent = caption.textContent;
   }
 }
 
@@ -279,8 +349,8 @@ async function loadTranscripts() {
     let filtered;
     function updateClips() {
       filtered = clips.filter(clip => !accent.value || clip.accent === accent.value);
-      picker.replaceChildren(...filtered.map(clip => new Option(`Clip ${clips.indexOf(clip) + 1} · ${clip.accent}`, clip.id)));
-      caption.textContent = `One ${setName} clip at a time; ${nText(filtered.length)} in this accent selection.`;
+      picker.replaceChildren(...filtered.map(clip => new Option(`${clip.accent} · ${clip.reference}`, clip.id)));
+      caption.textContent = `Reference and model transcripts for the selected ${setName} clip.`;
       renderClip(filtered[0], rare);
     }
     accent.addEventListener("change", updateClips);
@@ -301,9 +371,6 @@ async function loadTranscripts() {
   }
 }
 
-const twinCount = Promise.all([twinData, predictions("gemma-4-e4b")])
-  .then(([[meta, entries], gemma]) => joinClips(meta, Object.fromEntries([...entries, ["gemma-4-e4b", gemma]])).length)
-  .catch(() => null);
 loadScores("sentinel");
-loadScores("twin", twinCount);
+loadScores("twin");
 loadTranscripts();
