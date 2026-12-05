@@ -1,121 +1,124 @@
 import SwiftUI
 
-/// Follow-up questions as chips. Hold a chip to answer it by voice; answered chips show what was heard.
+/// Follow-up questions. The big button answers the highlighted one; tapping a question answers that one instead.
 struct FollowUpSection: View {
     @EnvironmentObject var model: AppModel
-    @EnvironmentObject var recorder: Recorder
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Follow up").sectionLabel().padding(.leading, 4)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Follow-up questions").sectionLabel()
+                Spacer()
+                Text("\(answered) of \(model.followUps.count)")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 4)
             ForEach(Array(model.followUps.enumerated()), id: \.element.id) { i, f in
                 FollowUpChip(
                     followUp: f,
                     index: i,
+                    isNext: model.recordingTarget == nil && model.nextTarget == .followUp(i),
                     isRecording: model.recordingTarget == .followUp(i),
-                    level: recorder.level,
-                    onStart: { model.beginHold(.followUp(i)) },
-                    onEnd: { model.endHold() })
-            }
-            if model.followUps.contains(where: { $0.state == .open }) {
-                Text("Hold a question to answer it.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .padding(.leading, 4)
+                    onTap: { model.toggleTalk(.followUp(i)) })
             }
         }
     }
+
+    private var answered: Int { model.followUps.filter { $0.state == .answered }.count }
 }
 
 struct FollowUpChip: View {
     let followUp: FollowUp
     let index: Int
+    var isNext: Bool
     var isRecording: Bool
-    var level: Float
-    var onStart: () -> Void
-    var onEnd: () -> Void
-    @State private var pressed = false
+    var onTap: () -> Void
 
     var body: some View {
         if followUp.state == .answered {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
                 Label(followUp.question, systemImage: "checkmark.circle.fill")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
-                    .symbolRenderingMode(.hierarchical)
+                    .labelStyle(TintedIconLabel(tint: Theme.accent))
                 if let a = followUp.answer, !a.isEmpty {
                     Text(a)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .padding(.leading, 30)
+                        .padding(.leading, 32)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("followUpAnswer_\(index)")
         } else {
-            HStack(spacing: 12) {
-                Image(systemName: symbol)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(isRecording ? .white : Theme.accent)
-                    .symbolEffect(.variableColor.iterative, isActive: isRecording)
-                    .frame(width: 22)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(followUp.question)
+            Button(action: onTap) {
+                HStack(spacing: 12) {
+                    Image(systemName: symbol)
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(isRecording ? .white : .primary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let status {
-                        Text(status)
-                            .font(.footnote)
-                            .foregroundStyle(isRecording ? .white.opacity(0.85) : .secondary)
+                        .foregroundStyle(isRecording ? .white : Theme.accent)
+                        .symbolEffect(.variableColor.iterative, isActive: isRecording)
+                        .frame(width: 22)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(followUp.question)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(isRecording ? .white : .primary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let status {
+                            Text(status)
+                                .font(.footnote)
+                                .foregroundStyle(isRecording ? .white.opacity(0.9) : .secondary)
+                        }
                     }
+                    Spacer(minLength: 0)
+                    if followUp.state == .sending { ProgressView() }
                 }
-                Spacer(minLength: 0)
-                if followUp.state == .sending { ProgressView() }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(isRecording ? AnyShapeStyle(Theme.alarm) : AnyShapeStyle(Theme.card)))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(Theme.accent.opacity(isNext ? 0.9 : 0), lineWidth: 2))
+                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(isRecording ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.accent.opacity(0.10))))
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(Theme.accent.opacity(isRecording ? 0 : 0.25), lineWidth: 1))
-            .scaleEffect(pressed ? 0.98 : 1 + CGFloat(isRecording ? level : 0) * 0.02)
-            .animation(.spring(duration: 0.2), value: pressed)
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { _ in if !pressed { pressed = true; onStart() } }
-                    .onEnded { _ in pressed = false; onEnd() }
-            )
+            .buttonStyle(PressScaleStyle())
             .disabled(followUp.state != .open)
-            .sensoryFeedback(.impact(weight: .light), trigger: pressed)
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Hold to answer: \(followUp.question)")
-            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel("Answer: \(followUp.question)")
             .accessibilityIdentifier("followUpMic_\(index)")
         }
     }
 
     private var symbol: String {
         switch followUp.state {
-        case .queued: return "tray.and.arrow.up"
+        case .queued: return "clock"
         default: return isRecording ? "waveform" : "mic.fill"
         }
     }
 
     private var status: String? {
-        if isRecording { return "Listening. Release to send." }
+        if isRecording { return "Listening. Tap to stop." }
         switch followUp.state {
         case .sending: return "Sending"
-        case .queued: return "Saved, sends when signal returns"
-        default: return nil
+        case .queued: return "Queued. Sends when signal returns."
+        default: return isNext ? "Next. Tap the big button to answer." : nil
+        }
+    }
+}
+
+private struct TintedIconLabel: LabelStyle {
+    let tint: Color
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            configuration.icon.foregroundStyle(tint)
+            configuration.title
         }
     }
 }

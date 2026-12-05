@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import SwiftUI
 
@@ -39,6 +40,11 @@ struct Turn: Identifiable, Hashable {
     var text: String
 }
 
+/// Where the reviewed record is: waiting for the worker, on its way (Queued without signal, Sending with), or Sent.
+enum Delivery: Equatable {
+    case review, pending, sent
+}
+
 struct FollowUp: Identifiable, Hashable {
     enum State { case open, sending, queued, answered }
     let id = UUID()
@@ -61,6 +67,12 @@ final class AppModel: ObservableObject {
     @Published var liveAnswer: String?
     @Published var isThinkingOnDevice = false
     @Published var lastAnswerOnDevice = false
+    /// Mock mode without signal: the synthetic answer came from the phone (simulator stand-in for the on-device model).
+    @Published var answeredOnPhone = false
+    @Published var recordingStartedAt: Date?
+    /// Review and delivery state of each record, keyed by `record_id`.
+    @Published var delivery: [String: Delivery] = [:]
+    @Published var editedFields: Set<String> = []
 
     let recorder = Recorder()
     let speaker = Speaker()
@@ -68,6 +80,8 @@ final class AppModel: ObservableObject {
     let onDevice = OnDeviceEngine()
     let recordSync = RecordSync()
     private var isFlushing = false
+    private var mockPending: Set<String> = []
+    private var cancellables = Set<AnyCancellable>()
 
     init() {
         SettingsKey.registerDefaults()
@@ -84,6 +98,13 @@ final class AppModel: ObservableObject {
         recorder.useBundledClip = args.contains("-useBundledClip")
         speaker.muted = args.contains("-muteSpeech")
         queue.onNetworkRestored = { [weak self] in self?.flush() }
+        // A record leaves the record outbox once the server or dashboard has it: that is Sent.
+        recordSync.$pending
+            .sink { [weak self] recs in
+                let ids = Set(recs.map(\.recordId))
+                Task { @MainActor in self?.markDelivered(stillPending: ids) }
+            }
+            .store(in: &cancellables)
         // Anything left from a previous run without signal goes out as soon as the app is up.
         Task { @MainActor [weak self] in self?.flush() }
         if args.contains("-autoReport") { Task { await self.runAutoReport() } }
@@ -141,7 +162,17 @@ final class AppModel: ObservableObject {
             simulateOffline: defaults.bool(forKey: SettingsKey.simulateOffline)))
     }
 
-    // MARK: Hold to talk
+    // MARK: Tap to talk
+
+    /// What the big button answers next: the first open follow-up, otherwise a new report.
+    var nextTarget: RecordTarget {
+        followUps.firstIndex(where: { $0.state == .open }).map { .followUp($0) } ?? .report
+    }
+
+    /// Tap to start, tap again to stop and send.
+    func toggleTalk(_ target: RecordTarget? = nil) {
+        if recordingTarget != nil { endHold() } else { beginHold(target ?? nextTarget) }
+    }
 
     func beginHold(_ target: RecordTarget) {
         guard recordingTarget == nil else { return }
@@ -149,17 +180,19 @@ final class AppModel: ObservableObject {
         errorMessage = nil
         recorder.bundledClipName = target == .report ? "synthetic_field_report" : "synthetic_followup_answer"
         recordingTarget = target
+        recordingStartedAt = Date()
         recorder.start()
     }
 
     func endHold() {
         guard let target = recordingTarget else { return }
         recordingTarget = nil
+        recordingStartedAt = nil
         guard let clip = recorder.stop() else {
             if recorder.permissionDenied {
                 errorMessage = "Microphone access is off. Turn it on in iOS Settings to record."
             } else {
-                errorMessage = "Hold the button while you speak."
+                errorMessage = "Tap the button, speak, then tap again to send."
             }
             return
         }
@@ -179,6 +212,8 @@ final class AppModel: ObservableObject {
     func newCase() {
         speaker.stop()
         lastAnswerOnDevice = false
+        answeredOnPhone = false
+        editedFields = []
         turns = []; followUps = []; record = nil; errorMessage = nil
         scrollAnchor = "top"
     }
@@ -187,6 +222,7 @@ final class AppModel: ObservableObject {
 
     private func send(_ req: ConsultRequest) async {
         if shouldUseOnDevice(req) { await consultOnDevice(req); return }
+        if mockMode && isOffline && !onDeviceAvailable { await consultMockOnPhone(req); return }
         isSending = true
         defer { isSending = false }
         do {
@@ -231,6 +267,7 @@ final class AppModel: ObservableObject {
             if let r = resp.record {
                 // Keep the first report's recording so the server can re-hear it at sync.
                 recordSync.enqueue(r, audioFrom: req.question == nil ? queue.audioURL(for: req) : nil)
+                delivery[r.recordId] = .pending
             }
             queue.remove(req)
             if resp.record != nil { syncRecords() }
@@ -239,6 +276,78 @@ final class AppModel: ObservableObject {
             queue.enqueue(req)
             markQueued(req)
             errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+        }
+    }
+
+    /// Simulator stand-in for the on-device model (mock server on, no signal, no model file): the synthetic answer is
+    /// made locally and the record waits as Queued, exactly as a phone with MedGemma 2 on board behaves.
+    private func consultMockOnPhone(_ req: ConsultRequest) async {
+        isThinkingOnDevice = true
+        defer { isThinkingOnDevice = false }
+        do {
+            let resp = try await MockServer.shared.consult(req)
+            queue.remove(req)
+            answeredOnPhone = true
+            apply(req, resp)
+            if let r = resp.record {
+                mockPending.insert(r.recordId)
+                delivery[r.recordId] = .pending
+            }
+        } catch {
+            queue.enqueue(req)
+            markQueued(req)
+        }
+    }
+
+    // MARK: Review and send
+
+    /// Human in the loop: the worker confirms (and may have edited) the record, then sends it.
+    /// Without signal it waits as Queued and goes out by itself when the network returns.
+    func sendRecord() {
+        guard let r = record else { return }
+        delivery[r.recordId] = .pending
+        if mockMode {
+            mockPending.insert(r.recordId)
+            deliverMockPending()
+            return
+        }
+        recordSync.enqueue(r)
+        syncRecords()
+    }
+
+    func update(_ field: RecordFieldKey, to text: String) {
+        guard var r = record else { return }
+        field.set(text, on: &r)
+        record = r
+        editedFields.insert(field.rawValue)
+        switch delivery[r.recordId] {
+        case .pending:
+            // Keep the queued copy current.
+            if !mockMode { recordSync.enqueue(r) }
+        case .sent:
+            delivery[r.recordId] = .review
+        default:
+            break
+        }
+    }
+
+    private func markDelivered(stillPending: Set<String>) {
+        for (id, state) in delivery where state == .pending && !mockPending.contains(id) && !stillPending.contains(id) {
+            delivery[id] = .sent
+        }
+    }
+
+    /// Mock mode never posts to the live dashboard; delivery is simulated with a short upload delay.
+    private func deliverMockPending() {
+        guard !isOffline, !mockPending.isEmpty else { return }
+        let ids = mockPending
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard !isOffline else { return }
+            for id in ids where mockPending.contains(id) {
+                mockPending.remove(id)
+                delivery[id] = .sent
+            }
         }
     }
 
@@ -256,6 +365,7 @@ final class AppModel: ObservableObject {
 
     /// Sends everything in the outbox, oldest first. Stops at the first item that still cannot go out.
     func flush() {
+        if mockMode { deliverMockPending() }
         syncRecords()
         guard !isFlushing, !queue.pending.isEmpty else { return }
         isFlushing = true
@@ -284,7 +394,11 @@ final class AppModel: ObservableObject {
         if let t = resp.transcript, !t.isEmpty { turns.append(Turn(speaker: .worker, text: t)) }
         let answerTurn = Turn(speaker: .assistant, text: resp.answerText)
         turns.append(answerTurn)
-        if let r = resp.record { record = r }
+        if let r = resp.record {
+            if r.recordId != record?.recordId { editedFields = [] }
+            record = r
+            if delivery[r.recordId] == .sent { delivery[r.recordId] = .review }
+        }
 
         if let q = req.question, let i = followUps.firstIndex(where: { $0.question == q }) {
             followUps[i].answer = resp.transcript
