@@ -2,6 +2,13 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Home screen and map zoom, 12:50 pm (Claude)
+Jason's 12:43 report reached the map whole (server transcript complete, Melianda -> Meliandou); the "first 5 s cut off" was
+the phone's live caption box truncating to 4 lines from the head. Captions now show in full. Home is just "Sentinel" at the
+top and the talk button centered; no intro text. Map trackpad zoom: zoomSnap 0, wheelPxPerZoomLevel 25 (deployed; the old
+container had already exited, state kept). Earlier Meliandou cases vanished from the map because Claude re-seeded at 12:45.
+Not done: past patients list; on-device fine-tune (needs a LiteRT-LM conversion of the merged weights).
+
 ## Phone answers on device, minimal screen, 12:45 pm (Claude)
 Jason (12:40): the server path is too slow (~30 s of thinking); advice must be fast on the phone, data robust on the server.
 Now: with a model ready, every answer comes from MedGemma 2 on the phone; the record and recording then sync to /consult in the
