@@ -3,7 +3,7 @@
 Jason's solo build for the Health Frontier NYC hackathon (General Catalyst, 148 Lafayette St, 12th fl).
 **Submit the GitHub repo by 12:30 pm ET Sat Dec 5, 2026** (hard deadline 1:00 pm). 3-minute screen-share demo.
 
-Read before working: `docs/plan.md` (v2 product, benchmark, demo, timeline; wins over context.md),
+Read before working: `docs/status.md` (current state, live URLs, decisions; read first), `docs/plan.md` (v2 product, benchmark, demo, timeline; wins over context.md),
 `docs/workstreams.md` (parallel sessions, gates), `docs/contracts.md` (shared JSON shapes),
 `docs/context.md` (the original spec), `docs/demo.md` (what we are building toward),
 `docs/decisions.md` (Jason's preferences and what was rejected and why), `docs/event.md` (rules, schedule, credits).
@@ -28,6 +28,9 @@ Defensive public-health tool only. Detect "doesn't fit known patterns" from symp
 design or model specific pathogens' properties. Synthetic patients only, no real patient data.
 
 ## Layout
-- `docs/`: spec, demo script, decisions and preferences, prior work, event facts, handoff prompt.
-- This first chat is HQ: owns `docs/`, reads each workstream's `STATUS.md`. Workstream dirs: `bench/`, `results/`,
-  `app-ios/`, `exporters/`, `dashboard/`, `pitch/` (owners in `docs/workstreams.md`). Tools: `.venv/bin/modal`.
+- `docs/`: HQ-owned spec, plan, status, demo, decisions, facts (`problems.md`, `neglect-data.md`), contracts, workstreams.
+- `app-ios/` iPhone app; `assistant/` Modal `/consult` (MedGemma 2); `server/` + `dashboard/` live dashboard;
+  `exporters/` Go.Data/DHIS2/FHIR; `bench/` benchmark + LoRA (Modal); `results/` benchmark JSON;
+  `surveillance/` detection benchmark; `poll/` audience poll; `pitch/` facts, script, HTML deck.
+- Each dir has `STATUS.md` with its gate command. Tools: `.venv/bin/modal`, `.venv/bin/hf`, `uv` (Homebrew).
+- Modal: usage cap $220, spend limit $0 (credits $230; never charge Jason). Secrets: Modal `huggingface-secret`; `.env` (gitignored).
