@@ -44,12 +44,19 @@ def run_stock_eval(
     smoke_test: bool = False,
     lora_adapter_path: str | None = None,
     model_label: str = "medgemma-2-e4b-stock",
-) -> dict[str, dict[str, Any]]:
-    """Run MedGemma 2 E4B evaluation on selected held-out tasks and return Contract 3 dicts."""
+) -> dict[str, Any]:
+    """Run MedGemma 2 E4B evaluation on selected held-out tasks and return Contract 3 dicts + predictions."""
     from frontier_bench.followups import (
         format_followup_prompt,
         load_followup_scenarios,
         score_followup_predictions,
+    )
+    from frontier_bench.predictions import (
+        build_afrimedqa_prediction_records,
+        build_followup_prediction_records,
+        build_iyawobench_prediction_records,
+        build_speech_prediction_records,
+        write_predictions_jsonl,
     )
     from frontier_bench.speech_afrispeech import (
         build_afrispeech_medical_splits,
@@ -74,6 +81,7 @@ def run_stock_eval(
 
     model, processor = load_medgemma2(BASE_MODEL_ID, lora_adapter_path=lora_adapter_path)
     outputs: dict[str, dict[str, Any]] = {}
+    predictions_by_task: dict[str, list[dict[str, Any]]] = {}
 
     if "afrimedqa" in tasks:
         raw_rows, src = load_afrimedqa_raw(cache_dir=cache_root / "afrimedqa")
@@ -87,7 +95,10 @@ def run_stock_eval(
             split="smoke" if smoke_test else "test",
         )
         res.write(results_dir)
+        pred_records = build_afrimedqa_prediction_records(items, preds)
+        write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
         outputs[res.task] = res.to_dict()
+        predictions_by_task[res.task] = pred_records
 
     if "iyawobench" in tasks:
         vignettes, _ = load_iyawobench(cache_dir=cache_root / "iyawobench")
@@ -100,7 +111,10 @@ def run_stock_eval(
             split="smoke" if smoke_test else "test",
         )
         res.write(results_dir)
+        pred_records = build_iyawobench_prediction_records(items, preds)
+        write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
         outputs[res.task] = res.to_dict()
+        predictions_by_task[res.task] = pred_records
 
     if "followups" in tasks:
         scenarios = load_followup_scenarios(split="test")
@@ -116,7 +130,10 @@ def run_stock_eval(
             split="smoke" if smoke_test else "test",
         )
         res.write(results_dir)
+        pred_records = build_followup_prediction_records(items, preds)
+        write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
         outputs[res.task] = res.to_dict()
+        predictions_by_task[res.task] = pred_records
 
     if "speech" in tasks:
         speech_rows = load_afrispeech_dialog_metadata(cache_dir=cache_root / "afrispeech_dialog")
@@ -139,10 +156,13 @@ def run_stock_eval(
             split="smoke" if smoke_test else "test",
         )
         res.write(results_dir)
+        pred_records = build_speech_prediction_records(segs, hyps)
+        write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
         outputs[res.task] = res.to_dict()
+        predictions_by_task[res.task] = pred_records
 
     volume.commit()
-    return outputs
+    return {"results": outputs, "predictions": predictions_by_task}
 
 
 @app.function(
@@ -155,6 +175,10 @@ def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
     """Evaluate Whisper large-v3 baseline on the exact same AfriSpeech-Dialog held-out segments."""
     from faster_whisper import WhisperModel
 
+    from frontier_bench.predictions import (
+        build_speech_prediction_records,
+        write_predictions_jsonl,
+    )
     from frontier_bench.speech_afrispeech import (
         build_afrispeech_medical_splits,
         load_afrispeech_dialog_metadata,
@@ -189,8 +213,10 @@ def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
         split="smoke" if smoke_test else "test",
     )
     res.write(results_dir)
+    pred_records = build_speech_prediction_records(segs, hyps)
+    write_predictions_jsonl(results_dir, "whisper-large-v3", res.task, pred_records)
     volume.commit()
-    return res.to_dict()
+    return {"result": res.to_dict(), "predictions": pred_records}
 
 
 @app.local_entrypoint()
@@ -200,6 +226,8 @@ def main(
     include_whisper: bool = True,
     results_dir: str = "../results",
 ) -> None:
+    from frontier_bench.predictions import write_predictions_jsonl
+
     all_tasks = ["afrimedqa", "iyawobench", "followups", "speech"]
     selected = all_tasks if tasks == "all" else [t.strip() for t in tasks.split(",") if t.strip()]
     if smoke_test and tasks == "all":
@@ -208,14 +236,29 @@ def main(
     out_dir = Path(results_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    stock_results = run_stock_eval.remote(selected, smoke_test=smoke_test)
+    stock_bundle = run_stock_eval.remote(selected, smoke_test=smoke_test)
+    stock_results = stock_bundle["results"]
+    stock_preds = stock_bundle["predictions"]
     for task_name, payload in stock_results.items():
         path = out_dir / f"{payload['model_id']}_{task_name}.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {path}: {payload['metric']}={payload['value']}")
+        if task_name in stock_preds:
+            pred_path = write_predictions_jsonl(
+                out_dir, payload["model_id"], task_name, stock_preds[task_name]
+            )
+            print(f"Wrote {pred_path} ({len(stock_preds[task_name])} items)")
 
     if include_whisper and "speech" in selected:
-        whisper_payload = run_whisper_baseline.remote(smoke_test=smoke_test)
+        whisper_bundle = run_whisper_baseline.remote(smoke_test=smoke_test)
+        whisper_payload = whisper_bundle["result"]
         wpath = out_dir / f"{whisper_payload['model_id']}_{whisper_payload['task']}.json"
         wpath.write_text(json.dumps(whisper_payload, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {wpath}: {whisper_payload['metric']}={whisper_payload['value']}")
+        wpred_path = write_predictions_jsonl(
+            out_dir,
+            whisper_payload["model_id"],
+            whisper_payload["task"],
+            whisper_bundle["predictions"],
+        )
+        print(f"Wrote {wpred_path} ({len(whisper_bundle['predictions'])} items)")
