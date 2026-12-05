@@ -181,12 +181,24 @@ def train_medgemma2_lora(
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
 
+    def _language_model_targets(m) -> list[str]:
+        # Only plain nn.Linear layers of the language model: the audio and vision towers use
+        # Gemma4ClippableLinear, which PEFT cannot wrap.
+        names = [
+            n for n, mod in m.named_modules()
+            if type(mod) is torch.nn.Linear and n.split(".")[-1] in LORA_TARGET_MODULES
+        ]
+        lm = [n for n in names if "language_model" in n]
+        chosen = lm or [n for n in names if "audio" not in n and "vision" not in n]
+        print(f"LoRA targets: {len(chosen)} linear layers (e.g. {chosen[:2]})")
+        return chosen
+
     lora_cfg = LoraConfig(
         r=lora_r,
         lora_alpha=lora_alpha,
         lora_dropout=0.05,
         bias="none",
-        target_modules=LORA_TARGET_MODULES,
+        target_modules=_language_model_targets(model),
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(model, lora_cfg)
@@ -298,7 +310,7 @@ def train_medgemma2_lora(
 
 
 @app.local_entrypoint()
-def main(
+def finetune_main(
     epochs: int = 2,
     learning_rate: float = 1e-4,
     lora_r: int = 16,
