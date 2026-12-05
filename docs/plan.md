@@ -59,5 +59,5 @@ No extra rounds of tuning while Jason sleeps: only relaunch what crashes.
 3. Jason scripts and rehearses; README; submit by 12:30.
 
 ## Devin overnight (no GPU; branches and PRs; briefs in `docs/devin.md`)
-Results page, scorer v2 (medical lexicon, per-accent, AUROC), Sentinel app redesign, record-accuracy pass in
+Results page, scorer v2 (medical lexicon, per-accent, AUROC), Sentinel app redesign, interactive outbreak map, record-accuracy pass in
 `/consult`, fact sheet with primary sources.

@@ -45,3 +45,14 @@ accents, license), Afonja et al. 2024 (Interspeech: entity errors, fine-tuning g
 (Sahara, GPT-4o, Gemini, Whisper medical WER, African-name WER), Intron's training data claims, MedGemma 2 release
 and E4B audio input, Ebola 2014 detection timeline (WHO), 7-1-7 detection study, GSMA coverage gap (read GSMA's own
 PDF, not news). Flag anything you could not confirm at the source.
+
+## 6. outbreak-map (`dashboard/`)
+Make the dashboard map the most striking thing on screen, for a 3-minute live demo:
+- Full-bleed interactive map of the Gueckedou area (the 927 real places already in `dashboard/`), dark basemap,
+  smooth zoom and pan. Cases appear as pulsing points the moment a record arrives (existing live feed).
+- Links between cases (shared funeral, household, travel) drawn as animated arcs; a cluster that crosses the alert
+  threshold glows red with a ring that expands, and the alert banner slides in.
+- A time slider that replays the synthetic outbreak day by day, and a side panel for a clicked case: the structured
+  record, and the transcript with corrected medical words highlighted (Whisper draft vs Sentinel), from the record.
+- Smooth on a laptop at 60 fps with a few hundred points; works offline from local assets (no CDN at demo time).
+Keep the existing server contract and tests green; add a screen recording or screenshots to the PR.
