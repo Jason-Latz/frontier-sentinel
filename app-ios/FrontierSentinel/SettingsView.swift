@@ -42,10 +42,29 @@ struct SettingsView: View {
                     Text(mockMode ? "Mock mode answers on the phone with synthetic, contract-shaped responses. Turn it off to send to the base URL above (POST /consult)."
                                   : "Requests go to \(baseURL)/consult.")
                 }
+                Section("Field worker") {
+                    TextField("Reporter ID", text: $reporterId).accessibilityIdentifier("reporterField")
+                    TextField("Village", text: $village).accessibilityIdentifier("villageField")
+                    Toggle("Speak answers aloud", isOn: $speakAnswers)
+                }
+                Section {
+                    Toggle("Simulate no signal", isOn: $simulateOffline)
+                        .accessibilityIdentifier("simulateOfflineToggle")
+                    LabeledContent("Waiting to send", value: "\(queue.pending.count)")
+                        .accessibilityIdentifier("pendingCount")
+                    Button("Send queued now") { model.flush() }
+                        .disabled(queue.pending.isEmpty)
+                    Button("Clear queue", role: .destructive) { queue.clearAll() }
+                        .disabled(queue.pending.isEmpty)
+                } header: {
+                    Text("Offline queue")
+                } footer: {
+                    Text("Recordings made without signal are saved on the phone and sent automatically when the network returns.")
+                }
                 Section {
                     Toggle("Answer on this phone without signal", isOn: $onDeviceWhenOffline)
                         .accessibilityIdentifier("onDeviceToggle")
-                    LabeledContent("Model", value: OnDeviceEngine.displayName)
+                    LabeledContent("Model", value: onDevice.displayName)
                     LabeledContent("Status", value: onDeviceStatus).accessibilityIdentifier("onDeviceStatus")
                     if let s = onDevice.lastStats {
                         LabeledContent("Last answer", value: String(format: "%.1f tok/s, first token %.2f s, %.1f s total",
@@ -76,25 +95,6 @@ struct SettingsView: View {
                     Text("Outbreak dashboard")
                 } footer: {
                     Text("Case records made on the phone are posted to this server (POST /records) when there is signal.")
-                }
-                Section("Field worker") {
-                    TextField("Reporter ID", text: $reporterId).accessibilityIdentifier("reporterField")
-                    TextField("Village", text: $village).accessibilityIdentifier("villageField")
-                    Toggle("Speak answers aloud", isOn: $speakAnswers)
-                }
-                Section {
-                    Toggle("Simulate no signal", isOn: $simulateOffline)
-                        .accessibilityIdentifier("simulateOfflineToggle")
-                    LabeledContent("Waiting to send", value: "\(queue.pending.count)")
-                        .accessibilityIdentifier("pendingCount")
-                    Button("Send queued now") { model.flush() }
-                        .disabled(queue.pending.isEmpty)
-                    Button("Clear queue", role: .destructive) { queue.clearAll() }
-                        .disabled(queue.pending.isEmpty)
-                } header: {
-                    Text("Offline queue")
-                } footer: {
-                    Text("Recordings made without signal are saved on the phone and sent automatically when the network returns.")
                 }
             }
             .scrollContentBackground(.hidden)

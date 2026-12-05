@@ -22,8 +22,20 @@ final class OnDeviceEngine: ObservableObject {
         var answerSeconds: Double
     }
 
-    static let modelId = "medgemma-2-e4b-it-litertlm-ondevice"
-    static let displayName = "MedGemma 2 E4B"
+    static let medGemmaModelId = "medgemma-2-e4b-it-litertlm-ondevice"
+
+    /// Names whatever file is actually loaded, so a stand-in test model is never shown as MedGemma.
+    var modelId: String {
+        guard let path = modelPath else { return Self.medGemmaModelId }
+        let stem = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent.lowercased()
+        return stem.contains("medgemma-2-e4b") ? Self.medGemmaModelId : stem + "-litertlm-ondevice"
+    }
+
+    var displayName: String {
+        guard let path = modelPath else { return "MedGemma 2 E4B" }
+        let stem = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
+        return stem.lowercased().contains("medgemma-2-e4b") ? "MedGemma 2 E4B" : stem
+    }
 
     @Published private(set) var state: State = .noModel
     @Published private(set) var lastStats: Stats?
@@ -54,8 +66,8 @@ final class OnDeviceEngine: ObservableObject {
     /// before the first real report. The warm-up output is discarded.
     func prewarm() {
         guard engine == nil, state != .loading else { return }
-        guard let path = Self.findModel() else { state = .noModel; return }
-        modelPath = path
+        modelPath = Self.findModel()
+        guard let path = modelPath else { state = .noModel; return }
         state = .loading
         let started = Date()
         Task {
@@ -127,7 +139,7 @@ final class OnDeviceEngine: ObservableObject {
             signals: [],
             transcript: transcript,
             audioUri: req.audioFilename.map { "local://" + $0 },
-            modelId: Self.modelId)
+            modelId: modelId)
         var context = ClinicalRules.Context()
         if ClinicalRules.patientDied(transcript) { context.patientDied = true; record.outcome = "died" }
         let signals = ClinicalRules.computeSignals(record, context: context)

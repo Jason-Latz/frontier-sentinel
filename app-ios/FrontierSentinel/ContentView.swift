@@ -249,7 +249,7 @@ struct OnDeviceBadge: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "cpu.fill")
-            Text("On device: \(OnDeviceEngine.displayName)").fontWeight(.bold)
+            Text("On device: \(onDevice.displayName)").fontWeight(.bold)
             Spacer(minLength: 4)
             Text(detail).monospacedDigit()
         }
