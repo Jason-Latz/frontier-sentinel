@@ -10,9 +10,13 @@
 		002E04FD41F12BC99CCCB553 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BA1C277556316F61A51AF2 /* Speaker.swift */; };
 		09DE24DCB4CBDB822FB55013 /* synthetic_field_report.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F94D270FB225308F03B9B740 /* synthetic_field_report.m4a */; };
 		3897818AE01B86385EFF7C65 /* CaseRecordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91FACC11A644B359D89CB9E /* CaseRecordCard.swift */; };
+		43F230DD261A4049F3D90E4F /* LiteRTLM in Frameworks */ = {isa = PBXBuildFile; productRef = FA6A1811E137281EEC35D94E /* LiteRTLM */; };
+		4875241633BEB3AB14E0C5A9 /* OnDeviceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 730FF02B46054C553C916BD4 /* OnDeviceEngine.swift */; };
 		55F6B8F158A33B4D038A18D8 /* ConsultClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93110AFD173F8EC2DE37EE02 /* ConsultClient.swift */; };
 		5DAE703F39F980CED227AF42 /* FullFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82C580B55A277C0E37877FA8 /* FullFlowUITests.swift */; };
+		61846270D1EDD71C75CF7084 /* RecordSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF687E334843CDDD1A51894 /* RecordSync.swift */; };
 		66B29D38BB7D50CA6DD905E0 /* FollowUpSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2028D4C494B7602732B0DBA /* FollowUpSection.swift */; };
+		75D42EE256B6E4866AD6E74B /* ClinicalRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD461262C24E2CE95DE0188C /* ClinicalRules.swift */; };
 		7E4C1222AB37115C1CF1017F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F72F42E8D2A1EC659EE3C8 /* Theme.swift */; };
 		80618296535CC8A3F039CBD3 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C5A05B672C7771BBA324E0 /* Models.swift */; };
 		86CD1E4770C941A3D775614D /* UploadQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 256DF405CECF8802D8FAA77C /* UploadQueue.swift */; };
@@ -21,6 +25,7 @@
 		8EC1EAF9C144D2414B0923C4 /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E28A2DDEE7C7AB42F593E0 /* Recorder.swift */; };
 		A7DDAC3B4E8DC11687B97A6A /* MockServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C2CD81EC98813FA0F37F00 /* MockServer.swift */; };
 		C6A73DB7ABFB2CC5AF825685 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F97328888167447BFA7194E5 /* SettingsView.swift */; };
+		CEF27EF6408BA5CBB16E8F2A /* OnDeviceSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8D71BB7A83AF53E0717448 /* OnDeviceSpeech.swift */; };
 		DC59E9E13B69A126EBD69287 /* synthetic_followup_answer.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FAB183B550000E553B724F49 /* synthetic_followup_answer.m4a */; };
 		DC904BD2100D7FE45A07FAF8 /* FrontierSentinelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC51489B6B131226EA34353 /* FrontierSentinelApp.swift */; };
 /* End PBXBuildFile section */
@@ -39,10 +44,13 @@
 		17D88D40455A33A304A1D40C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		256DF405CECF8802D8FAA77C /* UploadQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadQueue.swift; sourceTree = "<group>"; };
 		25BA1C277556316F61A51AF2 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		2BF687E334843CDDD1A51894 /* RecordSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSync.swift; sourceTree = "<group>"; };
 		2CBF27C8D90FDF9297055F37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		54C5A05B672C7771BBA324E0 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		730FF02B46054C553C916BD4 /* OnDeviceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceEngine.swift; sourceTree = "<group>"; };
 		82C580B55A277C0E37877FA8 /* FullFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullFlowUITests.swift; sourceTree = "<group>"; };
 		93110AFD173F8EC2DE37EE02 /* ConsultClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsultClient.swift; sourceTree = "<group>"; };
+		95F34EC7F27F21BE0B36C248 /* LiteRTLM */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LiteRTLM; path = Packages/LiteRTLM; sourceTree = SOURCE_ROOT; };
 		98C2CD81EC98813FA0F37F00 /* MockServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockServer.swift; sourceTree = "<group>"; };
 		A0E28A2DDEE7C7AB42F593E0 /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
 		C2028D4C494B7602732B0DBA /* FollowUpSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowUpSection.swift; sourceTree = "<group>"; };
@@ -55,7 +63,20 @@
 		FAB183B550000E553B724F49 /* synthetic_followup_answer.m4a */ = {isa = PBXFileReference; path = synthetic_followup_answer.m4a; sourceTree = "<group>"; };
 		FC4E51471F3A29C9FFD23423 /* FrontierSentinelUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FrontierSentinelUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCC51489B6B131226EA34353 /* FrontierSentinelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrontierSentinelApp.swift; sourceTree = "<group>"; };
+		FD461262C24E2CE95DE0188C /* ClinicalRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClinicalRules.swift; sourceTree = "<group>"; };
+		FE8D71BB7A83AF53E0717448 /* OnDeviceSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceSpeech.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		13119DEEAC7898DC926AAD4F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43F230DD261A4049F3D90E4F /* LiteRTLM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0013DE5FF8FBADF7393CF43F /* Resources */ = {
@@ -81,6 +102,7 @@
 			children = (
 				9FB70B16EFF75C0B79C149A5 /* FrontierSentinel */,
 				CFAED1AC2FE244622A78E09D /* FrontierSentinelUITests */,
+				C30B8DFC7B0AF2F2BEDBEFCA /* Packages */,
 				35D1C3642AA023C5E30A260C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,6 +112,7 @@
 			children = (
 				17D88D40455A33A304A1D40C /* AppModel.swift */,
 				E91FACC11A644B359D89CB9E /* CaseRecordCard.swift */,
+				FD461262C24E2CE95DE0188C /* ClinicalRules.swift */,
 				93110AFD173F8EC2DE37EE02 /* ConsultClient.swift */,
 				F10EBB2B7EB9E536D5EEF55E /* ContentView.swift */,
 				C2028D4C494B7602732B0DBA /* FollowUpSection.swift */,
@@ -97,7 +120,10 @@
 				2CBF27C8D90FDF9297055F37 /* Info.plist */,
 				98C2CD81EC98813FA0F37F00 /* MockServer.swift */,
 				54C5A05B672C7771BBA324E0 /* Models.swift */,
+				730FF02B46054C553C916BD4 /* OnDeviceEngine.swift */,
+				FE8D71BB7A83AF53E0717448 /* OnDeviceSpeech.swift */,
 				A0E28A2DDEE7C7AB42F593E0 /* Recorder.swift */,
+				2BF687E334843CDDD1A51894 /* RecordSync.swift */,
 				F97328888167447BFA7194E5 /* SettingsView.swift */,
 				25BA1C277556316F61A51AF2 /* Speaker.swift */,
 				E4F72F42E8D2A1EC659EE3C8 /* Theme.swift */,
@@ -105,6 +131,14 @@
 				0013DE5FF8FBADF7393CF43F /* Resources */,
 			);
 			path = FrontierSentinel;
+			sourceTree = "<group>";
+		};
+		C30B8DFC7B0AF2F2BEDBEFCA /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				95F34EC7F27F21BE0B36C248 /* LiteRTLM */,
+			);
+			path = Packages;
 			sourceTree = "<group>";
 		};
 		CFAED1AC2FE244622A78E09D /* FrontierSentinelUITests */ = {
@@ -124,6 +158,7 @@
 			buildPhases = (
 				2AD09A19849C4C1121B79007 /* Sources */,
 				1277E322A6984E6283BBD9D0 /* Resources */,
+				13119DEEAC7898DC926AAD4F /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -131,6 +166,7 @@
 			);
 			name = FrontierSentinel;
 			packageProductDependencies = (
+				FA6A1811E137281EEC35D94E /* LiteRTLM */,
 			);
 			productName = FrontierSentinel;
 			productReference = D89C56D9235B48534B0D8BE8 /* FrontierSentinel.app */;
@@ -161,7 +197,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1600;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					A9B8261BF58DA2508D4BB34C = {
 						ProvisioningStyle = Automatic;
@@ -180,6 +216,9 @@
 			);
 			mainGroup = 494C974BDE088E833B9FB379;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				28839BF3219D4D40C21E65DB /* XCLocalSwiftPackageReference "Packages/LiteRTLM" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 35D1C3642AA023C5E30A260C /* Products */;
 			projectDirPath = "";
@@ -210,12 +249,16 @@
 			files = (
 				8DB443D174A027FEF03E5AA5 /* AppModel.swift in Sources */,
 				3897818AE01B86385EFF7C65 /* CaseRecordCard.swift in Sources */,
+				75D42EE256B6E4866AD6E74B /* ClinicalRules.swift in Sources */,
 				55F6B8F158A33B4D038A18D8 /* ConsultClient.swift in Sources */,
 				8E2440FDB3E4DBF93EFFA88E /* ContentView.swift in Sources */,
 				66B29D38BB7D50CA6DD905E0 /* FollowUpSection.swift in Sources */,
 				DC904BD2100D7FE45A07FAF8 /* FrontierSentinelApp.swift in Sources */,
 				A7DDAC3B4E8DC11687B97A6A /* MockServer.swift in Sources */,
 				80618296535CC8A3F039CBD3 /* Models.swift in Sources */,
+				4875241633BEB3AB14E0C5A9 /* OnDeviceEngine.swift in Sources */,
+				CEF27EF6408BA5CBB16E8F2A /* OnDeviceSpeech.swift in Sources */,
+				61846270D1EDD71C75CF7084 /* RecordSync.swift in Sources */,
 				8EC1EAF9C144D2414B0923C4 /* Recorder.swift in Sources */,
 				C6A73DB7ABFB2CC5AF825685 /* SettingsView.swift in Sources */,
 				002E04FD41F12BC99CCCB553 /* Speaker.swift in Sources */,
@@ -467,6 +510,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		28839BF3219D4D40C21E65DB /* XCLocalSwiftPackageReference "Packages/LiteRTLM" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LiteRTLM;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FA6A1811E137281EEC35D94E /* LiteRTLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LiteRTLM;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0C3D7CC561F96107E9AFB0A9 /* Project object */;
 }

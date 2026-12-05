@@ -3,6 +3,10 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
     @EnvironmentObject var queue: UploadQueue
+    @EnvironmentObject var onDevice: OnDeviceEngine
+    @EnvironmentObject var recordSync: RecordSync
+    @AppStorage(SettingsKey.onDeviceWhenOffline) private var onDeviceWhenOffline = true
+    @AppStorage(SettingsKey.dashboardURL) private var dashboardURL = ""
     @Environment(\.dismiss) private var dismiss
     @AppStorage(SettingsKey.mockMode) private var mockMode = true
     @AppStorage(SettingsKey.baseURL) private var baseURL = ""
@@ -10,6 +14,15 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.reporterId) private var reporterId = "chw-014"
     @AppStorage(SettingsKey.village) private var village = "Meliandou"
     @AppStorage(SettingsKey.speakAnswers) private var speakAnswers = true
+
+    private var onDeviceStatus: String {
+        switch onDevice.state {
+        case .noModel: return "No model file on this phone"
+        case .loading: return "Loading..."
+        case .ready: return onDevice.loadSeconds.map { String(format: "Ready (loaded in %.1f s)", $0) } ?? "Ready"
+        case .failed(let why): return "Failed: \(why)"
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -28,6 +41,41 @@ struct SettingsView: View {
                 } footer: {
                     Text(mockMode ? "Mock mode answers on the phone with synthetic, contract-shaped responses. Turn it off to send to the base URL above (POST /consult)."
                                   : "Requests go to \(baseURL)/consult.")
+                }
+                Section {
+                    Toggle("Answer on this phone without signal", isOn: $onDeviceWhenOffline)
+                        .accessibilityIdentifier("onDeviceToggle")
+                    LabeledContent("Model", value: OnDeviceEngine.displayName)
+                    LabeledContent("Status", value: onDeviceStatus).accessibilityIdentifier("onDeviceStatus")
+                    if let s = onDevice.lastStats {
+                        LabeledContent("Last answer", value: String(format: "%.1f tok/s, first token %.2f s, %.1f s total",
+                                                                   s.decodeTokensPerSecond, s.timeToFirstTokenSeconds, s.answerSeconds))
+                    }
+                    if case .failed = onDevice.state {
+                        Button("Retry loading the model") { onDevice.prewarm() }
+                    }
+                } header: {
+                    Text("On-device model")
+                } footer: {
+                    Text("With no signal, MedGemma 2 E4B answers on the phone (LiteRT-LM), Apple's on-device recognizer transcribes, and the case record waits here until signal returns.")
+                }
+                Section {
+                    TextField("http://192.168.1.20:8000", text: $dashboardURL)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .accessibilityIdentifier("dashboardURLField")
+                    LabeledContent("Records waiting", value: "\(recordSync.pending.count)")
+                        .accessibilityIdentifier("recordsWaiting")
+                    if let err = recordSync.lastError {
+                        Text(err).font(.footnote).foregroundStyle(Theme.secondaryText)
+                    }
+                    Button("Sync records now") { model.syncRecords() }
+                        .disabled(recordSync.pending.isEmpty)
+                } header: {
+                    Text("Outbreak dashboard")
+                } footer: {
+                    Text("Case records made on the phone are posted to this server (POST /records) when there is signal.")
                 }
                 Section("Field worker") {
                     TextField("Reporter ID", text: $reporterId).accessibilityIdentifier("reporterField")
@@ -59,6 +107,7 @@ struct SettingsView: View {
                 }
             }
             .onChange(of: simulateOffline) { _, off in if !off { model.flush() } }
+            .onChange(of: onDeviceWhenOffline) { _, on in if on { onDevice.prewarm() } }
         }
         .preferredColorScheme(.dark)
     }

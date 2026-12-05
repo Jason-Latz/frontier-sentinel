@@ -20,6 +20,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
@@ -27,6 +29,10 @@
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Frontier Sentinel records your spoken field report so the assistant can answer and fill in the case record.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Frontier Sentinel turns your spoken report into text on the phone when there is no signal.</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

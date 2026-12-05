@@ -11,6 +11,8 @@ struct FrontierSentinelApp: App {
                 .environmentObject(model.queue)
                 .environmentObject(model.recorder)
                 .environmentObject(model.speaker)
+                .environmentObject(model.onDevice)
+                .environmentObject(model.recordSync)
                 .preferredColorScheme(.dark)
         }
     }

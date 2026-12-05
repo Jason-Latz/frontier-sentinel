@@ -5,6 +5,8 @@ struct ContentView: View {
     @EnvironmentObject var queue: UploadQueue
     @EnvironmentObject var recorder: Recorder
     @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var onDevice: OnDeviceEngine
+    @EnvironmentObject var recordSync: RecordSync
     @AppStorage(SettingsKey.mockMode) private var mockMode = true
     @AppStorage(SettingsKey.simulateOffline) private var simulateOffline = false
     @AppStorage(SettingsKey.baseURL) private var baseURL = ""
@@ -16,6 +18,8 @@ struct ContentView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         statusStrip.id("top")
+                        if showOnDeviceBadge { OnDeviceBadge() }
+                        if !recordSync.pending.isEmpty { RecordSyncBanner(count: recordSync.pending.count) }
                         if !queue.pending.isEmpty { QueueBanner(count: queue.pending.count) }
                         if let err = model.errorMessage {
                             Text(err)
@@ -29,6 +33,20 @@ struct ContentView: View {
                         if model.turns.isEmpty && queue.pending.isEmpty { intro }
                         ForEach(model.turns) { turn in
                             TurnBubble(turn: turn).id(turn.id.uuidString)
+                        }
+                        if let t = model.liveTranscript {
+                            TurnBubble(turn: Turn(speaker: .worker, text: t)).id("live")
+                        }
+                        if let a = model.liveAnswer, !a.isEmpty {
+                            TurnBubble(turn: Turn(speaker: .assistant, text: a))
+                        }
+                        if model.isThinkingOnDevice && (model.liveAnswer ?? "").isEmpty {
+                            HStack(spacing: 12) {
+                                ProgressView().tint(.white)
+                                Text(model.liveTranscript == nil ? "Listening on this phone..." : "MedGemma is thinking on this phone...")
+                                    .font(.title3).foregroundStyle(Theme.secondaryText)
+                            }
+                            .accessibilityIdentifier("onDeviceThinking")
                         }
                         if model.isSending {
                             HStack(spacing: 12) {
@@ -73,9 +91,15 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showSettings, onDismiss: { model.flush() }) {
                 SettingsView().environmentObject(model).environmentObject(queue)
+                    .environmentObject(onDevice).environmentObject(recordSync)
             }
         }
         .tint(Theme.accent)
+    }
+
+    private var showOnDeviceBadge: Bool {
+        model.lastAnswerOnDevice || model.isThinkingOnDevice
+            || ((simulateOffline || !queue.networkAvailable) && onDevice.state != .noModel)
     }
 
     private var statusStrip: some View {
@@ -214,5 +238,59 @@ struct HoldToTalkButton: View {
         .accessibilityLabel(label)
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+
+/// "On device: MedGemma 2 E4B" with the measured decode speed of the last answer.
+struct OnDeviceBadge: View {
+    @EnvironmentObject var onDevice: OnDeviceEngine
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "cpu.fill")
+            Text("On device: \(OnDeviceEngine.displayName)").fontWeight(.bold)
+            Spacer(minLength: 4)
+            Text(detail).monospacedDigit()
+        }
+        .font(.subheadline)
+        .foregroundStyle(.white)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Theme.cardRaised, in: Capsule())
+        .overlay(Capsule().stroke(Theme.accent.opacity(0.6), lineWidth: 1))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("onDeviceBadge")
+    }
+
+    private var detail: String {
+        switch onDevice.state {
+        case .noModel: return "no model"
+        case .loading: return "loading..."
+        case .failed: return "failed"
+        case .ready:
+            guard let s = onDevice.lastStats, s.decodeTokensPerSecond > 0 else { return "ready" }
+            return String(format: "%.1f tok/s", s.decodeTokensPerSecond)
+        }
+    }
+}
+
+struct RecordSyncBanner: View {
+    let count: Int
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "arrow.triangle.2.circlepath").font(.title2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(count == 1 ? "1 case record waiting to sync" : "\(count) case records waiting to sync").font(.title3.bold())
+                Text("Made on this phone. Goes to the outbreak dashboard when signal returns.")
+                    .font(.body).foregroundStyle(Theme.secondaryText)
+            }
+            Spacer()
+        }
+        .foregroundStyle(.white)
+        .padding()
+        .background(Theme.cardRaised, in: RoundedRectangle(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("recordSyncBanner")
     }
 }
