@@ -12,7 +12,7 @@ The map links related cases and shows what Whisper heard next to the corrected t
 
 ## Held-out speech results
 
-All systems were scored on the same **1,000 held-out AfriSpeech clips**. Medical-word recall counts reference terms found anywhere in the transcript, not whether the full clinical meaning was preserved.
+All systems were scored on the same **1,000 held-out AfriSpeech clips**. For medical-word recall (2,387-word lexicon), a reference term counts if it appears anywhere in the transcript, even if the full clinical meaning is not preserved.
 
 | System | Word error rate ↓ | Rare-word recall ↑ | Medical-word recall ↑ |
 | --- | ---: | ---: | ---: |
