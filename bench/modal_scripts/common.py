@@ -33,6 +33,7 @@ image = (
     .apt_install("ffmpeg", "libsndfile1")
     .pip_install(
         "torch>=2.5.0",
+        "torchvision",
         "transformers>=5.15.0",
         "accelerate>=1.2.0",
         "peft>=0.14.0",
@@ -57,6 +58,8 @@ image = (
         }
     )
     .add_local_dir(str(BENCH_ROOT / "src"), remote_path="/root/src")
+    # The entrypoints import `modal_scripts.common`, so ship the package too (/root is on sys.path).
+    .add_local_dir(str(BENCH_ROOT / "modal_scripts"), remote_path="/root/modal_scripts")
 )
 
 
