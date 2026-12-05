@@ -200,7 +200,9 @@ def run(demo, *, seed_only=False):
                 keep_seed = ok = True
             elif online := step("Send bundled report to /consult", demo.consult):
                 if step("Confirm live case on map", lambda: demo.prove_online(online["record_id"])):
-                    phone_record = synthetic_record(demo.cluster["villages"][0], "medgemma-2-e4b-ondevice")
+                    villages = demo.cluster["villages"]
+                    village = SEED_VILLAGE if {SEED_VILLAGE, "Méliandou"}.intersection(villages) else villages[0]
+                    phone_record = synthetic_record(village, "medgemma-2-e4b-ondevice")
                     if offline := step("Sync offline record + audio to /consult", lambda: demo.consult(record=phone_record)):
                         landed = step("Confirm synced case on map", lambda: demo.wait_for_record(offline["record_id"]))
                         draft_ok = alert_ok = False

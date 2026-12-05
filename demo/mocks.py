@@ -14,10 +14,11 @@ else:
 
 
 @contextmanager
-def mock_server(*, seed_status=405, include_draft=True, fire_alert=True):
+def mock_server(*, seed_status=405, include_draft=True, fire_alert=True, seed_villages=(SEED_VILLAGE,)):
     records = {}
     audio = AUDIO.read_bytes()
-    coordinates = {SEED_VILLAGE: (8.62235, -10.06454), ONLINE_VILLAGE: (8.56165, -10.13282)}
+    coordinates = {SEED_VILLAGE: (8.62235, -10.06454), ONLINE_VILLAGE: (8.56165, -10.13282),
+                   "Bandalo": (8.45, -10.11)}
 
     def store(record):
         name = record["village"]["name"]
@@ -29,7 +30,7 @@ def mock_server(*, seed_status=405, include_draft=True, fire_alert=True):
         level = "alert" if len(linked) >= 5 and fire_alert else "watch" if len(linked) >= 3 else "quiet"
         clusters = []
         if level != "quiet":
-            clusters.append({"level": level, "size": len(linked), "record_ids": linked, "villages": [SEED_VILLAGE],
+            clusters.append({"level": level, "size": len(linked), "record_ids": linked, "villages": seed_villages,
                              "fired": {"fired_at_record": linked[4]} if level == "alert" else None})
         return {"records": list(records.values()),
                 "alert": {"level": level, "settings": {"alert_size": 5}, "clusters": clusters}}
