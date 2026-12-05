@@ -13,9 +13,16 @@ re-exporting the same record updates the same event instead of duplicating it.
 from __future__ import annotations
 
 import hashlib
+import math
+import re
 from typing import Any
 
 from .record import ALLOWED_SIGNALS, CaseRecord, iso_z
+
+UID_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9]{10}$")
+ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$")
+EVENT_STATUSES = frozenset({"ACTIVE", "COMPLETED", "VISITED", "SCHEDULE", "OVERDUE", "SKIPPED"})
+COMPULSORY_CODES = frozenset({"FS_SOURCE_RECORD_ID", "FS_PATIENT_PSEUDONYM"})
 
 _ALNUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 _LETTERS = _ALNUM[:52]
@@ -95,7 +102,8 @@ def to_dhis2_event(rec: CaseRecord, org_unit_map: dict[str, str] | None = None) 
         values["FS_DANGER_SIGNS"] = ", ".join(rec.danger_signs)
     if rec.events:
         values["FS_EXPOSURE_EVENTS"] = "; ".join(
-            f"{e.type} {e.date.isoformat()}" + (f" {e.village}" if e.village else "") for e in rec.events
+            " ".join(part for part in (e.type, e.date.isoformat() if e.date else None, e.village) if part)
+            for e in rec.events
         )
     if rec.signals:
         values["FS_SIGNALS"] = ", ".join(rec.signals)
@@ -123,7 +131,88 @@ def to_dhis2_event(rec: CaseRecord, org_unit_map: dict[str, str] | None = None) 
 
 def to_dhis2(rec: CaseRecord, org_unit_map: dict[str, str] | None = None) -> dict[str, Any]:
     """Body for ``POST /api/tracker?importStrategy=CREATE_AND_UPDATE``."""
-    return {"events": [to_dhis2_event(rec, org_unit_map)]}
+    payload = {"events": [to_dhis2_event(rec, org_unit_map)]}
+    validate_dhis2(payload)
+    return payload
+
+
+_UID_TO_CODE = {uid: code for code, uid in DE_UID.items()}
+
+
+def validate_dhis2(payload: dict[str, Any]) -> None:
+    """Validate DHIS2 tracker event payload shape (POST /api/tracker); raises ValueError on violation."""
+    if not isinstance(payload, dict):
+        raise ValueError("DHIS2 payload must be a JSON object")
+    events = payload.get("events")
+    if not isinstance(events, list) or not events:
+        raise ValueError("DHIS2 payload must have a non-empty 'events' list")
+
+    for i, ev in enumerate(events):
+        if not isinstance(ev, dict):
+            raise ValueError(f"events[{i}] must be a JSON object")
+        for uid_key in ("event", "program", "programStage", "orgUnit"):
+            val = ev.get(uid_key)
+            if not isinstance(val, str) or not UID_RE.match(val):
+                raise ValueError(f"events[{i}].{uid_key} must be an 11-char DHIS2 UID, got {val!r}")
+        if ev["program"] != PROGRAM_UID or ev["programStage"] != PROGRAM_STAGE_UID:
+            raise ValueError(f"events[{i}] program/programStage do not match Frontier Sentinel metadata")
+        if ev.get("status") not in EVENT_STATUSES:
+            raise ValueError(f"events[{i}].status invalid: {ev.get('status')!r}")
+        for ts_key in ("occurredAt", "completedAt"):
+            if ts_key in ev and (not isinstance(ev[ts_key], str) or not ISO_Z_RE.match(ev[ts_key])):
+                raise ValueError(f"events[{i}].{ts_key} must be ISO 8601 UTC, got {ev[ts_key]!r}")
+        if "occurredAt" not in ev:
+            raise ValueError(f"events[{i}].occurredAt is required")
+
+        if "geometry" in ev:
+            geom = ev["geometry"]
+            if not isinstance(geom, dict) or geom.get("type") != "Point":
+                raise ValueError(f"events[{i}].geometry must be a GeoJSON Point")
+            coords = geom.get("coordinates")
+            if (
+                not isinstance(coords, list)
+                or len(coords) != 2
+                or not all(isinstance(c, (int, float)) and not isinstance(c, bool) and math.isfinite(c) for c in coords)
+                or not (-180 <= coords[0] <= 180 and -90 <= coords[1] <= 90)
+            ):
+                raise ValueError(f"events[{i}].geometry.coordinates must be valid [lon, lat], got {coords!r}")
+
+        dvs = ev.get("dataValues")
+        if not isinstance(dvs, list) or not dvs:
+            raise ValueError(f"events[{i}].dataValues must be a non-empty list")
+        seen: set[str] = set()
+        for j, dv in enumerate(dvs):
+            if not isinstance(dv, dict):
+                raise ValueError(f"events[{i}].dataValues[{j}] must be an object")
+            de_uid = dv.get("dataElement")
+            val = dv.get("value")
+            if de_uid not in _UID_TO_CODE:
+                raise ValueError(f"events[{i}].dataValues[{j}] unknown dataElement UID: {de_uid!r}")
+            if de_uid in seen:
+                raise ValueError(f"events[{i}] duplicate dataElement UID: {de_uid!r}")
+            seen.add(de_uid)
+            if not isinstance(val, str) or not val:
+                raise ValueError(f"events[{i}].dataValues[{j}].value must be a non-empty string")
+            code = _UID_TO_CODE[de_uid]
+            _, vtype = DATA_ELEMENTS[code]
+            if vtype == "BOOLEAN" and val not in {"true", "false"}:
+                raise ValueError(f"events[{i}] {code} must be 'true' or 'false', got {val!r}")
+            elif vtype == "TRUE_ONLY" and val != "true":
+                raise ValueError(f"events[{i}] {code} must be 'true', got {val!r}")
+            elif vtype == "NUMBER":
+                try:
+                    num = float(val)
+                except ValueError as exc:
+                    raise ValueError(f"events[{i}] {code} must be a number, got {val!r}") from exc
+                if not math.isfinite(num):
+                    raise ValueError(f"events[{i}] {code} must be finite, got {val!r}")
+            elif vtype == "INTEGER_ZERO_OR_POSITIVE":
+                if not val.isdigit():
+                    raise ValueError(f"events[{i}] {code} must be a non-negative integer, got {val!r}")
+
+        missing = {c for c in COMPULSORY_CODES if DE_UID[c] not in seen}
+        if missing:
+            raise ValueError(f"events[{i}] missing compulsory dataElements: {sorted(missing)}")
 
 
 def dhis2_metadata() -> dict[str, Any]:

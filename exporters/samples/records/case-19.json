@@ -28,6 +28,7 @@
     "out_of_protocol"
   ],
   "transcript": "[synthetic consultation 19; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 19; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-19.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }

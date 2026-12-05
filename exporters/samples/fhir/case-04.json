@@ -41,6 +41,14 @@
       },
       "resource": {
         "id": "f627ab07-54d3-5c46-8ca3-19dc3ea82b8e",
+        "meta": {
+          "tag": [
+            {
+              "code": "medgemma-2-e4b-tuned",
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/CodeSystem/model"
+            }
+          ]
+        },
         "text": {
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Community health worker consultation, outcome: died</div>",
           "status": "generated"

@@ -17,6 +17,7 @@ CONTRACT_EXAMPLE = {
     "outcome": "referred",
     "signals": ["out_of_protocol", "household_cluster"],
     "transcript": "SECRET-TRANSCRIPT-TEXT",
+    "transcript_draft": "SECRET-DRAFT-TEXT",
     "audio_uri": "local://SECRET-AUDIO.wav",
     "model_id": "medgemma-2-e4b-tuned",
 }

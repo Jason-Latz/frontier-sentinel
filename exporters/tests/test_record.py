@@ -7,7 +7,9 @@ def test_contract_example_loads(rec):
     assert rec.patient.ref == "pseudonym-7f3a"
     assert rec.onset_date.isoformat() == "2026-12-02"
     assert rec.signals == ("out_of_protocol", "household_cluster")
-    assert "transcript" not in rec.extra and "audio_uri" not in rec.extra
+    assert "transcript" not in rec.extra
+    assert "transcript_draft" not in rec.extra
+    assert "audio_uri" not in rec.extra
 
 
 @pytest.mark.parametrize("key", ["name", "first_name", "lastName", "Surname"])
@@ -47,7 +49,19 @@ def test_stable_ids_are_deterministic(raw):
 
 def test_tolerates_model_quirks(raw):
     raw["signals"].append("made_up")
+    raw["signals"].append("out_of_protocol")
     raw["onset_days_ago"] = 3.0
+    raw["whisper_transcript"] = "SECRET-WHISPER-DRAFT"
     rec = load_record(raw)
     assert "made_up" not in rec.signals
+    assert rec.signals.count("out_of_protocol") == 1
     assert rec.onset_days_ago == 3
+    assert "whisper_transcript" not in rec.extra
+
+
+def test_accepts_undated_event_and_missing_reporter_id(raw):
+    raw["reporter_id"] = None
+    raw["events"] = [{"type": "funeral", "village": "Meliandou"}]
+    rec = load_record(raw)
+    assert rec.reporter_id == "chw-unknown"
+    assert len(rec.events) == 1 and rec.events[0].date is None and rec.events[0].type == "funeral"

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { traceLink } from "./outbreak-map.mjs";
 import { caseLinks, createLiveState, loadSnapshot, QUIET, receiveRecord, replayFrame, spiralOffset, wordDiff } from "./outbreak-model.mjs";
 
 const replay = JSON.parse(readFileSync(new URL("./fixtures/outbreak_replay.json", import.meta.url), "utf8"));
@@ -45,6 +46,30 @@ test("SSE updates replace a record and its links; a snapshot clears stale state"
   assert.deepEqual(live.edges.get("a"), []);
   loadSnapshot(live, { records: [], nodes: [], edges: [], alert: QUIET });
   assert.equal(live.records.size + live.nodes.size + live.edges.size, 0);
+});
+
+test("only unseen SSE inserts are treated as live arrivals", () => {
+  const live = createLiveState();
+  const record = { record_id: "a", transcript_draft: "my area", transcript: "malaria" };
+  const payload = { record, nodes: [], edges: [], alert: QUIET };
+  assert.equal(receiveRecord(live, payload), true);
+  assert.equal(receiveRecord(live, payload), false);
+  loadSnapshot(live, { records: [], nodes: [], edges: [], alert: QUIET });
+  assert.equal(receiveRecord(live, { ...payload, updated: true }), false);
+  assert.equal(live.records.get("a"), record);
+});
+
+test("animated links trace a continuous portion of the same quadratic arc", () => {
+  const from = { x: 0, y: 0 }, control = { x: 10, y: 20 }, to = { x: 20, y: 0 };
+  const calls = [];
+  const path = {
+    moveTo: (...args) => calls.push(args),
+    quadraticCurveTo: (...args) => calls.push(args),
+  };
+  traceLink(path, { from, control, to }, .5);
+  traceLink(path, { from, control, to });
+  traceLink(path, { from: to, control, to: from }, .5);
+  assert.deepEqual(calls, [[0, 0], [5, 10, 10, 10], [0, 0], [10, 20, 20, 0], [20, 0], [15, 10, 10, 10]]);
 });
 
 test("word diff preserves punctuation and highlights medical terms and accented village names", () => {

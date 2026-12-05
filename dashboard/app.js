@@ -22,6 +22,7 @@ const element = (name, value, className) => {
 };
 
 let frame, links = [], fixture, loading, mode = "live", day = 0, playing = 0, selected = null;
+let followingArrivals = true, latestArrival = null;
 let connected = false, feedStatus = "Connecting to live feed", manualMode = false, replayRequest = 0;
 
 async function localJson(path) {
@@ -41,24 +42,24 @@ function liveFrame() {
   return { records, nodes: [...live.nodes.values()], edges: [...live.edges.values()].flat(), alert: live.alert, date };
 }
 
-function render(pulses = [], alerts = [], reset = false) {
+function render(arrivals = [], alerts = [], reset = false) {
   frame = mode === "replay" ? replayFrame(fixture, day) : liveFrame();
   const { records, alert } = frame;
   links = caseLinks(records, frame.nodes, frame.edges, alert);
-  map.update({ records, links, clusters: alert.clusters });
-  map.animate(pulses, alerts, reset);
+  map.update({ records, links, clusters: alert.clusters }, { arrivals, alerts, reset });
+  const top = alert.clusters[0], banner = $("alert");
+  banner.dataset.level = alert.level;
+  banner.setAttribute("aria-hidden", String(!top));
+  const title = top ? alert.level === "alert" ? "Cluster alert" : "Watching linked cases" : "";
+  const message = top?.summary || "";
+  if ($("alert-title").textContent !== title) $("alert-title").textContent = title;
+  if ($("alert-message").textContent !== message) $("alert-message").textContent = message;
   if (alerts.length) {
-    const banner = $("alert");
     for (const animation of banner.getAnimations()) animation.cancel();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       banner.animate([{ translate: "0 -120%", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 490, easing: "cubic-bezier(.16,1,.3,1)" });
     }
   }
-  const top = alert.clusters[0];
-  $("alert").dataset.level = alert.level;
-  $("alert").setAttribute("aria-hidden", String(!top));
-  $("alert-title").textContent = top ? alert.level === "alert" ? "Cluster alert" : "Watching linked cases" : "";
-  $("alert-message").textContent = top?.summary || "";
   $("count").textContent = records.length;
   $("unusual-count").textContent = records.filter((r) => r.unusual).length;
   $("village-count").textContent = new Set(records.map((r) => r.village?.osm_id || r.village?.name).filter(Boolean)).size;
@@ -68,7 +69,8 @@ function render(pulses = [], alerts = [], reset = false) {
   $("scrubber").setAttribute("aria-valuetext", frame.date ? fmt(frame.date) : "");
   $("previous").disabled = day === 0;
   $("next").disabled = !fixture || day >= fixture.days.length - 1;
-  if (selected && !records.some((r) => r.record_id === selected)) closeCase();
+  if (mode === "live" && followingArrivals && arrivals.length) selectCase(arrivals.at(-1), true, true);
+  else if (selected && !records.some((r) => r.record_id === selected)) closeCase();
   else if (selected) renderCase();
 }
 
@@ -107,7 +109,7 @@ async function setMode(next) {
     }
     if (request !== replayRequest) return;
   }
-  if (next !== mode) closeCase(false);
+  if (next !== mode) { closeCase(false); followingArrivals = true; }
   stop();
   mode = next;
   $("live").setAttribute("aria-pressed", String(mode === "live"));
@@ -123,7 +125,7 @@ function caseList(body, title, values) {
   if (!values.length) { body.append(element("p", "None recorded", "muted")); return; }
   const list = element("ul");
   for (const value of values) {
-    const item = element("li", typeof value === "string" ? value : null, typeof value === "string" ? "tag" : null);
+    const item = element("li", typeof value === "string" ? pretty(value) : null, typeof value === "string" ? "tag" : null);
     if (typeof value !== "string") item.append(value);
     list.append(item);
   }
@@ -144,25 +146,33 @@ function renderCase() {
   $("case-title").textContent = name;
   const body = $("case-body");
   const focusedCaseLink = body.contains(document.activeElement) ? document.activeElement.dataset.linkId : null;
+  const showMetadata = body.querySelector(".record-meta")?.open;
   body.replaceChildren();
   const cluster = frame.alert.clusters.find((c) => c.record_ids.includes(selected));
   const badge = element("p", cluster ? cluster.level === "alert" ? "Alert cluster" : "Watched cluster" : record.unusual ? "Unusual case" : "Routine case", "badge");
   badge.dataset.level = cluster?.level || "quiet";
+  $("case-kind").textContent = record.record_id === latestArrival ? "New case report" : "Case record";
   body.append(badge);
 
   const detail = element("dl");
   const patient = record.patient || {};
   for (const [key, value] of Object.entries({
-    "Record ID": record.record_id, Village: name, Household: patient.household_ref,
-    "Reported (UTC)": fmt(record.created_at, timeLabel), Patient: patient.ref,
-    Age: patient.age_years, Sex: patient.sex, Reporter: record.reporter_id,
-    "Malaria RDT": pretty(record.rdt_malaria), Outcome: pretty(record.outcome),
+    Patient: [patient.ref, patient.age_years != null ? `${patient.age_years} yr` : null, patient.sex].filter(Boolean).join(" · "),
+    Household: patient.household_ref, "Malaria RDT": pretty(record.rdt_malaria), Outcome: pretty(record.outcome),
   })) detail.append(element("dt", key), element("dd", value === 0 ? "0" : value || "Not recorded"));
   body.append(detail);
   caseList(body, "Symptoms", record.symptoms || []);
   caseList(body, "Danger signs", record.danger_signs || []);
-  caseList(body, "Events", (record.events || []).filter((event) => event && typeof event === "object").map((ev) => [pretty(ev.type), ev.village, ev.date].filter(Boolean).join(" · ")));
-  caseList(body, "Signals", (record.signals || []).map(pretty));
+
+  body.append(element("h3", "Transcript comparison"));
+  const draft = [record.transcript_draft, record.whisper_transcript].find((value) => typeof value === "string" && value.trim());
+  const corrected = typeof record.transcript === "string" ? record.transcript : "";
+  const diff = draft && corrected ? wordDiff(draft, corrected) : null;
+  transcriptBlock(body, "Whisper heard", diff?.draft ?? [{ text: draft || "No draft attached." }], "del");
+  transcriptBlock(body, "Sentinel", diff?.corrected ?? [{ text: corrected || "No transcript attached." }], "mark");
+
+  caseList(body, "Reported events", (record.events || []).filter((event) => event && typeof event === "object").map((ev) => [pretty(ev.type), ev.village, ev.date].filter(Boolean).join(" · ")));
+  caseList(body, "Signals", record.signals || []);
 
   const related = new Map();
   for (const link of links) {
@@ -181,34 +191,40 @@ function renderCase() {
   });
   caseList(body, "Linked cases", buttons);
 
-  body.append(element("h3", "Transcript comparison"));
-  const draft = [record.transcript_draft, record.whisper_transcript].find((value) => typeof value === "string" && value.trim());
-  const corrected = typeof record.transcript === "string" ? record.transcript : "";
-  if (draft && corrected) {
-    const diff = wordDiff(draft, corrected);
-    transcriptBlock(body, "Whisper draft", diff.draft, "del");
-    transcriptBlock(body, "Sentinel", diff.corrected, "mark");
-  } else {
-    if (draft) transcriptBlock(body, "Whisper draft", [{ text: draft }], "del");
-    if (corrected) transcriptBlock(body, mode === "live" ? "Received transcript" : "Sentinel", [{ text: corrected }], "mark");
-    if (!draft) body.append(element("p", mode === "live" ? "No draft transcript was attached to this live record." : "No draft transcript was attached.", "muted"));
-    if (!corrected) body.append(element("p", "No transcript was attached.", "muted"));
-  }
+  const metadata = element("details", null, "record-meta"), fields = element("dl");
+  metadata.open = showMetadata ?? false;
+  metadata.append(element("summary", "Record details"), fields);
+  for (const [key, value] of Object.entries({
+    "Record ID": record.record_id, Village: name, "Reported (UTC)": fmt(record.created_at, timeLabel),
+    Reporter: record.reporter_id, Model: record.model_id,
+  })) fields.append(element("dt", key), element("dd", value || "Not recorded"));
+  body.append(metadata);
   if (focusedCaseLink) buttons.find((button) => button.dataset.linkId === focusedCaseLink)?.focus({ preventScroll: true });
 }
 
-function selectCase(id, jump = false) {
+function selectCase(id, jump = false, automatic = false) {
+  const inspector = $("inspector");
+  const wasOpen = inspector.classList.contains("open");
+  if (automatic) latestArrival = id;
+  else followingArrivals = false;
   selected = id;
-  map.select(id, jump);
-  $("inspector").inert = false;
-  $("inspector").classList.add("open");
-  $("inspector").scrollTop = 0;
+  inspector.inert = false;
+  inspector.classList.add("open");
+  inspector.scrollTop = 0;
   renderCase();
-  $("close-case").focus({ preventScroll: true });
+  map.select(id, jump || !wasOpen);
+  if (!automatic) $("close-case").focus({ preventScroll: true });
+  else if (wasOpen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const body = $("case-body");
+    for (const animation of body.getAnimations()) animation.cancel();
+    body.animate([{ translate: "12px 0", opacity: .36 }, { translate: "0 0", opacity: 1 }], { duration: 290, easing: "cubic-bezier(.16,1,.3,1)" });
+  }
 }
 
 function closeCase(restoreFocus = true) {
   if (selected && restoreFocus) $("map").focus({ preventScroll: true });
+  followingArrivals = true;
+  latestArrival = null;
   selected = null;
   map.select(null);
   $("inspector").inert = true;
@@ -254,8 +270,8 @@ feed.addEventListener("snapshot", (event) => {
 });
 feed.addEventListener("record", (event) => {
   const payload = JSON.parse(event.data), previous = live.alert;
-  receiveRecord(live, payload);
-  if (mode === "live") render([payload.record.record_id], gainedAlerts(previous, live.alert));
+  const arrived = receiveRecord(live, payload);
+  if (mode === "live") render(arrived ? [payload.record.record_id] : [], gainedAlerts(previous, live.alert));
 });
 feed.addEventListener("alert", (event) => {
   const cluster = JSON.parse(event.data);

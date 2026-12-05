@@ -1,15 +1,15 @@
 # Results page
 
-**Done:** Static score tables, checkpoint scores and learning curves, and an accent-filtered Twin transcript comparison. The page reads scores and transcripts directly from the served checkout.
+**Done:** The Apple Health light layout puts medical-word recall first, with
+confidence whiskers and Sentinel highlighted, then the paired head-to-head
+table. Score tables, checkpoints, learning curves and the accent-filtered
+transcript comparison remain below. The page reads the committed score files
+at runtime and uses no external assets.
 
-**Next:** Put the overnight score file at `results/sentinel/scores.json` when available. The page does not ship with real Sentinel scores.
+**Gate:** From the repo root, run `uv run --with pytest python -m pytest -q results_page`.
+To open the page in Chrome, run `python -m http.server` and open `/results_page/`.
 
-**Gate:** From the repo root, run `python -m http.server` and open `/results_page/`. Chrome showed the Twin scores and side-by-side highlights, and changing the accent updated the clip picker, count, and transcript. The Sentinel table, checkpoint table, and learning curve were also checked in Chrome with the synthetic fixture.
-
-```text
-$ uv run --with pytest --with jiwer --with wordfreq==3.1.1 python -m pytest -q results_page
-.                                                                        [100%]
-1 passed in 0.04s
-```
-
-**On stage:** "This table shows how often each model gets rare and everyday words right. Below it you can see exactly which words each model got or missed on the same clip. This is a transcription benchmark, not a test of clinical safety."
+**On stage:** "The dots show how often each system gets medical words right.
+The whiskers show uncertainty. The next table compares Sentinel directly
+against each Whisper on the same clips. This is a transcription benchmark,
+not a test of clinical safety."

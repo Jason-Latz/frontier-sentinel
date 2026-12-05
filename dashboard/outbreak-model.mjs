@@ -19,10 +19,12 @@ export function loadSnapshot(live, snapshot) {
 
 export function receiveRecord(live, payload) {
   const id = payload.record.record_id;
+  const arrived = !payload.updated && !live.records.has(id);
   live.records.set(id, payload.record);
   for (const node of payload.nodes) live.nodes.set(node.id, node);
   live.edges.set(id, payload.edges);
   live.alert = payload.alert;
+  return arrived;
 }
 
 export function replayFrame(replay, day) {

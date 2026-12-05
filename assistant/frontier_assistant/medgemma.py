@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import threading
 from contextlib import contextmanager
+from math import ceil
 from typing import Any
 
 from .prompts import FIXER_PROMPT, TRANSCRIBE_PROMPT
@@ -69,8 +70,10 @@ class MedGemma:
                          256, self._consult_adapter)
 
     def fix_transcript(self, wav_16k: Any, draft: str) -> str:
+        draft_tokens = len(self.processor.tokenizer.encode(draft, add_special_tokens=False))
+        max_new_tokens = min(256, ceil(draft_tokens * 1.5) + 32)
         content = [{"type": "audio", "audio": wav_16k}, {"type": "text", "text": FIXER_PROMPT.format(draft=draft)}]
-        return self._run(content, 256, self._fixer_adapter)
+        return self._run(content, max_new_tokens, self._fixer_adapter)
 
     def generate(self, prompt: str, max_new_tokens: int = 700) -> str:
         return self._run([{"type": "text", "text": prompt}], max_new_tokens, self._consult_adapter)

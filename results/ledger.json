@@ -747,6 +747,12 @@
    "src": "chat"
   }
  },
+ "dashboard_live_map": {
+  "cases": {"value": 301, "src": "dashboard/verification.json#cases"},
+  "sse_to_first_draw_ms": {"value": 23.7, "src": "dashboard/verification.json#sse_to_first_draw_ms"},
+  "frame_median_ms": {"value": 16.7, "src": "dashboard/verification.json#frame_median_ms"},
+  "frame_p95_ms": {"value": 16.8, "src": "dashboard/verification.json#frame_p95_ms"}
+ },
  "outbreak_words": {
   "what": "Outbreak-words score on the 1,000 held-out clips: recall of African place names and priority diseases from an independent lexicon (results/outbreak_words/lexicon.json, written before looking at test text). Scored by bench/scripts/score_outbreak_words.py. n is TINY (2 place and 10 disease occurrences), so these recalls are anecdotes, not evidence.",
   "reference_occurrences": {

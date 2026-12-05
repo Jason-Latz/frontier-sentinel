@@ -11,6 +11,10 @@ to call; say "deadliest single disease". Jason (11 am): pitch script only, no sl
 Live poll redeployed with q0 at ~11:15 am and votes reset to 0 (Jason had not shared it yet). Motivation facts 0.2 (smallpox
 timeline, ~4M/yr) and 0.3 (R0s, H5N1 48% CFR, no human-to-human spread) added to pitch/facts.md.
 
+## Map sprint (Devin)
+
+- The light map, case arrival, case links, and cluster alert were verified against local FastAPI. The map uses bundled assets and the existing SSE contract. See [local demo steps and capture](../dashboard/STATUS.md). No deployment from this branch.
+
 ## Integrated product, 10:10 am (Claude)
 
 - **Merged:** Devin PRs #11 to #16 and the on-device branch (#17). Main has the Sentinel app with on-device MedGemma 2, the record pass, scorer v2, the results page, the outbreak map and the fact sheet.
