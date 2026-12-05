@@ -88,6 +88,7 @@ final class OnDeviceEngine: ObservableObject {
                                             maxTokens: 4, onPartial: nil)
                 self.lastStats = nil
                 self.loadSeconds = Date().timeIntervalSince(started)
+                print(String(format: "[OnDevice] model loaded and warmed in %.1f s (%@)", self.loadSeconds ?? 0, path))
                 self.state = .ready
             } catch {
                 self.engine = nil
@@ -102,6 +103,7 @@ final class OnDeviceEngine: ObservableObject {
     func consult(_ req: ConsultRequest, audioURL: URL?, current: CaseRecord?,
                  onTranscript: @escaping (String) -> Void,
                  onPartial: @escaping (String) -> Void) async throws -> ConsultResponse {
+        let started = Date()
         let transcript: String
         if let text = req.text, !text.isEmpty {
             transcript = text
@@ -110,12 +112,20 @@ final class OnDeviceEngine: ObservableObject {
         } else {
             throw OnDeviceSpeech.Failure.noSpeech("No audio.")
         }
+        let heard = Date().timeIntervalSince(started)
         onTranscript(transcript)
 
+        let resp: ConsultResponse
         if let question = req.question, var record = current {
-            return try await followUp(question: question, answer: transcript, record: &record, onPartial: onPartial)
+            resp = try await followUp(question: question, answer: transcript, record: &record, onPartial: onPartial)
+        } else {
+            resp = try await newCase(req, transcript: transcript, onPartial: onPartial)
         }
-        return try await newCase(req, transcript: transcript, onPartial: onPartial)
+        print(String(format: "[OnDevice] release to full answer %.2f s (speech to text %.2f s)", Date().timeIntervalSince(started), heard))
+        print("[OnDevice] transcript: \(transcript)")
+        print("[OnDevice] answer: \(resp.answerText)")
+        print("[OnDevice] signals: \(resp.record?.signals ?? [])")
+        return resp
     }
 
     private func newCase(_ req: ConsultRequest, transcript: String,

@@ -21,7 +21,7 @@ enum SettingsKey {
             village: "Meliandou",
             speakAnswers: true,
             onDeviceWhenOffline: true,
-            dashboardURL: "",
+            dashboardURL: "https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run",
             dashboardKey: "",
         ])
     }
@@ -86,6 +86,7 @@ final class AppModel: ObservableObject {
         queue.onNetworkRestored = { [weak self] in self?.flush() }
         // Anything left from a previous run without signal goes out as soon as the app is up.
         Task { @MainActor [weak self] in self?.flush() }
+        if args.contains("-autoReport") { Task { await self.runAutoReport() } }
         if defaults.bool(forKey: SettingsKey.onDeviceWhenOffline), OnDeviceEngine.findModel() != nil {
             onDevice.prewarm()
             Task {
@@ -110,6 +111,24 @@ final class AppModel: ObservableObject {
         guard onDeviceAvailable else { return false }
         if isOffline { return true }
         return req.question != nil && record?.modelId?.hasSuffix("-litertlm-ondevice") == true
+    }
+
+    /// Measurement hook (`-autoReport -useBundledClip`): once the model is loaded, sends the bundled demo report
+    /// through the normal hold-to-talk path, then answers the first follow-up. Inference is live as usual;
+    /// this only stands in for the finger on the button so the phone can be measured over USB.
+    private func runAutoReport() async {
+        while onDevice.state == .noModel || onDevice.state == .loading {
+            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        beginHold(.report)
+        try? await Task.sleep(nanoseconds: 1_500_000_000)
+        endHold()
+        while followUps.isEmpty { try? await Task.sleep(nanoseconds: 300_000_000) }
+        try? await Task.sleep(nanoseconds: 2_000_000_000)
+        beginHold(.followUp(0))
+        try? await Task.sleep(nanoseconds: 1_500_000_000)
+        endHold()
     }
 
     private var defaults: UserDefaults { .standard }
