@@ -153,7 +153,8 @@ def run_stock_eval(
 )
 def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
     """Evaluate Whisper large-v3 baseline on the exact same AfriSpeech-Dialog held-out segments."""
-    from faster_whisper import WhisperModel
+    import torch
+    from transformers import pipeline
 
     from frontier_bench.speech_afrispeech import (
         build_afrispeech_medical_splits,
@@ -172,13 +173,22 @@ def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
         [s.file_name for s in segs], cache_root / "afrispeech_dialog/audio"
     )
 
-    whisper = WhisperModel("large-v3", device="cuda", compute_type="float16")
+    # transformers Whisper (faster-whisper's CTranslate2 needs CUDA 12 cuBLAS; the image has CUDA 13 torch).
+    whisper = pipeline(
+        "automatic-speech-recognition",
+        model="openai/whisper-large-v3",
+        torch_dtype=torch.float16,
+        device="cuda",
+    )
     refs: list[str] = []
     hyps: list[str] = []
     for seg in segs:
         wav = load_audio_segment(audio_map[seg.file_name], seg.start_sec, seg.end_sec)
-        segments_iter, _ = whisper.transcribe(wav, language="en", beam_size=5)
-        hyp = " ".join(s.text.strip() for s in segments_iter).strip()
+        out = whisper(
+            {"raw": wav, "sampling_rate": 16000},
+            generate_kwargs={"language": "en", "task": "transcribe", "num_beams": 5},
+        )
+        hyp = out["text"].strip()
         refs.append(seg.text)
         hyps.append(hyp)
 
