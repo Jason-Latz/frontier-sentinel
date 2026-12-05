@@ -1,31 +1,39 @@
 # Sentinel iPhone app status
 
-Branch: `devin/sentinel-app`, based on `claude/ondevice-d42818`.
+Branch: `devin/sprint-app` (sprint brief 1, docs/devin-sprint.md), based on `main`.
 
 ## In plain English
-Sentinel is a voice-first iPhone app for field reports. Hold the large microphone button to speak and release
-it to submit. Sentinel shows the reply in an answer card and can read it aloud. Hold a follow-up chip to
-answer it, then review the structured case record and share its JSON. The redesign uses system fonts,
-SF Symbols, a light grouped background, and a teal accent. Red is reserved for urgent case signals.
+Sentinel is a voice-first iPhone app for field reports, in an Apple Health light look (system grouped
+background, white cards, teal `#30B0C7` for normal, Health pink-red `#FF2D55` for alerts and listening).
+There is one control: a large **tap to talk** button. Tap to start, tap again to stop and send. The transcript
+and Sentinel's answer appear as cards, then the follow-up questions. The big button answers the highlighted
+question, shown above it; tapping a question answers that one instead.
 
-The redesign leaves routing unchanged. With no signal and a model installed, MedGemma 2 E4B can answer on
-the phone and Sentinel queues the structured record for dashboard sync. Without the on-device model,
-recordings are queued for the assistant server. See [ONDEVICE.md](ONDEVICE.md) for model setup.
-The built-in mock server is on by default and uses synthetic responses. Turn it off in Settings to set the
-assistant server URL.
+After the conversation a **Review** card shows the structured record exactly as it will be sent (patient, age,
+sex, village, symptoms, onset, danger signs, RDT, events, animal deaths, outcome, signals). The health worker
+taps a field to fix it, then taps **Send**. This is the human-in-the-loop step. Each record shows its delivery
+state: Review, **Queued** (no signal), Sending, or **Sent**.
+
+Connectivity is automatic. With no signal (airplane mode) a "No signal" card and toolbar label appear, the
+on-device model answers when installed, and the record shows Queued. When signal returns (NWPathMonitor, or
+the "Simulate no signal" switch) the record uploads with no tap and flips to Sent. Routing is unchanged: see
+[ONDEVICE.md](ONDEVICE.md) for the on-device model. Defaults point at the live assistant (mock off).
 
 ## App capabilities
-- Hold-to-talk records AAC m4a (16 kHz mono) with a live level ring; release to send.
+- Tap to talk records AAC m4a (16 kHz mono) with a live level ring and elapsed time; tap again to send.
 - `POST {base}/consult` multipart (contract 2): `audio` (m4a, `audio/mp4`) plus `reporter_id` and `village`.
   Follow-up answers also send `record_id` and `question` so the server can update the same record.
   (Extra fields are optional and ignored by a server that only reads `audio`/`text`; HQ may want to add them to contracts.md.)
 - Decodes the contract 2 response and contract 1 case record (snake_case). Unknown or missing fields are tolerated.
 - Speaks `answer_text` with AVSpeechSynthesizer. If `answer_audio_url` is an http(s) URL it plays that instead,
   and falls back to speech if the download fails.
-- Follow-up chips that can each be answered by voice; answered rows show the transcript with a check.
-- Case record card: red chips for urgent signals, patient pseudonym,
-  age, sex, village, symptoms, onset, danger signs, malaria RDT, events (funeral), animal deaths, outcome,
-  reporter, model; "Share record" exports the record as JSON.
+- Follow-up questions answered with the big button (or by tapping one); answered rows show the transcript with a check.
+- Review card (`ReviewCard`, `RecordFieldKey` in `CaseRecordCard.swift`): pink chips for urgent signals and every
+  contract 1 field as an editable row (`EditFieldSheet`); edited rows are marked "Edited". **Send** calls
+  `AppModel.sendRecord()`, which hands the reviewed record to `RecordSync` (the existing `/consult` with audio pass,
+  then the `/records` fallback). In mock mode delivery is simulated and nothing is posted to the live dashboard.
+- Delivery state per record (`AppModel.delivery`): `.review`, `.pending` (shown as Queued offline, Sending online),
+  `.sent` (the record left the `RecordSync` outbox). On-device records are marked pending automatically.
 - Offline queue: disk-backed outbox in Application Support (survives relaunch). Sends automatically when
   NWPathMonitor reports the network is back, when the Settings sheet closes, or with "Send queued now".
   "Simulate no signal" in Settings makes this demoable (and testable) without touching Wi-Fi.
@@ -47,6 +55,8 @@ assistant server URL.
 - `-useBundledClip`: skip the microphone and send a bundled synthetic m4a (`Resources/synthetic_*.m4a`, made with macOS `say`).
 - `-muteSpeech`: do not speak answers.
 - `-resetState`: reset settings to defaults (mock on) and clear the offline queue.
+- Simulator stand-in: with the mock server on, "Simulate no signal" on and no model file, `consultMockOnPhone`
+  answers from the mock locally and queues the record, as a phone with MedGemma 2 on board does.
 
 ## Build and run
 Requires Xcode 26+ (built with Xcode 26.6) and XcodeGen 2.49 (`brew install xcodegen`) only if you change `project.yml`.
@@ -68,49 +78,36 @@ Allow the microphone when asked. If the phone shows "Untrusted Developer": Setti
 Management, trust your Apple ID.
 
 ## UI test: what it does
-`FrontierSentinelUITests/FullFlowUITests.swift` launches with `-resetState -useBundledClip -muteSpeech` and:
-home, hold to talk, answer card appears, answers all three follow-ups by holding each chip, checks the
-`out_of_protocol` and `household_cluster` signals are on the card, then turns on "Simulate no signal", records
-a new case (queued banner), turns signal back on and checks the queued report is sent. Screenshots:
+`FrontierSentinelUITests/FullFlowUITests.swift` launches with `-resetState -useBundledClip -muteSpeech -mockMode YES`
+and: home, tap to record, tap to stop, transcript and answer, answers all three follow-ups with the big button,
+checks the Review card and the `out_of_protocol` and `household_cluster` signals, edits Symptoms, taps Send and
+waits for Sent, turns on "Simulate no signal" (stands in for airplane mode), records a new case that the phone
+answers with the record Queued, turns signal back on and checks the record flips to Sent with no tap.
 
 | Step | File |
 |---|---|
-| Sentinel home and hold-to-talk button | [01_home.png](screenshots/01_home.png) |
-| Sentinel answer card | [02_answer.png](screenshots/02_answer.png) |
-| All three hold-to-answer chips | [03_followups.png](screenshots/03_followups.png) |
-| Follow-ups with recorded responses | [04_followups_answered.png](screenshots/04_followups_answered.png) |
-| Case record with urgent signal chips and clinical fields | [05_case_record.png](screenshots/05_case_record.png) |
-| Case record details and JSON share control | [06_case_record_detail.png](screenshots/06_case_record_detail.png) |
-| Settings with simulated signal loss | [07_settings_offline.png](screenshots/07_settings_offline.png) |
-| Offline recording saved in the queue | [08_queued_offline.png](screenshots/08_queued_offline.png) |
-| Answer received and queue cleared after reconnect | [09_sent_after_reconnect.png](screenshots/09_sent_after_reconnect.png) |
+| Home with the tap to talk button | [01_home.png](screenshots/01_home.png) |
+| Recording (listening, elapsed time) | [02_recording.png](screenshots/02_recording.png) |
+| Transcript and answer | [03_answer.png](screenshots/03_answer.png) |
+| Follow-ups answered | [04_followups.png](screenshots/04_followups.png) |
+| Review card | [05_review.png](screenshots/05_review.png) |
+| Editing a field | [06_edit_field.png](screenshots/06_edit_field.png) |
+| Sent after review | [07_sent_reviewed.png](screenshots/07_sent_reviewed.png) |
+| Queued with no signal | [08_queued_no_signal.png](screenshots/08_queued_no_signal.png) |
+| Sent automatically after reconnect | [09_sent_after_reconnect.png](screenshots/09_sent_after_reconnect.png) |
 
 ## Last output
 Sat 2026-12-05, Xcode 26.6, iPhone 17 Pro Simulator (iOS 26.5):
 
 ```
-$ xcodebuild -project FrontierSentinel.xcodeproj -scheme FrontierSentinel \
-    -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' -derivedDataPath build build
-** BUILD SUCCEEDED **
-
 $ ./run_ui_test.sh
-	 Executed 1 test, with 0 failures (0 unexpected) in 63.300 (63.301) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 63.300 (63.302) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 63.300 (63.303) seconds
-01_home.png
-02_answer.png
-03_followups.png
-04_followups_answered.png
-05_case_record.png
-06_case_record_detail.png
-07_settings_offline.png
-08_queued_offline.png
-09_sent_after_reconnect.png
+Executed 1 test, with 0 failures (0 unexpected) in 117.275 seconds
 ```
 
 ## Files
 - `project.yml`: XcodeGen spec (source of truth for the project).
 - `FrontierSentinel/`: app sources. `AppModel.swift` (flow), `ConsultClient.swift` (contract 2 HTTP),
   `MockServer.swift` (synthetic responses), `UploadQueue.swift` (offline outbox), `Recorder.swift`, `Speaker.swift`,
-  views in `ContentView.swift`, `FollowUpSection.swift`, `CaseRecordCard.swift`, `SettingsView.swift`.
+  views in `ContentView.swift` (tap to talk, connectivity), `FollowUpSection.swift`, `CaseRecordCard.swift` (Review card,
+  field editing), `SettingsView.swift`.
 - Synthetic data only. No real patients, names are pseudonyms.

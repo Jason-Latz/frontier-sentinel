@@ -91,6 +91,15 @@ struct ContentView: View {
                         .accessibilityIdentifier("newCaseButton")
                         .accessibilityLabel("New case")
                 }
+                if !online {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Label("No signal", systemImage: "airplane")
+                            .labelStyle(.titleAndIcon)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("noSignalToolbar")
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityIdentifier("settingsButton")

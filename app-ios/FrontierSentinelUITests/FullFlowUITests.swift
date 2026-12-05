@@ -28,6 +28,7 @@ final class FullFlowUITests: XCTestCase {
         talk.tap()
         XCTAssertTrue(el("answerText").waitForExistence(timeout: 15))
         XCTAssertTrue(el("transcriptTurn").exists)
+        bringNearTop(el("transcriptTurn"))
         sleep(1)
         snap("03_answer")
 
@@ -39,14 +40,15 @@ final class FullFlowUITests: XCTestCase {
             XCTAssertTrue(el("followUpMic_\(i)").isHittable, "follow-up \(i) not visible")
         }
         XCTAssertTrue(el("nextQuestion").exists)
-        snap("04_followups")
         for i in 0..<3 {
             talk.tap()
             sleep(1)
             talk.tap()
             XCTAssertTrue(el("followUpAnswer_\(i)").waitForExistence(timeout: 15), "follow-up \(i) not answered")
         }
+        bringNearTop(el("followUpAnswer_0"))
         sleep(1)
+        snap("04_followups")
 
         // Review card: the record exactly as it will be sent.
         let review = el("reviewCard")
@@ -54,7 +56,7 @@ final class FullFlowUITests: XCTestCase {
         XCTAssertTrue(el("status_review").exists)
         XCTAssertTrue(el("signal_household_cluster").exists)
         XCTAssertTrue(el("signal_out_of_protocol").exists)
-        scrollIntoView(el("field_village"))
+        bringNearTop(el("status_review"))
         sleep(1)
         snap("05_review")
 
@@ -65,6 +67,8 @@ final class FullFlowUITests: XCTestCase {
         let tf = app.textFields["editFieldText"].firstMatch
         XCTAssertTrue(tf.waitForExistence(timeout: 5))
         tf.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        let tip = app.buttons["Continue"].firstMatch
+        if tip.waitForExistence(timeout: 2) { tip.tap() }
         tf.typeText(", red eyes")
         sleep(1)
         snap("06_edit_field")
@@ -94,7 +98,7 @@ final class FullFlowUITests: XCTestCase {
         XCTAssertTrue(el("answerText").waitForExistence(timeout: 15))
         let queued = el("status_queued")
         XCTAssertTrue(queued.waitForExistence(timeout: 10))
-        scrollIntoView(queued)
+        bringNearTop(queued)
         sleep(1)
         snap("08_queued_no_signal")
 
@@ -105,9 +109,22 @@ final class FullFlowUITests: XCTestCase {
         app.buttons["settingsDone"].tap()
         XCTAssertTrue(el("status_sent").waitForExistence(timeout: 15))
         XCTAssertFalse(el("status_queued").exists)
-        scrollIntoView(el("status_sent"))
+        bringNearTop(el("status_sent"))
         sleep(1)
         snap("09_sent_after_reconnect")
+    }
+
+    /// Drags the scroll view so the element sits just under the navigation bar, without momentum.
+    private func bringNearTop(_ el: XCUIElement) {
+        let window = app.windows.firstMatch
+        for _ in 0..<3 {
+            let delta = el.frame.minY - 150
+            if abs(delta) < 40 { return }
+            let start = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: delta > 0 ? 0.6 : 0.25))
+            let end = start.withOffset(CGVector(dx: 0, dy: -min(max(delta, -350), 350)))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
+            sleep(1)
+        }
     }
 
     private func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
