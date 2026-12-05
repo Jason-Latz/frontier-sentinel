@@ -10,6 +10,7 @@ final class FullFlowUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-resetState", "-useBundledClip", "-muteSpeech", "-mockMode", "YES"]
+        app.launchEnvironment["SLOW_FIRST_FOLLOW_UP"] = "1"
         app.launch()
     }
 
@@ -44,6 +45,11 @@ final class FullFlowUITests: XCTestCase {
             talk.tap()
             sleep(1)
             talk.tap()
+            if i == 0 {
+                XCTAssertTrue(el("sendingIndicator").exists)
+                snap("03a_followup_sending")
+                XCTAssertFalse(talk.isEnabled, "Another recording can start while the previous answer is sending")
+            }
             XCTAssertTrue(el("followUpAnswer_\(i)").waitForExistence(timeout: 15), "follow-up \(i) not answered")
         }
         bringNearTop(el("followUpAnswer_0"))
@@ -101,6 +107,20 @@ final class FullFlowUITests: XCTestCase {
         bringNearTop(queued)
         sleep(1)
         snap("08_queued_no_signal")
+
+        let events = el("field_events")
+        scrollIntoView(events)
+        events.tap()
+        let eventEditor = el("editFieldText")
+        XCTAssertTrue(eventEditor.waitForExistence(timeout: 5))
+        eventEditor.typeText("funeral,, Meliandou")
+        app.buttons["editSave"].tap()
+        XCTAssertTrue(el("editedMark_events").waitForExistence(timeout: 5))
+        events.tap()
+        XCTAssertTrue(eventEditor.waitForExistence(timeout: 5))
+        XCTAssertEqual(eventEditor.value as? String, "funeral, , Meliandou")
+        snap("08a_event_without_date")
+        app.buttons["editSave"].tap()
 
         // Signal returns: uploads by itself and flips to Sent, no tap on Send.
         app.buttons["settingsButton"].tap()

@@ -169,13 +169,17 @@ final class AppModel: ObservableObject {
         followUps.firstIndex(where: { $0.state == .open }).map { .followUp($0) } ?? .report
     }
 
+    var consultInProgress: Bool {
+        isSending || isThinkingOnDevice || followUps.contains { $0.state == .sending }
+    }
+
     /// Tap to start, tap again to stop and send.
     func toggleTalk(_ target: RecordTarget? = nil) {
         if recordingTarget != nil { endHold() } else { beginHold(target ?? nextTarget) }
     }
 
     func beginHold(_ target: RecordTarget) {
-        guard recordingTarget == nil else { return }
+        guard recordingTarget == nil, !consultInProgress else { return }
         speaker.stop()
         errorMessage = nil
         recorder.bundledClipName = target == .report ? "synthetic_field_report" : "synthetic_followup_answer"
@@ -311,7 +315,7 @@ final class AppModel: ObservableObject {
             deliverMockPending()
             return
         }
-        recordSync.enqueue(r)
+        recordSync.enqueue(r, edited: !editedFields.isEmpty)
         syncRecords()
     }
 
@@ -323,7 +327,7 @@ final class AppModel: ObservableObject {
         switch delivery[r.recordId] {
         case .pending:
             // Keep the queued copy current.
-            if !mockMode { recordSync.enqueue(r) }
+            if !mockMode { recordSync.enqueue(r, edited: true) }
         case .sent:
             delivery[r.recordId] = .review
         default:

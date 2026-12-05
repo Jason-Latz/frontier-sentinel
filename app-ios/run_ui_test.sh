@@ -11,6 +11,9 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 3 --wifiBars 3
 command -v xcodegen >/dev/null && xcodegen generate --quiet
 mkdir -p build screenshots
+xcrun swiftc FrontierSentinel/{Models,RecordSync}.swift FrontierSentinelUITests/RecordSyncCheck.swift \
+  -o build/record_sync_check
+build/record_sync_check
 rm -rf build/ui.xcresult screenshots/*.png
 xcodebuild -project FrontierSentinel.xcodeproj -scheme FrontierSentinel -destination "id=$UDID" \
   -derivedDataPath build build-for-testing -quiet
