@@ -129,9 +129,9 @@ final class AppModel: ObservableObject {
     /// Use the phone's own model when there is no signal, and for follow-ups on a case it made
     /// (the server has never seen that case).
     private func shouldUseOnDevice(_ req: ConsultRequest) -> Bool {
-        guard onDeviceAvailable else { return false }
-        if isOffline { return true }
-        return req.question != nil && record?.modelId?.hasSuffix("-litertlm-ondevice") == true
+        // Advice always comes from the phone (seconds, not a server round trip). The record and recording then
+        // sync to the server in the background, where Whisper plus our tuned MedGemma 2 rebuild the record.
+        return onDeviceAvailable
     }
 
     /// Measurement hook (`-autoReport -useBundledClip`): once the model is loaded, sends the bundled demo report
@@ -180,6 +180,8 @@ final class AppModel: ObservableObject {
 
     func beginHold(_ target: RecordTarget) {
         guard recordingTarget == nil, !consultInProgress else { return }
+        // No New case button: once a case's follow-ups are done, the next report starts a fresh case.
+        if target == .report && record != nil { newCase() }
         speaker.stop()
         errorMessage = nil
         recorder.bundledClipName = target == .report ? "synthetic_field_report" : "synthetic_followup_answer"
