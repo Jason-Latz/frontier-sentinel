@@ -26,6 +26,12 @@ Modal spend guard: usage limit $220, spend limit $0, credits $230. Jason's card 
 | On-device | branch `ondevice` (separate session) | in progress | MedGemma 2 E4B on the iPhone (LiteRT-LM), airplane-mode demo |
 
 ## Results so far
+- **End to end works (12:15 am):** the synthetic field report m4a went to `/consult` on Modal and came back in 55 s
+  (cold start included). MedGemma 2 transcript: "Two-year-old girl, fever for three days, vomiting, bleeding gums,
+  malaria rapid test is negative, she cannot drink." Answer: urgent referral. Follow-ups: funerals, travel,
+  facility visits. Signals `out_of_protocol`, `fever_rdt_negative_with_danger_sign`. Record appeared live on the dashboard.
+- **On-device (branch `claude/ondevice-d42818`, 13 commits):** MedGemma 2 E4B answers on device in the Simulator;
+  offline records sync when signal returns. Measuring on Jason's iPhone next.
 - **Detection (simulated, 900 outbreaks in Gueckedou's real villages, matched at <= 0.1 false alarms per district-month):**
   median days from first case to alert: today's weekly reporting 55, linked CHW records 28. Paired: **21 days earlier**
   (IQR 9 to 38), earlier in 84% of outbreaks. Caught before 30 cases: 92% vs 20%. At 40% CHW coverage the gain is 14.5 days.
