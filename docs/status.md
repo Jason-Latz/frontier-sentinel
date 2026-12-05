@@ -46,6 +46,18 @@ Modal spend guard: usage limit $220, spend limit $0, credits $230. Jason's card 
    Results land on volume `frontier-sentinel-vol`; fetch: `.venv/bin/modal volume get frontier-sentinel-vol results results --force`.
 3. On-device session: download the 4.7 GB LiteRT model, wire it into the app; may need one Xcode signing click.
 
+## Rubric scorecard (judging: Impact 30, AI 30, Feasibility 25, Demo 15)
+| Criterion | What we show | Gap to close by 10 am |
+|---|---|---|
+| Impact & problem (30%) | Ebola 2014 detection lag; 7-1-7 tail; GSMA 1 in 10 uncovered; Senegal CHWs asked for better reporting tools; **21 days earlier** in simulation | Jason's referral story; poll numbers |
+| AI innovation & technical (30%) | MedGemma 2 audio in, two days old; held-out African benchmark with leak guard; LoRA; on-device E4B (LiteRT-LM); deterministic signals; linked-case detection | Real stock vs tuned numbers (overnight); on-device tok/s on Jason's phone |
+| Feasibility, safety, privacy, deployment (25%) | Working loop phone to Modal to dashboard; offline queue; on-device mode; Go.Data/DHIS2/FHIR (HL7 0 errors); pseudonyms; never characterizes pathogens; refers on danger signs | **Fix the privacy claim** (below); a safety and privacy slide |
+| Presentation & demo (15%) | Volunteer, card, alert flips red; airplane mode; backup video | Rehearse 3x |
+
+Privacy claim fix: the deck and `pitch/script.md` say "audio and transcripts never leave the device". False on the server path:
+the app uploads audio to `/consult` and `assistant/` saves it on the Modal volume. True statements: exports (Go.Data, DHIS2, FHIR)
+carry a pseudonym and no transcript; in on-device mode audio never leaves the phone. Either reword, or stop saving audio server-side.
+
 ## Decisions for the review
 1. **If fine-tuning gains little:** chart "stock MedGemma 2 vs our system" (MedGemma 2 + local word list + WHO checklist + LoRA), labelled as a system.
 2. **Demo climax:** volunteer reads a scenario card; dashboard pre-loaded one case short; their case flips the alert red. Airplane mode only if on-device lands.
