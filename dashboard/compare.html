@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier Sentinel: Hear the Difference</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { min-height: 100vh; overflow-x: hidden; }
+  header { padding: 12px 24px; gap: 16px; }
+  .nav { display: flex; gap: 8px; align-items: center; }
+  .nav a {
+    color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 6px; border: 1px solid transparent;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav a:hover { color: var(--text); background: #17202b; }
+  .nav a.active { color: #fff; background: #192635; border-color: #2c4157; }
+
+  .fixture-bar {
+    display: none; align-items: center; gap: 12px; padding: 8px 24px;
+    background: #2e2107; border-bottom: 1px solid #6b4b0a; color: #ffd07a; font-size: 13px;
+  }
+  .fixture-bar.show { display: flex; }
+  .fixture-pill {
+    background: var(--unusual); color: #111; font-weight: 800; font-size: 11px;
+    letter-spacing: .8px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+
+  .page {
+    flex: 1; display: flex; flex-direction: column; gap: 16px;
+    padding: 18px 24px 22px; max-width: 1920px; width: 100%; margin: 0 auto;
+  }
+
+  .controls-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 18px;
+  }
+  .clip-picker { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 340px; }
+  .clip-picker label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .7px;
+    color: var(--muted); white-space: nowrap; font-weight: 700;
+  }
+  .clip-picker select {
+    flex: 1; max-width: 580px; background: #0b0f14; color: var(--text);
+    border: 1px solid #2b3a4b; border-radius: 6px; padding: 8px 12px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+
+  .audio-bar { display: flex; align-items: center; gap: 14px; }
+  .play-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #145369; color: #e8f9ff; border: 1px solid var(--live);
+    border-radius: 8px; padding: 9px 18px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background .15s, transform .1s;
+  }
+  .play-btn:hover { background: #1a6b88; }
+  .play-btn:active { transform: scale(.98); }
+  .play-btn.playing { background: #1d5c3a; border-color: #36d67a; color: #eafff2; }
+  .audio-meta { display: flex; flex-direction: column; gap: 4px; min-width: 210px; }
+  .audio-status { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .progress-track {
+    width: 210px; height: 6px; background: #1b2530; border-radius: 4px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; width: 0%; background: var(--live); transition: width .1s linear; }
+
+  .legend-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; font-size: 13px; color: var(--muted); padding: 0 2px;
+  }
+  .legend-items { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .swatch {
+    display: inline-block; padding: 1px 8px; border-radius: 4px;
+    font-weight: 600; font-size: 12px; margin-right: 5px;
+  }
+  .swatch.hit { background: rgba(54, 214, 122, .18); color: #5ef09b; border: 1px solid rgba(54, 214, 122, .5); }
+  .swatch.miss { background: rgba(255, 59, 59, .2); color: #ff8585; border: 1px solid rgba(255, 59, 59, .55); }
+  .swatch.ref-med { background: rgba(63, 167, 160, .18); color: #7ce0d8; border: 1px solid rgba(63, 167, 160, .45); }
+  .swatch.ref-name { background: rgba(180, 140, 255, .18); color: #cfb5ff; border: 1px solid rgba(180, 140, 255, .45); }
+  .swatch.ref-place { background: rgba(255, 210, 63, .16); color: #ffe27a; border: 1px solid rgba(255, 210, 63, .45); }
+
+  .grid {
+    flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px; min-height: 0;
+  }
+  .col {
+    display: flex; flex-direction: column; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  }
+  .col.tuned { border-color: #256f49; box-shadow: 0 0 0 1px rgba(54, 214, 122, .18); }
+  .col-head {
+    padding: 14px 16px 12px; border-bottom: 1px solid var(--line);
+    background: #0f151d; display: flex; flex-direction: column; gap: 6px;
+  }
+  .col.tuned .col-head { background: #0e1c17; }
+  .col-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .col-title { font-size: 16px; font-weight: 700; color: #fff; }
+  .col-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 4px; background: #1c2633; color: var(--muted);
+  }
+  .col.tuned .col-tag { background: rgba(54, 214, 122, .18); color: #5ef09b; }
+  .col.stock .col-tag { background: rgba(255, 159, 28, .16); color: #ffbe63; }
+
+  .metric-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 2px; }
+  .ter-box { display: flex; align-items: baseline; gap: 8px; }
+  .ter-val { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .ter-val.good { color: #36d67a; }
+  .ter-val.mid { color: #ff9f1c; }
+  .ter-val.bad { color: #ff5252; }
+  .ter-val.neutral { color: var(--live); }
+  .ter-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .sub-metric { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+  .transcript {
+    flex: 1; padding: 16px; font-size: 16px; line-height: 1.68; color: #e4ecf4;
+    overflow-y: auto;
+  }
+  .tok { padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+  .tok.hit { background: rgba(54, 214, 122, .2); color: #75f5aa; border-bottom: 2px solid #36d67a; }
+  .tok.miss { background: rgba(255, 59, 59, .24); color: #ff9494; border-bottom: 2px solid #ff4747; }
+  .tok.ref-medical_term { background: rgba(63, 167, 160, .2); color: #8be8e0; border-bottom: 2px solid #3fa7a0; }
+  .tok.ref-african_name { background: rgba(180, 140, 255, .2); color: #d9c4ff; border-bottom: 2px solid #b48cff; }
+  .tok.ref-african_place { background: rgba(255, 210, 63, .18); color: #ffe78a; border-bottom: 2px solid #ffd23f; }
+
+  .terms-panel {
+    border-top: 1px solid var(--line); padding: 11px 14px 13px; background: #0e141b;
+  }
+  .terms-head {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); margin-bottom: 7px; font-weight: 700;
+  }
+  .term-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tchip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px;
+    border-radius: 5px; font-size: 12px; font-weight: 600;
+  }
+  .tchip.hit { background: rgba(54, 214, 122, .15); color: #6ef2a5; border: 1px solid rgba(54, 214, 122, .4); }
+  .tchip.miss { background: rgba(255, 59, 59, .18); color: #ff8f8f; border: 1px solid rgba(255, 59, 59, .45); }
+  .tchip.ref { background: #19222d; color: #c9d6e2; border: 1px solid #2b3949; }
+  .tchip .cat { font-size: 10px; opacity: .75; text-transform: uppercase; }
+
+  @media (max-width: 1280px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot on"></span> Frontier Sentinel
+    <span class="sub">Hear the Difference · AfriSpeech-Dialog held-out clinical speech</span>
+  </div>
+  <nav class="nav">
+    <a href="/">Live Map</a>
+    <a href="/compare" class="active">Hear the Difference</a>
+    <a href="/benchmark">Benchmark</a>
+  </nav>
+</header>
+
+<div id="fixture-bar" class="fixture-bar">
+  <span class="fixture-pill">Fixture Data</span>
+  <span id="fixture-text">Loading...</span>
+</div>
+
+<div class="page">
+  <section class="controls-bar">
+    <div class="clip-picker">
+      <label for="clip-select">Held-out clip</label>
+      <select id="clip-select" aria-label="Select held-out AfriSpeech-Dialog clip"></select>
+    </div>
+    <div class="audio-bar">
+      <button id="play-btn" class="play-btn" type="button">
+        <span id="play-icon">&#9654;</span>
+        <span id="play-label">Play clip</span>
+      </button>
+      <div class="audio-meta">
+        <div id="audio-status" class="audio-status">Ready</div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <audio id="clip-audio" preload="none"></audio>
+    </div>
+  </section>
+
+  <div class="legend-bar">
+    <div class="legend-items">
+      <span><span class="swatch hit">green</span> term transcribed right</span>
+      <span><span class="swatch miss">red</span> term missed or mangled</span>
+      <span><span class="swatch ref-med">medical term</span><span class="swatch ref-name">African name</span><span class="swatch ref-place">African place</span></span>
+    </div>
+    <div id="clip-summary">Loading held-out clips...</div>
+  </div>
+
+  <section class="grid" id="compare-grid">
+    <article class="col ref">
+      <div class="col-head">
+        <div class="col-title-row">
+          <span class="col-title">Reference Transcript</span>
+          <span class="col-tag">Ground truth</span>
+        </div>
+        <div class="metric-row">
+          <div class="ter-box">
+            <span class="ter-val neutral" id="ref-term-count">-</span>
+            <span class="ter-label">tracked terms</span>
+          </div>
+          <div class="sub-metric" id="ref-meta">-</div>
+        </div>
+      </div>
+      <div class="transcript" id="tx-ref"></div>
+      <div class="terms-panel">
+        <div class="terms-head">Tracked terms in clip</div>
+        <div class="term-chips" id="chips-ref"></div>
+      </div>
+    </article>
+
+    <article class="col whisper">
+      <div class="col-head">
+        <div class="col-title-row">
+          <span class="col-title">Whisper large-v3</span>
+          <span class="col-tag">ASR baseline</span>
+        </div>
+        <div class="metric-row">
+          <div class="ter-box">
+            <span class="ter-val" id="ter-whisper">-</span>
+            <span class="ter-label">term error rate</span>
+          </div>
+          <div class="sub-metric" id="sub-whisper">-</div>
+        </div>
+      </div>
+      <div class="transcript" id="tx-whisper"></div>
+      <div class="terms-panel">
+        <div class="terms-head">Term hit / miss</div>
+        <div class="term-chips" id="chips-whisper"></div>
+      </div>
+    </article>
+
+    <article class="col stock">
+      <div class="col-head">
+        <div class="col-title-row">
+          <span class="col-title">MedGemma 2 E4B</span>
+          <span class="col-tag">Stock</span>
+        </div>
+        <div class="metric-row">
+          <div class="ter-box">
+            <span class="ter-val" id="ter-stock">-</span>
+            <span class="ter-label">term error rate</span>
+          </div>
+          <div class="sub-metric" id="sub-stock">-</div>
+        </div>
+      </div>
+      <div class="transcript" id="tx-stock"></div>
+      <div class="terms-panel">
+        <div class="terms-head">Term hit / miss</div>
+        <div class="term-chips" id="chips-stock"></div>
+      </div>
+    </article>
+
+    <article class="col tuned">
+      <div class="col-head">
+        <div class="col-title-row">
+          <span class="col-title">MedGemma 2 E4B</span>
+          <span class="col-tag">LoRA tuned</span>
+        </div>
+        <div class="metric-row">
+          <div class="ter-box">
+            <span class="ter-val" id="ter-tuned">-</span>
+            <span class="ter-label">term error rate</span>
+          </div>
+          <div class="sub-metric" id="sub-tuned">-</div>
+        </div>
+      </div>
+      <div class="transcript" id="tx-tuned"></div>
+      <div class="terms-panel">
+        <div class="terms-head">Term hit / miss</div>
+        <div class="term-chips" id="chips-tuned"></div>
+      </div>
+    </article>
+  </section>
+</div>
+
+<script>
+const MODEL_SLOTS = [
+  { id: "whisper-large-v3", key: "whisper" },
+  { id: "medgemma-2-e4b-stock", key: "stock" },
+  { id: "medgemma-2-e4b-tuned", key: "tuned" },
+];
+
+const CAT_SHORT = {
+  medical_term: "med",
+  african_name: "name",
+  african_place: "place",
+};
+
+let state = { clips: [], active: null };
+const audioEl = document.getElementById("clip-audio");
+const playBtn = document.getElementById("play-btn");
+const playIcon = document.getElementById("play-icon");
+const playLabel = document.getElementById("play-label");
+const audioStatus = document.getElementById("audio-status");
+const progressFill = document.getElementById("progress-fill");
+const clipSelect = document.getElementById("clip-select");
+
+function esc(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function normToken(w) {
+  return w.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9']/g, "");
+}
+
+function fmtPct(v) {
+  if (typeof v !== "number" || Number.isNaN(v)) return "n/a";
+  return `${Math.round(v * 100)}%`;
+}
+
+function terClass(v) {
+  if (typeof v !== "number") return "neutral";
+  if (v <= 0.15) return "good";
+  if (v <= 0.45) return "mid";
+  return "bad";
+}
+
+function tokenizeWords(text) {
+  const tokens = [];
+  const re = /[A-Za-z0-9'\u2018\u2019]+|[^A-Za-z0-9'\u2018\u2019]+/g;
+  let m;
+  let wordIdx = 0;
+  while ((m = re.exec(text || "")) !== null) {
+    const raw = m[0];
+    const norm = normToken(raw);
+    const isWord = norm.length > 0;
+    tokens.push({ raw, norm, isWord, wordIdx: isWord ? wordIdx++ : -1 });
+  }
+  return tokens;
+}
+
+function renderReference(text, terms) {
+  const byRefIdx = new Map();
+  for (const t of terms || []) {
+    byRefIdx.set(t.ref_index, t);
+  }
+  const tokens = tokenizeWords(text);
+  return tokens.map((tok) => {
+    if (!tok.isWord) return esc(tok.raw);
+    const hit = byRefIdx.get(tok.wordIdx);
+    if (!hit) return esc(tok.raw);
+    return `<span class="tok ref-${esc(hit.category)}" title="${esc(hit.category)}">${esc(tok.raw)}</span>`;
+  }).join("");
+}
+
+function alignRefToHyp(refWords, hypWords) {
+  const n = refWords.length;
+  const m = hypWords.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      if (refWords[i - 1] === hypWords[j - 1]) {
+        dp[i][j] = dp[i - 1][j - 1] + 1;
+      } else {
+        dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];
+      }
+    }
+  }
+  const refToHyp = new Int32Array(n).fill(-1);
+  let i = n, j = m;
+  while (i > 0 && j > 0) {
+    if (refWords[i - 1] === hypWords[j - 1]) {
+      refToHyp[i - 1] = j - 1;
+      i--; j--;
+    } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+      i--;
+    } else {
+      j--;
+    }
+  }
+  return refToHyp;
+}
+
+function renderHypothesis(refText, hypText, terms) {
+  if (!hypText) return '<span class="muted">No prediction recorded for this clip.</span>';
+  const refTokens = tokenizeWords(refText).filter((t) => t.isWord).map((t) => t.norm);
+  const hypAll = tokenizeWords(hypText);
+  const hypWords = hypAll.filter((t) => t.isWord).map((t) => t.norm);
+  const refToHyp = alignRefToHyp(refTokens, hypWords);
+
+  const hypHighlight = new Map();
+  for (const t of terms || []) {
+    const rIdx = t.ref_index;
+    if (t.hit) {
+      const hIdx = refToHyp[rIdx];
+      if (hIdx >= 0) hypHighlight.set(hIdx, { cls: "hit", tip: `${t.term} (${t.category})` });
+    } else {
+      let leftH = -1;
+      for (let k = rIdx - 1; k >= 0; k--) {
+        if (refToHyp[k] >= 0) { leftH = refToHyp[k]; break; }
+      }
+      let rightH = hypWords.length;
+      for (let k = rIdx + 1; k < refTokens.length; k++) {
+        if (refToHyp[k] >= 0) { rightH = refToHyp[k]; break; }
+      }
+      for (let h = leftH + 1; h < rightH; h++) {
+        if (!hypHighlight.has(h)) {
+          hypHighlight.set(h, { cls: "miss", tip: `Expected "${t.term}" (${t.category})` });
+        }
+      }
+    }
+  }
+
+  return hypAll.map((tok) => {
+    if (!tok.isWord) return esc(tok.raw);
+    const hl = hypHighlight.get(tok.wordIdx);
+    if (!hl) return esc(tok.raw);
+    return `<span class="tok ${hl.cls}" title="${esc(hl.tip)}">${esc(tok.raw)}</span>`;
+  }).join("");
+}
+
+function renderTermChips(terms, isRef) {
+  if (!terms || !terms.length) return '<span class="muted">No tracked lexicon terms in this clip.</span>';
+  return terms.map((t) => {
+    const cat = CAT_SHORT[t.category] || t.category;
+    if (isRef) {
+      return `<span class="tchip ref">${esc(t.term)} <span class="cat">${esc(cat)}</span></span>`;
+    }
+    const cls = t.hit ? "hit" : "miss";
+    const mark = t.hit ? "&#10003;" : "&#10007;";
+    return `<span class="tchip ${cls}">${mark} ${esc(t.term)} <span class="cat">${esc(cat)}</span></span>`;
+  }).join("");
+}
+
+function stopAudio() {
+  audioEl.pause();
+  playBtn.classList.remove("playing");
+  playIcon.innerHTML = "&#9654;";
+  playLabel.textContent = "Play clip";
+}
+
+function renderClip(clip) {
+  stopAudio();
+  state.active = clip;
+  const dur = Math.max(0.5, (clip.end_sec || 0) - (clip.start_sec || 0));
+  audioStatus.textContent = `${clip.accent || "Nigerian"} accent · ${dur.toFixed(1)}s (${clip.start_sec.toFixed(1)}s to ${clip.end_sec.toFixed(1)}s)`;
+  progressFill.style.width = "0%";
+  if (audioEl.src !== clip.audio_url) {
+    audioEl.src = clip.audio_url || "";
+  }
+
+  const anyModel = clip.models["medgemma-2-e4b-tuned"]
+    || clip.models["medgemma-2-e4b-stock"]
+    || clip.models["whisper-large-v3"]
+    || { terms: [] };
+  const refTerms = anyModel.terms || [];
+
+  document.getElementById("ref-term-count").textContent = String(refTerms.length);
+  document.getElementById("ref-meta").textContent = `${clip.accent || "Unknown"} · ${clip.item_id}`;
+  document.getElementById("tx-ref").innerHTML = renderReference(clip.reference, refTerms);
+  document.getElementById("chips-ref").innerHTML = renderTermChips(refTerms, true);
+
+  const gapPct = Math.round((clip.stock_vs_tuned_gap || 0) * 100);
+  document.getElementById("clip-summary").textContent =
+    `Stock vs tuned term error gap: -${gapPct} percentage points on this clip`;
+
+  for (const slot of MODEL_SLOTS) {
+    const m = clip.models[slot.id];
+    const terEl = document.getElementById(`ter-${slot.key}`);
+    const subEl = document.getElementById(`sub-${slot.key}`);
+    const txEl = document.getElementById(`tx-${slot.key}`);
+    const chipsEl = document.getElementById(`chips-${slot.key}`);
+
+    if (!m) {
+      terEl.textContent = "n/a";
+      terEl.className = "ter-val neutral";
+      subEl.textContent = "Not run yet";
+      txEl.innerHTML = '<span class="muted">No prediction file for this model yet.</span>';
+      chipsEl.innerHTML = "";
+      continue;
+    }
+
+    terEl.textContent = fmtPct(m.term_error_rate);
+    terEl.className = `ter-val ${terClass(m.term_error_rate)}`;
+    const werTxt = typeof m.wer === "number" ? `WER ${Math.round(m.wer * 100)}%` : "WER n/a";
+    subEl.textContent = `${m.term_hits}/${m.term_total} terms right · ${werTxt}`;
+    txEl.innerHTML = renderHypothesis(clip.reference, m.prediction, m.terms);
+    chipsEl.innerHTML = renderTermChips(m.terms, false);
+  }
+}
+
+playBtn.addEventListener("click", async () => {
+  const clip = state.active;
+  if (!clip || !clip.audio_url) return;
+  if (!audioEl.paused) {
+    stopAudio();
+    return;
+  }
+  try {
+    playLabel.textContent = "Loading...";
+    if (audioEl.readyState < 1) {
+      await new Promise((resolve, reject) => {
+        const onMeta = () => { cleanup(); resolve(); };
+        const onErr = () => { cleanup(); reject(new Error("Audio load failed")); };
+        const cleanup = () => {
+          audioEl.removeEventListener("loadedmetadata", onMeta);
+          audioEl.removeEventListener("error", onErr);
+        };
+        audioEl.addEventListener("loadedmetadata", onMeta);
+        audioEl.addEventListener("error", onErr);
+        audioEl.load();
+      });
+    }
+    audioEl.currentTime = clip.start_sec || 0;
+    await audioEl.play();
+    playBtn.classList.add("playing");
+    playIcon.innerHTML = "&#9646;&#9646;";
+    playLabel.textContent = "Pause";
+  } catch (err) {
+    stopAudio();
+    audioStatus.textContent = "Audio unavailable offline (needs Hugging Face audio access)";
+  }
+});
+
+audioEl.addEventListener("timeupdate", () => {
+  const clip = state.active;
+  if (!clip) return;
+  const start = clip.start_sec || 0;
+  const end = clip.end_sec || start + 1;
+  const dur = Math.max(0.5, end - start);
+  const elapsed = Math.max(0, audioEl.currentTime - start);
+  const pct = Math.min(100, (elapsed / dur) * 100);
+  progressFill.style.width = `${pct.toFixed(1)}%`;
+  if (audioEl.currentTime >= end) {
+    stopAudio();
+    progressFill.style.width = "100%";
+  }
+});
+
+clipSelect.addEventListener("change", () => {
+  const clip = state.clips.find((c) => c.item_id === clipSelect.value);
+  if (clip) renderClip(clip);
+});
+
+async function init() {
+  const resp = await fetch("/api/compare");
+  const data = await resp.json();
+  if (data.source === "fixture") {
+    document.getElementById("fixture-bar").classList.add("show");
+    document.getElementById("fixture-text").textContent =
+      data.fixture_notice || "FIXTURE DATA: placeholder predictions until real Modal outputs land.";
+  }
+  state.clips = data.clips || [];
+  clipSelect.innerHTML = state.clips.map((c, idx) => {
+    const gap = Math.round((c.stock_vs_tuned_gap || 0) * 100);
+    const tag = idx === 0 ? " [biggest gap]" : "";
+    const stockTer = fmtPct(c.models["medgemma-2-e4b-stock"]?.term_error_rate);
+    const tunedTer = fmtPct(c.models["medgemma-2-e4b-tuned"]?.term_error_rate);
+    return `<option value="${esc(c.item_id)}">${esc(c.accent)} · ${esc(c.item_id)} (stock ${stockTer} vs tuned ${tunedTer}, -${gap}pp)${tag}</option>`;
+  }).join("");
+
+  const initial = state.clips.find((c) => c.item_id === data.default_clip_id) || state.clips[0];
+  if (initial) {
+    clipSelect.value = initial.item_id;
+    renderClip(initial);
+  }
+}
+
+init();
+</script>
+</body>
+</html>

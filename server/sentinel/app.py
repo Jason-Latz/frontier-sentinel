@@ -6,13 +6,15 @@ import os
 import time
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, model_validator
 
+from .benchviews import load_benchmark_payload, load_compare_payload
 from .engine import Engine, Settings
 from .geo import DASHBOARD_DIR, gazetteer
 
@@ -73,7 +75,7 @@ class Hub:
             q.put_nowait(msg)
 
 
-def create_app(engine: Engine | None = None) -> FastAPI:
+def create_app(engine: Engine | None = None, results_dir: Path | None = None) -> FastAPI:
     engine = engine or Engine(gazetteer(), Settings())
     hub = Hub()
     api_key = os.environ.get("SENTINEL_API_KEY")
@@ -143,6 +145,28 @@ def create_app(engine: Engine | None = None) -> FastAPI:
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/api/compare")
+    def api_compare():
+        return load_compare_payload(results_dir=results_dir, dashboard_dir=DASHBOARD_DIR)
+
+    @app.get("/api/benchmark")
+    def api_benchmark():
+        return load_benchmark_payload(results_dir=results_dir, dashboard_dir=DASHBOARD_DIR)
+
+    @app.get("/compare")
+    def compare_page():
+        page = DASHBOARD_DIR / "compare.html"
+        if not page.is_file():
+            raise HTTPException(404, "compare.html not found")
+        return FileResponse(page)
+
+    @app.get("/benchmark")
+    def benchmark_page():
+        page = DASHBOARD_DIR / "benchmark.html"
+        if not page.is_file():
+            raise HTTPException(404, "benchmark.html not found")
+        return FileResponse(page)
 
     if DASHBOARD_DIR.is_dir():
         app.mount("/", StaticFiles(directory=DASHBOARD_DIR, html=True), name="dashboard")

@@ -1,0 +1,1503 @@
+{
+  "source": "fixture",
+  "fixture_notice": "FIXTURE DATA: placeholder transcripts on real held-out AfriSpeech-Dialog clips until Modal evaluation results land in results/predictions/.",
+  "default_clip_id": "fd258274-0797-4c_s001",
+  "clips": [
+    {
+      "item_id": "fd258274-0797-4c_s001",
+      "file_name": "data/fd258274-0797-4cdd-b6ea-426ae9723bf7_abda0e74456d2c317778573a2aa229b2_DkOy8QIr.wav",
+      "accent": "Hausa",
+      "country": "NG",
+      "start_sec": 26.02,
+      "end_sec": 52.98,
+      "audio_url": "https://huggingface.co/datasets/intronhealth/afrispeech-dialog/resolve/main/data/fd258274-0797-4cdd-b6ea-426ae9723bf7_abda0e74456d2c317778573a2aa229b2_DkOy8QIr.wav",
+      "reference": "Alright tell me about your tribe and religion. Ok. I'm Igala by tribe and I'm a Christian. Alright. So what do you do for a living? I'm a farmer. I farm. Ok. Are you married? Yes. I am. How many children do you have? I have two children. Ok. Where do you stay? I stay in the village in Kogi state. Ok. You stay in the village in Kogi state? Yes. Alright. So what brought you to the hospital this morning?",
+      "models": {
+        "whisper-large-v3": {
+          "prediction": "Alright tell me about your tribe and religion. Okay. I'm Igara by tribe and I'm a Christian. Alright. So what do you do for a living? I'm a farmer. I farm. Okay. Are you married? Yes, I am. How many children do you have? I have two children. Okay. Where do you stay? I stay in the village in Cookie state. Okay. You stay in the village in Cookie state? Yes. Alright. So what brought you to the hospital this morning?",
+          "wer": 0.08642,
+          "terms": [
+            {
+              "term": "igala",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": false,
+              "ref_index": 10
+            },
+            {
+              "term": "kogi",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": false,
+              "ref_index": 59
+            },
+            {
+              "term": "kogi",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": false,
+              "ref_index": 68
+            },
+            {
+              "term": "hospital",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 78
+            }
+          ],
+          "term_hits": 1,
+          "term_total": 4,
+          "term_error_rate": 0.75
+        },
+        "medgemma-2-e4b-stock": {
+          "prediction": "Alright tell me about your tribe and religion. Ok. I'm a gala by tribe and I'm a Christian. Alright. So what do you do for a living? I'm a farmer. I farm. Ok. Are you married? Yes. I am. How many children do you have? I have two children. Ok. Where do you stay? I stay in the village in Corgi state. Ok. You stay in the village in Corgi state? Yes. Alright. So what brought you to the hostel this morning?",
+          "wer": 0.061728,
+          "terms": [
+            {
+              "term": "igala",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": false,
+              "ref_index": 10
+            },
+            {
+              "term": "kogi",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": false,
+              "ref_index": 59
+            },
+            {
+              "term": "kogi",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": false,
+              "ref_index": 68
+            },
+            {
+              "term": "hospital",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 78
+            }
+          ],
+          "term_hits": 0,
+          "term_total": 4,
+          "term_error_rate": 1.0
+        },
+        "medgemma-2-e4b-tuned": {
+          "prediction": "Alright tell me about your tribe and religion. Ok. I'm Igala by tribe and I'm a Christian. Alright. So what do you do for a living? I'm a farmer. I farm. Ok. Are you married? Yes. I am. How many children do you have? I have two children. Ok. Where do you stay? I stay in the village in Kogi state. Ok. You stay in the village in Kogi state? Yes. Alright. So what brought you to the hospital this morning?",
+          "wer": 0.0,
+          "terms": [
+            {
+              "term": "igala",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": true,
+              "ref_index": 10
+            },
+            {
+              "term": "kogi",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": true,
+              "ref_index": 59
+            },
+            {
+              "term": "kogi",
+              "category": "african_place",
+              "categories": [
+                "african_place"
+              ],
+              "hit": true,
+              "ref_index": 68
+            },
+            {
+              "term": "hospital",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 78
+            }
+          ],
+          "term_hits": 4,
+          "term_total": 4,
+          "term_error_rate": 0.0
+        }
+      },
+      "stock_vs_tuned_gap": 1.0
+    },
+    {
+      "item_id": "9d838ece-8db5-47_s000",
+      "file_name": "data/9d838ece-8db5-4736-96d8-581071bd5106_ca69415a184fc2daa85f71973c64e16c_DRUaebWM.wav",
+      "accent": "Ijaw",
+      "country": "NG",
+      "start_sec": 0.0,
+      "end_sec": 24.95,
+      "audio_url": "https://huggingface.co/datasets/intronhealth/afrispeech-dialog/resolve/main/data/9d838ece-8db5-4736-96d8-581071bd5106_ca69415a184fc2daa85f71973c64e16c_DRUaebWM.wav",
+      "reference": "I'm a male. Alright Mr Shedrack. I'll be recording this conversation, before doing that I'll need to ask you for consent to do so. Do I have your consent to record this conversation? You have my consent. Thank you very much Mr Shedrack. So may I know what has brought you to my clinic today? I've been having pain and swelling in my knee.",
+      "models": {
+        "whisper-large-v3": {
+          "prediction": "I'm a male. Alright Mr. Shadrach. I'll be recording this conversation, before doing that I'll need to ask you for consent to do so. Do I have your consent to record this conversation? You have my consent. Thank you very much Mr. Shadrach. So may I know what has brought you to my clinic today? I've been having pain and swelling in my knee.",
+          "wer": 0.03125,
+          "terms": [
+            {
+              "term": "shedrack",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 5
+            },
+            {
+              "term": "shedrack",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 42
+            },
+            {
+              "term": "clinic",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 53
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 60
+            }
+          ],
+          "term_hits": 3,
+          "term_total": 5,
+          "term_error_rate": 0.4
+        },
+        "medgemma-2-e4b-stock": {
+          "prediction": "I'm a male. Alright Mr. Shadrack. I'll be recording this conversation, before doing that I'll need to ask you for consent to do so. Do I have your consent to record this conversation? You have my consent. Thank you very much Mr. Cedric. So may I know what has brought you to my clean today? I've been having pain and ceiling in my knee.",
+          "wer": 0.0625,
+          "terms": [
+            {
+              "term": "shedrack",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 5
+            },
+            {
+              "term": "shedrack",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 42
+            },
+            {
+              "term": "clinic",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 53
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 60
+            }
+          ],
+          "term_hits": 1,
+          "term_total": 5,
+          "term_error_rate": 0.8
+        },
+        "medgemma-2-e4b-tuned": {
+          "prediction": "I'm a male. Alright Mr Shedrack. I'll be recording this conversation, before doing that I'll need to ask you for consent to do so. Do I have your consent to record this conversation? You have my consent. Thank you very much Mr Shedrack. So may I know what has brought you to my clinic today? I've been having pain and swelling in my knee.",
+          "wer": 0.0,
+          "terms": [
+            {
+              "term": "shedrack",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": true,
+              "ref_index": 5
+            },
+            {
+              "term": "shedrack",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": true,
+              "ref_index": 42
+            },
+            {
+              "term": "clinic",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 53
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 60
+            }
+          ],
+          "term_hits": 5,
+          "term_total": 5,
+          "term_error_rate": 0.0
+        }
+      },
+      "stock_vs_tuned_gap": 0.8
+    },
+    {
+      "item_id": "cd255fe0-ebc2-47_s000",
+      "file_name": "data/cd255fe0-ebc2-47a0-a990-2ab1ba9ca23d_37a1666580e2ceda260675470dec56a8_AAdExeNL.wav",
+      "accent": "Isoko",
+      "country": "NG",
+      "start_sec": 0.01,
+      "end_sec": 23.98,
+      "audio_url": "https://huggingface.co/datasets/intronhealth/afrispeech-dialog/resolve/main/data/cd255fe0-ebc2-47a0-a990-2ab1ba9ca23d_37a1666580e2ceda260675470dec56a8_AAdExeNL.wav",
+      "reference": "You have my consent. Thank you very much, Chike. Are you a male or a female? I'm a male Ok. May I know how old you are Mr. Chike? I am 35-years-old. Ok, thank you very much. May I know what brought you to the hospital today? I've been passing loose stool. You've been passing loose stool. For how long now? Two days. Ok. You're saying you've had frequent loose stool for over two days now?",
+      "models": {
+        "whisper-large-v3": {
+          "prediction": "You have my consent. Thank you very much, Cheeky. Are you a male or a female? I'm a male. Okay. May I know how old you are Mr. Cheeky? I am 35 years old. Okay, thank you very much. May I know what brought you to the hospital today? I've been passing loose tool. You've been passing loose stool. For how long now? Two days. Okay. You're saying you've had frequent loose stool for over two days now?",
+          "wer": 0.076923,
+          "terms": [
+            {
+              "term": "chike",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 8
+            },
+            {
+              "term": "chike",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 28
+            },
+            {
+              "term": "hospital",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 47
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 53
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 72
+            }
+          ],
+          "term_hits": 3,
+          "term_total": 6,
+          "term_error_rate": 0.5
+        },
+        "medgemma-2-e4b-stock": {
+          "prediction": "You have my consent. Thank you very much, Chicken. Are you a male or a female? I'm a male. Ok. May I know how old you are Mr. Cheeky? I am 35-years-old. Ok, thank you very much. May I know what brought you to the hospital today? I've been passing loose tool. You've been passing loose tool. For how long now? Two days. Ok. You're saying you've had frequent loose stool for over two days now?",
+          "wer": 0.051282,
+          "terms": [
+            {
+              "term": "chike",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 8
+            },
+            {
+              "term": "chike",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 28
+            },
+            {
+              "term": "hospital",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 47
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 53
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 58
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 72
+            }
+          ],
+          "term_hits": 2,
+          "term_total": 6,
+          "term_error_rate": 0.666667
+        },
+        "medgemma-2-e4b-tuned": {
+          "prediction": "You have my consent. Thank you very much, Chike. Are you a male or a female? I'm a male. Ok. May I know how old you are Mr. Chike? I am 35-years-old. Ok, thank you very much. May I know what brought you to the hospital today? I've been passing loose stool. You've been passing loose stool. For how long now? Two days. Ok. You're saying you've had frequent loose stool for over two days now?",
+          "wer": 0.0,
+          "terms": [
+            {
+              "term": "chike",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": true,
+              "ref_index": 8
+            },
+            {
+              "term": "chike",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": true,
+              "ref_index": 28
+            },
+            {
+              "term": "hospital",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 47
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 53
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "stool",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 72
+            }
+          ],
+          "term_hits": 6,
+          "term_total": 6,
+          "term_error_rate": 0.0
+        }
+      },
+      "stock_vs_tuned_gap": 0.666667
+    },
+    {
+      "item_id": "9d838ece-8db5-47_s003",
+      "file_name": "data/9d838ece-8db5-4736-96d8-581071bd5106_ca69415a184fc2daa85f71973c64e16c_DRUaebWM.wav",
+      "accent": "Ijaw",
+      "country": "NG",
+      "start_sec": 73.96,
+      "end_sec": 99.96,
+      "audio_url": "https://huggingface.co/datasets/intronhealth/afrispeech-dialog/resolve/main/data/9d838ece-8db5-4736-96d8-581071bd5106_ca69415a184fc2daa85f71973c64e16c_DRUaebWM.wav",
+      "reference": "Is it relieved by any know medication, any over the counter drug, paracetamol, NSAIDs? I've taken pain killers and it has not been relieved by any. Has it progressively worsen over time? It has. Alright. So there's a swelling if I'm not wrong? Yes there's a swelling on the knee This swelling, it started a week after the pain or it started along side the pain? It came a week after the pain.",
+      "models": {
+        "whisper-large-v3": {
+          "prediction": "Is it relieved by any known medication, any over the counter drug, para set a mall, inside? I've taken pain killers and it has not been relieved by any. Has it progressively worsened over time? It has. Alright. So there's a swelling if I'm not wrong? Yes there's a swelling on the knee. This swelling, it started a week after the pain or it started alongside the pain? It came a week after the pain.",
+          "wer": 0.123288,
+          "terms": [
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 6
+            },
+            {
+              "term": "drug",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 11
+            },
+            {
+              "term": "paracetamol",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 12
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 16
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 38
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 46
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 51
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 65
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 72
+            }
+          ],
+          "term_hits": 9,
+          "term_total": 10,
+          "term_error_rate": 0.1
+        },
+        "medgemma-2-e4b-stock": {
+          "prediction": "Is it relieved by any known meditation, any over the counter drop, paracetamor, NSAIDs? I've taken pain killers and it has not been relieved by any. Has it progressively worsen over time? It has. Alright. So there's a ceiling if I'm not wrong? Yes there's a swelling on the knee. This swelling, it started a week after the pain or it started alongside the pain? It came a week after the plane.",
+          "wer": 0.109589,
+          "terms": [
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 6
+            },
+            {
+              "term": "drug",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 11
+            },
+            {
+              "term": "paracetamol",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 12
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 16
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 38
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 46
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 51
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 65
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 72
+            }
+          ],
+          "term_hits": 5,
+          "term_total": 10,
+          "term_error_rate": 0.5
+        },
+        "medgemma-2-e4b-tuned": {
+          "prediction": "Is it relieved by any known medication, any over the counter drug, paracetamol, NSAIDs? I've taken pain killers and it has not been relieved by any. Has it progressively worsened over time? It has. Alright. So there's a swelling if I'm not wrong? Yes there's a swelling on the knee. This swelling, it started a week after the pain or it started alongside the pain? It came a week after the pain.",
+          "wer": 0.054795,
+          "terms": [
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 6
+            },
+            {
+              "term": "drug",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 11
+            },
+            {
+              "term": "paracetamol",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 12
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 16
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 38
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 46
+            },
+            {
+              "term": "swelling",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 51
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 58
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 65
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 72
+            }
+          ],
+          "term_hits": 10,
+          "term_total": 10,
+          "term_error_rate": 0.0
+        }
+      },
+      "stock_vs_tuned_gap": 0.5
+    },
+    {
+      "item_id": "c46ac19c-edf5-4b_s011",
+      "file_name": "data/c46ac19c-edf5-4bc2-8162-110ff52ef78b_654f83104ac72fe1dfb3396f740cf6e1_qfrd3ivN.wav",
+      "accent": "Hausa",
+      "country": "NG",
+      "start_sec": 304.96,
+      "end_sec": 319.96,
+      "audio_url": "https://huggingface.co/datasets/intronhealth/afrispeech-dialog/resolve/main/data/c46ac19c-edf5-4bc2-8162-110ff52ef78b_654f83104ac72fe1dfb3396f740cf6e1_qfrd3ivN.wav",
+      "reference": "Ok. That will be all for the consultation. Thanks for talking with me today. From my findings mrs Ogechukwu 45 is having a severe abdominal pain which started two days ago. The pain is located at the right upper quadrant of her abdominal and it radiates to the back and her right shoulder. According to her, the pain becomes worst after eating especially when she eats fatty food. The pain is associated with nausea and vomiting. Fever and jaundice. She doesn't have any history of change in bowel movement or urine color, weight loss or loss of appetite. She doesn't also have any history of trauma or haven't under gone any surgery. According to her medical history she was diagnosed of hypertension five years ago. And has been on medication. The only family medical history she has is her mother where had gastrings. She doesn't smoke nor take any recreational drugs but drinks alcohol occasionally. She is also on anti-hypertensive medication. She doesn't have any known drugs or food allergy. She also rated the pain to 9 on a scale of 1-10",
+      "models": {
+        "whisper-large-v3": {
+          "prediction": "Okay. That will be all for the consultation. Thanks for talking with me today. From my findings Mrs. Ogechuku 45 is having a severe abnormal pain which started two days ago. The pain is located at the right upper quadrant of her abdomen and it radiates to the back and her right shoulder. According to her, the pain becomes worse after eating especially when she eats fatty food. The pain is associated with nausea and vomiting. Fever and John this. She doesn't have any history of change in bowel movement or urine color, weight loss or loss of appetite. She doesn't also have any history of trauma or haven't undergone any surgery. According to her medical history she was diagnosed of hyper tension five years ago. And has been on medication. The only family medical history she has is her mother who had gastritis. She doesn't smoke nor take any recreational drugs but drinks alcohol occasionally. She is also on anti-hypertensive medication. She doesn't have any known drug or food allergy. She also rated the pain to 9 on a scale of 1 to 10.",
+          "wer": 0.081522,
+          "terms": [
+            {
+              "term": "ogechukwu",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 18
+            },
+            {
+              "term": "abdominal",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 24
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 25
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 32
+            },
+            {
+              "term": "abdominal",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 42
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 57
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 69
+            },
+            {
+              "term": "nausea",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 73
+            },
+            {
+              "term": "vomiting",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 75
+            },
+            {
+              "term": "fever",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 76
+            },
+            {
+              "term": "jaundice",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 78
+            },
+            {
+              "term": "bowel",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 87
+            },
+            {
+              "term": "urine",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 90
+            },
+            {
+              "term": "weight",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 92
+            },
+            {
+              "term": "appetite",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 97
+            },
+            {
+              "term": "surgery",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 111
+            },
+            {
+              "term": "hypertension",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 121
+            },
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 129
+            },
+            {
+              "term": "drugs",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 150
+            },
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 161
+            },
+            {
+              "term": "drugs",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 167
+            },
+            {
+              "term": "allergy",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 170
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 175
+            }
+          ],
+          "term_hits": 17,
+          "term_total": 23,
+          "term_error_rate": 0.26087
+        },
+        "medgemma-2-e4b-stock": {
+          "prediction": "Ok. That will be all for the consultation. Thanks for talking with me today. From my findings mrs Ogechuku 45 is having a severe abnormal pain which started two days ago. The pain is located at the right upper quadrant of her abdomen and it radiates to the back and her right shoulder. According to her, the pain becomes worst after eating especially when she eats fatty food. The pain is associated with nausea and vomiting. Fever and John this. She doesn't have any history of change in bowl movement or urine color, wait loss or loss of appetite. She doesn't also have any history of trauma or haven't undergone any surge. According to her medical history she was diagnosed of hyper tension five years ago. And has been on meditation. The only family medical history she has is her mother where had gastrings. She doesn't smoke nor take any recreational drugs but drinks alcohol occasionally. She is also on anti-hypertensive meditation. She doesn't have any known drugs or food energy. She also rated the pain to 9 on a scale of 1-10.",
+          "wer": 0.081522,
+          "terms": [
+            {
+              "term": "ogechukwu",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": false,
+              "ref_index": 18
+            },
+            {
+              "term": "abdominal",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 24
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 25
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 32
+            },
+            {
+              "term": "abdominal",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 42
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 57
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 69
+            },
+            {
+              "term": "nausea",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 73
+            },
+            {
+              "term": "vomiting",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 75
+            },
+            {
+              "term": "fever",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 76
+            },
+            {
+              "term": "jaundice",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 78
+            },
+            {
+              "term": "bowel",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 87
+            },
+            {
+              "term": "urine",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 90
+            },
+            {
+              "term": "weight",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 92
+            },
+            {
+              "term": "appetite",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 97
+            },
+            {
+              "term": "surgery",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 111
+            },
+            {
+              "term": "hypertension",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 121
+            },
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 129
+            },
+            {
+              "term": "drugs",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 150
+            },
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 161
+            },
+            {
+              "term": "drugs",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 167
+            },
+            {
+              "term": "allergy",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": false,
+              "ref_index": 170
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 175
+            }
+          ],
+          "term_hits": 12,
+          "term_total": 23,
+          "term_error_rate": 0.478261
+        },
+        "medgemma-2-e4b-tuned": {
+          "prediction": "Ok. That will be all for the consultation. Thanks for talking with me today. From my findings mrs Ogechukwu 45 is having a severe abdominal pain which started two days ago. The pain is located at the right upper quadrant of her abdominal and it radiates to the back and her right shoulder. According to her, the pain becomes worse after eating especially when she eats fatty food. The pain is associated with nausea and vomiting. Fever and jaundice. She doesn't have any history of change in bowel movement or urine color, weight loss or loss of appetite. She doesn't also have any history of trauma or haven't undergone any surgery. According to her medical history she was diagnosed of hypertension five years ago. And has been on medication. The only family medical history she has is her mother where had gastrings. She doesn't smoke nor take any recreational drugs but drinks alcohol occasionally. She is also on anti-hypertensive medication. She doesn't have any known drugs or food allergy. She also rated the pain to 9 on a scale of 1-10.",
+          "wer": 0.016304,
+          "terms": [
+            {
+              "term": "ogechukwu",
+              "category": "african_name",
+              "categories": [
+                "african_name"
+              ],
+              "hit": true,
+              "ref_index": 18
+            },
+            {
+              "term": "abdominal",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 24
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 25
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 32
+            },
+            {
+              "term": "abdominal",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 42
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 57
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 69
+            },
+            {
+              "term": "nausea",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 73
+            },
+            {
+              "term": "vomiting",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 75
+            },
+            {
+              "term": "fever",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 76
+            },
+            {
+              "term": "jaundice",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 78
+            },
+            {
+              "term": "bowel",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 87
+            },
+            {
+              "term": "urine",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 90
+            },
+            {
+              "term": "weight",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 92
+            },
+            {
+              "term": "appetite",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 97
+            },
+            {
+              "term": "surgery",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 111
+            },
+            {
+              "term": "hypertension",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 121
+            },
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 129
+            },
+            {
+              "term": "drugs",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 150
+            },
+            {
+              "term": "medication",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 161
+            },
+            {
+              "term": "drugs",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 167
+            },
+            {
+              "term": "allergy",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 170
+            },
+            {
+              "term": "pain",
+              "category": "medical_term",
+              "categories": [
+                "medical_term"
+              ],
+              "hit": true,
+              "ref_index": 175
+            }
+          ],
+          "term_hits": 23,
+          "term_total": 23,
+          "term_error_rate": 0.0
+        }
+      },
+      "stock_vs_tuned_gap": 0.478261
+    }
+  ]
+}
