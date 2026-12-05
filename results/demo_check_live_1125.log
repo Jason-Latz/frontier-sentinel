@@ -1,0 +1,11 @@
+LIVE: resets https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run; /consult timeout 240s, /state wait 10s.
+🟢 Reset map (0.45s): map empty; alert quiet
+🟢 Seed one case short (0.43s): POST /demo/seed; 4/5 linked cases in Bandalo, Méliandou; watch
+🟢 Send bundled report to /consult (72.48s): record 54f564d4-aeae-4143-85a6-6e6df7622889
+🟢 Confirm live case on map (0.22s): 54f564d4-aeae-4143-85a6-6e6df7622889 in /state; seed cluster still on watch
+🟢 Sync offline record + audio to /consult (66.13s): record 9dce9361-2de7-4ad8-affb-d0f8eeec7bc0
+🟢 Confirm synced case on map (0.21s): record 9dce9361-2de7-4ad8-affb-d0f8eeec7bc0 in /state
+🟢 Confirm transcript_draft (0.00s): distinct draft in /consult and /state
+🔴 Confirm alert fired (0.00s): offline case did not fire the seeded cluster alert in /state
+🟢 Check results page (0.22s): /results_page/ responded
+🟢 Final reset (0.52s): map empty; alert quiet

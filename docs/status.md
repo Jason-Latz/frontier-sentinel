@@ -2,6 +2,21 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Live check and Devin wave 3, 11:30 am (Claude)
+Redeployed merged main (assistant L4 warm with fixer, dashboard). Server 19 and assistant 83 tests pass. `demo/check.py` live:
+8 of 9 steps green; /consult took 72 s online and 66 s for the offline sync (morning: about 45 s; cause not yet known).
+The red alert step was a checker bug: the new seed spans Bandalo and Meliandou and the offline record took Bandalo. Fixed to
+use SEED_VILLAGE; a manual repro with Meliandou fired the 5/5 alert. Jason's stage line says Meliandou, so the stage path works.
+Jason left for 30 min (11:30) and asked for another Devin round on product polish, real-life workflows, prettiness and iOS
+best practices. Added that scope to app-qa (sole owner of app-ios/) and map-qa (sole owner of dashboard/ and server/);
+new wave 3: workflows (docs/workflows-qa.md, fixes in exporters/ and surveillance/), results-pretty, readme-pretty. Chief of
+staff merges waves 2 and 3 until a 12:10 freeze.
+
+## Assistant on L40S, 11:40 am (Claude)
+Warm /consult on L4 was 62 s, over the runbook's ~55 s sync window. Redeployed with ASSISTANT_GPU=L40S (MIN_CONTAINERS=1, fixer
+adapter): 37.6 s and 38.1 s warm. Keep L40S for the demo; redeploy command needs ASSISTANT_GPU=L40S or it reverts to L4.
+Jason (11:40): hand remaining work to Devin rather than Claude doing it hands-on.
+
 ## Devin wave 2, 11:17 am (Claude)
 All 15 sprint PRs (#18 to #32) are merged to main; only the chief of staff is still working. Launched 4 fix-only Fusion
 QA sessions on merged main, with PRs due by an 11:55 code freeze: demo-rehearsal (demo/check.py plus every gate), map-qa,

@@ -748,10 +748,22 @@
   }
  },
  "dashboard_live_map": {
-  "cases": {"value": 301, "src": "dashboard/verification.json#cases"},
-  "sse_to_first_draw_ms": {"value": 23.7, "src": "dashboard/verification.json#sse_to_first_draw_ms"},
-  "frame_median_ms": {"value": 16.7, "src": "dashboard/verification.json#frame_median_ms"},
-  "frame_p95_ms": {"value": 16.8, "src": "dashboard/verification.json#frame_p95_ms"}
+  "cases": {
+   "value": 301,
+   "src": "dashboard/verification.json#cases"
+  },
+  "sse_to_first_draw_ms": {
+   "value": 23.7,
+   "src": "dashboard/verification.json#sse_to_first_draw_ms"
+  },
+  "frame_median_ms": {
+   "value": 16.7,
+   "src": "dashboard/verification.json#frame_median_ms"
+  },
+  "frame_p95_ms": {
+   "value": 16.8,
+   "src": "dashboard/verification.json#frame_p95_ms"
+  }
  },
  "outbreak_words": {
   "what": "Outbreak-words score on the 1,000 held-out clips: recall of African place names and priority diseases from an independent lexicon (results/outbreak_words/lexicon.json, written before looking at test text). Scored by bench/scripts/score_outbreak_words.py. n is TINY (2 place and 10 disease occurrences), so these recalls are anecdotes, not evidence.",
@@ -1767,6 +1779,25 @@
    "value": 120,
    "src": "chat",
    "source": "from memory, NEEDS CHECK vs WHO table"
+  }
+ },
+ "demo_check_live_1125": {
+  "what": "Live demo check after redeploy of merged main, 11:25 am (Claude). Slower than the morning's 45 s; not yet explained.",
+  "consult_online_seconds": {
+   "value": 72.48,
+   "src": "results/demo_check_live_1125.json#consult_online_seconds"
+  },
+  "consult_offline_sync_seconds": {
+   "value": 66.13,
+   "src": "results/demo_check_live_1125.json#consult_offline_sync_seconds"
+  },
+  "l4_warm_consult_seconds": {
+   "value": 62.04,
+   "src": "results/demo_check_live_1125.json#l4_warm_consult_seconds"
+  },
+  "l40s_warm_consult_seconds_run1": {
+   "value": 37.58,
+   "src": "results/demo_check_live_1125.json#l40s_warm_consult_seconds.0"
   }
  }
 }
