@@ -2,6 +2,11 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Past patients, 12:47 pm (Claude)
+Home screen lists past patients (in memory, tap to reopen); a house button on an open case returns home and files the case.
+Repo pushed at 12:47 for the 1:00 submission. Jason asked whether the tuned model can go on the phone after submission:
+not before the demo (needs merge + LiteRT-LM conversion + 4 GB copy + device test; the fixer is a speech-correction model, not the advice model).
+
 ## Home screen and map zoom, 12:50 pm (Claude)
 Jason's 12:43 report reached the map whole (server transcript complete, Melianda -> Meliandou); the "first 5 s cut off" was
 the phone's live caption box truncating to 4 lines from the head. Captions now show in full. Home is just "Sentinel" at the
