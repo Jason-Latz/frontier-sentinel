@@ -90,6 +90,7 @@ def synthetic_records() -> list[dict[str, Any]]:
                 "outcome": outcome,
                 "signals": signals,
                 "transcript": f"[synthetic consultation {i}; transcript is never exported]",
+                "transcript_draft": f"[synthetic whisper draft {i}; transcript_draft is never exported]",
                 "audio_uri": f"local://synthetic/consult-{i:02d}.wav",
                 "model_id": "medgemma-2-e4b-tuned",
             }

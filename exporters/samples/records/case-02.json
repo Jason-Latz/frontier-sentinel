@@ -37,6 +37,7 @@
     "household_cluster"
   ],
   "transcript": "[synthetic consultation 2; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 2; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-02.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }

@@ -3,7 +3,7 @@
 Privacy rules enforced here so every exporter inherits them:
 - the patient is identified only by a pseudonym (``patient.ref`` starting with ``pseudonym-``);
 - any name-like key in the patient block is rejected;
-- free text that could carry names (``transcript``, ``audio_uri``) is never exported.
+- free text that could carry names (``transcript``, ``transcript_draft``, ``audio_uri``) is never exported.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ PSEUDONYM_RE = re.compile(r"^pseudonym-[0-9a-z]{3,32}$")
 NAME_KEYS = frozenset(
     {"name", "first_name", "firstname", "last_name", "lastname", "surname", "full_name", "given", "family"}
 )
-NEVER_EXPORTED = ("transcript", "audio_uri")
+NEVER_EXPORTED = ("transcript", "transcript_draft", "whisper_transcript", "audio_uri")
 
 # Fixed namespace so the same record always yields the same downstream ids (idempotent re-export).
 NAMESPACE = uuid.UUID("6f1c2b8e-5d1a-4c3e-9a7b-0f5e1d2c3b4a")
@@ -59,7 +59,7 @@ class Patient:
 @dataclass(frozen=True)
 class ExposureEvent:
     type: str
-    date: date
+    date: date | None
     village: str | None
 
 
@@ -149,7 +149,7 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
 
     signals = _str_list(data.get("signals"), "signals")
     # Drop signals outside the allowed set instead of rejecting the whole record (model output may add extras).
-    signals = tuple(s for s in signals if s in ALLOWED_SIGNALS)
+    signals = tuple(dict.fromkeys(s for s in signals if s in ALLOWED_SIGNALS))
 
     rdt = (data.get("rdt_malaria") or "not_done").lower()
     if rdt not in RDT_VALUES:
@@ -157,10 +157,13 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
 
     events = []
     for i, e in enumerate(data.get("events") or []):
-        try:
-            d = date.fromisoformat(_require(e, "date", f"events[{i}]"))
-        except ValueError as exc:
-            raise RecordError(f"events[{i}].date is not YYYY-MM-DD") from exc
+        raw_date = e.get("date")
+        d: date | None = None
+        if raw_date is not None and raw_date != "":
+            try:
+                d = date.fromisoformat(str(raw_date))
+            except ValueError as exc:
+                raise RecordError(f"events[{i}].date is not YYYY-MM-DD") from exc
         events.append(ExposureEvent(type=_require(e, "type", f"events[{i}]"), date=d, village=e.get("village")))
 
     onset = data.get("onset_days_ago")
@@ -175,6 +178,14 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
     except ValueError as exc:
         raise RecordError("record_id must be a UUID") from exc
 
+    raw_reporter = data.get("reporter_id")
+    reporter_id = str(raw_reporter).strip() if raw_reporter is not None else ""
+    if not reporter_id:
+        reporter_id = "chw-unknown"
+
+    raw_model = data.get("model_id")
+    model_id = str(raw_model).strip() if isinstance(raw_model, str) and raw_model.strip() else None
+
     known = {
         "record_id", "created_at", "reporter_id", "village", "patient", "symptoms", "onset_days_ago",
         "danger_signs", "rdt_malaria", "events", "animal_deaths_nearby", "outcome", "signals", "model_id",
@@ -182,7 +193,7 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
     return CaseRecord(
         record_id=record_id,
         created_at=_parse_datetime(_require(data, "created_at", "record")),
-        reporter_id=str(_require(data, "reporter_id", "record")),
+        reporter_id=reporter_id,
         village=village,
         patient=Patient(ref=ref, age_years=age, sex=sex, household_ref=p.get("household_ref")),
         symptoms=_str_list(data.get("symptoms"), "symptoms"),
@@ -193,7 +204,7 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
         animal_deaths_nearby=bool(data.get("animal_deaths_nearby", False)),
         outcome=str(data.get("outcome") or "unknown").lower(),
         signals=signals,
-        model_id=data.get("model_id"),
+        model_id=model_id,
         extra={k: v for k, v in data.items() if k not in known and k not in NEVER_EXPORTED},
     )
 

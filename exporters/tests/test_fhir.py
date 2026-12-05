@@ -3,7 +3,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from frontier_exporters.fhir import FHIR_VERSION, PSEUDONYM_SYSTEM, to_fhir, validate_bundle
+from frontier_exporters.fhir import FHIR_VERSION, MODEL_SYSTEM, PSEUDONYM_SYSTEM, to_fhir, validate_bundle
 from frontier_exporters.record import load_record
 
 
@@ -67,6 +67,7 @@ def test_conditions_and_observations(rec):
     ]
     (enc,) = by_type(bundle, "Encounter")
     assert enc["hospitalization"]["dischargeDisposition"]["coding"][0]["code"] == "other-hcf"
+    assert enc["meta"]["tag"] == [{"system": MODEL_SYSTEM, "code": "medgemma-2-e4b-tuned"}]
 
 
 @pytest.mark.parametrize(

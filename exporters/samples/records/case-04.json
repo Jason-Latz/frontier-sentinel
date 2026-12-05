@@ -39,6 +39,7 @@
     "death"
   ],
   "transcript": "[synthetic consultation 4; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 4; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-04.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }

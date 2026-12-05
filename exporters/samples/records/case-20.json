@@ -25,6 +25,7 @@
   "outcome": "recovered",
   "signals": [],
   "transcript": "[synthetic consultation 20; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 20; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-20.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }

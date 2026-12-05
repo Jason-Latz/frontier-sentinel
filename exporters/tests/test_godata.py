@@ -1,6 +1,8 @@
 import json
 import re
 
+import pytest
+
 from frontier_exporters.godata import (
     CLASSIFICATION_SUSPECT,
     OUTCOME_DECEASED,
@@ -10,6 +12,7 @@ from frontier_exporters.godata import (
     RISK_HIGH,
     RISK_LOW,
     to_godata,
+    validate_godata,
 )
 from frontier_exporters.record import load_record
 
@@ -74,3 +77,25 @@ def test_deterministic_and_no_free_text(rec):
     assert a == b
     text = json.dumps(a)
     assert "SECRET" not in text
+    assert a["case"]["questionnaireAnswers"]["fs_model_id"] == [{"value": "medgemma-2-e4b-tuned"}]
+
+
+@pytest.mark.parametrize(
+    "mutate, match",
+    [
+        (lambda p: p.update(format="other"), "format"),
+        (lambda p: p["case"].update(lastName="Real"), "lastName"),
+        (lambda p: p["case"].update(firstName="Aminata"), "pseudonym"),
+        (lambda p: p["case"].update(dateOfReporting="2026-12-05"), "ISO UTC"),
+        (lambda p: p["case"].update(classification="SUSPECT"), "LNG_REFERENCE_DATA_CATEGORY_"),
+        (lambda p: p["case"]["questionnaireAnswers"].update(fs_transcript_draft=[{"value": "x"}]), "transcript_draft"),
+        (lambda p: p["relationships"][0]["persons"][1].update(id="unknown-id"), "unknown id"),
+        (lambda p: p.update(requests=[]), "POST"),
+    ],
+    ids=["bad-format", "last-name", "non-pseudonym", "bad-date", "bad-refdata", "transcript-draft", "dangling-rel", "empty-requests"],
+)
+def test_validate_godata_rejects_invalid_payloads(rec, mutate, match):
+    payload = to_godata(rec)
+    mutate(payload)
+    with pytest.raises(ValueError, match=match):
+        validate_godata(payload)

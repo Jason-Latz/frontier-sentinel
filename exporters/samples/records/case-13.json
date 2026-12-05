@@ -31,6 +31,7 @@
     "fever_rdt_negative_with_danger_sign"
   ],
   "transcript": "[synthetic consultation 13; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 13; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-13.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }

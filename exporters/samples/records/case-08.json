@@ -25,6 +25,7 @@
   "outcome": "treated_at_home",
   "signals": [],
   "transcript": "[synthetic consultation 8; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 8; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-08.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }

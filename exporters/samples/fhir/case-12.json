@@ -41,6 +41,14 @@
       },
       "resource": {
         "id": "791d99e8-9704-5d23-b7af-82a07b58aba7",
+        "meta": {
+          "tag": [
+            {
+              "code": "medgemma-2-e4b-tuned",
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/CodeSystem/model"
+            }
+          ]
+        },
         "text": {
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Community health worker consultation, outcome: recovered</div>",
           "status": "generated"

@@ -28,6 +28,7 @@
     "animal_die_off"
   ],
   "transcript": "[synthetic consultation 7; transcript is never exported]",
+  "transcript_draft": "[synthetic whisper draft 7; transcript_draft is never exported]",
   "audio_uri": "local://synthetic/consult-07.wav",
   "model_id": "medgemma-2-e4b-tuned"
 }
