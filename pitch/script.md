@@ -105,8 +105,8 @@ And watch the district dashboard."
 
 "Every voice consult writes one structured case record.
 Untouched by hand, it exports to the three systems ministries already run:
-Go.Data for WHO contact tracing in 65 countries,
-DHIS2 in 75-plus national health systems covering 40% of the world,
+Go.Data, supported by WHO and partners in 65 countries or territories,
+DHIS2, used nationally in 75 countries and used more broadly in countries home to 40% of the world's population,
 and HL7 FHIR R4, validated with zero errors.
 Pseudonyms only. Transcripts never leave the device."
 

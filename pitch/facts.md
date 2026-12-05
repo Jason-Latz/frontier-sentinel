@@ -62,7 +62,7 @@ Items that could not be confirmed at the primary source, or that carry an import
 ## 2. Outbreak Detection: Ebola 2014 Timeline and 7-1-7 Tail Risk
 
 ### 2.1 2014 West Africa Ebola Outbreak Detection Timeline (WHO)
-- **Claim:** The index child in Meliandou, Guinea fell ill on 26 Dec 2013 and died 2 days later. On 24 Jan 2014 (~4 weeks in), the head of the Meliandou health post alerted district officials to five rapidly fatal cases. The Ministry of Health issued its first alert on 13 Mar 2014. Institut Pasteur confirmed a filovirus on 21 Mar 2014 (~12 weeks after onset) and Zaire ebolavirus on 22 Mar 2014; WHO was notified on 22-23 Mar 2014.
+- **Claim:** The index child in Meliandou, Guinea fell ill on 26 Dec 2013 and died 2 days later. On 24 Jan 2014 (~4 weeks in), the head of the Meliandou health post alerted district officials to five rapidly fatal cases. The Ministry of Health issued its first alert on 13 Mar 2014. Institut Pasteur confirmed a filovirus on 21 Mar 2014 (~12 weeks after onset) and Zaire ebolavirus on 22 Mar 2014. WHO was notified on 22 Mar and publicly announced the outbreak on 23 Mar 2014.
 - **Status:** VERIFIED (both WHO primary pages read directly).
 - **Verbatim quotes:**
   - From WHO "Origins of the Ebola epidemic" (Jan 2015):
@@ -116,7 +116,7 @@ Items that could not be confirmed at the primary source, or that carry an import
     > "Today, DHIS2 is the world's largest Health Information Management System (HMIS) platform, in use by ministries of health in 80 low and middle-income countries. 3.2 billion people (40% of the world's population) live in countries where DHIS2 is used. With the inclusion of NGO-based programs, DHIS2 is in use in more than 100 countries."
   - From `dhis2.org/invest-in-routine-systems/`:
     > "used by ministries of health in more than 90 countries in the global south as an integrated health information system (HIS), with 75 of these countries using DHIS2 at national scale."
-- **Safe stage line:** "DHIS2 runs as the national health information system in 75+ countries, reaching 40% of the world's population."
+- **Safe stage line:** "DHIS2 is used nationally in 75 countries. Countries where it is used are home to 40% of the world's population."
 - **URLs:**
   - https://dhis2.org/in-action/
   - https://dhis2.org/invest-in-routine-systems/
