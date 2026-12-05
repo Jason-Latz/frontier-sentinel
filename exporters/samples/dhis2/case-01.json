@@ -1,0 +1,103 @@
+{
+  "events": [
+    {
+      "event": "lLDSGs7cX8e",
+      "program": "meV4vkr75Un",
+      "programStage": "pbFFcfyL0rq",
+      "orgUnit": "xetQEPXmUcw",
+      "occurredAt": "2026-12-02T18:00:00.000Z",
+      "status": "COMPLETED",
+      "completedAt": "2026-12-02T18:00:00.000Z",
+      "storedBy": "chw-011",
+      "dataValues": [
+        {
+          "dataElement": "CQmGt7gbtkL",
+          "value": "bde1f1d4-415a-5322-b8b6-763cf856263c"
+        },
+        {
+          "dataElement": "zkAVsYhlpOt",
+          "value": "pseudonym-df72"
+        },
+        {
+          "dataElement": "NVZVSIPguch",
+          "value": "hh-22"
+        },
+        {
+          "dataElement": "UNTTOF2nB1O",
+          "value": "2"
+        },
+        {
+          "dataElement": "cdWTa9SdJBd",
+          "value": "F"
+        },
+        {
+          "dataElement": "UdenPca5Dxm",
+          "value": "fever, vomiting, bleeding gums"
+        },
+        {
+          "dataElement": "S6y8htkJ8Jl",
+          "value": "3"
+        },
+        {
+          "dataElement": "SlMg7ukDOyt",
+          "value": "unable to drink"
+        },
+        {
+          "dataElement": "AVNbHvGh5it",
+          "value": "true"
+        },
+        {
+          "dataElement": "XZnzoCJRu3o",
+          "value": "negative"
+        },
+        {
+          "dataElement": "cgh2dBAnn5a",
+          "value": "funeral 2026-11-28 Meliandou"
+        },
+        {
+          "dataElement": "qOAJgreuHy4",
+          "value": "true"
+        },
+        {
+          "dataElement": "vmTDGSLvIt4",
+          "value": "false"
+        },
+        {
+          "dataElement": "xYTWHbAxOPS",
+          "value": "referred"
+        },
+        {
+          "dataElement": "tldlFNDYxNf",
+          "value": "out_of_protocol, household_cluster, fever_rdt_negative_with_danger_sign"
+        },
+        {
+          "dataElement": "TKOUY11KxaH",
+          "value": "chw-011"
+        },
+        {
+          "dataElement": "Lj98Q5Ej73O",
+          "value": "medgemma-2-e4b-tuned"
+        },
+        {
+          "dataElement": "nTcwxVqUJ0Z",
+          "value": "true"
+        },
+        {
+          "dataElement": "PaMRlZZuGR3",
+          "value": "true"
+        },
+        {
+          "dataElement": "mUOa30BzVk2",
+          "value": "true"
+        }
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -10.06,
+          8.62
+        ]
+      }
+    }
+  ]
+}

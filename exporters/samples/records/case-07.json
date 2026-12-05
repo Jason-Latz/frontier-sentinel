@@ -1,0 +1,33 @@
+{
+  "record_id": "7e3bb9c9-c94d-5200-a9f6-9bf673a3118e",
+  "created_at": "2026-12-03T10:00:00Z",
+  "reporter_id": "chw-012",
+  "village": {
+    "name": "Kolobengou",
+    "osm_id": "node/900003",
+    "lat": 8.51,
+    "lon": -10.02
+  },
+  "patient": {
+    "ref": "pseudonym-4cc3",
+    "age_years": 9,
+    "sex": "F",
+    "household_ref": "hh-15"
+  },
+  "symptoms": [
+    "fever",
+    "cough"
+  ],
+  "onset_days_ago": 1,
+  "danger_signs": [],
+  "rdt_malaria": "negative",
+  "events": [],
+  "animal_deaths_nearby": true,
+  "outcome": "treated_at_home",
+  "signals": [
+    "animal_die_off"
+  ],
+  "transcript": "[synthetic consultation 7; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-07.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}

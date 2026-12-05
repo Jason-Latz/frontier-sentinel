@@ -1,0 +1,42 @@
+{
+  "record_id": "c0235190-8ff4-50a6-9cc6-08d53ae4a1bd",
+  "created_at": "2026-12-03T02:00:00Z",
+  "reporter_id": "chw-012",
+  "village": {
+    "name": "Meliandou",
+    "osm_id": "node/900001",
+    "lat": 8.62,
+    "lon": -10.06
+  },
+  "patient": {
+    "ref": "pseudonym-2ce5",
+    "age_years": 31,
+    "sex": "F",
+    "household_ref": "hh-22"
+  },
+  "symptoms": [
+    "fever",
+    "headache",
+    "vomiting",
+    "fatigue"
+  ],
+  "onset_days_ago": 2,
+  "danger_signs": [],
+  "rdt_malaria": "negative",
+  "events": [
+    {
+      "type": "funeral",
+      "date": "2026-11-28",
+      "village": "Meliandou"
+    }
+  ],
+  "animal_deaths_nearby": false,
+  "outcome": "referred",
+  "signals": [
+    "out_of_protocol",
+    "household_cluster"
+  ],
+  "transcript": "[synthetic consultation 2; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-02.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}

@@ -1,0 +1,91 @@
+{
+  "events": [
+    {
+      "event": "wVFqjdpURi4",
+      "program": "meV4vkr75Un",
+      "programStage": "pbFFcfyL0rq",
+      "orgUnit": "l5PAimnof8X",
+      "occurredAt": "2026-12-02T20:00:00.000Z",
+      "status": "COMPLETED",
+      "completedAt": "2026-12-02T20:00:00.000Z",
+      "storedBy": "chw-013",
+      "dataValues": [
+        {
+          "dataElement": "CQmGt7gbtkL",
+          "value": "a14fa274-4896-5af5-b9e5-c978781eaa6f"
+        },
+        {
+          "dataElement": "zkAVsYhlpOt",
+          "value": "pseudonym-067b"
+        },
+        {
+          "dataElement": "NVZVSIPguch",
+          "value": "hh-61"
+        },
+        {
+          "dataElement": "UNTTOF2nB1O",
+          "value": "0.8"
+        },
+        {
+          "dataElement": "cdWTa9SdJBd",
+          "value": "M"
+        },
+        {
+          "dataElement": "UdenPca5Dxm",
+          "value": "fever, cough, difficulty breathing"
+        },
+        {
+          "dataElement": "S6y8htkJ8Jl",
+          "value": "3"
+        },
+        {
+          "dataElement": "SlMg7ukDOyt",
+          "value": "chest indrawing"
+        },
+        {
+          "dataElement": "AVNbHvGh5it",
+          "value": "true"
+        },
+        {
+          "dataElement": "XZnzoCJRu3o",
+          "value": "negative"
+        },
+        {
+          "dataElement": "qOAJgreuHy4",
+          "value": "false"
+        },
+        {
+          "dataElement": "vmTDGSLvIt4",
+          "value": "false"
+        },
+        {
+          "dataElement": "xYTWHbAxOPS",
+          "value": "referred"
+        },
+        {
+          "dataElement": "tldlFNDYxNf",
+          "value": "fever_rdt_negative_with_danger_sign"
+        },
+        {
+          "dataElement": "TKOUY11KxaH",
+          "value": "chw-013"
+        },
+        {
+          "dataElement": "Lj98Q5Ej73O",
+          "value": "medgemma-2-e4b-tuned"
+        },
+        {
+          "dataElement": "nTcwxVqUJ0Z",
+          "value": "true"
+        }
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -10.57,
+          8.28
+        ]
+      }
+    }
+  ]
+}

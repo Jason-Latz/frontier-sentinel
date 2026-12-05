@@ -1,0 +1,31 @@
+{
+  "record_id": "837a123f-a9bc-581d-a47d-44dd1480c6ec",
+  "created_at": "2026-12-01T22:00:00Z",
+  "reporter_id": "chw-010",
+  "village": {
+    "name": "Foya",
+    "osm_id": "node/900005",
+    "lat": 8.36,
+    "lon": -10.21
+  },
+  "patient": {
+    "ref": "pseudonym-dd37",
+    "age_years": 6,
+    "sex": "M",
+    "household_ref": "hh-50"
+  },
+  "symptoms": [
+    "fever",
+    "headache"
+  ],
+  "onset_days_ago": 3,
+  "danger_signs": [],
+  "rdt_malaria": "positive",
+  "events": [],
+  "animal_deaths_nearby": false,
+  "outcome": "treated_at_home",
+  "signals": [],
+  "transcript": "[synthetic consultation 10; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-10.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}

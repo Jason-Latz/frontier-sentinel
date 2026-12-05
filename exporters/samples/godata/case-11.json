@@ -1,0 +1,296 @@
+{
+  "format": "godata",
+  "source_record_id": "3b7cdcab-448b-5fec-b707-855635eb1b9d",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "9d9c5663-a8f7-5ecf-a5eb-482e1c4175a7",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-adf4",
+    "firstName": "pseudonym-adf4",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-02T03:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_3_HIGH",
+    "riskReason": "danger sign: convulsions",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Foya",
+        "date": "2026-12-02T03:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900005",
+        "geoLocation": {
+          "lat": 8.36,
+          "lng": -10.21
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "fever",
+            "convulsions"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": [
+            "convulsions"
+          ]
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "positive"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "referred"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": []
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-011"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "3b7cdcab-448b-5fec-b707-855635eb1b9d"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_FEMALE",
+    "age": {
+      "years": 3,
+      "months": 0
+    },
+    "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+    "dateOfOnset": "2026-11-30T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "e207036b-1344-52f4-bd80-95c554ac5163",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-52-contact-1",
+      "firstName": "hh-52-contact-1",
+      "dateOfReporting": "2026-12-02T03:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-02T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-adf4",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Foya",
+          "date": "2026-12-02T03:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900005",
+          "geoLocation": {
+            "lat": 8.36,
+            "lng": -10.21
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [],
+  "relationships": [
+    {
+      "id": "0c28b053-9c24-5f5b-b101-42d150ab9d5a",
+      "persons": [
+        {
+          "id": "9d9c5663-a8f7-5ecf-a5eb-482e1c4175a7",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "e207036b-1344-52f4-bd80-95c554ac5163",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-02T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "9d9c5663-a8f7-5ecf-a5eb-482e1c4175a7",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-adf4",
+        "firstName": "pseudonym-adf4",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-02T03:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_3_HIGH",
+        "riskReason": "danger sign: convulsions",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Foya",
+            "date": "2026-12-02T03:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900005",
+            "geoLocation": {
+              "lat": 8.36,
+              "lng": -10.21
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "fever",
+                "convulsions"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": [
+                "convulsions"
+              ]
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "positive"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "referred"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": []
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-011"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "3b7cdcab-448b-5fec-b707-855635eb1b9d"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_FEMALE",
+        "age": {
+          "years": 3,
+          "months": 0
+        },
+        "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+        "dateOfOnset": "2026-11-30T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "e207036b-1344-52f4-bd80-95c554ac5163",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-52-contact-1",
+        "firstName": "hh-52-contact-1",
+        "dateOfReporting": "2026-12-02T03:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-02T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-adf4",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Foya",
+            "date": "2026-12-02T03:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900005",
+            "geoLocation": {
+              "lat": 8.36,
+              "lng": -10.21
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/9d9c5663-a8f7-5ecf-a5eb-482e1c4175a7/relationships/contacts",
+      "body": {
+        "id": "0c28b053-9c24-5f5b-b101-42d150ab9d5a",
+        "persons": [
+          {
+            "id": "9d9c5663-a8f7-5ecf-a5eb-482e1c4175a7",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "e207036b-1344-52f4-bd80-95c554ac5163",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-02T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    }
+  ]
+}

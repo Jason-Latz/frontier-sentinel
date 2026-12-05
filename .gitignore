@@ -3,3 +3,4 @@ data/
 *.gguf
 __pycache__/
 .env
+.cache/

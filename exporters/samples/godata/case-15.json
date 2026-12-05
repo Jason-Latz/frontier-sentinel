@@ -1,0 +1,292 @@
+{
+  "format": "godata",
+  "source_record_id": "25e3cd3c-9b9c-5ca2-9c69-681cc3529468",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "2e7068c1-a093-57f4-b6ab-21961ce8d3bb",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-e2df",
+    "firstName": "pseudonym-e2df",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-03T18:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+    "riskReason": "no surveillance signal",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Koindu",
+        "date": "2026-12-03T18:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900004",
+        "geoLocation": {
+          "lat": 8.46,
+          "lng": -10.33
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "diarrhea",
+            "vomiting"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": []
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "not_done"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "treated_at_home"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": []
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-010"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "25e3cd3c-9b9c-5ca2-9c69-681cc3529468"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+    "age": {
+      "years": 1,
+      "months": 0
+    },
+    "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+    "dateOfOnset": "2026-12-01T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "921255e1-b2ec-5807-8351-8e29719e678b",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-33-contact-1",
+      "firstName": "hh-33-contact-1",
+      "dateOfReporting": "2026-12-03T18:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-03T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-e2df",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Koindu",
+          "date": "2026-12-03T18:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900004",
+          "geoLocation": {
+            "lat": 8.46,
+            "lng": -10.33
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [],
+  "relationships": [
+    {
+      "id": "63f3be37-2e4a-5725-a089-dc39e9632951",
+      "persons": [
+        {
+          "id": "2e7068c1-a093-57f4-b6ab-21961ce8d3bb",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "921255e1-b2ec-5807-8351-8e29719e678b",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-03T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "2e7068c1-a093-57f4-b6ab-21961ce8d3bb",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-e2df",
+        "firstName": "pseudonym-e2df",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-03T18:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+        "riskReason": "no surveillance signal",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Koindu",
+            "date": "2026-12-03T18:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900004",
+            "geoLocation": {
+              "lat": 8.46,
+              "lng": -10.33
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "diarrhea",
+                "vomiting"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": []
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "not_done"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "treated_at_home"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": []
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-010"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "25e3cd3c-9b9c-5ca2-9c69-681cc3529468"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+        "age": {
+          "years": 1,
+          "months": 0
+        },
+        "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+        "dateOfOnset": "2026-12-01T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "921255e1-b2ec-5807-8351-8e29719e678b",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-33-contact-1",
+        "firstName": "hh-33-contact-1",
+        "dateOfReporting": "2026-12-03T18:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-03T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-e2df",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Koindu",
+            "date": "2026-12-03T18:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900004",
+            "geoLocation": {
+              "lat": 8.46,
+              "lng": -10.33
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/2e7068c1-a093-57f4-b6ab-21961ce8d3bb/relationships/contacts",
+      "body": {
+        "id": "63f3be37-2e4a-5725-a089-dc39e9632951",
+        "persons": [
+          {
+            "id": "2e7068c1-a093-57f4-b6ab-21961ce8d3bb",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "921255e1-b2ec-5807-8351-8e29719e678b",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-03T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    }
+  ]
+}

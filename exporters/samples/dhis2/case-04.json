@@ -1,0 +1,103 @@
+{
+  "events": [
+    {
+      "event": "QR5fQPgbpQw",
+      "program": "meV4vkr75Un",
+      "programStage": "pbFFcfyL0rq",
+      "orgUnit": "xetQEPXmUcw",
+      "occurredAt": "2026-12-04T00:00:00.000Z",
+      "status": "COMPLETED",
+      "completedAt": "2026-12-04T00:00:00.000Z",
+      "storedBy": "chw-014",
+      "dataValues": [
+        {
+          "dataElement": "CQmGt7gbtkL",
+          "value": "ec322b5d-351f-5fdb-9ce1-2a500266ffca"
+        },
+        {
+          "dataElement": "zkAVsYhlpOt",
+          "value": "pseudonym-4cfe"
+        },
+        {
+          "dataElement": "NVZVSIPguch",
+          "value": "hh-07"
+        },
+        {
+          "dataElement": "UNTTOF2nB1O",
+          "value": "64"
+        },
+        {
+          "dataElement": "cdWTa9SdJBd",
+          "value": "F"
+        },
+        {
+          "dataElement": "UdenPca5Dxm",
+          "value": "fever, vomiting, bleeding gums"
+        },
+        {
+          "dataElement": "S6y8htkJ8Jl",
+          "value": "5"
+        },
+        {
+          "dataElement": "SlMg7ukDOyt",
+          "value": "unconscious"
+        },
+        {
+          "dataElement": "AVNbHvGh5it",
+          "value": "true"
+        },
+        {
+          "dataElement": "XZnzoCJRu3o",
+          "value": "negative"
+        },
+        {
+          "dataElement": "cgh2dBAnn5a",
+          "value": "funeral 2026-11-28 Meliandou"
+        },
+        {
+          "dataElement": "qOAJgreuHy4",
+          "value": "true"
+        },
+        {
+          "dataElement": "vmTDGSLvIt4",
+          "value": "false"
+        },
+        {
+          "dataElement": "xYTWHbAxOPS",
+          "value": "died"
+        },
+        {
+          "dataElement": "tldlFNDYxNf",
+          "value": "out_of_protocol, household_cluster, death"
+        },
+        {
+          "dataElement": "TKOUY11KxaH",
+          "value": "chw-014"
+        },
+        {
+          "dataElement": "Lj98Q5Ej73O",
+          "value": "medgemma-2-e4b-tuned"
+        },
+        {
+          "dataElement": "Ks6wmCJO2sg",
+          "value": "true"
+        },
+        {
+          "dataElement": "PaMRlZZuGR3",
+          "value": "true"
+        },
+        {
+          "dataElement": "mUOa30BzVk2",
+          "value": "true"
+        }
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -10.06,
+          8.62
+        ]
+      }
+    }
+  ]
+}

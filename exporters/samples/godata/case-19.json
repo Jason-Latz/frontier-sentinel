@@ -1,0 +1,296 @@
+{
+  "format": "godata",
+  "source_record_id": "2948abde-6429-5b7f-b55a-cc09178f05ce",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "024e1002-2519-5ae9-9b1d-2fe70b23edbc",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-0f7f",
+    "firstName": "pseudonym-0f7f",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-04T20:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_3_HIGH",
+    "riskReason": "out_of_protocol",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Guéckédou",
+        "date": "2026-12-04T20:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900002",
+        "geoLocation": {
+          "lat": 8.56,
+          "lng": -10.13
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "fever",
+            "jaundice"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": []
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "negative"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "referred"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": [
+            "out_of_protocol"
+          ]
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-014"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "2948abde-6429-5b7f-b55a-cc09178f05ce"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+    "age": {
+      "years": 12,
+      "months": 0
+    },
+    "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+    "dateOfOnset": "2026-11-29T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "437d2013-cf6a-5f0e-aa78-3d591fd82278",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-47-contact-1",
+      "firstName": "hh-47-contact-1",
+      "dateOfReporting": "2026-12-04T20:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-04T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-0f7f",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Guéckédou",
+          "date": "2026-12-04T20:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900002",
+          "geoLocation": {
+            "lat": 8.56,
+            "lng": -10.13
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [],
+  "relationships": [
+    {
+      "id": "969f4ca7-a2fd-5fbd-a10d-250cad66719b",
+      "persons": [
+        {
+          "id": "024e1002-2519-5ae9-9b1d-2fe70b23edbc",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "437d2013-cf6a-5f0e-aa78-3d591fd82278",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-04T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "024e1002-2519-5ae9-9b1d-2fe70b23edbc",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-0f7f",
+        "firstName": "pseudonym-0f7f",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-04T20:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_3_HIGH",
+        "riskReason": "out_of_protocol",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Guéckédou",
+            "date": "2026-12-04T20:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900002",
+            "geoLocation": {
+              "lat": 8.56,
+              "lng": -10.13
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "fever",
+                "jaundice"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": []
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "negative"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "referred"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": [
+                "out_of_protocol"
+              ]
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-014"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "2948abde-6429-5b7f-b55a-cc09178f05ce"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+        "age": {
+          "years": 12,
+          "months": 0
+        },
+        "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+        "dateOfOnset": "2026-11-29T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "437d2013-cf6a-5f0e-aa78-3d591fd82278",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-47-contact-1",
+        "firstName": "hh-47-contact-1",
+        "dateOfReporting": "2026-12-04T20:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-04T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-0f7f",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Guéckédou",
+            "date": "2026-12-04T20:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900002",
+            "geoLocation": {
+              "lat": 8.56,
+              "lng": -10.13
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/024e1002-2519-5ae9-9b1d-2fe70b23edbc/relationships/contacts",
+      "body": {
+        "id": "969f4ca7-a2fd-5fbd-a10d-250cad66719b",
+        "persons": [
+          {
+            "id": "024e1002-2519-5ae9-9b1d-2fe70b23edbc",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "437d2013-cf6a-5f0e-aa78-3d591fd82278",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-04T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    }
+  ]
+}

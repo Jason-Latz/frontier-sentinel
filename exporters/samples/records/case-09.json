@@ -1,0 +1,31 @@
+{
+  "record_id": "82c5f50b-a972-5ca1-9295-92e44e565406",
+  "created_at": "2026-12-01T17:00:00Z",
+  "reporter_id": "chw-014",
+  "village": {
+    "name": "Koindu",
+    "osm_id": "node/900004",
+    "lat": 8.46,
+    "lon": -10.33
+  },
+  "patient": {
+    "ref": "pseudonym-980d",
+    "age_years": 1.5,
+    "sex": "F",
+    "household_ref": "hh-31"
+  },
+  "symptoms": [
+    "fever",
+    "vomiting"
+  ],
+  "onset_days_ago": 1,
+  "danger_signs": [],
+  "rdt_malaria": "positive",
+  "events": [],
+  "animal_deaths_nearby": false,
+  "outcome": "treated_at_home",
+  "signals": [],
+  "transcript": "[synthetic consultation 9; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-09.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}

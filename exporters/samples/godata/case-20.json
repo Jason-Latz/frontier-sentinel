@@ -1,0 +1,188 @@
+{
+  "format": "godata",
+  "source_record_id": "2c452434-d282-5bd7-8035-77725fe298e0",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "155577d0-0f31-5a4e-a354-a6513c5a4a0a",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-dcb4",
+    "firstName": "pseudonym-dcb4",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-05T02:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_RECOVERED",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+    "riskReason": "no surveillance signal",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Foya",
+        "date": "2026-12-05T02:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900005",
+        "geoLocation": {
+          "lat": 8.36,
+          "lng": -10.21
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "headache",
+            "fatigue"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": []
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "negative"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "recovered"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": []
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-010"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "2c452434-d282-5bd7-8035-77725fe298e0"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_FEMALE",
+    "age": {
+      "years": 40,
+      "months": 0
+    },
+    "dateOfOnset": "2026-12-03T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [],
+  "events": [],
+  "relationships": [],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "155577d0-0f31-5a4e-a354-a6513c5a4a0a",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-dcb4",
+        "firstName": "pseudonym-dcb4",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-05T02:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_RECOVERED",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+        "riskReason": "no surveillance signal",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Foya",
+            "date": "2026-12-05T02:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900005",
+            "geoLocation": {
+              "lat": 8.36,
+              "lng": -10.21
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "headache",
+                "fatigue"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": []
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "negative"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "recovered"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": []
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-010"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "2c452434-d282-5bd7-8035-77725fe298e0"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_FEMALE",
+        "age": {
+          "years": 40,
+          "months": 0
+        },
+        "dateOfOnset": "2026-12-03T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    }
+  ]
+}

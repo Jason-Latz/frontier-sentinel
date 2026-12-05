@@ -1,0 +1,33 @@
+{
+  "record_id": "e18aed38-4f5c-59c3-a36e-54858d0bacfe",
+  "created_at": "2026-12-04T08:00:00Z",
+  "reporter_id": "chw-012",
+  "village": {
+    "name": "Kailahun",
+    "osm_id": "node/900006",
+    "lat": 8.28,
+    "lon": -10.57
+  },
+  "patient": {
+    "ref": "pseudonym-d4cc",
+    "age_years": 7,
+    "sex": "M",
+    "household_ref": "hh-63"
+  },
+  "symptoms": [
+    "fever",
+    "headache"
+  ],
+  "onset_days_ago": 6,
+  "danger_signs": [],
+  "rdt_malaria": "positive",
+  "events": [],
+  "animal_deaths_nearby": false,
+  "outcome": "referred",
+  "signals": [
+    "treatment_failure"
+  ],
+  "transcript": "[synthetic consultation 17; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-17.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}

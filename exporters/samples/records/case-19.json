@@ -1,0 +1,33 @@
+{
+  "record_id": "2948abde-6429-5b7f-b55a-cc09178f05ce",
+  "created_at": "2026-12-04T20:00:00Z",
+  "reporter_id": "chw-014",
+  "village": {
+    "name": "Guéckédou",
+    "osm_id": "node/900002",
+    "lat": 8.56,
+    "lon": -10.13
+  },
+  "patient": {
+    "ref": "pseudonym-0f7f",
+    "age_years": 12,
+    "sex": "M",
+    "household_ref": "hh-47"
+  },
+  "symptoms": [
+    "fever",
+    "jaundice"
+  ],
+  "onset_days_ago": 5,
+  "danger_signs": [],
+  "rdt_malaria": "negative",
+  "events": [],
+  "animal_deaths_nearby": false,
+  "outcome": "referred",
+  "signals": [
+    "out_of_protocol"
+  ],
+  "transcript": "[synthetic consultation 19; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-19.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}
