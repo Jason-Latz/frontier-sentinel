@@ -14,8 +14,8 @@ enum SettingsKey {
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
-            mockMode: true,
-            baseURL: "https://your-workspace--frontier-sentinel.modal.run",
+            mockMode: false,
+            baseURL: "https://jason-latz--frontier-sentinel-assistant.us-east.modal.run",
             simulateOffline: false,
             reporterId: "chw-014",
             village: "Meliandou",
@@ -224,15 +224,16 @@ final class AppModel: ObservableObject {
                 req, audioURL: queue.audioURL(for: req), current: record,
                 onTranscript: { [weak self] t in self?.liveTranscript = t; self?.scrollAnchor = "live" },
                 onPartial: { [weak self] t in self?.liveAnswer = t })
-            queue.remove(req)
             lastAnswerOnDevice = true
             liveTranscript = nil
             liveAnswer = nil
             apply(req, resp)
             if let r = resp.record {
-                recordSync.enqueue(r)
-                syncRecords()
+                // Keep the first report's recording so the server can re-hear it at sync.
+                recordSync.enqueue(r, audioFrom: req.question == nil ? queue.audioURL(for: req) : nil)
             }
+            queue.remove(req)
+            if resp.record != nil { syncRecords() }
         } catch {
             // Never lose a report: keep the recording for the server path.
             queue.enqueue(req)
@@ -243,7 +244,8 @@ final class AppModel: ObservableObject {
 
     /// Posts records made on the phone to the dashboard when there is signal.
     func syncRecords() {
-        recordSync.flush(dashboardURL: defaults.string(forKey: SettingsKey.dashboardURL) ?? "", offline: isOffline)
+        recordSync.flush(dashboardURL: defaults.string(forKey: SettingsKey.dashboardURL) ?? "",
+                         consultURL: mockMode ? nil : defaults.string(forKey: SettingsKey.baseURL), offline: isOffline)
     }
 
     private func markQueued(_ req: ConsultRequest) {

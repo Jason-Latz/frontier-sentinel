@@ -36,6 +36,7 @@ struct CaseRecord: Codable, Hashable {
     var outcome: String?
     var signals: [String]?
     var transcript: String?
+    var transcriptDraft: String?
     var audioUri: String?
     var modelId: String?
 }

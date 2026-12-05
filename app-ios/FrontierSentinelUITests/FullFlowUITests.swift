@@ -9,7 +9,7 @@ final class FullFlowUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-resetState", "-useBundledClip", "-muteSpeech"]
+        app.launchArguments = ["-resetState", "-useBundledClip", "-muteSpeech", "-mockMode", "YES"]
         app.launch()
     }
 

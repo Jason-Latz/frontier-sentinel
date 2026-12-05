@@ -31,6 +31,10 @@ assistant server URL.
   "Simulate no signal" in Settings makes this demoable (and testable) without touching Wi-Fi.
 - Settings: mock server toggle (default on), base URL, reporter ID, village, speak answers, offline queue,
   on-device model, and dashboard record sync.
+- Record sync: when signal returns, each on-device record goes to `POST {base}/consult` with `record` (JSON) and the first
+  report's recording. The server re-hears it (Whisper, then the trained MedGemma 2 fixer), rebuilds the record, keeps follow-up
+  facts and forwards it to the dashboard. If that fails, the phone's own record goes to `{dashboard}/records`.
+- Defaults point at the live assistant (mock off). The UI test passes `-mockMode YES`.
 - Light UI, portrait iPhone, iOS 17.0 deployment target.
 - Microphone permission string is in Info.plist (`NSMicrophoneUsageDescription`), so real mic recording works on device.
 
