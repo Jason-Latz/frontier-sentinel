@@ -1,8 +1,8 @@
 # Frontier Sentinel: 3:00 Pitch Script
 
-Target runtime: **2:50** (10 seconds of buffer before the 3:00 cutoff).
+Target runtime: **2:55** (5 seconds of buffer before the 3:00 cutoff).
 Speaking pace: calm, direct, ~140 words per minute. Short sentences. Pause on big numbers.
-Every number traces to `pitch/facts.md` (or `results/*.json` once Modal runs finish).
+External facts trace to `pitch/facts.md`. Benchmark results trace to `results/ledger.json`.
 
 ---
 
@@ -72,7 +72,7 @@ So we built Frontier Sentinel: talk, do not fill out forms."
 ---
 
 ## Beat 6 | 1:30 - 2:10 | Live Demo: iPhone + Dashboard (Slide 6 -> Live Screen)
-*[Advance to Slide 6 ("LIVE DEMO"), then switch to iPhone mirror + live dashboard on screen. Dashboard is pre-seeded at 4 linked cases ("WATCHING") in Meliandou.]*
+*[Advance to Slide 6 ("LIVE DEMO"), then switch to iPhone mirror + live dashboard on screen. Dashboard is pre-seeded at 4 linked cases around Meliandou.]*
 
 *[Hold-to-talk on iPhone, speak synthetic Meliandou case report (~10s):]*
 > "Child in Meliandou, two years old, fever for three days, vomiting, unable to drink. Malaria test is negative. Same household attended a funeral last week."
@@ -85,33 +85,28 @@ And watch the district dashboard."
 
 *[Point to dashboard: new record pulses onto Meliandou on the OSM map, links into the household/funeral graph, banner flips from amber WATCHING to red CLUSTER ALERT (~10s).]*
 
-"Five linked unusual cases across two households in three weeks. The banner flips to Cluster Alert, before anyone has to guess the pathogen."
+"The fifth linked unusual case triggers the cluster alert, before anyone has to guess the pathogen."
 
 *(~60 words + ~15s live audio/dashboard action, ~40s)*
 
 ---
 
-## Beat 7 | 2:10 - 2:30 | Benchmark: Stock vs Tuned MedGemma 2 (Slide 7)
-*[Switch back to slides. Advance to Slide 7: Benchmark chart.]*
+## Beat 7 | 2:10 - 2:30 | Held-out Speech Benchmark
+*[Open Speech results from the dashboard and show the medical-word recall chart.]*
 
-"To earn trust, the assistant has to beat stock models on African data.
-MedGemma 2 launched two days ago, and its 4B model takes audio directly.
-Nobody had tested it on African-accented medical speech.
-We built a four-part held-out benchmark: AfriSpeech-Dialog, cleaned AfriMed-QA, IyawoBench from Nigeria, and WHO follow-up checklists.
-**[INSERT REAL RESULTS LINE ONCE `results/*.json` LANDS: e.g., "Our LoRA-tuned model cut speech error from X% to Y% and raised triage accuracy from A% to B%."]**
-Better at their job, measured."
+"We tested Sentinel on 1,000 held-out AfriSpeech clips. Adding our trained MedGemma fixer to stock Whisper raised medical-word recall from 89.93% to 94.29%. Tuned Whisper scored 91.68%. That's a speech result, not a measure of triage accuracy."
 
-*(~76 words, ~20s)*
+*(~20s)*
 
 ---
 
 ## Beat 8 | 2:30 - 2:42 | Fits Real Workflows (Slide 8)
-*[Advance to Slide 8: One case record -> Go.Data, DHIS2, FHIR.]*
+*[Return to the deck at Slide 8: One case record -> Go.Data, DHIS2, FHIR.]*
 
 "Every voice consult writes one structured case record.
 Untouched by hand, it exports to the three systems ministries already run:
-Go.Data for WHO contact tracing in 65 countries,
-DHIS2 in 75-plus national health systems covering 40% of the world,
+Go.Data, supported by WHO and partners in 65 countries or territories,
+DHIS2, used nationally in 75 countries and used more broadly in countries home to 40% of the world's population,
 and HL7 FHIR R4, validated with zero errors.
 Pseudonyms only. Transcripts never leave the device."
 
