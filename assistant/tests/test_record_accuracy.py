@@ -38,7 +38,7 @@ def test_sync_rebuilds_and_forwards_only_corrected_case():
         "signals": ["animal_die_off"],
         "transcript": "Stale transcript",
     }
-    draft = Mock(return_value="She cannot think.")
+    draft = Mock(return_value=["She cannot think."])
     fix = Mock(return_value=REPORT_TRANSCRIPT)
     reply = dict(REPORT_JSON, events=[{"type": "travel", "days_ago": 1, "village": "Gueckedou"}])
     model = FakeModel(replies=[json.dumps(reply)])
@@ -49,13 +49,13 @@ def test_sync_rebuilds_and_forwards_only_corrected_case():
                           correct_transcript=RecordAccuracyPass(draft, fix))
     result = post_sync(TestClient(create_app(lambda: assistant)), record)
 
-    wav = draft.call_args.args[0]
+    [wav] = draft.call_args.args[0]
     assert wav.ndim == 1 and wav.dtype == np.float32
     assert fix.call_args.args[0] is wav
-    assert fix.call_args.args[1] == draft.return_value
+    assert fix.call_args.args[1] == draft.return_value[0]
     assert model.transcribe_calls == []
     assert REPORT_TRANSCRIPT in model.prompts[0]
-    assert draft.return_value not in model.prompts[0]
+    assert draft.return_value[0] not in model.prompts[0]
     corrected = result["record"]
     for key in ("record_id", "created_at", "reporter_id", "village"):
         assert corrected[key] == record[key]
@@ -63,7 +63,7 @@ def test_sync_rebuilds_and_forwards_only_corrected_case():
     assert corrected["events"] == [{"type": "travel", "date": "2026-12-04", "village": "Gueckedou"}]
     assert corrected["symptoms"] == reply["symptoms"]
     assert corrected["transcript"] == result["transcript"] == REPORT_TRANSCRIPT
-    assert corrected["transcript_draft"] == draft.return_value
+    assert corrected["transcript_draft"] == draft.return_value[0]
     assert "fever_rdt_negative_with_danger_sign" in corrected["signals"]
     assert "animal_die_off" not in corrected["signals"]
     assert corrected["audio_uri"] is None
@@ -101,6 +101,8 @@ def test_failed_sync_does_not_replace_or_forward(failure):
 def test_fixer_conditions_on_audio_and_overnight_prompt():
     model = MedGemma.__new__(MedGemma)
     model._run = Mock(return_value="corrected")
+    model.processor = SimpleNamespace(tokenizer=Mock())
+    model.processor.tokenizer.encode.return_value = [1, 2, 3]
     model._fixer_adapter = "fixer"
     wav = np.zeros(TARGET_SAMPLE_RATE, dtype=np.float32)
     draft = "Draft with misheard words."
@@ -113,6 +115,24 @@ def test_fixer_conditions_on_audio_and_overnight_prompt():
     assert content[0]["type"] == "audio" and content[0]["audio"] is wav
     assert content[1] == {"type": "text", "text": prompt.format(draft=draft)}
     assert adapter == "fixer"
+
+
+@pytest.mark.parametrize(("draft_tokens", "limit"), [(1, 34), (3, 37), (120, 212), (200, 256)])
+def test_fixer_cap_uses_medgemma_draft_tokens(draft_tokens, limit):
+    model = MedGemma.__new__(MedGemma)
+    model._run = Mock(return_value="corrected")
+    tokenizer = Mock()
+    tokenizer.encode.return_value = [0] * draft_tokens
+    model.processor = SimpleNamespace(tokenizer=tokenizer)
+    model._fixer_adapter = "fixer"
+    model._consult_adapter = None
+    wav = np.zeros(TARGET_SAMPLE_RATE, dtype=np.float32)
+
+    assert model.fix_transcript(wav, "draft") == "corrected"
+    tokenizer.encode.assert_called_once_with("draft", add_special_tokens=False)
+    assert draft_tokens <= model._run.call_args.args[1] == limit
+    model.generate("JSON extraction")
+    assert model._run.call_args.args[1] == 700
 
 
 def test_fixer_adapter_is_separate_from_consult_adapter(monkeypatch):
@@ -138,23 +158,66 @@ def test_fixer_adapter_is_separate_from_consult_adapter(monkeypatch):
 
 def test_whisper_large_v3_is_loaded_once(monkeypatch):
     dtype = object()
-    asr = Mock(return_value={"text": " draft "})
+    asr = Mock(side_effect=[[{"text": " draft "}], [{"text": " first "}, {"text": " second "}]])
     loader = Mock(return_value=asr)
     monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(float16=dtype))
     monkeypatch.setitem(sys.modules, "transformers", SimpleNamespace(pipeline=loader))
     whisper = Whisper()
     loader.assert_not_called()
     wav = np.zeros(TARGET_SAMPLE_RATE, dtype=np.float32)
-    assert whisper.transcribe(wav) == whisper.transcribe(wav) == "draft"
+    other = np.ones(TARGET_SAMPLE_RATE, dtype=np.float32)
+    assert whisper.transcribe([wav]) == ["draft"]
+    assert whisper.transcribe([wav, other]) == ["first", "second"]
     loader.assert_called_once_with("automatic-speech-recognition", model="openai/whisper-large-v3",
                                    dtype=dtype, device="cuda")
-    assert asr.call_args.args[0]["raw"] is wav
-    assert asr.call_args.args[0]["sampling_rate"] == TARGET_SAMPLE_RATE
-    assert asr.call_args.kwargs == {"generate_kwargs": {"language": "en", "task": "transcribe"}}
+    assert asr.call_count == 2
+    first, second = asr.call_args.args[0]
+    assert first["raw"] is wav and second["raw"] is other
+    assert first["sampling_rate"] == second["sampling_rate"] == TARGET_SAMPLE_RATE
+    assert asr.call_args.kwargs == {
+        "batch_size": 2, "generate_kwargs": {"language": "en", "task": "transcribe"},
+    }
+
+
+def test_record_accuracy_batches_all_chunks_and_skips_blank_fixer_input():
+    wav = np.repeat(np.arange(1, 4, dtype=np.float32), 30 * TARGET_SAMPLE_RATE)
+    draft = Mock(return_value=[" first draft ", " \n ", "third draft"])
+    fix = Mock(side_effect=["First fixed.", "Third fixed."])
+    corrected = RecordAccuracyPass(draft, fix)(wav)
+
+    assert draft.call_count == 1
+    clips = draft.call_args.args[0]
+    assert [clip[0] for clip in clips] == [1, 2, 3]
+    assert fix.call_count == 2
+    for call, clip, expected in zip(fix.call_args_list, [clips[0], clips[2]], ["first draft", "third draft"]):
+        assert call.args[0] is clip
+        assert call.args[1] == expected
+    assert corrected == "First fixed. Third fixed."
+    assert corrected.draft == "first draft third draft"
+
+
+def test_all_blank_drafts_keep_consult_fallback_and_fail_sync_safely():
+    fix = Mock()
+    forward = Mock()
+    correction = RecordAccuracyPass(lambda _: [" "], fix)
+    model = FakeModel()
+    assistant = Assistant(model, {}, forward=forward, correct_transcript=correction, fix_consult_audio=True)
+    client = TestClient(create_app(lambda: assistant))
+
+    sync = post_sync(client, {"record_id": "blank"})
+    assert sync["record"] is None
+    assert "returned no text" in sync["error"]
+    forward.assert_not_called()
+    assert not model.transcribe_calls and not model.prompts
+    body, headers = swift_multipart({}, REPORT_M4A)
+    consult = client.post("/consult", content=body, headers=headers).json()
+    assert consult["transcript"] == REPORT_TRANSCRIPT
+    assert len(model.transcribe_calls) == 1
+    fix.assert_not_called()
 
 
 def test_consult_audio_uses_fixer_when_enabled_and_keeps_draft():
-    draft = Mock(return_value="She cannot think.")
+    draft = Mock(return_value=["She cannot think."])
     fix = Mock(return_value=REPORT_TRANSCRIPT)
     model = FakeModel()
     assistant = Assistant(model, {}, correct_transcript=RecordAccuracyPass(draft, fix), fix_consult_audio=True)

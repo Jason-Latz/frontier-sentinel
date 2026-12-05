@@ -18,6 +18,7 @@ from . import audio as audio_mod
 from . import clinical
 from .jsonfix import parse_model_json
 from .prompts import consult_prompt, followup_prompt
+from .timing import stage
 
 log = logging.getLogger("frontier_assistant")
 
@@ -232,7 +233,8 @@ class Assistant:
         if self.correct_transcript is None:
             raise RecordSyncError("record accuracy pass is unavailable")
         try:
-            wav = audio_mod.decode_to_16k_mono(audio_bytes)
+            with stage("decode"):
+                wav = audio_mod.decode_to_16k_mono(audio_bytes)
             corrected = self.correct_transcript(wav)
             transcript = corrected.strip()
             draft = _metadata_string(getattr(corrected, "draft", None))
@@ -251,7 +253,8 @@ class Assistant:
     # ---------- steps ----------
 
     def _transcribe(self, audio_bytes: bytes, fix: bool = False) -> str:
-        wav = audio_mod.decode_to_16k_mono(audio_bytes)
+        with stage("decode"):
+            wav = audio_mod.decode_to_16k_mono(audio_bytes)
         if fix and self.fix_consult_audio:
             try:
                 corrected = self.correct_transcript(wav)
@@ -259,10 +262,15 @@ class Assistant:
                     return corrected
             except Exception:  # noqa: BLE001
                 log.exception("record accuracy pass failed on consult audio; using MedGemma alone")
-        parts = [self.model.transcribe(c) for c in audio_mod.chunk(wav)]
+        with stage("transcribe"):
+            parts = [self.model.transcribe(c) for c in audio_mod.chunk(wav)]
         return re.sub(r"\s+", " ", " ".join(p.strip() for p in parts if p and p.strip())).strip()
 
     def _ask_model(self, prompt: str) -> dict[str, Any] | None:
+        with stage("extraction"):
+            return self._generate_json(prompt)
+
+    def _generate_json(self, prompt: str) -> dict[str, Any] | None:
         try:
             raw = self.model.generate(prompt)
         except Exception:  # noqa: BLE001
@@ -479,7 +487,8 @@ class Assistant:
         if not data or self.audio_saver is None:
             return None
         try:
-            return self.audio_saver(data, filename or "audio.m4a", rid)
+            with stage("persist_forward"):
+                return self.audio_saver(data, filename or "audio.m4a", rid)
         except Exception:  # noqa: BLE001
             log.exception("saving audio failed")
             return None
@@ -494,6 +503,10 @@ class Assistant:
 
     def _put(self, rid: str, record: dict[str, Any], context: dict[str, Any]) -> bool:
         """Stores and forwards; False only when the forwarder reports a failure."""
+        with stage("persist_forward"):
+            return self._store_and_forward(rid, record, context)
+
+    def _store_and_forward(self, rid: str, record: dict[str, Any], context: dict[str, Any]) -> bool:
         try:
             self.store[rid] = {"record": record, "context": context}
         except Exception:  # noqa: BLE001

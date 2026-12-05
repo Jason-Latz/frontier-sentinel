@@ -1,12 +1,16 @@
 """Multipart parsing exactly as app-ios/FrontierSentinel/ConsultClient.swift sends it, and never-500."""
 
 import json
+import logging
+from itertools import count
 
 import numpy as np
 from fastapi.testclient import TestClient
 
+from frontier_assistant import timing
 from frontier_assistant.api import create_app
 from frontier_assistant.pipeline import Assistant
+from frontier_assistant.record_accuracy import RecordAccuracyPass
 
 from conftest import REPORT_M4A, REPORT_TRANSCRIPT, FakeModel
 
@@ -29,6 +33,33 @@ def swift_multipart(fields, audio_path=None, boundary="fs-1234"):
         body += audio_path.read_bytes() + b"\r\n"
     body += f"--{boundary}--\r\n".encode()
     return body, {"Content-Type": f"multipart/form-data; boundary={boundary}"}
+
+
+def test_consult_logs_one_stage_summary_without_changing_response(caplog, monkeypatch):
+    ticks = count()
+    monkeypatch.setattr(timing, "perf_counter", lambda: next(ticks) / 1000)
+    correction = RecordAccuracyPass(lambda _: ["draft"], lambda *_: REPORT_TRANSCRIPT)
+    assistant = Assistant(FakeModel(), {}, correct_transcript=correction, fix_consult_audio=True)
+    client = TestClient(create_app(lambda: assistant))
+    body, headers = swift_multipart({}, REPORT_M4A)
+
+    with caplog.at_level(logging.INFO, logger="frontier_assistant.timing"):
+        response = client.post("/consult", content=body, headers=headers)
+        client.post("/consult", json={})
+
+    assert set(response.json()) == SWIFT_DECODED_KEYS
+    messages = [r.getMessage() for r in caplog.records if r.name == "frontier_assistant.timing"]
+    assert len(messages) == 2
+    audio, empty = [dict(pair.split("=") for pair in msg.removeprefix("consult timing ms: ").split())
+                    for msg in messages]
+    assert set(audio) == set(empty) == {
+        "decode", "whisper", "fixer", "transcribe", "extraction", "persist_forward", "total",
+    }
+    active = {"decode", "whisper", "fixer", "extraction", "persist_forward"}
+    assert all(float(audio[name]) == 1 for name in active)
+    assert float(audio["total"]) >= sum(float(audio[name]) for name in active)
+    assert float(audio["transcribe"]) == 0
+    assert all(float(empty[name]) == 0 for name in empty if name != "total")
 
 
 def make(model=None, store=None):
