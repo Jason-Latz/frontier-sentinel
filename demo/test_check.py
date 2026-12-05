@@ -21,6 +21,10 @@ class DemoCheckTests(unittest.TestCase):
     def test_full_demo_with_fallback_seed(self):
         self.check_scenario(0, "HTTP 405; used POST /records", "distinct draft", "offline case fired 5/5 alert")
 
+    def test_full_demo_uses_stage_village_when_seed_lists_multiple_villages(self):
+        self.check_scenario(0, "Bandalo, Méliandou", "offline case fired 5/5 alert",
+                            seed_status=200, seed_villages=("Bandalo", "Méliandou"))
+
     def test_stage_seed_uses_endpoint_and_leaves_watch_cluster(self):
         self.check_scenario(0, "POST /demo/seed; 4/5", seed_only=True, seed_status=200)
 
