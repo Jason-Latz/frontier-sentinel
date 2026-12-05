@@ -10,6 +10,13 @@ TRANSCRIBE_PROMPT = (
     "Output only the spoken words without speaker labels or commentary."
 )
 
+# From bench/modal_scripts/sentinel_overnight.py.
+FIXER_PROMPT = (
+    "A speech recognizer produced this draft transcript of the audio:\n\"{draft}\"\n"
+    "Listen to the audio and output the corrected verbatim transcript in English. "
+    "Fix misheard words, especially medical terms, drug names and names. Output only the transcript."
+)
+
 _SCHEMA = {
     "answer_text": "2 to 3 short spoken sentences of guidance for the health worker",
     "patient": {"age_years": "number or null", "sex": "F, M or null"},

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any, Callable
 
@@ -13,7 +14,7 @@ from fastapi.responses import JSONResponse
 from starlette.datastructures import UploadFile
 
 from . import clinical
-from .pipeline import Assistant
+from .pipeline import Assistant, RecordSyncError
 
 log = logging.getLogger("frontier_assistant.api")
 
@@ -44,6 +45,7 @@ def create_app(get_assistant: Callable[[], Assistant], info: Callable[[], dict[s
             fields: dict[str, str | None] = {}
             audio_bytes: bytes | None = None
             audio_name: str | None = None
+            sync_record: dict[str, Any] | None = None
             ctype = request.headers.get("content-type", "")
             if ctype.startswith("application/json"):
                 body = await request.json()
@@ -60,11 +62,25 @@ def create_app(get_assistant: Callable[[], Assistant], info: Callable[[], dict[s
                     audio_name = upload.filename
                 elif isinstance(upload, str) and upload:
                     log.warning("audio field sent as text, ignoring")
+                if "record" in form:
+                    raw_record = form.get("record")
+                    try:
+                        sync_record = json.loads(raw_record) if isinstance(raw_record, str) else None
+                    except ValueError:
+                        return _safe("record must be a JSON object")
+                    if not isinstance(sync_record, dict):
+                        return _safe("record must be a JSON object")
         except Exception as e:  # noqa: BLE001
             log.exception("could not parse /consult request")
             return _safe(f"could not parse request: {e}")
         try:
-            result = await run_in_threadpool(get_assistant().consult, fields, audio_bytes, audio_name)
+            assistant = get_assistant()
+            if sync_record is not None:
+                result = await run_in_threadpool(assistant.sync_record, sync_record, audio_bytes)
+            else:
+                result = await run_in_threadpool(assistant.consult, fields, audio_bytes, audio_name)
+        except RecordSyncError as e:
+            return _safe(str(e))
         except Exception as e:  # noqa: BLE001
             log.exception("assistant unavailable")
             return _safe(f"assistant unavailable: {e}")
