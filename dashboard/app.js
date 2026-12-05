@@ -1,9 +1,10 @@
 import { createOutbreakMap } from "./outbreak-map.mjs";
-import { caseLinks, createLiveState, loadSnapshot, placeKey, receiveRecord, replayFrame, wordDiff } from "./outbreak-model.mjs";
+import { caseLinks, createLiveState, loadSnapshot, placeKey, receiveRecord, replayFrame, savedCaseSelection, wordDiff } from "./outbreak-model.mjs";
 
 const $ = (id) => document.getElementById(id);
 const map = createOutbreakMap(selectCase);
 const base = (new URLSearchParams(location.search).get("server") || "").replace(/\/$/, "");
+const selectionKey = `sentinel:live-case:${base}`;
 const live = createLiveState();
 const dateLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const timeLabel = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
@@ -57,14 +58,15 @@ function render(arrivals = [], alerts = [], reset = false) {
   if (alerts.length) {
     for (const animation of banner.getAnimations()) animation.cancel();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      banner.animate([{ translate: "0 -120%", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 490, easing: "cubic-bezier(.16,1,.3,1)" });
+      banner.animate([{ translate: "0 -12px", opacity: .45 }, { translate: "0 0", opacity: 1 }], { duration: 560, easing: "cubic-bezier(.22,1,.36,1)" });
     }
   }
   $("count").textContent = records.length;
   $("unusual-count").textContent = records.filter((r) => r.unusual).length;
   $("village-count").textContent = new Set(records.map((r) => placeKey(r.village)).filter(Boolean)).size;
   $("timeline-mode").textContent = mode === "live" ? "Live surveillance" : "Synthetic outbreak replay";
-  $("timeline-date").textContent = frame.date ? fmt(frame.date) : "Waiting for records";
+  $("timeline-date").textContent = frame.date ? fmt(frame.date) : "Waiting for the first report";
+  $("timeline-empty").hidden = mode !== "live" || records.length > 0;
   $("scrubber").value = day;
   $("scrubber").setAttribute("aria-valuetext", frame.date ? fmt(frame.date) : "");
   $("previous").disabled = day === 0;
@@ -202,19 +204,35 @@ function renderCase() {
   if (focusedCaseLink) buttons.find((button) => button.dataset.linkId === focusedCaseLink)?.focus({ preventScroll: true });
 }
 
-function selectCase(id, jump = false, automatic = false) {
+function saveLiveSelection(id, automatic = false) {
+  if (mode !== "live") return;
+  try {
+    if (id) sessionStorage.setItem(selectionKey, JSON.stringify({ id, automatic }));
+    else sessionStorage.removeItem(selectionKey);
+  } catch {}
+}
+
+function restoreLiveSelection() {
+  let saved;
+  try { saved = savedCaseSelection(live.records, sessionStorage.getItem(selectionKey)); } catch {}
+  if (saved) selectCase(saved.id, true, saved.automatic, false);
+  else saveLiveSelection(null);
+}
+
+function selectCase(id, jump = false, automatic = false, focus = !automatic) {
   const inspector = $("inspector");
   const wasOpen = inspector.classList.contains("open");
   if (automatic) latestArrival = id;
   else followingArrivals = false;
   selected = id;
+  saveLiveSelection(id, automatic);
   inspector.inert = false;
   inspector.classList.add("open");
   inspector.scrollTop = 0;
   renderCase();
   map.select(id, jump || !wasOpen);
-  if (!automatic) $("close-case").focus({ preventScroll: true });
-  else if (wasOpen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (focus) $("close-case").focus({ preventScroll: true });
+  if (automatic && wasOpen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const body = $("case-body");
     for (const animation of body.getAnimations()) animation.cancel();
     body.animate([{ translate: "12px 0", opacity: .36 }, { translate: "0 0", opacity: 1 }], { duration: 290, easing: "cubic-bezier(.16,1,.3,1)" });
@@ -226,6 +244,7 @@ function closeCase(restoreFocus = true) {
   followingArrivals = true;
   latestArrival = null;
   selected = null;
+  saveLiveSelection(null);
   map.select(null);
   $("inspector").inert = true;
   $("inspector").classList.remove("open");
@@ -266,7 +285,10 @@ feed.addEventListener("snapshot", (event) => {
   receivedSnapshot = true;
   loadSnapshot(live, JSON.parse(event.data));
   if (mode === "live") render([], [], true);
-  if (first && !manualMode) setMode("live");
+  if (first && !manualMode) {
+    setMode("live");
+    restoreLiveSelection();
+  }
 });
 feed.addEventListener("record", (event) => {
   const payload = JSON.parse(event.data), previous = live.alert;

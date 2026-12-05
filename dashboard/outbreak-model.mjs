@@ -27,6 +27,14 @@ export function receiveRecord(live, payload) {
   return arrived;
 }
 
+export function savedCaseSelection(records, value) {
+  try {
+    const selection = JSON.parse(value);
+    if (records.has(selection?.id) && typeof selection.automatic === "boolean") return selection;
+  } catch {}
+  return null;
+}
+
 export function replayFrame(replay, day) {
   const frame = replay.days[day];
   return {
