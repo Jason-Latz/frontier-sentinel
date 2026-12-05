@@ -8,10 +8,12 @@ struct FollowUpSection: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Follow-up questions").sectionLabel()
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 Text("\(answered) of \(model.followUps.count)")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: true, vertical: false)
             }
             .padding(.horizontal, 4)
             ForEach(Array(model.followUps.enumerated()), id: \.element.id) { i, f in
@@ -74,12 +76,14 @@ struct FollowUpChip: View {
                             Text(status)
                                 .font(.footnote)
                                 .foregroundStyle(isRecording ? .white.opacity(0.9) : .secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     Spacer(minLength: 0)
                     if followUp.state == .sending { ProgressView() }
                 }
                 .padding(.horizontal, 16)
+                .frame(minHeight: 44)
                 .padding(.vertical, 12)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -91,7 +95,8 @@ struct FollowUpChip: View {
             }
             .buttonStyle(PressScaleStyle())
             .disabled(followUp.state != .open)
-            .accessibilityLabel("Answer: \(followUp.question)")
+            .accessibilityLabel(isRecording ? "Stop and send" : "Answer: \(followUp.question)")
+            .accessibilityValue(status ?? "")
             .accessibilityIdentifier("followUpMic_\(index)")
         }
     }

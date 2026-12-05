@@ -7,6 +7,8 @@ struct ContentView: View {
     @EnvironmentObject var speaker: Speaker
     @EnvironmentObject var onDevice: OnDeviceEngine
     @EnvironmentObject var recordSync: RecordSync
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(SettingsKey.simulateOffline) private var simulateOffline = false
     @State private var showSettings = false
     @State private var editing: RecordFieldKey?
@@ -96,7 +98,7 @@ struct ContentView: View {
                 if !online {
                     ToolbarItem(placement: .topBarTrailing) {
                         Label("No signal", systemImage: "airplane")
-                            .labelStyle(.titleAndIcon)
+                            .labelStyle(ConnectivityLabelStyle(iconOnly: typeSize >= .xxLarge))
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("noSignalToolbar")
@@ -202,6 +204,12 @@ struct ContentView: View {
 
     private var isRecording: Bool { model.recordingTarget != nil }
 
+    private var talkSize: CGFloat {
+        let isFirst = model.record == nil && model.turns.isEmpty
+        if typeSize >= .xxLarge { return isFirst ? 96 : 72 }
+        return isFirst ? 132 : 96
+    }
+
     private var hint: String {
         if isRecording { return "Listening. Tap to stop." }
         if model.consultInProgress { return thinkingText }
@@ -216,19 +224,22 @@ struct ContentView: View {
                 Text(q)
                     .font(.headline)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(.primary)
                     .padding(.horizontal, 24)
                     .accessibilityIdentifier("nextQuestion")
                     .transition(.opacity)
             }
-            TapToTalkButton(isRecording: isRecording, level: recorder.level,
-                            size: model.record == nil && model.turns.isEmpty ? 132 : 96) {
+            TapToTalkButton(isRecording: isRecording, level: recorder.level, size: talkSize,
+                            question: answeringQuestion) {
                 model.toggleTalk()
             }
             .disabled(!isRecording && model.consultInProgress)
             .opacity(!isRecording && model.consultInProgress ? 0.55 : 1)
             HStack(spacing: 6) {
                 Text(hint)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                 if let start = model.recordingStartedAt {
                     TimelineView(.periodic(from: start, by: 1)) { ctx in
                         Text(Duration.seconds(max(0, ctx.date.timeIntervalSince(start))).formatted(.time(pattern: .minuteSecond)))
@@ -240,13 +251,26 @@ struct ContentView: View {
             .foregroundStyle(isRecording ? Theme.alarm : .secondary)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("talkHint")
+            .padding(.horizontal, 16)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
         .padding(.bottom, 4)
         .background(.bar)
-        .animation(.spring(duration: 0.3), value: model.record == nil)
-        .animation(.spring(duration: 0.25), value: answeringQuestion)
+        .animation(reduceMotion ? nil : .spring(duration: 0.3), value: model.record == nil)
+        .animation(reduceMotion ? nil : .spring(duration: 0.25), value: answeringQuestion)
+    }
+}
+
+private struct ConnectivityLabelStyle: LabelStyle {
+    let iconOnly: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        if iconOnly {
+            configuration.icon.accessibilityLabel("No signal")
+        } else {
+            Label(configuration).labelStyle(.titleAndIcon)
+        }
     }
 }
 
@@ -262,7 +286,7 @@ struct StatusPill: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(tint.opacity(0.12), in: Capsule())
-            .lineLimit(1)
+            .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .combine)
     }
 }
@@ -349,9 +373,11 @@ struct TurnView: View {
 
 /// The one control: tap to start, tap again to stop and send. Teal when idle, Health pink-red while listening.
 struct TapToTalkButton: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var isRecording: Bool
     var level: Float
     var size: CGFloat
+    var question: String?
     var action: () -> Void
 
     var body: some View {
@@ -360,7 +386,7 @@ struct TapToTalkButton: View {
                 Circle()
                     .fill((isRecording ? Theme.alarm : Theme.accent).opacity(isRecording ? 0.18 : 0))
                     .frame(width: pulseSize, height: pulseSize)
-                    .animation(.easeOut(duration: 0.1), value: level)
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: level)
                 Circle()
                     .fill(isRecording ? Theme.alarm : Theme.accent)
                     .frame(width: size, height: size)
@@ -374,20 +400,28 @@ struct TapToTalkButton: View {
             .contentShape(Circle())
         }
         .buttonStyle(TalkPressStyle())
-        .sensoryFeedback(.impact(weight: .medium), trigger: isRecording)
-        .animation(.spring(duration: 0.25), value: isRecording)
-        .accessibilityLabel(isRecording ? "Stop and send" : "Tap to talk")
+        .sensoryFeedback(.impact(weight: .light), trigger: isRecording)
+        .animation(reduceMotion ? nil : .spring(duration: 0.25), value: isRecording)
+        .accessibilityLabel(actionLabel)
         .accessibilityIdentifier("tapToTalk")
     }
 
     private var pulseSize: CGFloat { size + 16 + (isRecording ? 8 + CGFloat(level) * 18 : 0) }
+
+    private var actionLabel: String {
+        if isRecording { return "Stop and send" }
+        if let question { return "Answer: \(question)" }
+        return "Tap to talk"
+    }
 }
 
 private struct TalkPressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.92 : 1)
-            .animation(.spring(duration: 0.15), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.92 : 1)
+            .animation(reduceMotion ? nil : .spring(duration: 0.15), value: configuration.isPressed)
     }
 }
 

@@ -21,6 +21,12 @@ final class FullFlowUITests: XCTestCase {
         // Tap to talk, tap again to stop and send.
         let talk = el("tapToTalk")
         XCTAssertTrue(talk.waitForExistence(timeout: 5))
+        assertAccessibleTarget(talk, label: "Tap to talk")
+        let newCase = app.buttons["newCaseButton"]
+        let settings = app.buttons["settingsButton"]
+        let done = app.buttons["settingsDone"]
+        XCTAssertEqual(newCase.label, "New case")
+        XCTAssertEqual(settings.label, "Settings")
         talk.tap()
         XCTAssertTrue(app.staticTexts["Listening. Tap to stop."].firstMatch.waitForExistence(timeout: 3)
                       || el("talkHint").label.contains("Listening"))
@@ -33,16 +39,27 @@ final class FullFlowUITests: XCTestCase {
         sleep(1)
         snap("03_answer")
 
+        // Leave the report before answering its first follow-up, then return to the same case.
+        settings.tap()
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        XCTAssertEqual(done.label, "Done")
+        snap("03b_settings_before_followup")
+        done.tap()
+
         // Follow-ups: the big button answers the highlighted question.
         let first = el("followUpMic_0")
         XCTAssertTrue(first.waitForExistence(timeout: 10))
         scrollIntoView(first)
         for i in 0..<3 {
-            XCTAssertTrue(el("followUpMic_\(i)").isHittable, "follow-up \(i) not visible")
+            let followUp = el("followUpMic_\(i)")
+            if !followUp.isHittable { scrollIntoView(followUp) }
+            XCTAssertTrue(followUp.isHittable, "follow-up \(i) not visible")
         }
         XCTAssertTrue(el("nextQuestion").exists)
         for i in 0..<3 {
+            XCTAssertTrue(talk.label.hasPrefix("Answer: "))
             talk.tap()
+            XCTAssertEqual(talk.label, "Stop and send")
             sleep(1)
             talk.tap()
             if i == 0 {
@@ -69,10 +86,11 @@ final class FullFlowUITests: XCTestCase {
         // Human in the loop: fix a field.
         let symptoms = el("field_symptoms")
         scrollIntoView(symptoms)
+        XCTAssertGreaterThanOrEqual(symptoms.frame.height, 44)
         symptoms.tap()
-        let tf = app.textFields["editFieldText"].firstMatch
+        let tf = el("editFieldText")
         XCTAssertTrue(tf.waitForExistence(timeout: 5))
-        tf.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        tf.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.9)).tap()
         let tip = app.buttons["Continue"].firstMatch
         if tip.waitForExistence(timeout: 2) { tip.tap() }
         tf.typeText(", red eyes")
@@ -85,19 +103,22 @@ final class FullFlowUITests: XCTestCase {
         // Send with signal: Sent.
         let send = el("sendRecordButton")
         scrollIntoView(send)
+        assertAccessibleTarget(send, label: "Send")
         send.tap()
         XCTAssertTrue(el("status_sent").waitForExistence(timeout: 10))
         sleep(1)
         snap("07_sent_reviewed")
 
         // No signal (stands in for airplane mode): the phone still answers and the record shows Queued.
-        app.buttons["settingsButton"].tap()
+        settings.tap()
         let offline = app.switches["simulateOfflineToggle"].firstMatch
-        XCTAssertTrue(offline.waitForExistence(timeout: 5))
+        revealInSettings(offline)
+        snap("07a_settings_queue")
         flip(offline)
-        app.buttons["settingsDone"].tap()
-        app.buttons["newCaseButton"].tap()
-        XCTAssertTrue(app.staticTexts["No signal"].firstMatch.waitForExistence(timeout: 5))
+        done.tap()
+        newCase.tap()
+        XCTAssertTrue(el("introText").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No signal"].firstMatch.exists || el("noSignalToolbar").exists)
         talk.tap()
         sleep(1)
         talk.tap()
@@ -122,27 +143,54 @@ final class FullFlowUITests: XCTestCase {
         snap("08a_event_without_date")
         app.buttons["editSave"].tap()
 
+        // A third case can be recorded without losing the earlier queued case.
+        newCase.tap()
+        XCTAssertTrue(el("introText").waitForExistence(timeout: 5))
+        talk.tap()
+        sleep(1)
+        talk.tap()
+        XCTAssertTrue(el("answerText").waitForExistence(timeout: 15))
+        XCTAssertTrue(queued.waitForExistence(timeout: 10))
+        bringNearTop(queued)
+        snap("08b_third_case_queued")
+
         // Signal returns: uploads by itself and flips to Sent, no tap on Send.
-        app.buttons["settingsButton"].tap()
-        XCTAssertTrue(offline.waitForExistence(timeout: 5))
+        settings.tap()
+        revealInSettings(offline)
         flip(offline)
-        app.buttons["settingsDone"].tap()
+        done.tap()
         XCTAssertTrue(el("status_sent").waitForExistence(timeout: 15))
         XCTAssertFalse(el("status_queued").exists)
         bringNearTop(el("status_sent"))
         sleep(1)
         snap("09_sent_after_reconnect")
+
+        settings.tap()
+        let dashboard = el("dashboardURLField")
+        revealInSettings(dashboard)
+        XCTAssertEqual(dashboard.label, "Dashboard URL")
+        snap("09a_settings_dashboard")
+        done.tap()
+    }
+
+    private func assertAccessibleTarget(_ element: XCUIElement, label: String, line: UInt = #line) {
+        XCTAssertEqual(element.label, label, line: line)
+        XCTAssertGreaterThanOrEqual(element.frame.width, 44, line: line)
+        XCTAssertGreaterThanOrEqual(element.frame.height, 44, line: line)
+    }
+
+    private func revealInSettings(_ element: XCUIElement) {
+        for _ in 0..<5 where !element.isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(element.isHittable)
     }
 
     /// Drags the scroll view so the element sits just under the navigation bar, without momentum.
     private func bringNearTop(_ el: XCUIElement) {
-        let window = app.windows.firstMatch
         for _ in 0..<3 {
-            let delta = el.frame.minY - 150
+            let bounds = consultationBounds
+            let delta = el.frame.minY - bounds.minY - 24
             if abs(delta) < 40 { return }
-            let start = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: delta > 0 ? 0.6 : 0.25))
-            let end = start.withOffset(CGVector(dx: 0, dy: -min(max(delta, -350), 350)))
-            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
+            scrollConsultation(by: delta, in: bounds)
             sleep(1)
         }
     }
@@ -156,12 +204,27 @@ final class FullFlowUITests: XCTestCase {
     }
 
     private func scrollIntoView(_ el: XCUIElement) {
-        var tries = 0
-        let window = app.windows.firstMatch.frame
-        while tries < 6 && (el.frame.maxY > window.maxY - 300 || !el.isHittable) {
-            app.swipeUp(velocity: .slow)
-            tries += 1
+        for _ in 0..<7 {
+            let bounds = consultationBounds
+            if el.isHittable, bounds.minY <= el.frame.midY, el.frame.midY <= bounds.maxY { return }
+            scrollConsultation(by: el.frame.midY - bounds.midY, in: bounds)
         }
+    }
+
+    private var consultationBounds: CGRect {
+        let window = app.windows.firstMatch.frame
+        let top = max(70, app.navigationBars.firstMatch.frame.maxY)
+        let bottom = el("tapToTalk").frame.minY - 36
+        return CGRect(x: window.minX, y: top, width: window.width, height: max(1, bottom - top))
+    }
+
+    private func scrollConsultation(by delta: CGFloat, in bounds: CGRect) {
+        let startY = bounds.minY + bounds.height * (delta > 0 ? 0.82 : 0.18)
+        let limit = bounds.height * 0.64
+        let start = app.windows.firstMatch.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: bounds.midX, dy: startY))
+        let end = start.withOffset(CGVector(dx: 0, dy: -min(max(delta, -limit), limit)))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.25)
     }
 
     private func snap(_ name: String) {
