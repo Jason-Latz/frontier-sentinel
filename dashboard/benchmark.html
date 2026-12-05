@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier Sentinel: Benchmark Results</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { min-height: 100vh; overflow-x: hidden; }
+  header { padding: 12px 24px; gap: 16px; }
+  .nav { display: flex; gap: 8px; align-items: center; }
+  .nav a {
+    color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 6px; border: 1px solid transparent;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav a:hover { color: var(--text); background: #17202b; }
+  .nav a.active { color: #fff; background: #192635; border-color: #2c4157; }
+
+  .fixture-bar {
+    display: none; align-items: center; gap: 12px; padding: 8px 24px;
+    background: #2e2107; border-bottom: 1px solid #6b4b0a; color: #ffd07a; font-size: 13px;
+  }
+  .fixture-bar.show { display: flex; }
+  .fixture-pill {
+    background: var(--unusual); color: #111; font-weight: 800; font-size: 11px;
+    letter-spacing: .8px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+
+  .stage {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    gap: 18px; padding: 22px 28px 20px; max-width: 1920px; width: 100%; margin: 0 auto;
+  }
+
+  .hero-row {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+  }
+  .hero-title { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.3px; color: #fff; }
+  .hero-sub { margin: 5px 0 0; font-size: 15px; color: var(--muted); }
+
+  .legend-row { display: flex; gap: 20px; align-items: center; font-size: 14px; font-weight: 600; }
+  .leg { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+  .leg i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+  .leg i.whisper { background: #5ad8ff; }
+  .leg i.stock { background: #ff9f1c; }
+  .leg i.tuned { background: #36d67a; }
+
+  .charts-grid {
+    flex: 1; display: grid; grid-template-columns: 1fr 1.28fr; gap: 20px; min-height: 520px;
+  }
+  .panel {
+    display: flex; flex-direction: column; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 16px;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .panel-h { font-size: 19px; font-weight: 700; color: #fff; margin: 0; }
+  .dir-badge {
+    font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 5px; background: #19232f; color: var(--muted);
+  }
+  .dir-badge.lower { color: #7ce0d8; border: 1px solid rgba(63, 167, 160, .4); }
+  .dir-badge.higher { color: #6ef2a5; border: 1px solid rgba(54, 214, 122, .4); }
+
+  .chart-wrap { flex: 1; min-height: 0; display: flex; align-items: center; }
+  .chart-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  .delta-strip {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .delta-chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border-radius: 7px; background: #0d141c; border: 1px solid #223040;
+    font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .delta-chip b.good { color: #36d67a; font-size: 15px; }
+  .delta-chip b.bad { color: #ff5252; font-size: 15px; }
+  .delta-chip b.flat { color: var(--muted); font-size: 15px; }
+
+  .caption {
+    padding: 11px 16px; border-radius: 8px; background: #0f151d;
+    border: 1px solid var(--line); font-size: 14px; color: #a7b6c5;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+  .caption strong { color: #d8e1ea; font-weight: 700; }
+
+  @media (max-width: 1180px) {
+    .charts-grid { grid-template-columns: 1fr; }
+    .caption { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot on"></span> Frontier Sentinel
+    <span class="sub">Benchmark · MedGemma 2 E4B Stock vs LoRA Tuned</span>
+  </div>
+  <nav class="nav">
+    <a href="/">Live Map</a>
+    <a href="/compare">Hear the Difference</a>
+    <a href="/benchmark" class="active">Benchmark</a>
+  </nav>
+</header>
+
+<div id="fixture-bar" class="fixture-bar">
+  <span class="fixture-pill">Fixture Data</span>
+  <span id="fixture-text">Loading...</span>
+</div>
+
+<main class="stage">
+  <div class="hero-row">
+    <div>
+      <h1 class="hero-title">Better at African Clinical Speech and Triage, Measured</h1>
+      <p class="hero-sub">Held-out evaluations with zero speaker or train/test overlap across four African clinical tasks.</p>
+    </div>
+    <div class="legend-row">
+      <span class="leg"><i class="whisper"></i>Whisper large-v3</span>
+      <span class="leg"><i class="stock"></i>MedGemma 2 E4B (stock)</span>
+      <span class="leg"><i class="tuned"></i>MedGemma 2 E4B (LoRA tuned)</span>
+    </div>
+  </div>
+
+  <section class="charts-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-h">Spoken Medical Speech (AfriSpeech-Dialog)</h2>
+        <span class="dir-badge lower">Lower is better</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="svg-speech" viewBox="0 0 760 440" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="delta-strip" id="deltas-speech"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-h">Clinical Reasoning, Triage and WHO Follow-ups</h2>
+        <span class="dir-badge higher">Higher is better</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="svg-text" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="delta-strip" id="deltas-text"></div>
+    </div>
+  </section>
+
+  <footer class="caption" id="caption-line">Loading held-out benchmark counts...</footer>
+</main>
+
+<script>
+const COLORS = {
+  "whisper-large-v3": "#5ad8ff",
+  "medgemma-2-e4b-stock": "#ff9f1c",
+  "medgemma-2-e4b-tuned": "#36d67a",
+};
+
+const SHORT_MODEL = {
+  "whisper-large-v3": "Whisper v3",
+  "medgemma-2-e4b-stock": "Stock E4B",
+  "medgemma-2-e4b-tuned": "Tuned E4B",
+};
+
+const TEXT_TASKS = [
+  { task: "afrimedqa_v2_mcq", label: "AfriMed-QA v2", sub: "Accuracy" },
+  { task: "iyawobench_v1_triage", label: "IyawoBench v1.0", sub: "Triage Accuracy" },
+  { task: "who_idsr_followups", label: "WHO IDSR Follow-ups", sub: "Micro F1" },
+];
+
+function svgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  if (text !== null) el.textContent = text;
+  return el;
+}
+
+function drawGroupedChart(svg, groups, opts) {
+  svg.innerHTML = "";
+  const W = opts.width;
+  const H = opts.height;
+  const pad = { top: 44, right: 24, bottom: 72, left: 62 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const maxVal = opts.maxVal || 1.0;
+  const ticks = opts.ticks || [0, 0.25, 0.5, 0.75, 1.0];
+
+  for (const t of ticks) {
+    const y = pad.top + plotH * (1 - t / maxVal);
+    svg.appendChild(svgEl("line", {
+      x1: pad.left, x2: W - pad.right, y1: y, y2: y,
+      stroke: t === 0 ? "#314254" : "#1d2733", "stroke-width": t === 0 ? 1.5 : 1,
+    }));
+    svg.appendChild(svgEl("text", {
+      x: pad.left - 12, y: y + 5, fill: "#8b9bad",
+      "font-size": 14, "text-anchor": "end", "font-variant-numeric": "tabular-nums",
+    }, `${Math.round(t * 100)}%`));
+  }
+
+  const groupW = plotW / Math.max(1, groups.length);
+  groups.forEach((g, gi) => {
+    const cx = pad.left + groupW * (gi + 0.5);
+    const bars = g.bars;
+    const barW = Math.min(72, (groupW * 0.68) / Math.max(1, bars.length));
+    const gap = 12;
+    const totalW = bars.length * barW + (bars.length - 1) * gap;
+    const startX = cx - totalW / 2;
+
+    bars.forEach((b, bi) => {
+      const x = startX + bi * (barW + gap);
+      const val = typeof b.value === "number" ? Math.max(0, Math.min(maxVal, b.value)) : 0;
+      const h = (val / maxVal) * plotH;
+      const y = pad.top + plotH - h;
+
+      svg.appendChild(svgEl("rect", {
+        x, y, width: barW, height: Math.max(2, h), rx: 5,
+        fill: COLORS[b.model] || "#7d8b99",
+        opacity: b.value === null ? 0.2 : 0.94,
+      }));
+
+      const labelTxt = typeof b.value === "number" ? `${(b.value * 100).toFixed(1)}%` : "n/a";
+      svg.appendChild(svgEl("text", {
+        x: x + barW / 2, y: y - 10, fill: "#f2f7fc",
+        "font-size": 16, "font-weight": 800, "text-anchor": "middle",
+        "font-variant-numeric": "tabular-nums",
+      }, labelTxt));
+
+      svg.appendChild(svgEl("text", {
+        x: x + barW / 2, y: pad.top + plotH + 20, fill: "#8b9bad",
+        "font-size": 12, "font-weight": 600, "text-anchor": "middle",
+      }, SHORT_MODEL[b.model] || b.model));
+    });
+
+    svg.appendChild(svgEl("text", {
+      x: cx, y: pad.top + plotH + 46, fill: "#e8f0f7",
+      "font-size": 16, "font-weight": 700, "text-anchor": "middle",
+    }, g.label));
+    if (g.sub) {
+      svg.appendChild(svgEl("text", {
+        x: cx, y: pad.top + plotH + 65, fill: "#7d8b99",
+        "font-size": 13, "text-anchor": "middle",
+      }, g.sub));
+    }
+  });
+}
+
+function deltaChip(label, diff, lowerIsBetter) {
+  if (typeof diff !== "number" || Number.isNaN(diff)) {
+    return `<div class="delta-chip"><span>${label}</span><b class="flat">pending</b></div>`;
+  }
+  const pp = (diff * 100).toFixed(1);
+  const sign = diff > 0 ? "+" : "";
+  const good = lowerIsBetter ? diff < 0 : diff > 0;
+  const cls = Math.abs(diff) < 0.0005 ? "flat" : (good ? "good" : "bad");
+  return `<div class="delta-chip"><span>${label}</span><b class="${cls}">${sign}${pp} pp</b></div>`;
+}
+
+async function init() {
+  const resp = await fetch("/api/benchmark");
+  const data = await resp.json();
+  if (data.source === "fixture") {
+    document.getElementById("fixture-bar").classList.add("show");
+    document.getElementById("fixture-text").textContent =
+      data.fixture_notice || "FIXTURE DATA: placeholder results until Modal outputs land in results/*.json.";
+  }
+
+  const byTaskModel = new Map();
+  const nByTask = new Map();
+  for (const r of data.results || []) {
+    byTaskModel.set(`${r.task}::${r.model_id}`, r);
+    if (typeof r.n_items === "number") nByTask.set(r.task, r.n_items);
+  }
+
+  const spWhisper = byTaskModel.get("afrispeech_dialog_medical::whisper-large-v3");
+  const spStock = byTaskModel.get("afrispeech_dialog_medical::medgemma-2-e4b-stock");
+  const spTuned = byTaskModel.get("afrispeech_dialog_medical::medgemma-2-e4b-tuned");
+
+  const speechMax = Math.max(
+    0.5,
+    ...[spWhisper, spStock, spTuned].flatMap((r) => r ? [r.value || 0, r.medical_term_error_rate || 0] : [])
+  );
+  const speechTop = speechMax <= 0.5 ? 0.5 : (speechMax <= 0.75 ? 0.75 : 1.0);
+  const speechTicks = speechTop === 0.5 ? [0, 0.1, 0.2, 0.3, 0.4, 0.5] : [0, 0.25, 0.5, 0.75, 1.0].filter((t) => t <= speechTop + 1e-6);
+
+  drawGroupedChart(
+    document.getElementById("svg-speech"),
+    [
+      {
+        label: "Word Error Rate (WER)",
+        sub: "All spoken words",
+        bars: [
+          { model: "whisper-large-v3", value: spWhisper ? spWhisper.value : null },
+          { model: "medgemma-2-e4b-stock", value: spStock ? spStock.value : null },
+          { model: "medgemma-2-e4b-tuned", value: spTuned ? spTuned.value : null },
+        ],
+      },
+      {
+        label: "Medical Term Error Rate",
+        sub: "Clinical terms, names, places",
+        bars: [
+          { model: "whisper-large-v3", value: spWhisper ? spWhisper.medical_term_error_rate : null },
+          { model: "medgemma-2-e4b-stock", value: spStock ? spStock.medical_term_error_rate : null },
+          { model: "medgemma-2-e4b-tuned", value: spTuned ? spTuned.medical_term_error_rate : null },
+        ],
+      },
+    ],
+    { width: 760, height: 440, maxVal: speechTop, ticks: speechTicks }
+  );
+
+  const werDiff = spStock && spTuned ? spTuned.value - spStock.value : null;
+  const medDiff = spStock && spTuned ? spTuned.medical_term_error_rate - spStock.medical_term_error_rate : null;
+  document.getElementById("deltas-speech").innerHTML = [
+    deltaChip("Tuned vs Stock WER", werDiff, true),
+    deltaChip("Tuned vs Stock Med-Term ER", medDiff, true),
+  ].join("");
+
+  const textGroups = TEXT_TASKS.map((t) => {
+    const s = byTaskModel.get(`${t.task}::medgemma-2-e4b-stock`);
+    const u = byTaskModel.get(`${t.task}::medgemma-2-e4b-tuned`);
+    return {
+      label: t.label,
+      sub: t.sub,
+      bars: [
+        { model: "medgemma-2-e4b-stock", value: s ? s.value : null },
+        { model: "medgemma-2-e4b-tuned", value: u ? u.value : null },
+      ],
+    };
+  });
+
+  drawGroupedChart(
+    document.getElementById("svg-text"),
+    textGroups,
+    { width: 960, height: 440, maxVal: 1.0, ticks: [0, 0.25, 0.5, 0.75, 1.0] }
+  );
+
+  document.getElementById("deltas-text").innerHTML = TEXT_TASKS.map((t) => {
+    const s = byTaskModel.get(`${t.task}::medgemma-2-e4b-stock`);
+    const u = byTaskModel.get(`${t.task}::medgemma-2-e4b-tuned`);
+    const diff = s && u ? u.value - s.value : null;
+    return deltaChip(`${t.label}`, diff, false);
+  }).join("");
+
+  const parts = [
+    `AfriSpeech-Dialog n=${nByTask.get("afrispeech_dialog_medical") ?? "?"} segments`,
+    `AfriMed-QA v2 n=${nByTask.get("afrimedqa_v2_mcq") ?? "?"} MCQs`,
+    `IyawoBench v1.0 n=${nByTask.get("iyawobench_v1_triage") ?? "?"} vignettes`,
+    `WHO IDSR Follow-ups n=${nByTask.get("who_idsr_followups") ?? "?"} scenarios`,
+  ];
+  const srcTag = data.source === "fixture" ? " [fixture data]" : "";
+  document.getElementById("caption-line").innerHTML =
+    `<strong>Held-out test set sizes:</strong> ${parts.join(" · ")}${srcTag}`;
+}
+
+init();
+</script>
+</body>
+</html>

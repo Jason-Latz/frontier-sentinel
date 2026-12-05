@@ -1,0 +1,90 @@
+{
+  "source": "fixture",
+  "fixture_notice": "FIXTURE DATA: placeholder benchmark metrics until Modal evaluation results land in results/*.json.",
+  "results": [
+    {
+      "model_id": "whisper-large-v3",
+      "task": "afrispeech_dialog_medical",
+      "metric": "wer",
+      "value": 0.29,
+      "medical_term_error_rate": 0.33,
+      "n_items": 61,
+      "split": "test",
+      "notes": "FIXTURE placeholder. Whisper large-v3 baseline on held-out AfriSpeech-Dialog medical segments."
+    },
+    {
+      "model_id": "medgemma-2-e4b-stock",
+      "task": "afrispeech_dialog_medical",
+      "metric": "wer",
+      "value": 0.34,
+      "medical_term_error_rate": 0.38,
+      "n_items": 61,
+      "split": "test",
+      "notes": "FIXTURE placeholder. Stock MedGemma 2 E4B on held-out AfriSpeech-Dialog medical segments."
+    },
+    {
+      "model_id": "medgemma-2-e4b-tuned",
+      "task": "afrispeech_dialog_medical",
+      "metric": "wer",
+      "value": 0.21,
+      "medical_term_error_rate": 0.19,
+      "n_items": 61,
+      "split": "test",
+      "notes": "FIXTURE placeholder. LoRA-tuned MedGemma 2 E4B on held-out AfriSpeech-Dialog medical segments."
+    },
+    {
+      "model_id": "medgemma-2-e4b-stock",
+      "task": "afrimedqa_v2_mcq",
+      "metric": "accuracy",
+      "value": 0.68,
+      "n_items": 722,
+      "split": "test",
+      "notes": "FIXTURE placeholder. AfriMed-QA v2 held-out expert MCQs (MedGemma 1 train split excluded)."
+    },
+    {
+      "model_id": "medgemma-2-e4b-tuned",
+      "task": "afrimedqa_v2_mcq",
+      "metric": "accuracy",
+      "value": 0.75,
+      "n_items": 722,
+      "split": "test",
+      "notes": "FIXTURE placeholder. LoRA-tuned MedGemma 2 E4B on AfriMed-QA v2 held-out expert MCQs."
+    },
+    {
+      "model_id": "medgemma-2-e4b-stock",
+      "task": "iyawobench_v1_triage",
+      "metric": "accuracy",
+      "value": 0.61,
+      "n_items": 200,
+      "split": "test",
+      "notes": "FIXTURE placeholder. IyawoBench v1.0 Nigerian PHC febrile triage vignettes (never trained on)."
+    },
+    {
+      "model_id": "medgemma-2-e4b-tuned",
+      "task": "iyawobench_v1_triage",
+      "metric": "accuracy",
+      "value": 0.71,
+      "n_items": 200,
+      "split": "test",
+      "notes": "FIXTURE placeholder. LoRA-tuned MedGemma 2 E4B on IyawoBench v1.0 held-out vignettes."
+    },
+    {
+      "model_id": "medgemma-2-e4b-stock",
+      "task": "who_idsr_followups",
+      "metric": "f1",
+      "value": 0.56,
+      "n_items": 25,
+      "split": "test",
+      "notes": "FIXTURE placeholder. WHO IDSR / CEBS surveillance follow-up question F1."
+    },
+    {
+      "model_id": "medgemma-2-e4b-tuned",
+      "task": "who_idsr_followups",
+      "metric": "f1",
+      "value": 0.84,
+      "n_items": 25,
+      "split": "test",
+      "notes": "FIXTURE placeholder. LoRA-tuned MedGemma 2 E4B on WHO IDSR / CEBS follow-ups."
+    }
+  ]
+}
