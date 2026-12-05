@@ -1,0 +1,33 @@
+{
+  "synthetic-stock": {
+    "wer": 1,
+    "wer_ci_lo": 0.8,
+    "wer_ci_hi": 1,
+    "rare_recall": 0,
+    "rare_ci_lo": null,
+    "rare_ci_hi": null,
+    "everyday_recall": 0.7,
+    "everyday_ci_lo": 0.6,
+    "everyday_ci_hi": 0.8,
+    "n_clips": 2,
+    "auroc": null
+  },
+  "synthetic-fixer-third": {
+    "wer": 0.25,
+    "rare_recall": 0.75,
+    "rare_ci_lo": 0.5,
+    "rare_ci_hi": 1,
+    "everyday_recall": 0.9,
+    "n_clips": 1
+  },
+  "checkpoints": {
+    "synthetic-fixer": [{"tag": "third", "step": 25, "of": 75, "model": "synthetic-fixer-third"}]
+  },
+  "learning_curves": {
+    "synthetic-fixer": [{"step": 75, "loss": 0.8}, {"step": 25, "loss": 1.4}, {"step": 50, "loss": 1}]
+  },
+  "paired": [
+    {"a": "synthetic-fixer-third", "b": "synthetic-stock", "metric": "rare_recall", "diff": 0.75, "ci_lo": 0.5, "ci_hi": 1}
+  ],
+  "meta": {"n_clips": 2, "n_accents": 1}
+}
