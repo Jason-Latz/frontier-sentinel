@@ -11,9 +11,12 @@ Nothing is posted anywhere; ``requests`` lists the API calls an importer would m
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
-from .record import CaseRecord, date_z, iso_z
+from .record import NEVER_EXPORTED, PSEUDONYM_RE, CaseRecord, date_z, iso_z
+
+ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$")
 
 DEFAULT_OUTBREAK_ID = "frontier-sentinel-demo-outbreak"
 
@@ -163,15 +166,16 @@ def build_events(rec: CaseRecord, outbreak_id: str = DEFAULT_OUTBREAK_ID) -> lis
     out = []
     for i, ev in enumerate(rec.events):
         place = ev.village or rec.village.name
-        address = _address(rec, date_z(ev.date))
+        ev_date = date_z(ev.date) if ev.date else date_z(rec.created_at.date())
+        address = _address(rec, ev_date)
         if place != rec.village.name:
-            address = {"typeId": ADDRESS_RESIDENCE, "city": place, "date": date_z(ev.date)}
+            address = {"typeId": ADDRESS_RESIDENCE, "city": place, "date": ev_date}
         out.append(
             {
                 "id": rec.stable_uuid("godata", "event", str(i)),
                 "outbreakId": outbreak_id,
                 "name": f"{ev.type} in {place}",
-                "date": date_z(ev.date),
+                "date": ev_date,
                 "dateOfReporting": iso_z(rec.created_at),
                 "isDateOfReportingApproximate": False,
                 "description": f"Exposure event reported by {rec.reporter_id} for {rec.patient.ref}",
@@ -209,7 +213,7 @@ def build_relationships(
                     {"id": case["id"], "type": PERSON_TYPE_CASE, "target": True},
                 ],
                 "contactDate": event["date"],
-                "contactDateEstimated": False,
+                "contactDateEstimated": src.date is None,
                 "certaintyLevelId": CERTAINTY_MEDIUM,
                 "socialRelationshipTypeId": CONTEXT_FUNERAL if src.type == "funeral" else None,
             }
@@ -231,7 +235,7 @@ def to_godata(rec: CaseRecord, outbreak_id: str = DEFAULT_OUTBREAK_ID) -> dict[s
     for rel in rels:
         sub = "contacts" if rel["persons"][1]["type"] == PERSON_TYPE_CONTACT else "exposures"
         requests.append({"method": "POST", "path": f"{base}/cases/{case['id']}/relationships/{sub}", "body": rel})
-    return {
+    payload = {
         "format": "godata",
         "source_record_id": rec.record_id,
         "outbreakId": outbreak_id,
@@ -241,3 +245,60 @@ def to_godata(rec: CaseRecord, outbreak_id: str = DEFAULT_OUTBREAK_ID) -> dict[s
         "relationships": rels,
         "requests": requests,
     }
+    validate_godata(payload)
+    return payload
+
+
+def validate_godata(payload: dict[str, Any]) -> None:
+    """Validate Go.Data export payload shape and privacy constraints; raises ValueError on violation."""
+    if not isinstance(payload, dict) or payload.get("format") != "godata":
+        raise ValueError("Go.Data payload must have format='godata'")
+    case = payload.get("case")
+    if not isinstance(case, dict):
+        raise ValueError("Go.Data payload missing case object")
+    for req_key in ("id", "outbreakId", "visualId", "firstName", "classification", "dateOfReporting", "outcomeId", "riskLevel"):
+        if not case.get(req_key):
+            raise ValueError(f"Go.Data case missing required field: {req_key}")
+    if "lastName" in case or "middleName" in case:
+        raise ValueError("Go.Data case must not carry lastName or middleName")
+    if not PSEUDONYM_RE.match(str(case["firstName"])):
+        raise ValueError(f"Go.Data case.firstName must be a pseudonym, got {case['firstName']!r}")
+    if not ISO_Z_RE.match(str(case["dateOfReporting"])):
+        raise ValueError(f"Go.Data case.dateOfReporting is not ISO UTC: {case['dateOfReporting']!r}")
+    if "dateOfOnset" in case and not ISO_Z_RE.match(str(case["dateOfOnset"])):
+        raise ValueError(f"Go.Data case.dateOfOnset is not ISO UTC: {case['dateOfOnset']!r}")
+    for rd_key in ("classification", "outcomeId", "riskLevel"):
+        if not str(case[rd_key]).startswith(RD):
+            raise ValueError(f"Go.Data case.{rd_key} must use an {RD}* key")
+    qa = case.get("questionnaireAnswers")
+    if not isinstance(qa, dict):
+        raise ValueError("Go.Data case.questionnaireAnswers must be an object")
+    for forbidden in NEVER_EXPORTED:
+        if forbidden in qa or f"fs_{forbidden}" in qa:
+            raise ValueError(f"Go.Data questionnaireAnswers must not contain {forbidden}")
+
+    contacts = payload.get("contacts")
+    events = payload.get("events")
+    rels = payload.get("relationships")
+    requests = payload.get("requests")
+    if not all(isinstance(x, list) for x in (contacts, events, rels, requests)):
+        raise ValueError("Go.Data contacts, events, relationships and requests must be lists")
+
+    known_ids = {case["id"]}
+    for c in contacts:
+        if "lastName" in c or "middleName" in c:
+            raise ValueError("Go.Data contact must not carry lastName or middleName")
+        known_ids.add(c["id"])
+    for e in events:
+        if not ISO_Z_RE.match(str(e.get("date", ""))):
+            raise ValueError(f"Go.Data event.date is not ISO UTC: {e.get('date')!r}")
+        known_ids.add(e["id"])
+    for rel in rels:
+        persons = rel.get("persons")
+        if not isinstance(persons, list) or len(persons) != 2:
+            raise ValueError("Go.Data relationship.persons must have 2 entries")
+        for p in persons:
+            if p.get("id") not in known_ids:
+                raise ValueError(f"Go.Data relationship references unknown id: {p.get('id')!r}")
+    if not requests or requests[0].get("method") != "POST" or not str(requests[0].get("path", "")).endswith("/cases"):
+        raise ValueError("Go.Data requests must start with POST .../cases")

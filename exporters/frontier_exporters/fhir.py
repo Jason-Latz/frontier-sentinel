@@ -25,6 +25,7 @@ REPORTER_SYSTEM = f"{FS}/sid/chw-reporter"
 RECORD_SYSTEM = f"{FS}/sid/case-record"
 FS_CODES = f"{FS}/CodeSystem/observation"
 SIGNAL_CODES = f"{FS}/CodeSystem/surveillance-signal"
+MODEL_SYSTEM = f"{FS}/CodeSystem/model"
 SNOMED = "http://snomed.info/sct"
 LOINC = "http://loinc.org"
 UCUM = "http://unitsofmeasure.org"
@@ -152,7 +153,8 @@ def build_resources(rec: CaseRecord) -> list[dict[str, Any]]:
         place = ev.village or rec.village.name
         observations.append(
             obs(f"exposure-{i}", _cc("Exposure event", {"system": FS_CODES, "code": "exposure-event"}),
-                "social-history", effective=ev.date.isoformat(), valueString=f"{ev.type} in {place}")
+                "social-history", effective=ev.date.isoformat() if ev.date else created,
+                valueString=f"{ev.type} in {place}")
         )
     observations.append(
         obs("animal-deaths", _cc("Sick or dead animals nearby", {"system": FS_CODES, "code": "animal-deaths-nearby"}),
@@ -182,6 +184,8 @@ def build_resources(rec: CaseRecord) -> list[dict[str, Any]]:
     }
     if not conditions:
         del encounter["reasonReference"]
+    if rec.model_id:
+        encounter["meta"] = {"tag": [{"system": MODEL_SYSTEM, "code": rec.model_id}]}
     resources = [patient, encounter, *conditions, *observations]
     for res in resources:
         res["text"] = {"status": "generated", "div": _narrative(res)}

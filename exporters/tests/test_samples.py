@@ -6,7 +6,9 @@ from pathlib import Path
 import pytest
 
 from frontier_exporters.cli import SAMPLES_DIR, export_all, write_samples
+from frontier_exporters.dhis2 import validate_dhis2
 from frontier_exporters.fhir import validate_bundle
+from frontier_exporters.godata import validate_godata
 from frontier_exporters.record import load_record
 from frontier_exporters.synth import synthetic_records
 
@@ -28,7 +30,9 @@ def test_sample_payloads_are_current_and_valid(path):
         committed = json.loads((SAMPLES_DIR / name / path.name).read_text())
         assert committed == payload, f"{name}/{path.name} is stale; run `uv run fs-export --samples`"
         text = json.dumps(committed)
-        assert "transcript" not in text and "audio_uri" not in text
+        assert "transcript" not in text and "transcript_draft" not in text and "audio_uri" not in text
+    validate_godata(json.loads((SAMPLES_DIR / "godata" / path.name).read_text()))
+    validate_dhis2(json.loads((SAMPLES_DIR / "dhis2" / path.name).read_text()))
     validate_bundle(json.loads((SAMPLES_DIR / "fhir" / path.name).read_text()))
 
 

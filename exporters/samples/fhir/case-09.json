@@ -41,6 +41,14 @@
       },
       "resource": {
         "id": "ba9e4d3b-7096-56e2-b658-9efa64d91ae6",
+        "meta": {
+          "tag": [
+            {
+              "code": "medgemma-2-e4b-tuned",
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/CodeSystem/model"
+            }
+          ]
+        },
         "text": {
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Community health worker consultation, outcome: treated_at_home</div>",
           "status": "generated"
