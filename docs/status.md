@@ -2,6 +2,12 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Demo line test, 12:55 pm (Claude)
+Live /consult with macOS `say` (Samantha): Whisper got every medical word right in clear US English (convulsions, artesunate,
+amoxicillin, ceftriaxone, hematemesis), so the fixer only had place names to fix: Dwekudu -> Gueckedou, Miliandau -> Meliandou,
+Kisadugu -> Kissidougou, all corrected in one line. On the African-accent test set the fixer's medical-word wins were drug
+names (propranolol, captopril, omeprazole, betamethasone). Map reset and re-seeded after the test.
+
 ## Past patients, 12:47 pm (Claude)
 Home screen lists past patients (in memory, tap to reopen); a house button on an open case returns home and files the case.
 Repo pushed at 12:47 for the 1:00 submission. Jason asked whether the tuned model can go on the phone after submission:
