@@ -84,6 +84,8 @@ final class AppModel: ObservableObject {
         recorder.useBundledClip = args.contains("-useBundledClip")
         speaker.muted = args.contains("-muteSpeech")
         queue.onNetworkRestored = { [weak self] in self?.flush() }
+        // Anything left from a previous run without signal goes out as soon as the app is up.
+        Task { @MainActor [weak self] in self?.flush() }
         if defaults.bool(forKey: SettingsKey.onDeviceWhenOffline), OnDeviceEngine.findModel() != nil {
             onDevice.prewarm()
             Task {
