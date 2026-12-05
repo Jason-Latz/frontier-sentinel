@@ -1,1803 +1,2087 @@
 {
- "schema": "frontier-sentinel-ledger/1",
- "updated": "2026-12-05T11:22-05:00",
- "how_to_read": "Every number we quote. 'src' is file#dotted.path (relative to repo root); results/check_ledger.py recomputes each from that file and fails on mismatch. 'scale' multiplies the file value (100 = percent). src 'chat' means the number exists only in a chat transcript (named in chat_sources) and cannot be recomputed: recompute it before quoting it publicly.",
- "chat_sources": {
-  "codex-2026-12-05-astra": "~/.codex/sessions/2026/12/05/rollout-2026-12-05T02-36-17-01a24521-e0a1-7702-b635-658f88c07cba.jsonl (Astra; Sol was its overnight steward sub-agent). Hit its usage limit at 09:43 ET right after Jason asked for this ledger.",
-  "claude-2026-12-05-integration": "~/.claude/projects/-Users-jason-code-frontier-sentinel/65a22822-f848-445d-964e-2013596c58b0.jsonl (Claude Code integration session: Devin merges, live /consult with the fixer, results page, app sync). Source of integration_timings.",
-  "claude-2026-12-05-poll-opener": "Claude Code session that added poll q0 (smallpox) and the heart disease/cancer rough estimates."
- },
- "test_set_1000": {
-  "what": "1,000 held-out AfriSpeech clinical clips, 183 speakers, 90 accents, 565 medical-term occurrences, 3,868 rare-word occurrences, 102 negations. Same clips for every row.",
-  "models": {
-   "whisper-large-v3 (stock)": {
-    "wer_pct": {
-     "value": 33.15,
-     "src": "results/sentinel/test_scores.json#models.whisper.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 67.55,
-     "src": "results/sentinel/scores.json#whisper-large-v3.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 56,
-     "src": "results/sentinel/test_scores.json#models.whisper.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 8,
-     "src": "results/sentinel/test_scores.json#models.whisper.negation_errors"
-    }
-   },
-   "medgemma-2-e4b (stock, audio only)": {
-    "wer_pct": {
-     "value": 41.29,
-     "src": "results/sentinel/test_scores.json#models.medgemma2-stock.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 63.24,
-     "src": "results/sentinel/scores.json#medgemma2-stock-alone.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 64,
-     "src": "results/sentinel/test_scores.json#models.medgemma2-stock.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 14,
-     "src": "results/sentinel/test_scores.json#models.medgemma2-stock.negation_errors"
-    }
-   },
-   "whisper-large-v3 + stock medgemma fixer": {
-    "wer_pct": {
-     "value": 26.3,
-     "src": "results/sentinel/test_scores.json#models.stock_fixer.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 70.76,
-     "src": "results/sentinel/scores.json#whisper+stock-medgemma2.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 45,
-     "src": "results/sentinel/test_scores.json#models.stock_fixer.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 8,
-     "src": "results/sentinel/test_scores.json#models.stock_fixer.negation_errors"
-    }
-   },
-   "Professor/whisper-medium-afrispeech (third-party tuned)": {
-    "wer_pct": {
-     "value": 17.04,
-     "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 76.06,
-     "src": "results/sentinel/scores.json#whisper-medium-afrispeech-tuned.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 40,
-     "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 11,
-     "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.negation_errors"
-    }
-   },
-   "whisper-large-v3 + our trained fixer (overnight winner)": {
-    "wer_pct": {
-     "value": 17.19,
-     "src": "results/sentinel/test_scores.json#models.fixer.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 78.36,
-     "src": "results/sentinel/scores.json#whisper+sentinel-medgemma2.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 36,
-     "src": "results/sentinel/test_scores.json#models.fixer.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 9,
-     "src": "results/sentinel/test_scores.json#models.fixer.negation_errors"
-    }
-   },
-   "Professor/whisper-medium-afrispeech + our trained fixer (current best)": {
-    "wer_pct": {
-     "value": 13.06,
-     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 81.23,
-     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 34,
-     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 8,
-     "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.negation_errors"
-    },
-    "note": "Post-hoc draft swap: the fixer was trained on stock large-v3 drafts, not these. No retraining. Launched 09:12 ET without Jason's approval."
-   }
+  "schema": "frontier-sentinel-ledger/1",
+  "updated": "2026-12-05T11:22-05:00",
+  "how_to_read": "Every number we quote. 'src' is file#dotted.path (relative to repo root); results/check_ledger.py recomputes each from that file and fails on mismatch. 'scale' multiplies the file value (100 = percent). src 'chat' means the number exists only in a chat transcript (named in chat_sources) and cannot be recomputed: recompute it before quoting it publicly.",
+  "chat_sources": {
+    "codex-2026-12-05-astra": "~/.codex/sessions/2026/12/05/rollout-2026-12-05T02-36-17-01a24521-e0a1-7702-b635-658f88c07cba.jsonl (Astra; Sol was its overnight steward sub-agent). Hit its usage limit at 09:43 ET right after Jason asked for this ledger.",
+    "claude-2026-12-05-integration": "~/.claude/projects/-Users-jason-code-frontier-sentinel/65a22822-f848-445d-964e-2013596c58b0.jsonl (Claude Code integration session: Devin merges, live /consult with the fixer, results page, app sync). Source of integration_timings.",
+    "claude-2026-12-05-poll-opener": "Claude Code session that added poll q0 (smallpox) and the heart disease/cancer rough estimates."
   },
-  "paired": {
-   "best_vs_tuned_medium_rare_recall_gain_pp": {
-    "value": 5.17,
-    "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.rare_recall_gain",
-    "scale": 100
-   },
-   "best_vs_tuned_medium_rare_gain_ci95_lo_pp": {
-    "value": 4.02,
-    "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.speaker_paired_95ci.0",
-    "scale": 100
-   },
-   "best_vs_tuned_medium_rare_gain_ci95_hi_pp": {
-    "value": 6.31,
-    "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.speaker_paired_95ci.1",
-    "scale": 100
-   },
-   "best_vs_tuned_medium_relative_wer_reduction_pct": {
-    "value": 23,
-    "src": "chat",
-    "chat_source": "codex-2026-12-05-astra",
-    "note": "(17.04 - 13.06) / 17.04"
-   },
-   "dedup_check_992_clips": {
+  "test_set_1000": {
+    "what": "1,000 held-out AfriSpeech clinical clips, 183 speakers, 90 accents, 565 medical-term occurrences, 3,868 rare-word occurrences, 102 negations. Same clips for every row.",
+    "models": {
+      "whisper-large-v3 (stock)": {
+        "wer_pct": {
+          "value": 33.15,
+          "src": "results/sentinel/test_scores.json#models.whisper.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 67.55,
+          "src": "results/sentinel/scores.json#whisper-large-v3.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 56,
+          "src": "results/sentinel/test_scores.json#models.whisper.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 8,
+          "src": "results/sentinel/test_scores.json#models.whisper.negation_errors"
+        }
+      },
+      "medgemma-2-e4b (stock, audio only)": {
+        "wer_pct": {
+          "value": 41.29,
+          "src": "results/sentinel/test_scores.json#models.medgemma2-stock.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 63.24,
+          "src": "results/sentinel/scores.json#medgemma2-stock-alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 64,
+          "src": "results/sentinel/test_scores.json#models.medgemma2-stock.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 14,
+          "src": "results/sentinel/test_scores.json#models.medgemma2-stock.negation_errors"
+        }
+      },
+      "whisper-large-v3 + stock medgemma fixer": {
+        "wer_pct": {
+          "value": 26.3,
+          "src": "results/sentinel/test_scores.json#models.stock_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 70.76,
+          "src": "results/sentinel/scores.json#whisper+stock-medgemma2.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 45,
+          "src": "results/sentinel/test_scores.json#models.stock_fixer.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 8,
+          "src": "results/sentinel/test_scores.json#models.stock_fixer.negation_errors"
+        }
+      },
+      "Professor/whisper-medium-afrispeech (third-party tuned)": {
+        "wer_pct": {
+          "value": 17.04,
+          "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 76.06,
+          "src": "results/sentinel/scores.json#whisper-medium-afrispeech-tuned.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 40,
+          "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 11,
+          "src": "results/sentinel/test_scores.json#models.whisper-medium-afrispeech.negation_errors"
+        }
+      },
+      "whisper-large-v3 + our trained fixer (overnight winner)": {
+        "wer_pct": {
+          "value": 17.19,
+          "src": "results/sentinel/test_scores.json#models.fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 78.36,
+          "src": "results/sentinel/scores.json#whisper+sentinel-medgemma2.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 36,
+          "src": "results/sentinel/test_scores.json#models.fixer.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 9,
+          "src": "results/sentinel/test_scores.json#models.fixer.negation_errors"
+        }
+      },
+      "Professor/whisper-medium-afrispeech + our trained fixer (current best)": {
+        "wer_pct": {
+          "value": 13.06,
+          "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.23,
+          "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 34,
+          "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 8,
+          "src": "results/sentinel/tuned_frontend_comparison.json#models.tuned_pair.negation_errors"
+        },
+        "note": "Post-hoc draft swap: the fixer was trained on stock large-v3 drafts, not these. No retraining. Launched 09:12 ET without Jason's approval."
+      }
+    },
+    "paired": {
+      "best_vs_tuned_medium_rare_recall_gain_pp": {
+        "value": 5.17,
+        "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.rare_recall_gain",
+        "scale": 100
+      },
+      "best_vs_tuned_medium_rare_gain_ci95_lo_pp": {
+        "value": 4.02,
+        "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.speaker_paired_95ci.0",
+        "scale": 100
+      },
+      "best_vs_tuned_medium_rare_gain_ci95_hi_pp": {
+        "value": 6.31,
+        "src": "results/sentinel/tuned_frontend_comparison.json#paired.tuned_whisper.speaker_paired_95ci.1",
+        "scale": 100
+      },
+      "best_vs_tuned_medium_relative_wer_reduction_pct": {
+        "value": 23,
+        "src": "chat",
+        "chat_source": "codex-2026-12-05-astra",
+        "note": "(17.04 - 13.06) / 17.04"
+      },
+      "dedup_check_992_clips": {
+        "value": {
+          "tuned_medium_wer_pct": 17.14,
+          "tuned_medium_plus_fixer_wer_pct": 13.16
+        },
+        "src": "chat",
+        "chat_source": "codex-2026-12-05-astra",
+        "note": "8 test clips shared a normalized reference sentence with a training clip; dropping them leaves the gain intact. Not saved to a file."
+      }
+    }
+  },
+  "medical_error_audit": {
+    "what": "Tuned medium alone vs tuned medium + fixer, per medical-term occurrence (565).",
+    "both_right": {
+      "value": 514,
+      "src": "results/sentinel/medical_error_audit.json#paired.both_right"
+    },
+    "fixer_fixed": {
+      "value": 17,
+      "src": "results/sentinel/medical_error_audit.json#paired.fixed"
+    },
+    "fixer_broke": {
+      "value": 11,
+      "src": "results/sentinel/medical_error_audit.json#paired.regressed"
+    },
+    "both_wrong": {
+      "value": 23,
+      "src": "results/sentinel/medical_error_audit.json#paired.both_wrong"
+    },
+    "error_reduction_ci95_lo_pp": {
+      "value": -1.09,
+      "src": "results/sentinel/medical_error_audit.json#paired_error_reduction_percentage_points_speaker_bootstrap_95.0"
+    },
+    "error_reduction_ci95_hi_pp": {
+      "value": 3.18,
+      "src": "results/sentinel/medical_error_audit.json#paired_error_reduction_percentage_points_speaker_bootstrap_95.1"
+    },
+    "fixer_errors_word_seen_in_human_training": {
+      "value": 34,
+      "src": "results/sentinel/medical_error_audit.json#fixer_error_exposure.errors_seen_in_human"
+    },
+    "fixer_errors_word_seen_10plus_times": {
+      "value": 32,
+      "src": "results/sentinel/medical_error_audit.json#fixer_error_exposure.errors_seen_at_least_10_human"
+    },
+    "error_types": {
+      "value": {
+        "substitutions": 28,
+        "omissions": 6,
+        "spelling_or_inflection_variants": 4
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "medical_accuracy_pct": {
+      "value": {
+        "tuned_medium": 92.9,
+        "tuned_medium_plus_fixer": 94.0
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    }
+  },
+  "dev_set_300": {
+    "what": "300 development clips, 175 medical-term occurrences. Used for checkpoint selection, so not a clean test.",
+    "models": {
+      "stock whisper-large-v3": {
+        "wer_pct": {
+          "value": 39.16,
+          "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 60.79,
+          "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 30,
+          "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.medical_term_errors"
+        }
+      },
+      "stock whisper + stock medgemma": {
+        "wer_pct": {
+          "value": 35.17,
+          "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 63.76,
+          "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 27,
+          "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.medical_term_errors"
+        }
+      },
+      "Professor/whisper-large-v3-afrispeech (third-party, full weights)": {
+        "wer_pct": {
+          "value": 39.16,
+          "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 52.23,
+          "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 50,
+          "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.medical_term_errors"
+        },
+        "note": "Worse than stock large-v3. The chat never reported this one."
+      },
+      "robello/whisper-large-v3-dora-r64-afrispeech-clinical (third-party adapter)": {
+        "wer_pct": {
+          "value": 16.05,
+          "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 75.37,
+          "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 15,
+          "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.medical_term_errors"
+        },
+        "note": "Best recognizer tested on dev. Not yet run on the 1,000 test clips or paired with our fixer."
+      },
+      "fixer (overnight winner)": {
+        "wer_pct": {
+          "value": 20.91,
+          "src": "results/sentinel/selection.json#development.fixer.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 22,
+          "src": "results/sentinel/selection.json#development.fixer.medical_term_errors"
+        }
+      },
+      "fixer_ear (encoder also trained)": {
+        "wer_pct": {
+          "value": 20.68,
+          "src": "results/sentinel/selection.json#development.fixer_ear.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 22,
+          "src": "results/sentinel/selection.json#development.fixer_ear.medical_term_errors"
+        }
+      },
+      "ear (audio-only medgemma)": {
+        "wer_pct": {
+          "value": 19.94,
+          "src": "results/sentinel/selection.json#development.ear.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 20,
+          "src": "results/sentinel/selection.json#development.ear.medical_term_errors"
+        }
+      },
+      "fixer_hard": {
+        "wer_pct": {
+          "value": 22.63,
+          "src": "results/sentinel/selection.json#development.fixer_hard.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 13,
+          "src": "results/sentinel/selection.json#development.fixer_hard.medical_term_errors"
+        }
+      },
+      "fixer_random_2400": {
+        "wer_pct": {
+          "value": 26.62,
+          "src": "results/sentinel/selection.json#development.fixer_random_2400.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 19,
+          "src": "results/sentinel/selection.json#development.fixer_random_2400.medical_term_errors"
+        }
+      },
+      "fixer_ablation_human (1,000 human)": {
+        "wer_pct": {
+          "value": 24.88,
+          "src": "results/sentinel/selection.json#development.fixer_ablation_human.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 24,
+          "src": "results/sentinel/selection.json#development.fixer_ablation_human.medical_term_errors"
+        }
+      },
+      "fixer_ablation_mixed (800 human + 200 ElevenLabs)": {
+        "wer_pct": {
+          "value": 27.23,
+          "src": "results/sentinel/selection.json#development.fixer_ablation_mixed.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 20,
+          "src": "results/sentinel/selection.json#development.fixer_ablation_mixed.medical_term_errors"
+        }
+      }
+    },
+    "elevenlabs_ablation_rare_recall_pct": {
+      "value": {
+        "human_only": 67.42,
+        "mixed": 67.42
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra",
+      "note": "Same-size swap, not a supplement. The supplement test (16k human vs 16k human + 2k ElevenLabs) was never run."
+    }
+  },
+  "training_runs": {
+    "what": "Overnight 2026-12-05 on Modal, one GPU per run, runs overlapped. Fixer = MedGemma 2 E4B LoRA that reads the audio plus a Whisper draft and outputs the corrected transcript.",
+    "fixer (winner)": {
+      "value": {
+        "examples": "16,000 human AfriSpeech + 2,000 ElevenLabs",
+        "steps": 2250,
+        "duration": "2h 23m 36s",
+        "checkpoint": "/vol/sentinel/ckpt/fixer/final"
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "fixer_ear": {
+      "value": {
+        "examples_processed": 8256,
+        "duration": "3h 00m 05s (hit time cap)"
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "ear": {
+      "value": {
+        "examples_processed": 14816,
+        "duration": "3h 00m 03s (hit time cap)"
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "fixer_hard": {
+      "examples": {
+        "value": 2400,
+        "src": "results/sentinel/run_meta/hard_fixer_status.json#training.examples"
+      },
+      "minutes": {
+        "value": 46,
+        "src": "results/sentinel/run_meta/hard_fixer_status.json#training.minutes"
+      }
+    },
+    "fixer_random_2400": {
+      "examples": {
+        "value": 2400,
+        "src": "results/sentinel/run_meta/random_fixer_status.json#training.examples"
+      },
+      "minutes": {
+        "value": 31,
+        "src": "results/sentinel/run_meta/random_fixer_status.json#training.minutes"
+      }
+    },
+    "fixer_ablation_human": {
+      "examples": {
+        "value": 1000,
+        "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_human.examples"
+      },
+      "minutes": {
+        "value": 12,
+        "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_human.minutes"
+      }
+    },
+    "fixer_ablation_mixed": {
+      "examples": {
+        "value": 1000,
+        "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_mixed.examples"
+      },
+      "minutes": {
+        "value": 10,
+        "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_mixed.minutes"
+      }
+    },
+    "winner_training_loss_250step_windows": {
+      "value": {
+        "steps_1_250": 0.564,
+        "steps_1001_1250": 0.441,
+        "steps_1751_2000": 0.409,
+        "steps_2001_2250": 0.382
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra",
+      "raw": "results/sentinel/scores.json#learning_curves.fixer",
+      "note": "Still falling. Validation loss never measured. Checkpoints saved at steps 750, 1500, 2250."
+    },
+    "winner_final_logged_loss": {
+      "value": 0.385,
+      "src": "results/sentinel/scores.json#learning_curves.fixer.89.loss"
+    },
+    "timeline_et": {
+      "value": {
+        "first_launch": "02:27",
+        "winner_selected": "06:48:57",
+        "final_scores_saved": "07:05:36",
+        "wall_clock": "4h 38m",
+        "test_scoring_pass": "16m 39s",
+        "tuned_medium_swap_launched": "09:12",
+        "tuned_medium_swap_done": "~09:30"
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "overnight_failures": {
+      "value": [
+        "first run aborted: a clip was in both train and eval (overlap check caught it)",
+        "Whisper draft generation ran out of GPU memory; restarted with smaller batches",
+        "scoring crash on volume reload in a reused container; patched to log and continue",
+        "Sol hit its Codex usage limit; detached Modal jobs finished on their own"
+      ],
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "fresh_worker_verification": {
+      "load_and_draft_s": {
+        "value": 22.84,
+        "src": "results/sentinel/selection.json#verification.load_and_draft_seconds"
+      },
+      "medgemma_decode_s": {
+        "value": 3.25,
+        "src": "results/sentinel/selection.json#verification.medgemma_decode_seconds"
+      }
+    }
+  },
+  "synthetic_elevenlabs_data": {
+    "composition": {
+      "value": {
+        "clips": 2000,
+        "voices": 24,
+        "sentence_templates": 8,
+        "drugs_listed": 16,
+        "symptom_phrases": 19,
+        "accent_labels": "generic only, no per-country breakdown"
+      },
+      "src": "chat",
+      "chat_source": "codex-2026-12-05-astra"
+    },
+    "lexicon_entries_covered": {
+      "value": 31,
+      "src": "results/sentinel/medical_error_audit.json#lexicon_entries_in_synthetic"
+    },
+    "lexicon_size": {
+      "value": 269,
+      "src": "results/sentinel/medical_error_audit.json#lexicon_size"
+    },
+    "mentions_malaria": {
+      "value": 270,
+      "src": "results/sentinel/medical_error_audit.json#synthetic_examples.malaria"
+    },
+    "mentions_amoxicillin": {
+      "value": 86,
+      "src": "results/sentinel/medical_error_audit.json#synthetic_examples.amoxicillin"
+    },
+    "mentions_artesunate": {
+      "value": 78,
+      "src": "results/sentinel/medical_error_audit.json#synthetic_examples.artesunate"
+    },
+    "mentions_ebola": {
+      "value": 0,
+      "src": "results/sentinel/medical_error_audit.json#synthetic_examples.ebola"
+    }
+  },
+  "clinical_text_adapter": {
+    "what": "A separate MedGemma 2 E4B LoRA (380 steps) for answering clinical questions. Not part of the speech system. Not the robello Whisper DoRA adapter, which is a third-party speech recognizer.",
+    "afrimedqa_v2_mcq_accuracy_pct_stock": {
+      "value": 29.21,
+      "src": "results/clinical/medgemma-2-e4b-clinical-stock_afrimedqa_v2_mcq.json#value",
+      "scale": 100
+    },
+    "afrimedqa_v2_mcq_accuracy_pct_tuned": {
+      "value": 66.43,
+      "src": "results/clinical/medgemma-2-e4b-clinical-tuned_afrimedqa_v2_mcq.json#value",
+      "scale": 100,
+      "note": "n=712 held-out; part of the gain is answer formatting."
+    },
+    "who_idsr_followups_f1_pct_stock": {
+      "value": 23.88,
+      "src": "results/clinical/medgemma-2-e4b-clinical-stock_who_idsr_followups.json#value",
+      "scale": 100
+    },
+    "who_idsr_followups_f1_pct_tuned": {
+      "value": 70.27,
+      "src": "results/clinical/medgemma-2-e4b-clinical-tuned_who_idsr_followups.json#value",
+      "scale": 100,
+      "note": "n=25, our own synthetic benchmark."
+    },
+    "iyawobench_v1_triage_accuracy_pct_stock": {
+      "value": 71.5,
+      "src": "results/clinical/medgemma-2-e4b-clinical-stock_iyawobench_v1_triage.json#value",
+      "scale": 100
+    },
+    "iyawobench_v1_triage_accuracy_pct_tuned": {
+      "value": 70.5,
+      "src": "results/clinical/medgemma-2-e4b-clinical-tuned_iyawobench_v1_triage.json#value",
+      "scale": 100,
+      "note": "n=200, independent benchmark; no gain."
+    }
+  },
+  "budget": {
     "value": {
-     "tuned_medium_wer_pct": 17.14,
-     "tuned_medium_plus_fixer_wer_pct": 13.16
+      "modal": {
+        "starting_credits_usd": 230,
+        "workspace_cap_usd": 220,
+        "used_usd_at_0921": 57.45,
+        "billed_usd": 0,
+        "remaining_credits_usd": 172.55,
+        "usable_under_cap_usd": 162.42
+      },
+      "elevenlabs": {
+        "plan": "Creator",
+        "used": 48882,
+        "quota": 131000,
+        "remaining": 82118,
+        "overages": "disabled"
+      },
+      "devin": {
+        "coupon_usd": 200,
+        "balance": "unverified",
+        "role": "standby backstop, see docs/devin.md"
+      }
     },
     "src": "chat",
     "chat_source": "codex-2026-12-05-astra",
-    "note": "8 test clips shared a normalized reference sentence with a training clip; dropping them leaves the gain intact. Not saved to a file."
-   }
-  }
- },
- "medical_error_audit": {
-  "what": "Tuned medium alone vs tuned medium + fixer, per medical-term occurrence (565).",
-  "both_right": {
-   "value": 514,
-   "src": "results/sentinel/medical_error_audit.json#paired.both_right"
+    "jason_direction": "Overnight: $120-140 target, $150 ceiling (overnight only, now expired). Overnight actually spent about $56. Morning of 2026-12-05: spend all remaining Modal credits by the end of the hackathon; time is the constraint, not money."
   },
-  "fixer_fixed": {
-   "value": 17,
-   "src": "results/sentinel/medical_error_audit.json#paired.fixed"
-  },
-  "fixer_broke": {
-   "value": 11,
-   "src": "results/sentinel/medical_error_audit.json#paired.regressed"
-  },
-  "both_wrong": {
-   "value": 23,
-   "src": "results/sentinel/medical_error_audit.json#paired.both_wrong"
-  },
-  "error_reduction_ci95_lo_pp": {
-   "value": -1.09,
-   "src": "results/sentinel/medical_error_audit.json#paired_error_reduction_percentage_points_speaker_bootstrap_95.0"
-  },
-  "error_reduction_ci95_hi_pp": {
-   "value": 3.18,
-   "src": "results/sentinel/medical_error_audit.json#paired_error_reduction_percentage_points_speaker_bootstrap_95.1"
-  },
-  "fixer_errors_word_seen_in_human_training": {
-   "value": 34,
-   "src": "results/sentinel/medical_error_audit.json#fixer_error_exposure.errors_seen_in_human"
-  },
-  "fixer_errors_word_seen_10plus_times": {
-   "value": 32,
-   "src": "results/sentinel/medical_error_audit.json#fixer_error_exposure.errors_seen_at_least_10_human"
-  },
-  "error_types": {
-   "value": {
-    "substitutions": 28,
-    "omissions": 6,
-    "spelling_or_inflection_variants": 4
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "medical_accuracy_pct": {
-   "value": {
-    "tuned_medium": 92.9,
-    "tuned_medium_plus_fixer": 94.0
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  }
- },
- "dev_set_300": {
-  "what": "300 development clips, 175 medical-term occurrences. Used for checkpoint selection, so not a clean test.",
-  "models": {
-   "stock whisper-large-v3": {
-    "wer_pct": {
-     "value": 39.16,
-     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.wer",
-     "scale": 100
+  "open_questions": [
+    "robello large-v3 DoRA alone, and robello + our fixer, on the 1,000 test clips (dev says it is the strongest recognizer).",
+    "Validation loss and dev WER at the step 750, 1500 and 2250 fixer checkpoints: does more training help?",
+    "Supplement ablation: 16k human vs 16k human + 2k ElevenLabs (never run).",
+    "Fixer trained on tuned-recognizer drafts (current best is a post-hoc swap).",
+    "Independent benchmarks: AfriSpeech-Dialog (held-out split), AfriSpeech-MultiBench medical, named-entity and hallucination tasks.",
+    "Trained speech system not yet verified on a physical iPhone.",
+    "ElevenLabs terms for training on generated audio: Jason says not a blocker for the hackathon; matters for a public Hugging Face release."
+  ],
+  "head_to_head_scorer_v2": {
+    "what": "1,000 held-out clips scored by bench/scripts/score_speech.py (Devin scorer v2, independent of Codex's scorer; it reproduces Codex's WER and rare-word recall exactly). Paired bootstrap, 2,000 resamples of clips. Medical words = 2,387-word lexicon (WHO EML, ICD-10 titles, MeSH anatomy).",
+    "medical_word_recall_pct": {
+      "whisper-large-v3": {
+        "value": 89.93,
+        "src": "results/sentinel/scores.json#whisper-large-v3.lexicon_recall",
+        "scale": 100
+      },
+      "whisper-medium-afrispeech-tuned": {
+        "value": 91.68,
+        "src": "results/sentinel/scores.json#whisper-medium-afrispeech-tuned.lexicon_recall",
+        "scale": 100
+      },
+      "whisper+stock-medgemma2": {
+        "value": 91.83,
+        "src": "results/sentinel/scores.json#whisper+stock-medgemma2.lexicon_recall",
+        "scale": 100
+      },
+      "medgemma2-stock-alone": {
+        "value": 86.07,
+        "src": "results/sentinel/scores.json#medgemma2-stock-alone.lexicon_recall",
+        "scale": 100
+      },
+      "whisper+sentinel-medgemma2": {
+        "value": 94.29,
+        "src": "results/sentinel/scores.json#whisper+sentinel-medgemma2.lexicon_recall",
+        "scale": 100
+      }
     },
-    "rare_recall_pct": {
-     "value": 60.79,
-     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 30,
-     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper.medical_term_errors"
+    "paired": {
+      "sentinel_minus_whisper-large-v3_wer_pts": {
+        "diff": {
+          "value": -15.96,
+          "src": "results/sentinel/scores.json#paired.20.diff",
+          "scale": 100
+        },
+        "ci_lo": {
+          "value": -22.21,
+          "src": "results/sentinel/scores.json#paired.20.ci_lo",
+          "scale": 100
+        },
+        "ci_hi": {
+          "value": -10.58,
+          "src": "results/sentinel/scores.json#paired.20.ci_hi",
+          "scale": 100
+        }
+      },
+      "sentinel_minus_whisper-large-v3_rare_recall_pts": {
+        "diff": {
+          "value": 10.81,
+          "src": "results/sentinel/scores.json#paired.21.diff",
+          "scale": 100
+        },
+        "ci_lo": {
+          "value": 9.58,
+          "src": "results/sentinel/scores.json#paired.21.ci_lo",
+          "scale": 100
+        },
+        "ci_hi": {
+          "value": 11.95,
+          "src": "results/sentinel/scores.json#paired.21.ci_hi",
+          "scale": 100
+        }
+      },
+      "sentinel_minus_whisper-large-v3_lexicon_recall_pts": {
+        "diff": {
+          "value": 4.36,
+          "src": "results/sentinel/scores.json#paired.23.diff",
+          "scale": 100
+        },
+        "ci_lo": {
+          "value": 3.18,
+          "src": "results/sentinel/scores.json#paired.23.ci_lo",
+          "scale": 100
+        },
+        "ci_hi": {
+          "value": 5.49,
+          "src": "results/sentinel/scores.json#paired.23.ci_hi",
+          "scale": 100
+        }
+      },
+      "sentinel_minus_whisper-medium-afrispeech-tuned_wer_pts": {
+        "diff": {
+          "value": 0.15,
+          "src": "results/sentinel/scores.json#paired.24.diff",
+          "scale": 100
+        },
+        "ci_lo": {
+          "value": -3.7,
+          "src": "results/sentinel/scores.json#paired.24.ci_lo",
+          "scale": 100
+        },
+        "ci_hi": {
+          "value": 4.32,
+          "src": "results/sentinel/scores.json#paired.24.ci_hi",
+          "scale": 100
+        }
+      },
+      "sentinel_minus_whisper-medium-afrispeech-tuned_rare_recall_pts": {
+        "diff": {
+          "value": 2.3,
+          "src": "results/sentinel/scores.json#paired.25.diff",
+          "scale": 100
+        },
+        "ci_lo": {
+          "value": 0.75,
+          "src": "results/sentinel/scores.json#paired.25.ci_lo",
+          "scale": 100
+        },
+        "ci_hi": {
+          "value": 3.86,
+          "src": "results/sentinel/scores.json#paired.25.ci_hi",
+          "scale": 100
+        }
+      },
+      "sentinel_minus_whisper-medium-afrispeech-tuned_lexicon_recall_pts": {
+        "diff": {
+          "value": 2.61,
+          "src": "results/sentinel/scores.json#paired.27.diff",
+          "scale": 100
+        },
+        "ci_lo": {
+          "value": 1.1,
+          "src": "results/sentinel/scores.json#paired.27.ci_lo",
+          "scale": 100
+        },
+        "ci_hi": {
+          "value": 4.04,
+          "src": "results/sentinel/scores.json#paired.27.ci_hi",
+          "scale": 100
+        }
+      }
     }
-   },
-   "stock whisper + stock medgemma": {
-    "wer_pct": {
-     "value": 35.17,
-     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 63.76,
-     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 27,
-     "src": "results/sentinel/whisper_dev/scores.json#models.stock-whisper-plus-medgemma.medical_term_errors"
-    }
-   },
-   "Professor/whisper-large-v3-afrispeech (third-party, full weights)": {
-    "wer_pct": {
-     "value": 39.16,
-     "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 52.23,
-     "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 50,
-     "src": "results/sentinel/whisper_dev/scores.json#models.professor-large.medical_term_errors"
-    },
-    "note": "Worse than stock large-v3. The chat never reported this one."
-   },
-   "robello/whisper-large-v3-dora-r64-afrispeech-clinical (third-party adapter)": {
-    "wer_pct": {
-     "value": 16.05,
-     "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 75.37,
-     "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 15,
-     "src": "results/sentinel/whisper_dev/scores.json#models.robello-dora.medical_term_errors"
-    },
-    "note": "Best recognizer tested on dev. Not yet run on the 1,000 test clips or paired with our fixer."
-   },
-   "fixer (overnight winner)": {
-    "wer_pct": {
-     "value": 20.91,
-     "src": "results/sentinel/selection.json#development.fixer.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 22,
-     "src": "results/sentinel/selection.json#development.fixer.medical_term_errors"
-    }
-   },
-   "fixer_ear (encoder also trained)": {
-    "wer_pct": {
-     "value": 20.68,
-     "src": "results/sentinel/selection.json#development.fixer_ear.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 22,
-     "src": "results/sentinel/selection.json#development.fixer_ear.medical_term_errors"
-    }
-   },
-   "ear (audio-only medgemma)": {
-    "wer_pct": {
-     "value": 19.94,
-     "src": "results/sentinel/selection.json#development.ear.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 20,
-     "src": "results/sentinel/selection.json#development.ear.medical_term_errors"
-    }
-   },
-   "fixer_hard": {
-    "wer_pct": {
-     "value": 22.63,
-     "src": "results/sentinel/selection.json#development.fixer_hard.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 13,
-     "src": "results/sentinel/selection.json#development.fixer_hard.medical_term_errors"
-    }
-   },
-   "fixer_random_2400": {
-    "wer_pct": {
-     "value": 26.62,
-     "src": "results/sentinel/selection.json#development.fixer_random_2400.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 19,
-     "src": "results/sentinel/selection.json#development.fixer_random_2400.medical_term_errors"
-    }
-   },
-   "fixer_ablation_human (1,000 human)": {
-    "wer_pct": {
-     "value": 24.88,
-     "src": "results/sentinel/selection.json#development.fixer_ablation_human.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 24,
-     "src": "results/sentinel/selection.json#development.fixer_ablation_human.medical_term_errors"
-    }
-   },
-   "fixer_ablation_mixed (800 human + 200 ElevenLabs)": {
-    "wer_pct": {
-     "value": 27.23,
-     "src": "results/sentinel/selection.json#development.fixer_ablation_mixed.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 20,
-     "src": "results/sentinel/selection.json#development.fixer_ablation_mixed.medical_term_errors"
-    }
-   }
   },
-  "elevenlabs_ablation_rare_recall_pct": {
-   "value": {
-    "human_only": 67.42,
-    "mixed": 67.42
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra",
-   "note": "Same-size swap, not a supplement. The supplement test (16k human vs 16k human + 2k ElevenLabs) was never run."
-  }
- },
- "training_runs": {
-  "what": "Overnight 2026-12-05 on Modal, one GPU per run, runs overlapped. Fixer = MedGemma 2 E4B LoRA that reads the audio plus a Whisper draft and outputs the corrected transcript.",
-  "fixer (winner)": {
-   "value": {
-    "examples": "16,000 human AfriSpeech + 2,000 ElevenLabs",
-    "steps": 2250,
-    "duration": "2h 23m 36s",
-    "checkpoint": "/vol/sentinel/ckpt/fixer/final"
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "fixer_ear": {
-   "value": {
-    "examples_processed": 8256,
-    "duration": "3h 00m 05s (hit time cap)"
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "ear": {
-   "value": {
-    "examples_processed": 14816,
-    "duration": "3h 00m 03s (hit time cap)"
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "fixer_hard": {
-   "examples": {
-    "value": 2400,
-    "src": "results/sentinel/run_meta/hard_fixer_status.json#training.examples"
-   },
-   "minutes": {
-    "value": 46,
-    "src": "results/sentinel/run_meta/hard_fixer_status.json#training.minutes"
-   }
-  },
-  "fixer_random_2400": {
-   "examples": {
-    "value": 2400,
-    "src": "results/sentinel/run_meta/random_fixer_status.json#training.examples"
-   },
-   "minutes": {
-    "value": 31,
-    "src": "results/sentinel/run_meta/random_fixer_status.json#training.minutes"
-   }
-  },
-  "fixer_ablation_human": {
-   "examples": {
-    "value": 1000,
-    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_human.examples"
-   },
-   "minutes": {
-    "value": 12,
-    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_human.minutes"
-   }
-  },
-  "fixer_ablation_mixed": {
-   "examples": {
-    "value": 1000,
-    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_mixed.examples"
-   },
-   "minutes": {
-    "value": 10,
-    "src": "results/sentinel/run_meta/ablation_status.json#training.fixer_ablation_mixed.minutes"
-   }
-  },
-  "winner_training_loss_250step_windows": {
-   "value": {
-    "steps_1_250": 0.564,
-    "steps_1001_1250": 0.441,
-    "steps_1751_2000": 0.409,
-    "steps_2001_2250": 0.382
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra",
-   "raw": "results/sentinel/scores.json#learning_curves.fixer",
-   "note": "Still falling. Validation loss never measured. Checkpoints saved at steps 750, 1500, 2250."
-  },
-  "winner_final_logged_loss": {
-   "value": 0.385,
-   "src": "results/sentinel/scores.json#learning_curves.fixer.89.loss"
-  },
-  "timeline_et": {
-   "value": {
-    "first_launch": "02:27",
-    "winner_selected": "06:48:57",
-    "final_scores_saved": "07:05:36",
-    "wall_clock": "4h 38m",
-    "test_scoring_pass": "16m 39s",
-    "tuned_medium_swap_launched": "09:12",
-    "tuned_medium_swap_done": "~09:30"
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "overnight_failures": {
-   "value": [
-    "first run aborted: a clip was in both train and eval (overlap check caught it)",
-    "Whisper draft generation ran out of GPU memory; restarted with smaller batches",
-    "scoring crash on volume reload in a reused container; patched to log and continue",
-    "Sol hit its Codex usage limit; detached Modal jobs finished on their own"
-   ],
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "fresh_worker_verification": {
-   "load_and_draft_s": {
-    "value": 22.84,
-    "src": "results/sentinel/selection.json#verification.load_and_draft_seconds"
-   },
-   "medgemma_decode_s": {
-    "value": 3.25,
-    "src": "results/sentinel/selection.json#verification.medgemma_decode_seconds"
-   }
-  }
- },
- "synthetic_elevenlabs_data": {
-  "composition": {
-   "value": {
-    "clips": 2000,
-    "voices": 24,
-    "sentence_templates": 8,
-    "drugs_listed": 16,
-    "symptom_phrases": 19,
-    "accent_labels": "generic only, no per-country breakdown"
-   },
-   "src": "chat",
-   "chat_source": "codex-2026-12-05-astra"
-  },
-  "lexicon_entries_covered": {
-   "value": 31,
-   "src": "results/sentinel/medical_error_audit.json#lexicon_entries_in_synthetic"
-  },
-  "lexicon_size": {
-   "value": 269,
-   "src": "results/sentinel/medical_error_audit.json#lexicon_size"
-  },
-  "mentions_malaria": {
-   "value": 270,
-   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.malaria"
-  },
-  "mentions_amoxicillin": {
-   "value": 86,
-   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.amoxicillin"
-  },
-  "mentions_artesunate": {
-   "value": 78,
-   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.artesunate"
-  },
-  "mentions_ebola": {
-   "value": 0,
-   "src": "results/sentinel/medical_error_audit.json#synthetic_examples.ebola"
-  }
- },
- "clinical_text_adapter": {
-  "what": "A separate MedGemma 2 E4B LoRA (380 steps) for answering clinical questions. Not part of the speech system. Not the robello Whisper DoRA adapter, which is a third-party speech recognizer.",
-  "afrimedqa_v2_mcq_accuracy_pct_stock": {
-   "value": 29.21,
-   "src": "results/clinical/medgemma-2-e4b-clinical-stock_afrimedqa_v2_mcq.json#value",
-   "scale": 100
-  },
-  "afrimedqa_v2_mcq_accuracy_pct_tuned": {
-   "value": 66.43,
-   "src": "results/clinical/medgemma-2-e4b-clinical-tuned_afrimedqa_v2_mcq.json#value",
-   "scale": 100,
-   "note": "n=712 held-out; part of the gain is answer formatting."
-  },
-  "who_idsr_followups_f1_pct_stock": {
-   "value": 23.88,
-   "src": "results/clinical/medgemma-2-e4b-clinical-stock_who_idsr_followups.json#value",
-   "scale": 100
-  },
-  "who_idsr_followups_f1_pct_tuned": {
-   "value": 70.27,
-   "src": "results/clinical/medgemma-2-e4b-clinical-tuned_who_idsr_followups.json#value",
-   "scale": 100,
-   "note": "n=25, our own synthetic benchmark."
-  },
-  "iyawobench_v1_triage_accuracy_pct_stock": {
-   "value": 71.5,
-   "src": "results/clinical/medgemma-2-e4b-clinical-stock_iyawobench_v1_triage.json#value",
-   "scale": 100
-  },
-  "iyawobench_v1_triage_accuracy_pct_tuned": {
-   "value": 70.5,
-   "src": "results/clinical/medgemma-2-e4b-clinical-tuned_iyawobench_v1_triage.json#value",
-   "scale": 100,
-   "note": "n=200, independent benchmark; no gain."
-  }
- },
- "budget": {
-  "value": {
-   "modal": {
-    "starting_credits_usd": 230,
-    "workspace_cap_usd": 220,
-    "used_usd_at_0921": 57.45,
-    "billed_usd": 0,
-    "remaining_credits_usd": 172.55,
-    "usable_under_cap_usd": 162.42
-   },
-   "elevenlabs": {
-    "plan": "Creator",
-    "used": 48882,
-    "quota": 131000,
-    "remaining": 82118,
-    "overages": "disabled"
-   },
-   "devin": {
-    "coupon_usd": 200,
-    "balance": "unverified",
-    "role": "standby backstop, see docs/devin.md"
-   }
-  },
-  "src": "chat",
-  "chat_source": "codex-2026-12-05-astra",
-  "jason_direction": "Overnight: $120-140 target, $150 ceiling (overnight only, now expired). Overnight actually spent about $56. Morning of 2026-12-05: spend all remaining Modal credits by the end of the hackathon; time is the constraint, not money."
- },
- "open_questions": [
-  "robello large-v3 DoRA alone, and robello + our fixer, on the 1,000 test clips (dev says it is the strongest recognizer).",
-  "Validation loss and dev WER at the step 750, 1500 and 2250 fixer checkpoints: does more training help?",
-  "Supplement ablation: 16k human vs 16k human + 2k ElevenLabs (never run).",
-  "Fixer trained on tuned-recognizer drafts (current best is a post-hoc swap).",
-  "Independent benchmarks: AfriSpeech-Dialog (held-out split), AfriSpeech-MultiBench medical, named-entity and hallucination tasks.",
-  "Trained speech system not yet verified on a physical iPhone.",
-  "ElevenLabs terms for training on generated audio: Jason says not a blocker for the hackathon; matters for a public Hugging Face release."
- ],
- "head_to_head_scorer_v2": {
-  "what": "1,000 held-out clips scored by bench/scripts/score_speech.py (Devin scorer v2, independent of Codex's scorer; it reproduces Codex's WER and rare-word recall exactly). Paired bootstrap, 2,000 resamples of clips. Medical words = 2,387-word lexicon (WHO EML, ICD-10 titles, MeSH anatomy).",
-  "medical_word_recall_pct": {
-   "whisper-large-v3": {
-    "value": 89.93,
-    "src": "results/sentinel/scores.json#whisper-large-v3.lexicon_recall",
-    "scale": 100
-   },
-   "whisper-medium-afrispeech-tuned": {
-    "value": 91.68,
-    "src": "results/sentinel/scores.json#whisper-medium-afrispeech-tuned.lexicon_recall",
-    "scale": 100
-   },
-   "whisper+stock-medgemma2": {
-    "value": 91.83,
-    "src": "results/sentinel/scores.json#whisper+stock-medgemma2.lexicon_recall",
-    "scale": 100
-   },
-   "medgemma2-stock-alone": {
-    "value": 86.07,
-    "src": "results/sentinel/scores.json#medgemma2-stock-alone.lexicon_recall",
-    "scale": 100
-   },
-   "whisper+sentinel-medgemma2": {
-    "value": 94.29,
-    "src": "results/sentinel/scores.json#whisper+sentinel-medgemma2.lexicon_recall",
-    "scale": 100
-   }
-  },
-  "paired": {
-   "sentinel_minus_whisper-large-v3_wer_pts": {
-    "diff": {
-     "value": -15.96,
-     "src": "results/sentinel/scores.json#paired.20.diff",
-     "scale": 100
+  "integration_timings": {
+    "what": "Live Modal timings, Sat Dec 5 morning (Claude, integration session). One warm L4, fixer adapter loaded.",
+    "live_consult_seconds_through_fixer": {
+      "value": 45,
+      "src": "chat"
     },
-    "ci_lo": {
-     "value": -22.21,
-     "src": "results/sentinel/scores.json#paired.20.ci_lo",
-     "scale": 100
-    },
-    "ci_hi": {
-     "value": -10.58,
-     "src": "results/sentinel/scores.json#paired.20.ci_hi",
-     "scale": 100
+    "offline_record_sync_seconds_simulator_to_dashboard": {
+      "value": 38,
+      "src": "chat"
     }
-   },
-   "sentinel_minus_whisper-large-v3_rare_recall_pts": {
-    "diff": {
-     "value": 10.81,
-     "src": "results/sentinel/scores.json#paired.21.diff",
-     "scale": 100
-    },
-    "ci_lo": {
-     "value": 9.58,
-     "src": "results/sentinel/scores.json#paired.21.ci_lo",
-     "scale": 100
-    },
-    "ci_hi": {
-     "value": 11.95,
-     "src": "results/sentinel/scores.json#paired.21.ci_hi",
-     "scale": 100
-    }
-   },
-   "sentinel_minus_whisper-large-v3_lexicon_recall_pts": {
-    "diff": {
-     "value": 4.36,
-     "src": "results/sentinel/scores.json#paired.23.diff",
-     "scale": 100
-    },
-    "ci_lo": {
-     "value": 3.18,
-     "src": "results/sentinel/scores.json#paired.23.ci_lo",
-     "scale": 100
-    },
-    "ci_hi": {
-     "value": 5.49,
-     "src": "results/sentinel/scores.json#paired.23.ci_hi",
-     "scale": 100
-    }
-   },
-   "sentinel_minus_whisper-medium-afrispeech-tuned_wer_pts": {
-    "diff": {
-     "value": 0.15,
-     "src": "results/sentinel/scores.json#paired.24.diff",
-     "scale": 100
-    },
-    "ci_lo": {
-     "value": -3.7,
-     "src": "results/sentinel/scores.json#paired.24.ci_lo",
-     "scale": 100
-    },
-    "ci_hi": {
-     "value": 4.32,
-     "src": "results/sentinel/scores.json#paired.24.ci_hi",
-     "scale": 100
-    }
-   },
-   "sentinel_minus_whisper-medium-afrispeech-tuned_rare_recall_pts": {
-    "diff": {
-     "value": 2.3,
-     "src": "results/sentinel/scores.json#paired.25.diff",
-     "scale": 100
-    },
-    "ci_lo": {
-     "value": 0.75,
-     "src": "results/sentinel/scores.json#paired.25.ci_lo",
-     "scale": 100
-    },
-    "ci_hi": {
-     "value": 3.86,
-     "src": "results/sentinel/scores.json#paired.25.ci_hi",
-     "scale": 100
-    }
-   },
-   "sentinel_minus_whisper-medium-afrispeech-tuned_lexicon_recall_pts": {
-    "diff": {
-     "value": 2.61,
-     "src": "results/sentinel/scores.json#paired.27.diff",
-     "scale": 100
-    },
-    "ci_lo": {
-     "value": 1.1,
-     "src": "results/sentinel/scores.json#paired.27.ci_lo",
-     "scale": 100
-    },
-    "ci_hi": {
-     "value": 4.04,
-     "src": "results/sentinel/scores.json#paired.27.ci_hi",
-     "scale": 100
-    }
-   }
-  }
- },
- "integration_timings": {
-  "what": "Live Modal timings, Sat Dec 5 morning (Claude, integration session). One warm L4, fixer adapter loaded.",
-  "live_consult_seconds_through_fixer": {
-   "value": 45,
-   "src": "chat"
   },
-  "offline_record_sync_seconds_simulator_to_dashboard": {
-   "value": 38,
-   "src": "chat"
-  }
- },
- "dashboard_live_map": {
-  "cases": {
-   "value": 301,
-   "src": "dashboard/verification.json#cases"
+  "dashboard_live_map": {
+    "cases": {
+      "value": 301,
+      "src": "dashboard/verification.json#cases"
+    },
+    "sse_to_first_draw_ms": {
+      "value": 23.7,
+      "src": "dashboard/verification.json#sse_to_first_draw_ms"
+    },
+    "frame_median_ms": {
+      "value": 16.7,
+      "src": "dashboard/verification.json#frame_median_ms"
+    },
+    "frame_p95_ms": {
+      "value": 16.8,
+      "src": "dashboard/verification.json#frame_p95_ms"
+    }
   },
-  "sse_to_first_draw_ms": {
-   "value": 23.7,
-   "src": "dashboard/verification.json#sse_to_first_draw_ms"
+  "outbreak_words": {
+    "what": "Outbreak-words score on the 1,000 held-out clips: recall of African place names and priority diseases from an independent lexicon (results/outbreak_words/lexicon.json, written before looking at test text). Scored by bench/scripts/score_outbreak_words.py. n is TINY (2 place and 10 disease occurrences), so these recalls are anecdotes, not evidence.",
+    "reference_occurrences": {
+      "places": {
+        "occurrences": {
+          "value": 2,
+          "src": "results/outbreak_words/scores.json#reference_occurrences.places.occurrences"
+        },
+        "clips": {
+          "value": 2,
+          "src": "results/outbreak_words/scores.json#reference_occurrences.places.clips"
+        }
+      },
+      "diseases": {
+        "occurrences": {
+          "value": 10,
+          "src": "results/outbreak_words/scores.json#reference_occurrences.diseases.occurrences"
+        },
+        "clips": {
+          "value": 6,
+          "src": "results/outbreak_words/scores.json#reference_occurrences.diseases.clips"
+        }
+      }
+    },
+    "recall_pct": {
+      "whisper-large-v3 (stock)": {
+        "places": {
+          "value": 0.0,
+          "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).places.recall",
+          "scale": 100
+        },
+        "diseases": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).diseases.recall",
+          "scale": 100
+        },
+        "all": {
+          "value": 83.33,
+          "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).all.recall",
+          "scale": 100
+        }
+      },
+      "whisper-medium-afrispeech-tuned": {
+        "places": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.places.recall",
+          "scale": 100
+        },
+        "diseases": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.diseases.recall",
+          "scale": 100
+        },
+        "all": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.all.recall",
+          "scale": 100
+        }
+      },
+      "whisper+sentinel-medgemma2": {
+        "places": {
+          "value": 0.0,
+          "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.places.recall",
+          "scale": 100
+        },
+        "diseases": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.diseases.recall",
+          "scale": 100
+        },
+        "all": {
+          "value": 83.33,
+          "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.all.recall",
+          "scale": 100
+        }
+      },
+      "tuned-whisper-medium+fixer": {
+        "places": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.places.recall",
+          "scale": 100
+        },
+        "diseases": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.diseases.recall",
+          "scale": 100
+        },
+        "all": {
+          "value": 100.0,
+          "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.all.recall",
+          "scale": 100
+        }
+      }
+    }
   },
-  "frame_median_ms": {
-   "value": 16.7,
-   "src": "dashboard/verification.json#frame_median_ms"
+  "sprint": {
+    "what": "Sprint 2026-12-05 (docs/next-runs.md). R1 = last night's frozen fixer on robello large-v3 clinical DoRA drafts, no retraining. Same 1,000 test clips as test_set_1000.",
+    "test_1000": {
+      "robello_alone": {
+        "wer_pct": {
+          "value": 16.47,
+          "src": "results/sprint/r1_test.json#models.robello_alone.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 79.45,
+          "src": "results/sprint/r1_test.json#models.robello_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 39,
+          "src": "results/sprint/r1_test.json#models.robello_alone.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 2,
+          "src": "results/sprint/r1_test.json#models.robello_alone.negation_errors"
+        }
+      },
+      "tuned_medium_alone": {
+        "wer_pct": {
+          "value": 17.04,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_alone.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 76.06,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 40,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_alone.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 11,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_alone.negation_errors"
+        }
+      },
+      "tuned_medium_plus_fixer": {
+        "wer_pct": {
+          "value": 13.06,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.23,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 34,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 8,
+          "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.negation_errors"
+        }
+      },
+      "robello_plus_fixer": {
+        "wer_pct": {
+          "value": 12.78,
+          "src": "results/sprint/r1_test.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.41,
+          "src": "results/sprint/r1_test.json#models.robello_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 35,
+          "src": "results/sprint/r1_test.json#models.robello_plus_fixer.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 6,
+          "src": "results/sprint/r1_test.json#models.robello_plus_fixer.negation_errors"
+        }
+      },
+      "robello_plus_fixer_vs_robello_rare_gain_pp": {
+        "value": 1.96,
+        "src": "results/sprint/r1_test.json#paired_rare_recall_vs_baseline.robello_plus_fixer.gain",
+        "scale": 100
+      },
+      "robello_plus_fixer_vs_robello_rare_gain_ci95_lo_pp": {
+        "value": 1.01,
+        "src": "results/sprint/r1_test.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.0",
+        "scale": 100
+      },
+      "robello_plus_fixer_vs_robello_rare_gain_ci95_hi_pp": {
+        "value": 2.94,
+        "src": "results/sprint/r1_test.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.1",
+        "scale": 100
+      }
+    },
+    "dev_300_checkpoint_curve": {
+      "fixer_third": {
+        "wer_pct": {
+          "value": 22.75,
+          "src": "results/sprint/curve_dev.json#models.fixer_third.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 16,
+          "src": "results/sprint/curve_dev.json#models.fixer_third.medical_term_errors"
+        }
+      },
+      "fixer_two_thirds": {
+        "wer_pct": {
+          "value": 20.66,
+          "src": "results/sprint/curve_dev.json#models.fixer_two_thirds.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 21,
+          "src": "results/sprint/curve_dev.json#models.fixer_two_thirds.medical_term_errors"
+        }
+      },
+      "stock_drafts_fixer_final": {
+        "wer_pct": {
+          "value": 20.91,
+          "src": "results/sprint/curve_dev.json#models.stock_drafts_fixer_final.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 22,
+          "src": "results/sprint/curve_dev.json#models.stock_drafts_fixer_final.medical_term_errors"
+        }
+      },
+      "robello_alone": {
+        "wer_pct": {
+          "value": 16.05,
+          "src": "results/sprint/curve_dev.json#models.robello_alone.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 15,
+          "src": "results/sprint/curve_dev.json#models.robello_alone.medical_term_errors"
+        }
+      },
+      "robello_plus_fixer": {
+        "wer_pct": {
+          "value": 13.62,
+          "src": "results/sprint/curve_dev.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        },
+        "medical_term_errors_of_175": {
+          "value": 13,
+          "src": "results/sprint/curve_dev.json#models.robello_plus_fixer.medical_term_errors"
+        }
+      }
+    },
+    "outbreak_heldout_synthetic_240": {
+      "what": "240 ElevenLabs clips: eval-only voices and sentence templates; 1 in 4 places/diseases never spoken in today's training clips (last night's synthetic set used an older place list). Synthetic speech: say so when quoting.",
+      "robello_alone": {
+        "wer_pct": {
+          "value": 16.81,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.wer",
+          "scale": 100
+        },
+        "all_outbreak_terms_recall_pct": {
+          "value": 65.41,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.all_outbreak_terms.recall",
+          "scale": 100
+        },
+        "places_seen_recall_pct": {
+          "value": 38.89,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.places_seen.recall",
+          "scale": 100
+        },
+        "places_held_out_recall_pct": {
+          "value": 45.0,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.places_held_out.recall",
+          "scale": 100
+        },
+        "diseases_seen_recall_pct": {
+          "value": 87.1,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.diseases_seen.recall",
+          "scale": 100
+        },
+        "diseases_held_out_recall_pct": {
+          "value": 54.88,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.diseases_held_out.recall",
+          "scale": 100
+        },
+        "drugs_recall_pct": {
+          "value": 82.54,
+          "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.drugs.recall",
+          "scale": 100
+        }
+      },
+      "robello_plus_fixer": {
+        "wer_pct": {
+          "value": 10.4,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        },
+        "all_outbreak_terms_recall_pct": {
+          "value": 82.41,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.all_outbreak_terms.recall",
+          "scale": 100
+        },
+        "places_seen_recall_pct": {
+          "value": 63.33,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.places_seen.recall",
+          "scale": 100
+        },
+        "places_held_out_recall_pct": {
+          "value": 65.0,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.places_held_out.recall",
+          "scale": 100
+        },
+        "diseases_seen_recall_pct": {
+          "value": 94.93,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.diseases_seen.recall",
+          "scale": 100
+        },
+        "diseases_held_out_recall_pct": {
+          "value": 90.24,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.diseases_held_out.recall",
+          "scale": 100
+        },
+        "drugs_recall_pct": {
+          "value": 91.27,
+          "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.drugs.recall",
+          "scale": 100
+        }
+      },
+      "tuned_medium_alone": {
+        "wer_pct": {
+          "value": 14.07,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.wer",
+          "scale": 100
+        },
+        "all_outbreak_terms_recall_pct": {
+          "value": 67.37,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.all_outbreak_terms.recall",
+          "scale": 100
+        },
+        "places_seen_recall_pct": {
+          "value": 56.67,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.places_seen.recall",
+          "scale": 100
+        },
+        "places_held_out_recall_pct": {
+          "value": 55.0,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.places_held_out.recall",
+          "scale": 100
+        },
+        "diseases_seen_recall_pct": {
+          "value": 81.11,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.diseases_seen.recall",
+          "scale": 100
+        },
+        "diseases_held_out_recall_pct": {
+          "value": 48.78,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.diseases_held_out.recall",
+          "scale": 100
+        },
+        "drugs_recall_pct": {
+          "value": 76.98,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.drugs.recall",
+          "scale": 100
+        }
+      },
+      "tuned_medium_plus_fixer": {
+        "wer_pct": {
+          "value": 9.9,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.wer",
+          "scale": 100
+        },
+        "all_outbreak_terms_recall_pct": {
+          "value": 83.61,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.all_outbreak_terms.recall",
+          "scale": 100
+        },
+        "places_seen_recall_pct": {
+          "value": 70.0,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.places_seen.recall",
+          "scale": 100
+        },
+        "places_held_out_recall_pct": {
+          "value": 70.0,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.places_held_out.recall",
+          "scale": 100
+        },
+        "diseases_seen_recall_pct": {
+          "value": 93.09,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.diseases_seen.recall",
+          "scale": 100
+        },
+        "diseases_held_out_recall_pct": {
+          "value": 92.68,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.diseases_held_out.recall",
+          "scale": 100
+        },
+        "drugs_recall_pct": {
+          "value": 87.3,
+          "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.drugs.recall",
+          "scale": 100
+        }
+      }
+    },
+    "afrispeech_dialog_independent": {
+      "what": "Independent benchmark: all 17 timestamped medical AfriSpeech-Dialog conversations (215 segments, 82.5 min, real doctor-patient role-play). Frozen fixer, never trained on Dialog. Default scorer counted the fixer's apostrophe-free contractions (dont) as errors; apostrophe-insensitive rescoring is the fair WER/negation number.",
+      "segments": {
+        "value": 215,
+        "src": "chat",
+        "chat_source": "sprint status.json dialog_prepare"
+      },
+      "robello_alone": {
+        "wer_pct_apostrophe_insensitive": {
+          "value": 19.9,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_alone.wer",
+          "scale": 100
+        },
+        "negation_errors_apostrophe_insensitive": {
+          "value": 69,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_alone.negation_errors"
+        },
+        "rare_recall_pct": {
+          "value": 79.66,
+          "src": "results/sprint/dialog_scores.json#models.robello_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_732": {
+          "value": 120,
+          "src": "results/sprint/dialog_scores.json#models.robello_alone.medical_term_errors"
+        },
+        "wer_pct_default_scorer": {
+          "value": 19.94,
+          "src": "results/sprint/dialog_scores.json#models.robello_alone.wer",
+          "scale": 100
+        }
+      },
+      "robello_plus_fixer": {
+        "wer_pct_apostrophe_insensitive": {
+          "value": 20.36,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        },
+        "negation_errors_apostrophe_insensitive": {
+          "value": 72,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_plus_fixer.negation_errors"
+        },
+        "rare_recall_pct": {
+          "value": 82.63,
+          "src": "results/sprint/dialog_scores.json#models.robello_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_732": {
+          "value": 119,
+          "src": "results/sprint/dialog_scores.json#models.robello_plus_fixer.medical_term_errors"
+        },
+        "wer_pct_default_scorer": {
+          "value": 21.99,
+          "src": "results/sprint/dialog_scores.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        }
+      },
+      "medium_alone": {
+        "wer_pct_apostrophe_insensitive": {
+          "value": 23.54,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_alone.wer",
+          "scale": 100
+        },
+        "negation_errors_apostrophe_insensitive": {
+          "value": 75,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_alone.negation_errors"
+        },
+        "rare_recall_pct": {
+          "value": 80.75,
+          "src": "results/sprint/dialog_scores.json#models.medium_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_732": {
+          "value": 110,
+          "src": "results/sprint/dialog_scores.json#models.medium_alone.medical_term_errors"
+        },
+        "wer_pct_default_scorer": {
+          "value": 24.67,
+          "src": "results/sprint/dialog_scores.json#models.medium_alone.wer",
+          "scale": 100
+        }
+      },
+      "medium_plus_fixer": {
+        "wer_pct_apostrophe_insensitive": {
+          "value": 22.87,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_plus_fixer.wer",
+          "scale": 100
+        },
+        "negation_errors_apostrophe_insensitive": {
+          "value": 69,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_plus_fixer.negation_errors"
+        },
+        "rare_recall_pct": {
+          "value": 82.63,
+          "src": "results/sprint/dialog_scores.json#models.medium_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_732": {
+          "value": 117,
+          "src": "results/sprint/dialog_scores.json#models.medium_plus_fixer.medical_term_errors"
+        },
+        "wer_pct_default_scorer": {
+          "value": 24.24,
+          "src": "results/sprint/dialog_scores.json#models.medium_plus_fixer.wer",
+          "scale": 100
+        }
+      },
+      "large_alone": {
+        "wer_pct_apostrophe_insensitive": {
+          "value": 19.02,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_alone.wer",
+          "scale": 100
+        },
+        "negation_errors_apostrophe_insensitive": {
+          "value": 60,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_alone.negation_errors"
+        },
+        "rare_recall_pct": {
+          "value": 77.15,
+          "src": "results/sprint/dialog_scores.json#models.large_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_732": {
+          "value": 124,
+          "src": "results/sprint/dialog_scores.json#models.large_alone.medical_term_errors"
+        },
+        "wer_pct_default_scorer": {
+          "value": 19.09,
+          "src": "results/sprint/dialog_scores.json#models.large_alone.wer",
+          "scale": 100
+        }
+      },
+      "large_plus_fixer": {
+        "wer_pct_apostrophe_insensitive": {
+          "value": 20.14,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_plus_fixer.wer",
+          "scale": 100
+        },
+        "negation_errors_apostrophe_insensitive": {
+          "value": 68,
+          "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_plus_fixer.negation_errors"
+        },
+        "rare_recall_pct": {
+          "value": 82.0,
+          "src": "results/sprint/dialog_scores.json#models.large_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_732": {
+          "value": 119,
+          "src": "results/sprint/dialog_scores.json#models.large_plus_fixer.medical_term_errors"
+        },
+        "wer_pct_default_scorer": {
+          "value": 21.88,
+          "src": "results/sprint/dialog_scores.json#models.large_plus_fixer.wer",
+          "scale": 100
+        }
+      },
+      "robello_plus_fixer_rare_gain_pp": {
+        "value": 2.97,
+        "src": "results/sprint/dialog_scores.json#paired_rare_recall_vs_baseline.robello_plus_fixer.gain",
+        "scale": 100
+      },
+      "robello_plus_fixer_rare_gain_ci95_lo_pp": {
+        "value": 1.38,
+        "src": "results/sprint/dialog_scores.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.0",
+        "scale": 100
+      },
+      "robello_plus_fixer_rare_gain_ci95_hi_pp": {
+        "value": 4.75,
+        "src": "results/sprint/dialog_scores.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.1",
+        "scale": 100
+      }
+    },
+    "gated_merge_whisper_normalized": {
+      "what": "Gated merge (bench/scripts/gated_merge.py): keep the recognizer's words, accept a MedGemma fixer edit only on hard words (Zipf below threshold) or lexicon terms. Threshold chosen on AfriSpeech dev only (4.5, the top of the grid), then frozen. All scores here use Whisper's EnglishTextNormalizer and difflib alignment, so they differ slightly from the jiwer-based tables.",
+      "chosen_threshold": {
+        "value": 4.5,
+        "src": "results/sprint/merge/scores.json#chosen_threshold_on_dev"
+      },
+      "dev__robello": {
+        "alone": {
+          "wer": {
+            "value": 15.17,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 77.64,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 15,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 0,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "plus_fixer": {
+          "wer": {
+            "value": 12.83,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 80.32,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 13,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 0,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "gated_merge": {
+          "wer": {
+            "value": 13.51,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 79.79,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 12,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 0,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        }
+      },
+      "test__robello": {
+        "alone": {
+          "wer": {
+            "value": 15.3,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 80.95,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 36,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 2,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "plus_fixer": {
+          "wer": {
+            "value": 11.53,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 83.04,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 31,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 6,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "gated_merge": {
+          "wer": {
+            "value": 13.33,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 82.67,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 30,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 2,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        }
+      },
+      "test__tuned_medium": {
+        "alone": {
+          "wer": {
+            "value": 16.11,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 77.51,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 37,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 10,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "plus_fixer": {
+          "wer": {
+            "value": 11.76,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 82.67,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 31,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 7,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "gated_merge": {
+          "wer": {
+            "value": 12.77,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 81.9,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 26,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 6,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        }
+      },
+      "dialog__robello": {
+        "alone": {
+          "wer": {
+            "value": 17.34,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 80.74,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 102,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 89,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "plus_fixer": {
+          "wer": {
+            "value": 21.29,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 83.98,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 98,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 199,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "gated_merge": {
+          "wer": {
+            "value": 17.25,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 83.98,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 97,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 90,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        }
+      },
+      "oeval__robello": {
+        "alone": {
+          "wer": {
+            "value": 13.26,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 74.55,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 54,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 0,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "plus_fixer": {
+          "wer": {
+            "value": 8.15,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 86.28,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 42,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 0,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        },
+        "gated_merge": {
+          "wer": {
+            "value": 10.1,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
+          },
+          "rare_recall": {
+            "value": 85.76,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
+          },
+          "medical_term_errors": {
+            "value": 42,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
+          },
+          "negation_errors": {
+            "value": 0,
+            "src": "chat",
+            "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
+          }
+        }
+      }
+    },
+    "dialog_t4_heldout_6_conversations": {
+      "what": "T4 = last night's fixer warm-started on 11 Dialog conversations (3 epochs), scored on the 6 held-out conversations (61 segments, 268 medical terms). Whisper-normalized scorer. Long segments still cut at 29 s in this snapshot (same for all systems).",
+      "robello_alone_medical_errors": {
+        "value": 40,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.robello_alone.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t4_medical_errors": {
+        "value": 34,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.t4_dialog.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t4_gated_medical_errors": {
+        "value": 32,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.t4_dialog_gated.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "robello_alone_wer_pct": {
+        "value": 16.52,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.robello_alone.whisper_normalized.wer",
+        "scale": 100
+      },
+      "t4_wer_pct": {
+        "value": 15.22,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.t4_dialog.whisper_normalized.wer",
+        "scale": 100
+      },
+      "robello_alone_negation_errors": {
+        "value": 20,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.robello_alone.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t4_negation_errors": {
+        "value": 20,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.t4_dialog.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t4_medical_error_change_ci95_low": {
+        "value": -10,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.t4_dialog.medical_error_change_vs_robello_ci95.0"
+      },
+      "t4_medical_error_change_ci95_high": {
+        "value": -2,
+        "src": "results/sprint/dialog/scores_t4_heldout_truncated.json#sets.test_61.t4_dialog.medical_error_change_vs_robello_ci95.1"
+      }
+    },
+    "final_test_1000": {
+      "what": "Final sprint scores on the same 1,000 held-out AfriSpeech clinical clips (pulled 12:22 ET Dec 5 from sentinel/sprint/final_test.json). T1 fixer retrained on robello drafts; T2 = T1 + synthetic outbreak clips; T3 sees robello + tuned medium drafts.",
+      "robello_alone": {
+        "wer_pct": {
+          "value": 16.47,
+          "src": "results/sprint/final/final_test.json#models.robello_alone.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 79.45,
+          "src": "results/sprint/final/final_test.json#models.robello_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 39,
+          "src": "results/sprint/final/final_test.json#models.robello_alone.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 2,
+          "src": "results/sprint/final/final_test.json#models.robello_alone.negation_errors"
+        }
+      },
+      "tuned_medium_plus_fixer": {
+        "wer_pct": {
+          "value": 13.06,
+          "src": "results/sprint/final/final_test.json#models.tuned_medium_plus_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.23,
+          "src": "results/sprint/final/final_test.json#models.tuned_medium_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 34,
+          "src": "results/sprint/final/final_test.json#models.tuned_medium_plus_fixer.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 8,
+          "src": "results/sprint/final/final_test.json#models.tuned_medium_plus_fixer.negation_errors"
+        }
+      },
+      "robello_plus_fixer": {
+        "wer_pct": {
+          "value": 12.78,
+          "src": "results/sprint/final/final_test.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.41,
+          "src": "results/sprint/final/final_test.json#models.robello_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 35,
+          "src": "results/sprint/final/final_test.json#models.robello_plus_fixer.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 6,
+          "src": "results/sprint/final/final_test.json#models.robello_plus_fixer.negation_errors"
+        }
+      },
+      "t1_robello": {
+        "wer_pct": {
+          "value": 12.86,
+          "src": "results/sprint/final/final_test.json#models.t1_robello.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.41,
+          "src": "results/sprint/final/final_test.json#models.t1_robello.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 37,
+          "src": "results/sprint/final/final_test.json#models.t1_robello.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 2,
+          "src": "results/sprint/final/final_test.json#models.t1_robello.negation_errors"
+        }
+      },
+      "t2_robello_outbreak": {
+        "wer_pct": {
+          "value": 13.64,
+          "src": "results/sprint/final/final_test.json#models.t2_robello_outbreak.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.49,
+          "src": "results/sprint/final/final_test.json#models.t2_robello_outbreak.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 36,
+          "src": "results/sprint/final/final_test.json#models.t2_robello_outbreak.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 2,
+          "src": "results/sprint/final/final_test.json#models.t2_robello_outbreak.negation_errors"
+        }
+      },
+      "t3_two_draft": {
+        "wer_pct": {
+          "value": 12.38,
+          "src": "results/sprint/final/final_test.json#models.t3_two_draft.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 81.57,
+          "src": "results/sprint/final/final_test.json#models.t3_two_draft.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_565": {
+          "value": 37,
+          "src": "results/sprint/final/final_test.json#models.t3_two_draft.medical_term_errors"
+        },
+        "negation_errors_of_102": {
+          "value": 6,
+          "src": "results/sprint/final/final_test.json#models.t3_two_draft.negation_errors"
+        }
+      }
+    },
+    "final_oeval_240": {
+      "what": "Held-out synthetic outbreak set (240 ElevenLabs clips, voices and templates not used in training, 1 in 4 names never spoken in training). SYNTHETIC speech: say so wherever quoted. T2 trained on other synthetic outbreak clips, so its gain partly reflects matched synthetic style.",
+      "robello_alone": {
+        "wer_pct": {
+          "value": 16.81,
+          "src": "results/sprint/final/final_oeval_0.json#models.robello_alone.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 69.35,
+          "src": "results/sprint/final/final_oeval_0.json#models.robello_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 78,
+          "src": "results/sprint/final/final_oeval_0.json#models.robello_alone.medical_term_errors"
+        }
+      },
+      "tuned_medium_alone": {
+        "wer_pct": {
+          "value": 14.07,
+          "src": "results/sprint/final/final_oeval_0.json#models.tuned_medium_alone.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 74.09,
+          "src": "results/sprint/final/final_oeval_0.json#models.tuned_medium_alone.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 96,
+          "src": "results/sprint/final/final_oeval_0.json#models.tuned_medium_alone.medical_term_errors"
+        }
+      },
+      "robello_plus_fixer": {
+        "wer_pct": {
+          "value": 10.4,
+          "src": "results/sprint/final/final_oeval_0.json#models.robello_plus_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 85.48,
+          "src": "results/sprint/final/final_oeval_0.json#models.robello_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 46,
+          "src": "results/sprint/final/final_oeval_0.json#models.robello_plus_fixer.medical_term_errors"
+        }
+      },
+      "tuned_medium_plus_fixer": {
+        "wer_pct": {
+          "value": 9.9,
+          "src": "results/sprint/final/final_oeval_0.json#models.tuned_medium_plus_fixer.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 88.1,
+          "src": "results/sprint/final/final_oeval_0.json#models.tuned_medium_plus_fixer.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 46,
+          "src": "results/sprint/final/final_oeval_0.json#models.tuned_medium_plus_fixer.medical_term_errors"
+        }
+      },
+      "t1_robello": {
+        "wer_pct": {
+          "value": 13.49,
+          "src": "results/sprint/final/final_oeval_0.json#models.t1_robello.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 79.94,
+          "src": "results/sprint/final/final_oeval_0.json#models.t1_robello.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 49,
+          "src": "results/sprint/final/final_oeval_0.json#models.t1_robello.medical_term_errors"
+        }
+      },
+      "t2_robello_outbreak": {
+        "wer_pct": {
+          "value": 7.16,
+          "src": "results/sprint/final/final_oeval_0.json#models.t2_robello_outbreak.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 92.04,
+          "src": "results/sprint/final/final_oeval_0.json#models.t2_robello_outbreak.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 6,
+          "src": "results/sprint/final/final_oeval_0.json#models.t2_robello_outbreak.medical_term_errors"
+        }
+      },
+      "t3_two_draft": {
+        "wer_pct": {
+          "value": 11.9,
+          "src": "results/sprint/final/final_oeval_0.json#models.t3_two_draft.wer",
+          "scale": 100
+        },
+        "rare_recall_pct": {
+          "value": 84.88,
+          "src": "results/sprint/final/final_oeval_0.json#models.t3_two_draft.rare_recall",
+          "scale": 100
+        },
+        "medical_term_errors_of_580": {
+          "value": 46,
+          "src": "results/sprint/final/final_oeval_0.json#models.t3_two_draft.medical_term_errors"
+        }
+      }
+    }
   },
-  "frame_p95_ms": {
-   "value": 16.8,
-   "src": "dashboard/verification.json#frame_p95_ms"
-  }
- },
- "outbreak_words": {
-  "what": "Outbreak-words score on the 1,000 held-out clips: recall of African place names and priority diseases from an independent lexicon (results/outbreak_words/lexicon.json, written before looking at test text). Scored by bench/scripts/score_outbreak_words.py. n is TINY (2 place and 10 disease occurrences), so these recalls are anecdotes, not evidence.",
-  "reference_occurrences": {
-   "places": {
-    "occurrences": {
-     "value": 2,
-     "src": "results/outbreak_words/scores.json#reference_occurrences.places.occurrences"
-    },
-    "clips": {
-     "value": 2,
-     "src": "results/outbreak_words/scores.json#reference_occurrences.places.clips"
-    }
-   },
-   "diseases": {
-    "occurrences": {
-     "value": 10,
-     "src": "results/outbreak_words/scores.json#reference_occurrences.diseases.occurrences"
-    },
-    "clips": {
-     "value": 6,
-     "src": "results/outbreak_words/scores.json#reference_occurrences.diseases.clips"
-    }
-   }
-  },
-  "recall_pct": {
-   "whisper-large-v3 (stock)": {
-    "places": {
-     "value": 0.0,
-     "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).places.recall",
-     "scale": 100
-    },
-    "diseases": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).diseases.recall",
-     "scale": 100
-    },
-    "all": {
-     "value": 83.33,
-     "src": "results/outbreak_words/scores.json#models.whisper-large-v3 (stock).all.recall",
-     "scale": 100
-    }
-   },
-   "whisper-medium-afrispeech-tuned": {
-    "places": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.places.recall",
-     "scale": 100
-    },
-    "diseases": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.diseases.recall",
-     "scale": 100
-    },
-    "all": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.whisper-medium-afrispeech-tuned.all.recall",
-     "scale": 100
-    }
-   },
-   "whisper+sentinel-medgemma2": {
-    "places": {
-     "value": 0.0,
-     "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.places.recall",
-     "scale": 100
-    },
-    "diseases": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.diseases.recall",
-     "scale": 100
-    },
-    "all": {
-     "value": 83.33,
-     "src": "results/outbreak_words/scores.json#models.whisper+sentinel-medgemma2.all.recall",
-     "scale": 100
-    }
-   },
-   "tuned-whisper-medium+fixer": {
-    "places": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.places.recall",
-     "scale": 100
-    },
-    "diseases": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.diseases.recall",
-     "scale": 100
-    },
-    "all": {
-     "value": 100.0,
-     "src": "results/outbreak_words/scores.json#models.tuned-whisper-medium+fixer.all.recall",
-     "scale": 100
-    }
-   }
-  }
- },
- "sprint": {
-  "what": "Sprint 2026-12-05 (docs/next-runs.md). R1 = last night's frozen fixer on robello large-v3 clinical DoRA drafts, no retraining. Same 1,000 test clips as test_set_1000.",
-  "test_1000": {
-   "robello_alone": {
-    "wer_pct": {
-     "value": 16.47,
-     "src": "results/sprint/r1_test.json#models.robello_alone.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 79.45,
-     "src": "results/sprint/r1_test.json#models.robello_alone.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 39,
-     "src": "results/sprint/r1_test.json#models.robello_alone.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 2,
-     "src": "results/sprint/r1_test.json#models.robello_alone.negation_errors"
-    }
-   },
-   "tuned_medium_alone": {
-    "wer_pct": {
-     "value": 17.04,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_alone.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 76.06,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_alone.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 40,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_alone.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 11,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_alone.negation_errors"
-    }
-   },
-   "tuned_medium_plus_fixer": {
-    "wer_pct": {
-     "value": 13.06,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 81.23,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 34,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 8,
-     "src": "results/sprint/r1_test.json#models.tuned_medium_plus_fixer.negation_errors"
-    }
-   },
-   "robello_plus_fixer": {
-    "wer_pct": {
-     "value": 12.78,
-     "src": "results/sprint/r1_test.json#models.robello_plus_fixer.wer",
-     "scale": 100
-    },
-    "rare_recall_pct": {
-     "value": 81.41,
-     "src": "results/sprint/r1_test.json#models.robello_plus_fixer.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_565": {
-     "value": 35,
-     "src": "results/sprint/r1_test.json#models.robello_plus_fixer.medical_term_errors"
-    },
-    "negation_errors_of_102": {
-     "value": 6,
-     "src": "results/sprint/r1_test.json#models.robello_plus_fixer.negation_errors"
-    }
-   },
-   "robello_plus_fixer_vs_robello_rare_gain_pp": {
-    "value": 1.96,
-    "src": "results/sprint/r1_test.json#paired_rare_recall_vs_baseline.robello_plus_fixer.gain",
-    "scale": 100
-   },
-   "robello_plus_fixer_vs_robello_rare_gain_ci95_lo_pp": {
-    "value": 1.01,
-    "src": "results/sprint/r1_test.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.0",
-    "scale": 100
-   },
-   "robello_plus_fixer_vs_robello_rare_gain_ci95_hi_pp": {
-    "value": 2.94,
-    "src": "results/sprint/r1_test.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.1",
-    "scale": 100
-   }
-  },
-  "dev_300_checkpoint_curve": {
-   "fixer_third": {
-    "wer_pct": {
-     "value": 22.75,
-     "src": "results/sprint/curve_dev.json#models.fixer_third.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 16,
-     "src": "results/sprint/curve_dev.json#models.fixer_third.medical_term_errors"
-    }
-   },
-   "fixer_two_thirds": {
-    "wer_pct": {
-     "value": 20.66,
-     "src": "results/sprint/curve_dev.json#models.fixer_two_thirds.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 21,
-     "src": "results/sprint/curve_dev.json#models.fixer_two_thirds.medical_term_errors"
-    }
-   },
-   "stock_drafts_fixer_final": {
-    "wer_pct": {
-     "value": 20.91,
-     "src": "results/sprint/curve_dev.json#models.stock_drafts_fixer_final.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 22,
-     "src": "results/sprint/curve_dev.json#models.stock_drafts_fixer_final.medical_term_errors"
-    }
-   },
-   "robello_alone": {
-    "wer_pct": {
-     "value": 16.05,
-     "src": "results/sprint/curve_dev.json#models.robello_alone.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 15,
-     "src": "results/sprint/curve_dev.json#models.robello_alone.medical_term_errors"
-    }
-   },
-   "robello_plus_fixer": {
-    "wer_pct": {
-     "value": 13.62,
-     "src": "results/sprint/curve_dev.json#models.robello_plus_fixer.wer",
-     "scale": 100
-    },
-    "medical_term_errors_of_175": {
-     "value": 13,
-     "src": "results/sprint/curve_dev.json#models.robello_plus_fixer.medical_term_errors"
-    }
-   }
-  },
-  "outbreak_heldout_synthetic_240": {
-   "what": "240 ElevenLabs clips: eval-only voices and sentence templates; 1 in 4 places/diseases never spoken in today's training clips (last night's synthetic set used an older place list). Synthetic speech: say so when quoting.",
-   "robello_alone": {
-    "wer_pct": {
-     "value": 16.81,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.wer",
-     "scale": 100
-    },
-    "all_outbreak_terms_recall_pct": {
-     "value": 65.41,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.all_outbreak_terms.recall",
-     "scale": 100
-    },
-    "places_seen_recall_pct": {
-     "value": 38.89,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.places_seen.recall",
-     "scale": 100
-    },
-    "places_held_out_recall_pct": {
-     "value": 45.0,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.places_held_out.recall",
-     "scale": 100
-    },
-    "diseases_seen_recall_pct": {
-     "value": 87.1,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.diseases_seen.recall",
-     "scale": 100
-    },
-    "diseases_held_out_recall_pct": {
-     "value": 54.88,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.diseases_held_out.recall",
-     "scale": 100
-    },
-    "drugs_recall_pct": {
-     "value": 82.54,
-     "src": "results/sprint/oeval/scores.json#models.robello_alone.recall.drugs.recall",
-     "scale": 100
-    }
-   },
-   "robello_plus_fixer": {
-    "wer_pct": {
-     "value": 10.4,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.wer",
-     "scale": 100
-    },
-    "all_outbreak_terms_recall_pct": {
-     "value": 82.41,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.all_outbreak_terms.recall",
-     "scale": 100
-    },
-    "places_seen_recall_pct": {
-     "value": 63.33,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.places_seen.recall",
-     "scale": 100
-    },
-    "places_held_out_recall_pct": {
-     "value": 65.0,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.places_held_out.recall",
-     "scale": 100
-    },
-    "diseases_seen_recall_pct": {
-     "value": 94.93,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.diseases_seen.recall",
-     "scale": 100
-    },
-    "diseases_held_out_recall_pct": {
-     "value": 90.24,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.diseases_held_out.recall",
-     "scale": 100
-    },
-    "drugs_recall_pct": {
-     "value": 91.27,
-     "src": "results/sprint/oeval/scores.json#models.robello_plus_fixer.recall.drugs.recall",
-     "scale": 100
-    }
-   },
-   "tuned_medium_alone": {
-    "wer_pct": {
-     "value": 14.07,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.wer",
-     "scale": 100
-    },
-    "all_outbreak_terms_recall_pct": {
-     "value": 67.37,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.all_outbreak_terms.recall",
-     "scale": 100
-    },
-    "places_seen_recall_pct": {
-     "value": 56.67,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.places_seen.recall",
-     "scale": 100
-    },
-    "places_held_out_recall_pct": {
-     "value": 55.0,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.places_held_out.recall",
-     "scale": 100
-    },
-    "diseases_seen_recall_pct": {
-     "value": 81.11,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.diseases_seen.recall",
-     "scale": 100
-    },
-    "diseases_held_out_recall_pct": {
-     "value": 48.78,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.diseases_held_out.recall",
-     "scale": 100
-    },
-    "drugs_recall_pct": {
-     "value": 76.98,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_alone.recall.drugs.recall",
-     "scale": 100
-    }
-   },
-   "tuned_medium_plus_fixer": {
-    "wer_pct": {
-     "value": 9.9,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.wer",
-     "scale": 100
-    },
-    "all_outbreak_terms_recall_pct": {
-     "value": 83.61,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.all_outbreak_terms.recall",
-     "scale": 100
-    },
-    "places_seen_recall_pct": {
-     "value": 70.0,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.places_seen.recall",
-     "scale": 100
-    },
-    "places_held_out_recall_pct": {
-     "value": 70.0,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.places_held_out.recall",
-     "scale": 100
-    },
-    "diseases_seen_recall_pct": {
-     "value": 93.09,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.diseases_seen.recall",
-     "scale": 100
-    },
-    "diseases_held_out_recall_pct": {
-     "value": 92.68,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.diseases_held_out.recall",
-     "scale": 100
-    },
-    "drugs_recall_pct": {
-     "value": 87.3,
-     "src": "results/sprint/oeval/scores.json#models.tuned_medium_plus_fixer.recall.drugs.recall",
-     "scale": 100
-    }
-   }
-  },
-  "afrispeech_dialog_independent": {
-   "what": "Independent benchmark: all 17 timestamped medical AfriSpeech-Dialog conversations (215 segments, 82.5 min, real doctor-patient role-play). Frozen fixer, never trained on Dialog. Default scorer counted the fixer's apostrophe-free contractions (dont) as errors; apostrophe-insensitive rescoring is the fair WER/negation number.",
-   "segments": {
-    "value": 215,
-    "src": "chat",
-    "chat_source": "sprint status.json dialog_prepare"
-   },
-   "robello_alone": {
-    "wer_pct_apostrophe_insensitive": {
-     "value": 19.9,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_alone.wer",
-     "scale": 100
-    },
-    "negation_errors_apostrophe_insensitive": {
-     "value": 69,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_alone.negation_errors"
-    },
-    "rare_recall_pct": {
-     "value": 79.66,
-     "src": "results/sprint/dialog_scores.json#models.robello_alone.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_732": {
-     "value": 120,
-     "src": "results/sprint/dialog_scores.json#models.robello_alone.medical_term_errors"
-    },
-    "wer_pct_default_scorer": {
-     "value": 19.94,
-     "src": "results/sprint/dialog_scores.json#models.robello_alone.wer",
-     "scale": 100
-    }
-   },
-   "robello_plus_fixer": {
-    "wer_pct_apostrophe_insensitive": {
-     "value": 20.36,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_plus_fixer.wer",
-     "scale": 100
-    },
-    "negation_errors_apostrophe_insensitive": {
-     "value": 72,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.robello_plus_fixer.negation_errors"
-    },
-    "rare_recall_pct": {
-     "value": 82.63,
-     "src": "results/sprint/dialog_scores.json#models.robello_plus_fixer.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_732": {
-     "value": 119,
-     "src": "results/sprint/dialog_scores.json#models.robello_plus_fixer.medical_term_errors"
-    },
-    "wer_pct_default_scorer": {
-     "value": 21.99,
-     "src": "results/sprint/dialog_scores.json#models.robello_plus_fixer.wer",
-     "scale": 100
-    }
-   },
-   "medium_alone": {
-    "wer_pct_apostrophe_insensitive": {
-     "value": 23.54,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_alone.wer",
-     "scale": 100
-    },
-    "negation_errors_apostrophe_insensitive": {
-     "value": 75,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_alone.negation_errors"
-    },
-    "rare_recall_pct": {
-     "value": 80.75,
-     "src": "results/sprint/dialog_scores.json#models.medium_alone.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_732": {
-     "value": 110,
-     "src": "results/sprint/dialog_scores.json#models.medium_alone.medical_term_errors"
-    },
-    "wer_pct_default_scorer": {
-     "value": 24.67,
-     "src": "results/sprint/dialog_scores.json#models.medium_alone.wer",
-     "scale": 100
-    }
-   },
-   "medium_plus_fixer": {
-    "wer_pct_apostrophe_insensitive": {
-     "value": 22.87,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_plus_fixer.wer",
-     "scale": 100
-    },
-    "negation_errors_apostrophe_insensitive": {
-     "value": 69,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.medium_plus_fixer.negation_errors"
-    },
-    "rare_recall_pct": {
-     "value": 82.63,
-     "src": "results/sprint/dialog_scores.json#models.medium_plus_fixer.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_732": {
-     "value": 117,
-     "src": "results/sprint/dialog_scores.json#models.medium_plus_fixer.medical_term_errors"
-    },
-    "wer_pct_default_scorer": {
-     "value": 24.24,
-     "src": "results/sprint/dialog_scores.json#models.medium_plus_fixer.wer",
-     "scale": 100
-    }
-   },
-   "large_alone": {
-    "wer_pct_apostrophe_insensitive": {
-     "value": 19.02,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_alone.wer",
-     "scale": 100
-    },
-    "negation_errors_apostrophe_insensitive": {
-     "value": 60,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_alone.negation_errors"
-    },
-    "rare_recall_pct": {
-     "value": 77.15,
-     "src": "results/sprint/dialog_scores.json#models.large_alone.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_732": {
-     "value": 124,
-     "src": "results/sprint/dialog_scores.json#models.large_alone.medical_term_errors"
-    },
-    "wer_pct_default_scorer": {
-     "value": 19.09,
-     "src": "results/sprint/dialog_scores.json#models.large_alone.wer",
-     "scale": 100
-    }
-   },
-   "large_plus_fixer": {
-    "wer_pct_apostrophe_insensitive": {
-     "value": 20.14,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_plus_fixer.wer",
-     "scale": 100
-    },
-    "negation_errors_apostrophe_insensitive": {
-     "value": 68,
-     "src": "results/sprint/dialog/scores_apostrophe_insensitive.json#models.large_plus_fixer.negation_errors"
-    },
-    "rare_recall_pct": {
-     "value": 82.0,
-     "src": "results/sprint/dialog_scores.json#models.large_plus_fixer.rare_recall",
-     "scale": 100
-    },
-    "medical_term_errors_of_732": {
-     "value": 119,
-     "src": "results/sprint/dialog_scores.json#models.large_plus_fixer.medical_term_errors"
-    },
-    "wer_pct_default_scorer": {
-     "value": 21.88,
-     "src": "results/sprint/dialog_scores.json#models.large_plus_fixer.wer",
-     "scale": 100
-    }
-   },
-   "robello_plus_fixer_rare_gain_pp": {
-    "value": 2.97,
-    "src": "results/sprint/dialog_scores.json#paired_rare_recall_vs_baseline.robello_plus_fixer.gain",
-    "scale": 100
-   },
-   "robello_plus_fixer_rare_gain_ci95_lo_pp": {
-    "value": 1.38,
-    "src": "results/sprint/dialog_scores.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.0",
-    "scale": 100
-   },
-   "robello_plus_fixer_rare_gain_ci95_hi_pp": {
-    "value": 4.75,
-    "src": "results/sprint/dialog_scores.json#paired_rare_recall_vs_baseline.robello_plus_fixer.speaker_paired_95ci.1",
-    "scale": 100
-   }
-  },
-  "gated_merge_whisper_normalized": {
-   "what": "Gated merge (bench/scripts/gated_merge.py): keep the recognizer's words, accept a MedGemma fixer edit only on hard words (Zipf below threshold) or lexicon terms. Threshold chosen on AfriSpeech dev only (4.5, the top of the grid), then frozen. All scores here use Whisper's EnglishTextNormalizer and difflib alignment, so they differ slightly from the jiwer-based tables.",
-   "chosen_threshold": {
-    "value": 4.5,
-    "src": "results/sprint/merge/scores.json#chosen_threshold_on_dev"
-   },
-   "dev__robello": {
-    "alone": {
-     "wer": {
-      "value": 15.17,
+  "poll_opener_20th_century_killers": {
+    "note": "External facts for the poll opener (q0), not our results. Deaths in millions, 20th century.",
+    "smallpox_deaths_m": {
+      "value": 300,
+      "src": "poll/questions.json#questions.0.figures_millions.smallpox_20th_century",
+      "source": "D.A. Henderson via Our World in Data; WHO range 300-500M"
+    },
+    "all_wars_deaths_m": {
+      "value": 231,
+      "src": "poll/questions.json#questions.0.figures_millions.all_20th_century_wars_leitenberg",
+      "source": "Leitenberg 2006 (UMD CISSM), includes war-caused famine and disease"
+    },
+    "flu_1918_deaths_m": {
+      "value": 50,
+      "src": "poll/questions.json#questions.0.figures_millions.flu_1918",
+      "source": "CDC, about 50M worldwide (estimates 17-100M)"
+    },
+    "all_cause_deaths_m": {
+      "value": 4130,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 77.64,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 15,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 0,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+      "source": "'The Deadly Century' table excerpt (vlex), via web search 2026-12-05"
     },
-    "plus_fixer": {
-     "wer": {
-      "value": 12.83,
+    "heart_disease_deaths_m_rough": {
+      "value": 600,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 80.32,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 13,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 0,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+      "source": "Claude's rough estimate: ~15% average share x 4.13B; not published"
     },
-    "gated_merge": {
-     "wer": {
-      "value": 13.51,
+    "cancer_deaths_m_rough_low": {
+      "value": 200,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 79.79,
+      "source": "Claude's rough estimate: ~5-7% average share x 4.13B; not published"
+    },
+    "cancer_deaths_m_rough_high": {
+      "value": 300,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 12,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 0,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dev/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    }
-   },
-   "test__robello": {
-    "alone": {
-     "wer": {
-      "value": 15.3,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 80.95,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 36,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
+      "source": "same as low"
+    },
+    "smallpox_deaths_1967_m": {
       "value": 2,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+      "source": "WHO final eradication report via Our World in Data"
     },
-    "plus_fixer": {
-     "wer": {
-      "value": 11.53,
+    "smallpox_deaths_per_year_m_1900_1977": {
+      "value": 3.9,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 83.04,
+      "source": "arithmetic 300M / 77 years"
+    },
+    "smallpox_r0_low": {
+      "value": 3.5,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 31,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
+      "source": "Gani and Leach, Nature 2001"
+    },
+    "smallpox_r0_high": {
       "value": 6,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+      "source": "Gani and Leach, Nature 2001"
     },
-    "gated_merge": {
-     "wer": {
-      "value": 13.33,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 82.67,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 30,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
+    "flu_1918_r0_low": {
       "value": 2,
       "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+      "source": "Mills et al., Nature 2004 (from memory, verify)"
+    },
+    "flu_1918_r0_high": {
+      "value": 3,
+      "src": "chat",
+      "source": "Mills et al., Nature 2004 (from memory, verify)"
+    },
+    "h5n1_human_cases": {
+      "value": 993,
+      "src": "chat",
+      "source": "WHO to 19 Dec 2025"
+    },
+    "h5n1_human_deaths": {
+      "value": 477,
+      "src": "chat",
+      "source": "WHO to 19 Dec 2025"
+    },
+    "h5n1_cfr_pct": {
+      "value": 48.0,
+      "src": "chat",
+      "source": "WHO to 19 Dec 2025"
+    },
+    "h5n1_egypt_cases": {
+      "value": 359,
+      "src": "chat",
+      "source": "from memory, NEEDS CHECK vs WHO table"
+    },
+    "h5n1_egypt_deaths": {
+      "value": 120,
+      "src": "chat",
+      "source": "from memory, NEEDS CHECK vs WHO table"
     }
-   },
-   "test__tuned_medium": {
-    "alone": {
-     "wer": {
-      "value": 16.11,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 77.51,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 37,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 10,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].alone.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+  },
+  "demo_check_live_1125": {
+    "what": "Live demo check after redeploy of merged main, 11:25 am (Claude). Slower than the morning's 45 s; not yet explained.",
+    "consult_online_seconds": {
+      "value": 72.48,
+      "src": "results/demo_check_live_1125.json#consult_online_seconds"
     },
-    "plus_fixer": {
-     "wer": {
-      "value": 11.76,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 82.67,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 31,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 7,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+    "consult_offline_sync_seconds": {
+      "value": 66.13,
+      "src": "results/demo_check_live_1125.json#consult_offline_sync_seconds"
     },
-    "gated_merge": {
-     "wer": {
-      "value": 12.77,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 81.9,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 26,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 6,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['test/tuned_medium'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
-     }
+    "l4_warm_consult_seconds": {
+      "value": 62.04,
+      "src": "results/demo_check_live_1125.json#l4_warm_consult_seconds"
+    },
+    "l40s_warm_consult_seconds_run1": {
+      "value": 37.58,
+      "src": "results/demo_check_live_1125.json#l40s_warm_consult_seconds.0"
     }
-   },
-   "dialog__robello": {
-    "alone": {
-     "wer": {
-      "value": 17.34,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 80.74,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 102,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 89,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    },
-    "plus_fixer": {
-     "wer": {
-      "value": 21.29,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 83.98,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 98,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 199,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    },
-    "gated_merge": {
-     "wer": {
-      "value": 17.25,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 83.98,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 97,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 90,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['dialog/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    }
-   },
-   "oeval__robello": {
-    "alone": {
-     "wer": {
-      "value": 13.26,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 74.55,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 54,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 0,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].alone.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    },
-    "plus_fixer": {
-     "wer": {
-      "value": 8.15,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 86.28,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 42,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 0,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].plus_fixer.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    },
-    "gated_merge": {
-     "wer": {
-      "value": 10.1,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.wer (key contains '/', not dotted-path addressable)"
-     },
-     "rare_recall": {
-      "value": 85.76,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.rare_recall (key contains '/', not dotted-path addressable)"
-     },
-     "medical_term_errors": {
-      "value": 42,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.medical_term_errors (key contains '/', not dotted-path addressable)"
-     },
-     "negation_errors": {
-      "value": 0,
-      "src": "chat",
-      "chat_source": "results/sprint/merge/scores.json sets['oeval/robello'].gated_merge.negation_errors (key contains '/', not dotted-path addressable)"
-     }
-    }
-   }
   }
- },
- "poll_opener_20th_century_killers": {
-  "note": "External facts for the poll opener (q0), not our results. Deaths in millions, 20th century.",
-  "smallpox_deaths_m": {
-   "value": 300,
-   "src": "poll/questions.json#questions.0.figures_millions.smallpox_20th_century",
-   "source": "D.A. Henderson via Our World in Data; WHO range 300-500M"
-  },
-  "all_wars_deaths_m": {
-   "value": 231,
-   "src": "poll/questions.json#questions.0.figures_millions.all_20th_century_wars_leitenberg",
-   "source": "Leitenberg 2006 (UMD CISSM), includes war-caused famine and disease"
-  },
-  "flu_1918_deaths_m": {
-   "value": 50,
-   "src": "poll/questions.json#questions.0.figures_millions.flu_1918",
-   "source": "CDC, about 50M worldwide (estimates 17-100M)"
-  },
-  "all_cause_deaths_m": {
-   "value": 4130,
-   "src": "chat",
-   "source": "'The Deadly Century' table excerpt (vlex), via web search 2026-12-05"
-  },
-  "heart_disease_deaths_m_rough": {
-   "value": 600,
-   "src": "chat",
-   "source": "Claude's rough estimate: ~15% average share x 4.13B; not published"
-  },
-  "cancer_deaths_m_rough_low": {
-   "value": 200,
-   "src": "chat",
-   "source": "Claude's rough estimate: ~5-7% average share x 4.13B; not published"
-  },
-  "cancer_deaths_m_rough_high": {
-   "value": 300,
-   "src": "chat",
-   "source": "same as low"
-  },
-  "smallpox_deaths_1967_m": {
-   "value": 2,
-   "src": "chat",
-   "source": "WHO final eradication report via Our World in Data"
-  },
-  "smallpox_deaths_per_year_m_1900_1977": {
-   "value": 3.9,
-   "src": "chat",
-   "source": "arithmetic 300M / 77 years"
-  },
-  "smallpox_r0_low": {
-   "value": 3.5,
-   "src": "chat",
-   "source": "Gani and Leach, Nature 2001"
-  },
-  "smallpox_r0_high": {
-   "value": 6,
-   "src": "chat",
-   "source": "Gani and Leach, Nature 2001"
-  },
-  "flu_1918_r0_low": {
-   "value": 2,
-   "src": "chat",
-   "source": "Mills et al., Nature 2004 (from memory, verify)"
-  },
-  "flu_1918_r0_high": {
-   "value": 3,
-   "src": "chat",
-   "source": "Mills et al., Nature 2004 (from memory, verify)"
-  },
-  "h5n1_human_cases": {
-   "value": 993,
-   "src": "chat",
-   "source": "WHO to 19 Dec 2025"
-  },
-  "h5n1_human_deaths": {
-   "value": 477,
-   "src": "chat",
-   "source": "WHO to 19 Dec 2025"
-  },
-  "h5n1_cfr_pct": {
-   "value": 48.0,
-   "src": "chat",
-   "source": "WHO to 19 Dec 2025"
-  },
-  "h5n1_egypt_cases": {
-   "value": 359,
-   "src": "chat",
-   "source": "from memory, NEEDS CHECK vs WHO table"
-  },
-  "h5n1_egypt_deaths": {
-   "value": 120,
-   "src": "chat",
-   "source": "from memory, NEEDS CHECK vs WHO table"
-  }
- },
- "demo_check_live_1125": {
-  "what": "Live demo check after redeploy of merged main, 11:25 am (Claude). Slower than the morning's 45 s; not yet explained.",
-  "consult_online_seconds": {
-   "value": 72.48,
-   "src": "results/demo_check_live_1125.json#consult_online_seconds"
-  },
-  "consult_offline_sync_seconds": {
-   "value": 66.13,
-   "src": "results/demo_check_live_1125.json#consult_offline_sync_seconds"
-  },
-  "l4_warm_consult_seconds": {
-   "value": 62.04,
-   "src": "results/demo_check_live_1125.json#l4_warm_consult_seconds"
-  },
-  "l40s_warm_consult_seconds_run1": {
-   "value": 37.58,
-   "src": "results/demo_check_live_1125.json#l40s_warm_consult_seconds.0"
-  }
- }
 }

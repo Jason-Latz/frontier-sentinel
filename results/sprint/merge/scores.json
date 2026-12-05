@@ -1,0 +1,205 @@
+{
+  "method": "Gated merge: Whisper writes, MedGemma corrects only the hard words.",
+  "normalizer": "whisper EnglishTextNormalizer",
+  "note": "WER here uses difflib alignment (max of block lengths), so it can differ slightly from jiwer.",
+  "dev_grid": {
+    "2.5": {
+      "wer": 0.14278442351743445,
+      "rare_recall": 0.7898032200357782,
+      "medical_terms": 177,
+      "medical_term_errors": 10,
+      "negations": 34,
+      "negation_errors": 0,
+      "reference_words": 3929
+    },
+    "3.0": {
+      "wer": 0.14151183507253753,
+      "rare_recall": 0.7924865831842576,
+      "medical_terms": 177,
+      "medical_term_errors": 10,
+      "negations": 34,
+      "negation_errors": 0,
+      "reference_words": 3929
+    },
+    "3.5": {
+      "wer": 0.14023924662764062,
+      "rare_recall": 0.7924865831842576,
+      "medical_terms": 177,
+      "medical_term_errors": 10,
+      "negations": 34,
+      "negation_errors": 0,
+      "reference_words": 3929
+    },
+    "4.0": {
+      "wer": 0.1361669636039705,
+      "rare_recall": 0.7960644007155635,
+      "medical_terms": 177,
+      "medical_term_errors": 11,
+      "negations": 34,
+      "negation_errors": 0,
+      "reference_words": 3929
+    },
+    "4.5": {
+      "wer": 0.13514889284805293,
+      "rare_recall": 0.7978533094812165,
+      "medical_terms": 177,
+      "medical_term_errors": 12,
+      "negations": 34,
+      "negation_errors": 0,
+      "reference_words": 3929
+    }
+  },
+  "sets": {
+    "dev/robello": {
+      "n": 300,
+      "alone": {
+        "wer": 0.15169254263171292,
+        "rare_recall": 0.776386404293381,
+        "medical_terms": 177,
+        "medical_term_errors": 15,
+        "negations": 34,
+        "negation_errors": 0,
+        "reference_words": 3929
+      },
+      "plus_fixer": {
+        "wer": 0.12827691524560958,
+        "rare_recall": 0.8032200357781754,
+        "medical_terms": 177,
+        "medical_term_errors": 13,
+        "negations": 34,
+        "negation_errors": 0,
+        "reference_words": 3929
+      },
+      "gated_merge": {
+        "wer": 0.13514889284805293,
+        "rare_recall": 0.7978533094812165,
+        "medical_terms": 177,
+        "medical_term_errors": 12,
+        "negations": 34,
+        "negation_errors": 0,
+        "reference_words": 3929
+      }
+    },
+    "test/robello": {
+      "n": 1000,
+      "alone": {
+        "wer": 0.15296901893287435,
+        "rare_recall": 0.8094734056628737,
+        "medical_terms": 574,
+        "medical_term_errors": 36,
+        "negations": 101,
+        "negation_errors": 2,
+        "reference_words": 13944
+      },
+      "plus_fixer": {
+        "wer": 0.1153184165232358,
+        "rare_recall": 0.8303784069859751,
+        "medical_terms": 574,
+        "medical_term_errors": 31,
+        "negations": 101,
+        "negation_errors": 6,
+        "reference_words": 13944
+      },
+      "gated_merge": {
+        "wer": 0.1333189902467011,
+        "rare_recall": 0.8266737232071977,
+        "medical_terms": 574,
+        "medical_term_errors": 30,
+        "negations": 101,
+        "negation_errors": 2,
+        "reference_words": 13944
+      }
+    },
+    "test/tuned_medium": {
+      "n": 1000,
+      "alone": {
+        "wer": 0.16114457831325302,
+        "rare_recall": 0.775072770574226,
+        "medical_terms": 574,
+        "medical_term_errors": 37,
+        "negations": 101,
+        "negation_errors": 10,
+        "reference_words": 13944
+      },
+      "plus_fixer": {
+        "wer": 0.11761331038439472,
+        "rare_recall": 0.8266737232071977,
+        "medical_terms": 574,
+        "medical_term_errors": 31,
+        "negations": 101,
+        "negation_errors": 7,
+        "reference_words": 13944
+      },
+      "gated_merge": {
+        "wer": 0.1277251864601262,
+        "rare_recall": 0.8189997353797301,
+        "medical_terms": 574,
+        "medical_term_errors": 26,
+        "negations": 101,
+        "negation_errors": 6,
+        "reference_words": 13944
+      }
+    },
+    "dialog/robello": {
+      "n": 215,
+      "alone": {
+        "wer": 0.1733927323549965,
+        "rare_recall": 0.8073959938366718,
+        "medical_terms": 732,
+        "medical_term_errors": 102,
+        "negations": 609,
+        "negation_errors": 89,
+        "reference_words": 11448
+      },
+      "plus_fixer": {
+        "wer": 0.21287561146051712,
+        "rare_recall": 0.8397534668721109,
+        "medical_terms": 732,
+        "medical_term_errors": 98,
+        "negations": 609,
+        "negation_errors": 199,
+        "reference_words": 11448
+      },
+      "gated_merge": {
+        "wer": 0.17251921733053807,
+        "rare_recall": 0.8397534668721109,
+        "medical_terms": 732,
+        "medical_term_errors": 97,
+        "negations": 609,
+        "negation_errors": 90,
+        "reference_words": 11448
+      }
+    },
+    "oeval/robello": {
+      "n": 240,
+      "alone": {
+        "wer": 0.1326246519868388,
+        "rare_recall": 0.7455497382198953,
+        "medical_terms": 580,
+        "medical_term_errors": 54,
+        "negations": 37,
+        "negation_errors": 0,
+        "reference_words": 3951
+      },
+      "plus_fixer": {
+        "wer": 0.0814983548468742,
+        "rare_recall": 0.86282722513089,
+        "medical_terms": 580,
+        "medical_term_errors": 42,
+        "negations": 37,
+        "negation_errors": 0,
+        "reference_words": 3951
+      },
+      "gated_merge": {
+        "wer": 0.10098709187547457,
+        "rare_recall": 0.8575916230366493,
+        "medical_terms": 580,
+        "medical_term_errors": 42,
+        "negations": 37,
+        "negation_errors": 0,
+        "reference_words": 3951
+      }
+    }
+  },
+  "chosen_threshold_on_dev": 4.5
+}

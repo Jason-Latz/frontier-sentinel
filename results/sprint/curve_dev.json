@@ -1,0 +1,364 @@
+{
+  "split": "dev",
+  "clips": 300,
+  "baseline": "robello_alone",
+  "systems": {
+    "stock_drafts_fixer_final": "eval/dev-fixer-final",
+    "fixer_two_thirds": "eval/sprint-curve-two_thirds",
+    "fixer_third": "eval/sprint-curve-third",
+    "robello_alone": "draft_robello",
+    "robello_plus_fixer": "eval/sprint-r1"
+  },
+  "incomplete": {},
+  "models": {
+    "stock_drafts_fixer_final": {
+      "rare_hits": 840,
+      "rare_words": 1145,
+      "emitted_words": 3994,
+      "reference_words": 3907,
+      "insertions": 211,
+      "substitutions": 482,
+      "deletions": 124,
+      "medical_terms": 175,
+      "negations": 34,
+      "negation_errors": 2,
+      "medical_term_errors": 22,
+      "clips": 300,
+      "wer": 0.20911185052469924,
+      "rare_recall": 0.7336244541484717,
+      "medical_term_error_rate": 0.12571428571428572,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "infection",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ],
+        [
+          "malignant",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.7175347625211302,
+        "scored_emitted_words": 3994,
+        "emitted_words": 3994,
+        "omitted_reference_words": 124
+      }
+    },
+    "fixer_two_thirds": {
+      "rare_hits": 836,
+      "rare_words": 1145,
+      "emitted_words": 3983,
+      "reference_words": 3907,
+      "insertions": 205,
+      "substitutions": 473,
+      "deletions": 129,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 21,
+      "negation_errors": 1,
+      "clips": 300,
+      "wer": 0.20655234195034552,
+      "rare_recall": 0.7301310043668122,
+      "medical_term_error_rate": 0.12,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          3
+        ],
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "infection",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ],
+        [
+          "vaginal",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3983,
+        "omitted_reference_words": 129
+      }
+    },
+    "fixer_third": {
+      "rare_hits": 809,
+      "rare_words": 1145,
+      "emitted_words": 4021,
+      "reference_words": 3907,
+      "insertions": 242,
+      "substitutions": 519,
+      "deletions": 128,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 16,
+      "negation_errors": 1,
+      "clips": 300,
+      "wer": 0.22754031226004606,
+      "rare_recall": 0.7065502183406114,
+      "medical_term_error_rate": 0.09142857142857143,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "surgical",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "mucus",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "tumour",
+          1
+        ],
+        [
+          "infection",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 4021,
+        "omitted_reference_words": 128
+      }
+    },
+    "robello_alone": {
+      "rare_hits": 863,
+      "rare_words": 1145,
+      "emitted_words": 3969,
+      "reference_words": 3907,
+      "insertions": 135,
+      "substitutions": 419,
+      "deletions": 73,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 15,
+      "clips": 300,
+      "wer": 0.1604811876119785,
+      "rare_recall": 0.7537117903930131,
+      "medical_term_error_rate": 0.08571428571428572,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "hypertension",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "benign",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "candidiasis",
+          1
+        ],
+        [
+          "cough",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3969,
+        "omitted_reference_words": 73
+      }
+    },
+    "robello_plus_fixer": {
+      "rare_hits": 905,
+      "rare_words": 1145,
+      "emitted_words": 3902,
+      "reference_words": 3907,
+      "insertions": 85,
+      "substitutions": 357,
+      "deletions": 90,
+      "medical_terms": 175,
+      "negations": 34,
+      "medical_term_errors": 13,
+      "clips": 300,
+      "wer": 0.13616585615561813,
+      "rare_recall": 0.7903930131004366,
+      "medical_term_error_rate": 0.07428571428571429,
+      "frequent_medical_term_errors": [
+        [
+          "biopsy",
+          3
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "patient",
+          2
+        ],
+        [
+          "hypertension",
+          1
+        ],
+        [
+          "weight",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drugs",
+          1
+        ],
+        [
+          "oxygen",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3902,
+        "omitted_reference_words": 90
+      }
+    }
+  },
+  "paired_rare_recall_vs_baseline": {
+    "stock_drafts_fixer_final": {
+      "gain": -0.0200873362445414,
+      "speaker_paired_95ci": [
+        -0.046762589928057555,
+        0.009404388714733543
+      ]
+    },
+    "fixer_two_thirds": {
+      "gain": -0.02358078602620084,
+      "speaker_paired_95ci": [
+        -0.04970178926441352,
+        0.0036463081130355514
+      ]
+    },
+    "fixer_third": {
+      "gain": -0.04716157205240168,
+      "speaker_paired_95ci": [
+        -0.07269914926527456,
+        -0.014608233731739707
+      ]
+    },
+    "robello_plus_fixer": {
+      "gain": 0.03668122270742358,
+      "speaker_paired_95ci": [
+        0.01125703564727955,
+        0.058758314855875834
+      ]
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "split": "test",
+  "clips": 1000,
+  "baseline": "robello_alone",
+  "systems": {
+    "robello_alone": "draft_robello",
+    "tuned_medium_alone": "eval/whisper-medium-afrispeech",
+    "tuned_medium_plus_fixer": "eval/community-whisper-frozen-fixer",
+    "robello_plus_fixer": "eval/sprint-r1"
+  },
+  "incomplete": {},
+  "models": {
+    "robello_alone": {
+      "rare_hits": 3073,
+      "rare_words": 3868,
+      "emitted_words": 14093,
+      "reference_words": 13808,
+      "insertions": 616,
+      "substitutions": 1327,
+      "deletions": 331,
+      "medical_terms": 565,
+      "medical_term_errors": 39,
+      "negations": 102,
+      "negation_errors": 2,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.16468713789107764,
+      "rare_recall": 0.7944674250258531,
+      "medical_term_error_rate": 0.06902654867256637,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "glucose",
+          2
+        ],
+        [
+          "bleeding",
+          2
+        ],
+        [
+          "inflammatory",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "blood",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 14093,
+        "omitted_reference_words": 331
+      }
+    },
+    "tuned_medium_alone": {
+      "rare_hits": 2942,
+      "rare_words": 3868,
+      "emitted_words": 14033,
+      "reference_words": 13808,
+      "insertions": 562,
+      "substitutions": 1454,
+      "deletions": 337,
+      "medical_terms": 565,
+      "medical_term_errors": 40,
+      "negations": 102,
+      "negation_errors": 11,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.17040845886442643,
+      "rare_recall": 0.7605997931747673,
+      "medical_term_error_rate": 0.07079646017699115,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "blood",
+          2
+        ],
+        [
+          "edema",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "tumor",
+          1
+        ],
+        [
+          "drug",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "sinusitis",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "bleeding",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 14033,
+        "omitted_reference_words": 337
+      }
+    },
+    "tuned_medium_plus_fixer": {
+      "rare_hits": 3142,
+      "rare_words": 3868,
+      "emitted_words": 13865,
+      "reference_words": 13808,
+      "insertions": 360,
+      "substitutions": 1141,
+      "deletions": 303,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 34,
+      "negation_errors": 8,
+      "clips": 1000,
+      "wer": 0.130648899188876,
+      "rare_recall": 0.812306101344364,
+      "medical_term_error_rate": 0.06017699115044248,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "blood",
+          3
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "temperature",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "tablet",
+          1
+        ],
+        [
+          "benign",
+          1
+        ],
+        [
+          "inflammatory",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.8000995939081699,
+        "scored_emitted_words": 13865,
+        "emitted_words": 13865,
+        "omitted_reference_words": 303
+      }
+    },
+    "robello_plus_fixer": {
+      "rare_hits": 3149,
+      "rare_words": 3868,
+      "emitted_words": 13803,
+      "reference_words": 13808,
+      "insertions": 318,
+      "substitutions": 1123,
+      "deletions": 323,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 35,
+      "negation_errors": 6,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.12775202780996522,
+      "rare_recall": 0.8141158221302999,
+      "medical_term_error_rate": 0.061946902654867256,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "tumor",
+          4
+        ],
+        [
+          "blood",
+          3
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "glucose",
+          1
+        ],
+        [
+          "temperature",
+          1
+        ],
+        [
+          "urinary",
+          1
+        ],
+        [
+          "infection",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 13803,
+        "omitted_reference_words": 323
+      }
+    }
+  },
+  "paired_rare_recall_vs_baseline": {
+    "tuned_medium_alone": {
+      "gain": -0.03386763185108577,
+      "speaker_paired_95ci": [
+        -0.0460742830277386,
+        -0.021297192642787996
+      ]
+    },
+    "tuned_medium_plus_fixer": {
+      "gain": 0.017838676318510882,
+      "speaker_paired_95ci": [
+        0.006797583081570997,
+        0.02902902902902903
+      ]
+    },
+    "robello_plus_fixer": {
+      "gain": 0.01964839710444677,
+      "speaker_paired_95ci": [
+        0.010140984417511748,
+        0.029358274876591324
+      ]
+    }
+  }
+}

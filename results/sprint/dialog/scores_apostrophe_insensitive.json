@@ -1,0 +1,60 @@
+{
+  "segments": 215,
+  "normalization": "lowercase, apostrophes removed, punctuation removed",
+  "models": {
+    "large_alone": {
+      "wer": 0.1902276612975794,
+      "wer_ci95": [
+        0.15739689746500188,
+        0.232973065705953
+      ],
+      "negations": 471,
+      "negation_errors": 60
+    },
+    "large_plus_fixer": {
+      "wer": 0.2013857644200486,
+      "wer_ci95": [
+        0.1692555408221254,
+        0.24500090073860567
+      ],
+      "negations": 471,
+      "negation_errors": 68
+    },
+    "medium_alone": {
+      "wer": 0.23539998200305948,
+      "wer_ci95": [
+        0.18982987821883424,
+        0.2888561851034257
+      ],
+      "negations": 471,
+      "negation_errors": 75
+    },
+    "medium_plus_fixer": {
+      "wer": 0.22865112930801765,
+      "wer_ci95": [
+        0.18612852664576804,
+        0.2816394350595403
+      ],
+      "negations": 471,
+      "negation_errors": 69
+    },
+    "robello_alone": {
+      "wer": 0.19895617744983352,
+      "wer_ci95": [
+        0.1657861176899253,
+        0.2417410907829706
+      ],
+      "negations": 471,
+      "negation_errors": 69
+    },
+    "robello_plus_fixer": {
+      "wer": 0.20363538198506254,
+      "wer_ci95": [
+        0.1710158013544018,
+        0.2466454802259887
+      ],
+      "negations": 471,
+      "negation_errors": 72
+    }
+  }
+}

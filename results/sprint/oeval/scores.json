@@ -1,0 +1,222 @@
+{
+  "clips": 240,
+  "note": "Synthetic ElevenLabs speech; eval voices and sentence templates never used in training; held_out names never spoken in any training clip.",
+  "models": {
+    "robello_alone": {
+      "wer": 0.16805871931156668,
+      "recall": {
+        "all_outbreak_terms": {
+          "hits": 435,
+          "n": 665,
+          "recall": 0.6541353383458647
+        },
+        "diseases": {
+          "hits": 234,
+          "n": 299,
+          "recall": 0.782608695652174
+        },
+        "diseases_held_out": {
+          "hits": 45,
+          "n": 82,
+          "recall": 0.5487804878048781
+        },
+        "diseases_seen": {
+          "hits": 189,
+          "n": 217,
+          "recall": 0.8709677419354839
+        },
+        "drugs": {
+          "hits": 104,
+          "n": 126,
+          "recall": 0.8253968253968254
+        },
+        "drugs_seen": {
+          "hits": 104,
+          "n": 126,
+          "recall": 0.8253968253968254
+        },
+        "places": {
+          "hits": 97,
+          "n": 240,
+          "recall": 0.4041666666666667
+        },
+        "places_held_out": {
+          "hits": 27,
+          "n": 60,
+          "recall": 0.45
+        },
+        "places_seen": {
+          "hits": 70,
+          "n": 180,
+          "recall": 0.3888888888888889
+        }
+      },
+      "all_terms_recall_ci95": [
+        0.6192660550458715,
+        0.6881720430107527
+      ]
+    },
+    "robello_plus_fixer": {
+      "wer": 0.10402429764616553,
+      "recall": {
+        "all_outbreak_terms": {
+          "hits": 548,
+          "n": 665,
+          "recall": 0.8240601503759398
+        },
+        "diseases": {
+          "hits": 280,
+          "n": 299,
+          "recall": 0.9364548494983278
+        },
+        "diseases_held_out": {
+          "hits": 74,
+          "n": 82,
+          "recall": 0.9024390243902439
+        },
+        "diseases_seen": {
+          "hits": 206,
+          "n": 217,
+          "recall": 0.9493087557603687
+        },
+        "drugs": {
+          "hits": 115,
+          "n": 126,
+          "recall": 0.9126984126984127
+        },
+        "drugs_seen": {
+          "hits": 115,
+          "n": 126,
+          "recall": 0.9126984126984127
+        },
+        "places": {
+          "hits": 153,
+          "n": 240,
+          "recall": 0.6375
+        },
+        "places_held_out": {
+          "hits": 39,
+          "n": 60,
+          "recall": 0.65
+        },
+        "places_seen": {
+          "hits": 114,
+          "n": 180,
+          "recall": 0.6333333333333333
+        }
+      },
+      "all_terms_recall_ci95": [
+        0.7919876733436055,
+        0.8536585365853658
+      ]
+    },
+    "tuned_medium_alone": {
+      "wer": 0.140723867375348,
+      "recall": {
+        "all_outbreak_terms": {
+          "hits": 448,
+          "n": 665,
+          "recall": 0.6736842105263158
+        },
+        "diseases": {
+          "hits": 216,
+          "n": 299,
+          "recall": 0.7224080267558528
+        },
+        "diseases_held_out": {
+          "hits": 40,
+          "n": 82,
+          "recall": 0.4878048780487805
+        },
+        "diseases_seen": {
+          "hits": 176,
+          "n": 217,
+          "recall": 0.8110599078341014
+        },
+        "drugs": {
+          "hits": 97,
+          "n": 126,
+          "recall": 0.7698412698412699
+        },
+        "drugs_seen": {
+          "hits": 97,
+          "n": 126,
+          "recall": 0.7698412698412699
+        },
+        "places": {
+          "hits": 135,
+          "n": 240,
+          "recall": 0.5625
+        },
+        "places_held_out": {
+          "hits": 33,
+          "n": 60,
+          "recall": 0.55
+        },
+        "places_seen": {
+          "hits": 102,
+          "n": 180,
+          "recall": 0.5666666666666667
+        }
+      },
+      "all_terms_recall_ci95": [
+        0.6370370370370371,
+        0.7093889716840537
+      ]
+    },
+    "tuned_medium_plus_fixer": {
+      "wer": 0.09896228802834725,
+      "recall": {
+        "all_outbreak_terms": {
+          "hits": 556,
+          "n": 665,
+          "recall": 0.8360902255639098
+        },
+        "diseases": {
+          "hits": 278,
+          "n": 299,
+          "recall": 0.9297658862876255
+        },
+        "diseases_held_out": {
+          "hits": 76,
+          "n": 82,
+          "recall": 0.926829268292683
+        },
+        "diseases_seen": {
+          "hits": 202,
+          "n": 217,
+          "recall": 0.9308755760368663
+        },
+        "drugs": {
+          "hits": 110,
+          "n": 126,
+          "recall": 0.873015873015873
+        },
+        "drugs_seen": {
+          "hits": 110,
+          "n": 126,
+          "recall": 0.873015873015873
+        },
+        "places": {
+          "hits": 168,
+          "n": 240,
+          "recall": 0.7
+        },
+        "places_held_out": {
+          "hits": 42,
+          "n": 60,
+          "recall": 0.7
+        },
+        "places_seen": {
+          "hits": 126,
+          "n": 180,
+          "recall": 0.7
+        }
+      },
+      "all_terms_recall_ci95": [
+        0.8057663125948407,
+        0.8657817109144543
+      ]
+    }
+  }
+}

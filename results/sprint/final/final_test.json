@@ -1,0 +1,447 @@
+{
+  "split": "test",
+  "clips": 1000,
+  "baseline": "robello_alone",
+  "systems": {
+    "robello_alone": "draft_robello",
+    "tuned_medium_plus_fixer": "eval/community-whisper-frozen-fixer",
+    "robello_plus_fixer": "eval/sprint-r1",
+    "t1_robello": "eval/sprint-t1_robello",
+    "t2_robello_outbreak": "eval/sprint-t2_robello_outbreak",
+    "t3_two_draft": "eval/sprint-t3_two_draft"
+  },
+  "incomplete": {},
+  "models": {
+    "robello_alone": {
+      "rare_hits": 3073,
+      "rare_words": 3868,
+      "emitted_words": 14093,
+      "reference_words": 13808,
+      "insertions": 616,
+      "substitutions": 1327,
+      "deletions": 331,
+      "medical_terms": 565,
+      "medical_term_errors": 39,
+      "negations": 102,
+      "negation_errors": 2,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.16468713789107764,
+      "rare_recall": 0.7944674250258531,
+      "medical_term_error_rate": 0.06902654867256637,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "glucose",
+          2
+        ],
+        [
+          "bleeding",
+          2
+        ],
+        [
+          "inflammatory",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "blood",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 14093,
+        "omitted_reference_words": 331
+      }
+    },
+    "tuned_medium_plus_fixer": {
+      "rare_hits": 3142,
+      "rare_words": 3868,
+      "emitted_words": 13865,
+      "reference_words": 13808,
+      "insertions": 360,
+      "substitutions": 1141,
+      "deletions": 303,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 34,
+      "negation_errors": 8,
+      "clips": 1000,
+      "wer": 0.130648899188876,
+      "rare_recall": 0.812306101344364,
+      "medical_term_error_rate": 0.06017699115044248,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "blood",
+          3
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "temperature",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "tablet",
+          1
+        ],
+        [
+          "benign",
+          1
+        ],
+        [
+          "inflammatory",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": 0.8000995939081699,
+        "scored_emitted_words": 13865,
+        "emitted_words": 13865,
+        "omitted_reference_words": 303
+      }
+    },
+    "robello_plus_fixer": {
+      "rare_hits": 3149,
+      "rare_words": 3868,
+      "emitted_words": 13803,
+      "reference_words": 13808,
+      "insertions": 318,
+      "substitutions": 1123,
+      "deletions": 323,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 35,
+      "negation_errors": 6,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.12775202780996522,
+      "rare_recall": 0.8141158221302999,
+      "medical_term_error_rate": 0.061946902654867256,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          10
+        ],
+        [
+          "tumor",
+          4
+        ],
+        [
+          "blood",
+          3
+        ],
+        [
+          "abdomen",
+          2
+        ],
+        [
+          "respiratory",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "glucose",
+          1
+        ],
+        [
+          "temperature",
+          1
+        ],
+        [
+          "urinary",
+          1
+        ],
+        [
+          "infection",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 13803,
+        "omitted_reference_words": 323
+      }
+    },
+    "t1_robello": {
+      "rare_hits": 3149,
+      "rare_words": 3868,
+      "emitted_words": 13853,
+      "reference_words": 13808,
+      "insertions": 330,
+      "substitutions": 1161,
+      "deletions": 285,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 37,
+      "negation_errors": 2,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.12862108922363846,
+      "rare_recall": 0.8141158221302999,
+      "medical_term_error_rate": 0.06548672566371681,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "tumor",
+          4
+        ],
+        [
+          "abdomen",
+          3
+        ],
+        [
+          "glucose",
+          2
+        ],
+        [
+          "inflammatory",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "blood",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "temperature",
+          1
+        ],
+        [
+          "urinary",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 13853,
+        "omitted_reference_words": 285
+      }
+    },
+    "t2_robello_outbreak": {
+      "rare_hits": 3152,
+      "rare_words": 3868,
+      "emitted_words": 13945,
+      "reference_words": 13808,
+      "insertions": 433,
+      "substitutions": 1155,
+      "deletions": 296,
+      "medical_terms": 565,
+      "negations": 102,
+      "medical_term_errors": 36,
+      "negation_errors": 2,
+      "dropped_negations": 1,
+      "clips": 1000,
+      "wer": 0.13644264194669756,
+      "rare_recall": 0.8148914167528438,
+      "medical_term_error_rate": 0.06371681415929203,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          9
+        ],
+        [
+          "abdomen",
+          3
+        ],
+        [
+          "glucose",
+          2
+        ],
+        [
+          "inflammatory",
+          2
+        ],
+        [
+          "tumor",
+          2
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "blood",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ],
+        [
+          "temperature",
+          1
+        ],
+        [
+          "urinary",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 13945,
+        "omitted_reference_words": 296
+      }
+    },
+    "t3_two_draft": {
+      "rare_hits": 3155,
+      "rare_words": 3868,
+      "emitted_words": 13837,
+      "reference_words": 13808,
+      "insertions": 319,
+      "substitutions": 1101,
+      "deletions": 290,
+      "medical_terms": 565,
+      "medical_term_errors": 37,
+      "negations": 102,
+      "negation_errors": 6,
+      "clips": 1000,
+      "wer": 0.12384125144843569,
+      "rare_recall": 0.8156670113753878,
+      "medical_term_error_rate": 0.06548672566371681,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          8
+        ],
+        [
+          "tumor",
+          3
+        ],
+        [
+          "blood",
+          3
+        ],
+        [
+          "temperature",
+          2
+        ],
+        [
+          "inflammatory",
+          2
+        ],
+        [
+          "creatinine",
+          1
+        ],
+        [
+          "drug",
+          1
+        ],
+        [
+          "pain",
+          1
+        ],
+        [
+          "abdomen",
+          1
+        ],
+        [
+          "respiratory",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 13837,
+        "omitted_reference_words": 290
+      }
+    }
+  },
+  "paired_rare_recall_vs_baseline": {
+    "tuned_medium_plus_fixer": {
+      "gain": 0.017838676318510882,
+      "speaker_paired_95ci": [
+        0.006797583081570997,
+        0.02902902902902903
+      ]
+    },
+    "robello_plus_fixer": {
+      "gain": 0.01964839710444677,
+      "speaker_paired_95ci": [
+        0.010140984417511748,
+        0.029358274876591324
+      ]
+    },
+    "t1_robello": {
+      "gain": 0.01964839710444677,
+      "speaker_paired_95ci": [
+        0.013003569607343193,
+        0.02666666666666667
+      ]
+    },
+    "t2_robello_outbreak": {
+      "gain": 0.02042399172699072,
+      "speaker_paired_95ci": [
+        0.014199759326113117,
+        0.026885245901639345
+      ]
+    },
+    "t3_two_draft": {
+      "gain": 0.02119958634953467,
+      "speaker_paired_95ci": [
+        0.01320559295701709,
+        0.029541015625
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "started": "15:17:42 UTC",
+  "smoke": false,
+  "n_train": 3000,
+  "updated": "15:43:23 UTC",
+  "drafts_eval_sets": {
+    "rob:test_0": 0,
+    "rob:test_1": 0,
+    "rob:test_2": 0,
+    "rob:test_3": 0,
+    "rob:dev": 0,
+    "med:dev": 100
+  },
+  "drafts_train": {
+    "rob:train0": 572,
+    "rob:train1": 370,
+    "rob:train2": 575,
+    "rob:train3": 571,
+    "med:train0": 1318,
+    "med:train1": 1501
+  },
+  "synth": {
+    "clips": 1000,
+    "shards": [
+      "osynth_0"
+    ],
+    "reused": true
+  },
+  "outbreak_eval_set": {
+    "clips": 240,
+    "voices": 35,
+    "chars": 25437,
+    "shards": [
+      "oeval_0"
+    ]
+  },
+  "drafts_oeval": {
+    "rob:oeval": 240,
+    "med:oeval": 240
+  },
+  "drafts_synth": {
+    "rob:synth": 1000
+  },
+  "r1": {
+    "test_0": 250,
+    "test_1": 250,
+    "test_2": 250,
+    "test_3": 250,
+    "dev_0": 100,
+    "dev_1": 100,
+    "dev_2": 100,
+    "oeval_0": 240,
+    "medfix:oeval_0": 240
+  },
+  "r1_scored": true,
+  "curve": {
+    "third:dev_0": 100,
+    "third:dev_1": 100,
+    "third:dev_2": 100,
+    "two_thirds:dev_0": 100,
+    "two_thirds:dev_1": 100,
+    "two_thirds:dev_2": 100
+  }
+}

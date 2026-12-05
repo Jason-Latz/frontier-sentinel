@@ -1,0 +1,141 @@
+{
+  "started": "16:28:43 UTC",
+  "smoke": false,
+  "n_train": 3000,
+  "updated": "17:03:35 UTC",
+  "drafts_eval_sets": {
+    "rob:test_0": 0,
+    "rob:test_1": 0,
+    "rob:test_2": 0,
+    "rob:test_3": 0,
+    "rob:dev": 0,
+    "med:dev": 0
+  },
+  "drafts_train": {
+    "rob:train0": 0,
+    "rob:train1": 0,
+    "rob:train2": 0,
+    "rob:train3": 0,
+    "med:train0": 0,
+    "med:train1": 0
+  },
+  "synth": {
+    "clips": 1000,
+    "shards": [
+      "osynth_0"
+    ],
+    "reused": true
+  },
+  "outbreak_eval_set": {
+    "clips": 240,
+    "shards": [
+      "oeval_0"
+    ],
+    "reused": true
+  },
+  "drafts_oeval": {
+    "rob:oeval": 0,
+    "med:oeval": 0
+  },
+  "drafts_synth": {
+    "rob:synth": 0
+  },
+  "r1": {
+    "test_0": 250,
+    "test_1": 250,
+    "test_2": 250,
+    "test_3": 250,
+    "dev_0": 100,
+    "dev_1": 100,
+    "dev_2": 100,
+    "oeval_0": 240,
+    "medfix:oeval_0": 240
+  },
+  "r1_scored": true,
+  "curve": {
+    "third:dev_0": 100,
+    "third:dev_1": 100,
+    "third:dev_2": 100,
+    "two_thirds:dev_0": 100,
+    "two_thirds:dev_1": 100,
+    "two_thirds:dev_2": 100
+  },
+  "train": {
+    "t1_robello": {
+      "name": "t1_robello",
+      "step": 375,
+      "of": 375,
+      "examples": 3000,
+      "init": "/vol/sentinel/ckpt/fixer/final",
+      "tag_a": "draft_robello",
+      "tag_b": null,
+      "lr": 5e-05,
+      "minutes": 29.9
+    },
+    "t2_robello_outbreak": {
+      "name": "t2_robello_outbreak",
+      "step": 500,
+      "of": 500,
+      "examples": 4000,
+      "init": "/vol/sentinel/ckpt/fixer/final",
+      "tag_a": "draft_robello",
+      "tag_b": null,
+      "lr": 5e-05,
+      "minutes": 37.5
+    },
+    "t3_two_draft": {
+      "name": "t3_two_draft",
+      "step": 375,
+      "of": 375,
+      "examples": 3000,
+      "init": "/vol/sentinel/ckpt/fixer/final",
+      "tag_a": "draft_robello",
+      "tag_b": "draft_medium",
+      "lr": 5e-05,
+      "minutes": 27.3
+    }
+  },
+  "dialog_split": {
+    "dialog_test": 61,
+    "dialog_train": 154
+  },
+  "t4": {
+    "name": "t4_dialog",
+    "step": 57,
+    "of": 57,
+    "examples": 456,
+    "init": "/vol/sentinel/ckpt/fixer/final",
+    "tag_a": "draft_robello_dialog",
+    "tag_b": null,
+    "lr": 5e-05,
+    "minutes": 5.5
+  },
+  "dialog_push_pending": [],
+  "evals": {
+    "t1_robello:dev_0": 100,
+    "t1_robello:dev_1": 100,
+    "t1_robello:dev_2": 100,
+    "t1_robello:test_0": 250,
+    "t1_robello:test_1": 250,
+    "t1_robello:test_2": 250,
+    "t1_robello:test_3": 250,
+    "t1_robello:oeval_0": 240,
+    "t2_robello_outbreak:dev_0": 100,
+    "t2_robello_outbreak:dev_1": 100,
+    "t2_robello_outbreak:dev_2": 100,
+    "t2_robello_outbreak:test_0": 250,
+    "t2_robello_outbreak:test_1": 250,
+    "t2_robello_outbreak:test_2": 250,
+    "t2_robello_outbreak:test_3": 250,
+    "t2_robello_outbreak:oeval_0": 240,
+    "t3_two_draft:dev_0": 100,
+    "t3_two_draft:dev_1": 100,
+    "t3_two_draft:dev_2": 100,
+    "t3_two_draft:test_0": 250,
+    "t3_two_draft:test_1": 250,
+    "t3_two_draft:test_2": 250,
+    "t3_two_draft:test_3": 250,
+    "t3_two_draft:oeval_0": 240
+  },
+  "done": true
+}

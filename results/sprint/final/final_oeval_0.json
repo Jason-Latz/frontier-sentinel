@@ -1,0 +1,485 @@
+{
+  "split": "oeval_0",
+  "clips": 240,
+  "baseline": "robello_alone",
+  "systems": {
+    "robello_alone": "draft_robello",
+    "tuned_medium_alone": "draft_medium",
+    "robello_plus_fixer": "eval/sprint-r1",
+    "tuned_medium_plus_fixer": "eval/sprint-medfix",
+    "t1_robello": "eval/sprint-t1_robello",
+    "t2_robello_outbreak": "eval/sprint-t2_robello_outbreak",
+    "t3_two_draft": "eval/sprint-t3_two_draft"
+  },
+  "incomplete": {},
+  "models": {
+    "robello_alone": {
+      "rare_hits": 688,
+      "rare_words": 992,
+      "emitted_words": 3997,
+      "reference_words": 3951,
+      "insertions": 69,
+      "substitutions": 572,
+      "deletions": 23,
+      "medical_terms": 580,
+      "medical_term_errors": 78,
+      "negations": 37,
+      "clips": 240,
+      "wer": 0.16805871931156668,
+      "rare_recall": 0.6935483870967742,
+      "medical_term_error_rate": 0.13448275862068965,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          36
+        ],
+        [
+          "diarrhoea",
+          24
+        ],
+        [
+          "artesunate",
+          3
+        ],
+        [
+          "nurse",
+          3
+        ],
+        [
+          "artemether",
+          3
+        ],
+        [
+          "lumefantrine",
+          2
+        ],
+        [
+          "diagnosis",
+          1
+        ],
+        [
+          "malaria",
+          1
+        ],
+        [
+          "kwashiorkor",
+          1
+        ],
+        [
+          "amoxicillin",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3997,
+        "omitted_reference_words": 23
+      }
+    },
+    "tuned_medium_alone": {
+      "rare_hits": 735,
+      "rare_words": 992,
+      "emitted_words": 3942,
+      "reference_words": 3951,
+      "insertions": 40,
+      "substitutions": 467,
+      "deletions": 49,
+      "medical_terms": 580,
+      "medical_term_errors": 96,
+      "negations": 37,
+      "clips": 240,
+      "wer": 0.140723867375348,
+      "rare_recall": 0.7409274193548387,
+      "medical_term_error_rate": 0.16551724137931034,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          40
+        ],
+        [
+          "diarrhoea",
+          24
+        ],
+        [
+          "nurse",
+          13
+        ],
+        [
+          "kwashiorkor",
+          3
+        ],
+        [
+          "fever",
+          2
+        ],
+        [
+          "artemether",
+          2
+        ],
+        [
+          "tuberculosis",
+          1
+        ],
+        [
+          "measles",
+          1
+        ],
+        [
+          "metronidazole",
+          1
+        ],
+        [
+          "diagnosis",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3942,
+        "omitted_reference_words": 49
+      }
+    },
+    "robello_plus_fixer": {
+      "rare_hits": 848,
+      "rare_words": 992,
+      "emitted_words": 3948,
+      "reference_words": 3951,
+      "insertions": 31,
+      "substitutions": 346,
+      "deletions": 34,
+      "medical_terms": 580,
+      "medical_term_errors": 46,
+      "negations": 37,
+      "clips": 240,
+      "wer": 0.10402429764616553,
+      "rare_recall": 0.8548387096774194,
+      "medical_term_error_rate": 0.07931034482758621,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          30
+        ],
+        [
+          "diarrhoea",
+          4
+        ],
+        [
+          "tuberculosis",
+          3
+        ],
+        [
+          "kwashiorkor",
+          2
+        ],
+        [
+          "urine",
+          1
+        ],
+        [
+          "jaundice",
+          1
+        ],
+        [
+          "artemether",
+          1
+        ],
+        [
+          "lumefantrine",
+          1
+        ],
+        [
+          "fever",
+          1
+        ],
+        [
+          "artesunate",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3948,
+        "omitted_reference_words": 34
+      }
+    },
+    "tuned_medium_plus_fixer": {
+      "rare_hits": 874,
+      "rare_words": 992,
+      "emitted_words": 3956,
+      "reference_words": 3951,
+      "insertions": 34,
+      "substitutions": 328,
+      "deletions": 29,
+      "medical_terms": 580,
+      "medical_term_errors": 46,
+      "negations": 37,
+      "clips": 240,
+      "wer": 0.09896228802834725,
+      "rare_recall": 0.8810483870967742,
+      "medical_term_error_rate": 0.07931034482758621,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          32
+        ],
+        [
+          "diarrhoea",
+          4
+        ],
+        [
+          "nurse",
+          2
+        ],
+        [
+          "tuberculosis",
+          2
+        ],
+        [
+          "kwashiorkor",
+          2
+        ],
+        [
+          "measles",
+          1
+        ],
+        [
+          "jaundice",
+          1
+        ],
+        [
+          "artesunate",
+          1
+        ],
+        [
+          "ibuprofen",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3956,
+        "omitted_reference_words": 29
+      }
+    },
+    "t1_robello": {
+      "rare_hits": 793,
+      "rare_words": 992,
+      "emitted_words": 3984,
+      "reference_words": 3951,
+      "insertions": 57,
+      "substitutions": 452,
+      "deletions": 24,
+      "medical_terms": 580,
+      "medical_term_errors": 49,
+      "negations": 37,
+      "clips": 240,
+      "wer": 0.134902556314857,
+      "rare_recall": 0.7993951612903226,
+      "medical_term_error_rate": 0.08448275862068966,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          31
+        ],
+        [
+          "diarrhoea",
+          4
+        ],
+        [
+          "tuberculosis",
+          3
+        ],
+        [
+          "fever",
+          2
+        ],
+        [
+          "diagnosis",
+          1
+        ],
+        [
+          "kwashiorkor",
+          1
+        ],
+        [
+          "amoxicillin",
+          1
+        ],
+        [
+          "jaundice",
+          1
+        ],
+        [
+          "salbutamol",
+          1
+        ],
+        [
+          "nurse",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3984,
+        "omitted_reference_words": 24
+      }
+    },
+    "t2_robello_outbreak": {
+      "rare_hits": 913,
+      "rare_words": 992,
+      "emitted_words": 3980,
+      "reference_words": 3951,
+      "insertions": 53,
+      "substitutions": 206,
+      "deletions": 24,
+      "medical_terms": 580,
+      "negations": 37,
+      "medical_term_errors": 6,
+      "clips": 240,
+      "wer": 0.07162743609212857,
+      "rare_recall": 0.9203629032258065,
+      "medical_term_error_rate": 0.010344827586206896,
+      "frequent_medical_term_errors": [
+        [
+          "nurse",
+          2
+        ],
+        [
+          "jaundice",
+          1
+        ],
+        [
+          "artemether",
+          1
+        ],
+        [
+          "lumefantrine",
+          1
+        ],
+        [
+          "artesunate",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3980,
+        "omitted_reference_words": 24
+      }
+    },
+    "t3_two_draft": {
+      "rare_hits": 842,
+      "rare_words": 992,
+      "emitted_words": 3974,
+      "reference_words": 3951,
+      "insertions": 51,
+      "substitutions": 391,
+      "deletions": 28,
+      "medical_terms": 580,
+      "medical_term_errors": 46,
+      "negations": 37,
+      "clips": 240,
+      "wer": 0.11895722601872943,
+      "rare_recall": 0.8487903225806451,
+      "medical_term_error_rate": 0.07931034482758621,
+      "frequent_medical_term_errors": [
+        [
+          "patient",
+          28
+        ],
+        [
+          "diarrhoea",
+          5
+        ],
+        [
+          "nurse",
+          3
+        ],
+        [
+          "artemether",
+          2
+        ],
+        [
+          "tuberculosis",
+          1
+        ],
+        [
+          "fever",
+          1
+        ],
+        [
+          "diagnosis",
+          1
+        ],
+        [
+          "measles",
+          1
+        ],
+        [
+          "kwashiorkor",
+          1
+        ],
+        [
+          "jaundice",
+          1
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 3974,
+        "omitted_reference_words": 28
+      }
+    }
+  },
+  "paired_rare_recall_vs_baseline": {
+    "tuned_medium_alone": {
+      "gain": 0.0473790322580645,
+      "speaker_paired_95ci": [
+        0.01646090534979424,
+        0.07584830339321358
+      ]
+    },
+    "robello_plus_fixer": {
+      "gain": 0.16129032258064513,
+      "speaker_paired_95ci": [
+        0.1284796573875803,
+        0.19222903885480572
+      ]
+    },
+    "tuned_medium_plus_fixer": {
+      "gain": 0.1875,
+      "speaker_paired_95ci": [
+        0.15587044534412955,
+        0.21658536585365853
+      ]
+    },
+    "t1_robello": {
+      "gain": 0.10584677419354838,
+      "speaker_paired_95ci": [
+        0.07991803278688525,
+        0.13257965056526208
+      ]
+    },
+    "t2_robello_outbreak": {
+      "gain": 0.22681451612903225,
+      "speaker_paired_95ci": [
+        0.20140280561122245,
+        0.254841997961264
+      ]
+    },
+    "t3_two_draft": {
+      "gain": 0.15524193548387089,
+      "speaker_paired_95ci": [
+        0.12985685071574643,
+        0.17725409836065573
+      ]
+    }
+  }
+}

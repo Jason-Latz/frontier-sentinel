@@ -1,0 +1,523 @@
+{
+  "split": "dialog_0",
+  "clips": 215,
+  "baseline": "robello_alone",
+  "systems": {
+    "robello_alone": "draft_robello_dialog",
+    "robello_plus_fixer": "eval/sprint-dialog-robello-fixer",
+    "robello_prompt_alone": "draft_robello_prompt_dialog",
+    "robello_prompt_plus_fixer": "eval/sprint-dialog-prompt-frozen",
+    "t1_robello": "eval/sprint-dialog-t1_robello",
+    "t2_robello_outbreak": "eval/sprint-dialog-t2_robello_outbreak",
+    "t3_two_draft": "eval/sprint-dialog-t3_two_draft"
+  },
+  "incomplete": {},
+  "models": {
+    "robello_alone": {
+      "rare_hits": 509,
+      "rare_words": 639,
+      "emitted_words": 10467,
+      "reference_words": 11113,
+      "insertions": 360,
+      "substitutions": 850,
+      "deletions": 1006,
+      "medical_terms": 732,
+      "medical_term_errors": 120,
+      "negations": 609,
+      "negation_errors": 96,
+      "dropped_negations": 65,
+      "clips": 215,
+      "wer": 0.1994061009628363,
+      "rare_recall": 0.7965571205007824,
+      "medical_term_error_rate": 0.16393442622950818,
+      "frequent_medical_term_errors": [
+        [
+          "doctor",
+          16
+        ],
+        [
+          "pain",
+          11
+        ],
+        [
+          "medication",
+          10
+        ],
+        [
+          "drugs",
+          9
+        ],
+        [
+          "drug",
+          8
+        ],
+        [
+          "fever",
+          8
+        ],
+        [
+          "diarrhoea",
+          6
+        ],
+        [
+          "surgery",
+          4
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "breath",
+          3
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10467,
+        "omitted_reference_words": 1006
+      }
+    },
+    "robello_plus_fixer": {
+      "rare_hits": 528,
+      "rare_words": 639,
+      "emitted_words": 10605,
+      "reference_words": 11113,
+      "insertions": 433,
+      "substitutions": 1070,
+      "deletions": 941,
+      "medical_terms": 732,
+      "medical_term_errors": 119,
+      "negations": 609,
+      "negation_errors": 205,
+      "dropped_negations": 56,
+      "clips": 215,
+      "wer": 0.21992261315576353,
+      "rare_recall": 0.8262910798122066,
+      "medical_term_error_rate": 0.16256830601092895,
+      "frequent_medical_term_errors": [
+        [
+          "doctor",
+          21
+        ],
+        [
+          "drug",
+          10
+        ],
+        [
+          "pain",
+          10
+        ],
+        [
+          "medication",
+          9
+        ],
+        [
+          "drugs",
+          8
+        ],
+        [
+          "fever",
+          8
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "surgery",
+          3
+        ],
+        [
+          "allergy",
+          3
+        ],
+        [
+          "breath",
+          3
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10605,
+        "omitted_reference_words": 941
+      }
+    },
+    "robello_prompt_alone": {
+      "rare_hits": 502,
+      "rare_words": 639,
+      "emitted_words": 10179,
+      "reference_words": 11113,
+      "insertions": 277,
+      "substitutions": 799,
+      "deletions": 1211,
+      "medical_terms": 732,
+      "medical_term_errors": 122,
+      "negations": 609,
+      "negation_errors": 102,
+      "dropped_negations": 70,
+      "clips": 215,
+      "wer": 0.20579501484747592,
+      "rare_recall": 0.7856025039123631,
+      "medical_term_error_rate": 0.16666666666666666,
+      "frequent_medical_term_errors": [
+        [
+          "medication",
+          12
+        ],
+        [
+          "doctor",
+          10
+        ],
+        [
+          "drugs",
+          9
+        ],
+        [
+          "pain",
+          9
+        ],
+        [
+          "drug",
+          8
+        ],
+        [
+          "fever",
+          8
+        ],
+        [
+          "diarrhoea",
+          6
+        ],
+        [
+          "surgery",
+          5
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "swelling",
+          4
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10179,
+        "omitted_reference_words": 1211
+      }
+    },
+    "robello_prompt_plus_fixer": {
+      "rare_hits": 524,
+      "rare_words": 639,
+      "emitted_words": 10484,
+      "reference_words": 11113,
+      "insertions": 397,
+      "substitutions": 1051,
+      "deletions": 1026,
+      "medical_terms": 732,
+      "medical_term_errors": 116,
+      "negations": 609,
+      "negation_errors": 203,
+      "dropped_negations": 54,
+      "clips": 215,
+      "wer": 0.22262215423378026,
+      "rare_recall": 0.8200312989045383,
+      "medical_term_error_rate": 0.15846994535519127,
+      "frequent_medical_term_errors": [
+        [
+          "doctor",
+          18
+        ],
+        [
+          "medication",
+          11
+        ],
+        [
+          "drug",
+          10
+        ],
+        [
+          "pain",
+          9
+        ],
+        [
+          "drugs",
+          8
+        ],
+        [
+          "fever",
+          8
+        ],
+        [
+          "surgery",
+          4
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "allergy",
+          3
+        ],
+        [
+          "breath",
+          3
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10484,
+        "omitted_reference_words": 1026
+      }
+    },
+    "t1_robello": {
+      "rare_hits": 517,
+      "rare_words": 639,
+      "emitted_words": 10536,
+      "reference_words": 11113,
+      "insertions": 398,
+      "substitutions": 1011,
+      "deletions": 975,
+      "medical_terms": 732,
+      "medical_term_errors": 116,
+      "negations": 609,
+      "negation_errors": 180,
+      "dropped_negations": 57,
+      "clips": 215,
+      "wer": 0.21452353099973004,
+      "rare_recall": 0.809076682316119,
+      "medical_term_error_rate": 0.15846994535519127,
+      "frequent_medical_term_errors": [
+        [
+          "doctor",
+          20
+        ],
+        [
+          "medication",
+          10
+        ],
+        [
+          "pain",
+          10
+        ],
+        [
+          "drug",
+          8
+        ],
+        [
+          "drugs",
+          8
+        ],
+        [
+          "fever",
+          8
+        ],
+        [
+          "surgery",
+          4
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "diarrhoea",
+          4
+        ],
+        [
+          "breath",
+          3
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10536,
+        "omitted_reference_words": 975
+      }
+    },
+    "t2_robello_outbreak": {
+      "rare_hits": 520,
+      "rare_words": 639,
+      "emitted_words": 10543,
+      "reference_words": 11113,
+      "insertions": 412,
+      "substitutions": 985,
+      "deletions": 982,
+      "medical_terms": 732,
+      "medical_term_errors": 114,
+      "negations": 609,
+      "negation_errors": 171,
+      "dropped_negations": 62,
+      "clips": 215,
+      "wer": 0.21407360748672727,
+      "rare_recall": 0.8137715179968701,
+      "medical_term_error_rate": 0.1557377049180328,
+      "frequent_medical_term_errors": [
+        [
+          "doctor",
+          17
+        ],
+        [
+          "medication",
+          10
+        ],
+        [
+          "pain",
+          10
+        ],
+        [
+          "drug",
+          8
+        ],
+        [
+          "drugs",
+          8
+        ],
+        [
+          "fever",
+          8
+        ],
+        [
+          "surgery",
+          4
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "breath",
+          3
+        ],
+        [
+          "diarrhoea",
+          3
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10543,
+        "omitted_reference_words": 982
+      }
+    },
+    "t3_two_draft": {
+      "rare_hits": 526,
+      "rare_words": 639,
+      "emitted_words": 10521,
+      "reference_words": 11113,
+      "insertions": 432,
+      "substitutions": 982,
+      "deletions": 1024,
+      "medical_terms": 732,
+      "medical_term_errors": 115,
+      "negations": 609,
+      "negation_errors": 199,
+      "dropped_negations": 66,
+      "clips": 215,
+      "wer": 0.21938270494016018,
+      "rare_recall": 0.8231611893583725,
+      "medical_term_error_rate": 0.15710382513661203,
+      "frequent_medical_term_errors": [
+        [
+          "doctor",
+          16
+        ],
+        [
+          "pain",
+          11
+        ],
+        [
+          "medication",
+          10
+        ],
+        [
+          "drug",
+          9
+        ],
+        [
+          "drugs",
+          8
+        ],
+        [
+          "fever",
+          7
+        ],
+        [
+          "diarrhoea",
+          5
+        ],
+        [
+          "fatigue",
+          4
+        ],
+        [
+          "surgery",
+          3
+        ],
+        [
+          "vomiting",
+          3
+        ]
+      ],
+      "confidence": {
+        "auroc": null,
+        "scored_emitted_words": 0,
+        "emitted_words": 10521,
+        "omitted_reference_words": 1024
+      }
+    }
+  },
+  "paired_rare_recall_vs_baseline": {
+    "robello_plus_fixer": {
+      "gain": 0.029733959311424196,
+      "speaker_paired_95ci": [
+        0.013803680981595092,
+        0.04753199268738574
+      ]
+    },
+    "robello_prompt_alone": {
+      "gain": -0.010954616588419341,
+      "speaker_paired_95ci": [
+        -0.03442879499217527,
+        0.009541984732824428
+      ]
+    },
+    "robello_prompt_plus_fixer": {
+      "gain": 0.023474178403755874,
+      "speaker_paired_95ci": [
+        0.003931847968545216,
+        0.04355400696864112
+      ]
+    },
+    "t1_robello": {
+      "gain": 0.012519561815336533,
+      "speaker_paired_95ci": [
+        0.004754358161648178,
+        0.02262443438914027
+      ]
+    },
+    "t2_robello_outbreak": {
+      "gain": 0.017214397496087663,
+      "speaker_paired_95ci": [
+        0.006666666666666667,
+        0.030405405405405407
+      ]
+    },
+    "t3_two_draft": {
+      "gain": 0.026604068857590035,
+      "speaker_paired_95ci": [
+        0.005319148936170213,
+        0.04931972789115646
+      ]
+    }
+  }
+}
