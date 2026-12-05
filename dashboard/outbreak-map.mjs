@@ -7,7 +7,7 @@ const COLORS = {
 const KEY_PLACES = new Set(["guéckédou", "méliandou", "guélo", "tékoulo"]);
 const arc = (ctx, x, y, r) => { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 2 * Math.PI); };
 const zoomTransform = (el, offset, scale) => L.DomUtil.setTransform(el, offset, scale);
-const DROP_MS = 240, PULSE_MS = 1200, LINK_MS = 680, RING_MS = 1900;
+const DROP_MS = 240, PULSE_MS = 1200, LINK_MS = 820, RING_MS = 2150, RING_DELAY_MS = 350;
 const linkKey = ({ a, b, kind }) => JSON.stringify([a < b ? a : b, a < b ? b : a, kind]);
 const easeOut = (t) => 1 - (1 - t) ** 3;
 const mix = (a, b, t) => a + (b - a) * t;
@@ -190,10 +190,10 @@ export function createOutbreakMap(onSelect) {
       const started = rings.get(id);
       if (started === undefined) continue;
       for (let i = 0; i < 2; i++) {
-        const progress = (now - started - i * 300) / (RING_MS - 300);
+        const progress = (now - started - i * RING_DELAY_MS) / (RING_MS - RING_DELAY_MS);
         if (progress < 0 || progress >= 1) continue;
         ctx.beginPath(); arc(ctx, x, y, 14 + (1 - (1 - progress) ** 2) * (r + 50));
-        ctx.strokeStyle = COLORS.alert; ctx.globalAlpha = (1 - progress) * .68; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = COLORS.alert; ctx.globalAlpha = (1 - progress) ** 1.25 * .56; ctx.lineWidth = 1.75; ctx.stroke();
       }
       ctx.globalAlpha = 1;
     }
@@ -349,7 +349,7 @@ export function createOutbreakMap(onSelect) {
           const narrow = matchMedia("(max-width: 899px)").matches;
           map.panInside([v.lat, v.lon], {
             paddingTopLeft: L.point(narrow ? 34 : 64, narrow ? 90 : 100),
-            paddingBottomRight: L.point(narrow ? 34 : drawer.offsetWidth + 64, narrow ? drawer.offsetHeight + 50 : 145),
+            paddingBottomRight: L.point(narrow ? 34 : drawer.offsetWidth + 120, narrow ? drawer.offsetHeight + 50 : 145),
             animate: !reduceMotion.matches,
           });
         }

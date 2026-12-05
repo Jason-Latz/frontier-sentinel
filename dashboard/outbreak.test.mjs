@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { traceLink } from "./outbreak-map.mjs";
-import { caseLinks, createLiveState, loadSnapshot, placeKey, QUIET, receiveRecord, replayFrame, spiralOffset, wordDiff } from "./outbreak-model.mjs";
+import { caseLinks, createLiveState, loadSnapshot, placeKey, QUIET, receiveRecord, replayFrame, savedCaseSelection, spiralOffset, wordDiff } from "./outbreak-model.mjs";
 
 const replay = JSON.parse(readFileSync(new URL("./fixtures/outbreak_replay.json", import.meta.url), "utf8"));
 
@@ -57,6 +57,18 @@ test("only unseen SSE inserts are treated as live arrivals", () => {
   loadSnapshot(live, { records: [], nodes: [], edges: [], alert: QUIET });
   assert.equal(receiveRecord(live, { ...payload, updated: true }), false);
   assert.equal(live.records.get("a"), record);
+});
+
+test("a saved inspector selection is restored only when its record is in the live snapshot", () => {
+  const record = { record_id: "a" };
+  const live = createLiveState();
+  const selection = { id: "a", automatic: false };
+  const stored = JSON.stringify(selection);
+  loadSnapshot(live, { records: [record], nodes: [], edges: [], alert: QUIET });
+  assert.deepEqual(savedCaseSelection(live.records, stored), selection);
+  assert.equal(savedCaseSelection(live.records, "invalid"), null);
+  loadSnapshot(live, { records: [], nodes: [], edges: [], alert: QUIET });
+  assert.equal(savedCaseSelection(live.records, stored), null);
 });
 
 test("animated links trace a continuous portion of the same quadratic arc", () => {
