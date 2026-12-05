@@ -8,6 +8,7 @@ from pollapp.app import create_app
 
 CFG = json.loads((Path(__file__).resolve().parent.parent / "questions.json").read_text())
 QIDS = [q["id"] for q in CFG["questions"]]
+N1 = [q["id"] for q in CFG["questions"]].index("q1")  # NIH question; q0 opens the poll
 
 
 def client(monkeypatch=None, key=None):
@@ -96,11 +97,11 @@ def test_aggregation_pct_and_room_guess(app_client):
     picks = [1, 1, 1, 4]
     for p in picks:
         assert new_voter(app_client.app).post("/api/vote", json=answers(p)).status_code == 200
-    q1 = app_client.get("/results.json").json()["questions"][0]
+    q1 = app_client.get("/results.json").json()["questions"][N1]
     assert q1["answered"] == 4
     assert [o["count"] for o in q1["options"]] == [0, 3, 0, 0, 1, 0]
     assert [o["pct"] for o in q1["options"]] == [0, 75, 0, 0, 25, 0]
-    assert q1["room_guess"] == CFG["questions"][0]["options"][1]
+    assert q1["room_guess"] == CFG["questions"][N1]["options"][1]
     assert q1["room_guess_index"] == 1
 
 
@@ -113,25 +114,25 @@ def test_empty_results(app_client):
 def test_reveal_marks_truth_and_gap(app_client):
     for p in [1, 1, 4]:
         new_voter(app_client.app).post("/api/vote", json=answers(p))
-    before = app_client.get("/results.json").json()["questions"][0]
+    before = app_client.get("/results.json").json()["questions"][N1]
     assert before["revealed"] is False and "answer_index" not in before and "truth" not in before
     r = app_client.post("/api/reveal", json={"id": "q1"})
     assert r.json()["revealed"] == ["q1"]
     q = app_client.get("/results.json").json()["questions"]
-    assert q[0]["revealed"] and q[0]["answer_index"] == CFG["questions"][0]["answer"]
-    assert q[0]["truth"] == "49x"
-    assert q[0]["gap"] == "The room guessed 2x to 5x; it is 49x."
-    assert q[0]["correct_pct"] == 33
-    assert q[1]["revealed"] is False
+    assert q[N1]["revealed"] and q[N1]["answer_index"] == CFG["questions"][N1]["answer"]
+    assert q[N1]["truth"] == "49x"
+    assert q[N1]["gap"] == "The room guessed 2x to 5x; it is 49x."
+    assert q[N1]["correct_pct"] == 33
+    assert q[N1 + 1]["revealed"] is False
     app_client.post("/api/reveal", json={"id": "q1", "on": False})
-    assert app_client.get("/results.json").json()["questions"][0]["revealed"] is False
+    assert app_client.get("/results.json").json()["questions"][N1]["revealed"] is False
 
 
 def test_reveal_all_and_hide_all(app_client):
     assert app_client.post("/api/reveal", json={"all": True}).json()["revealed"] == sorted(QIDS)
     q = app_client.get("/results.json").json()["questions"]
     assert all(x["revealed"] for x in q)
-    assert q[1]["gap"] == "The room said nothing yet; it is malaria."
+    assert q[N1 + 1]["gap"] == "The room said nothing yet; it is malaria."
     assert app_client.post("/api/reveal", json={"all": False}).json()["revealed"] == []
     assert app_client.post("/api/reveal", json={"id": "nope"}).status_code == 400
 
@@ -227,6 +228,6 @@ def test_modal_dict_store_persists_and_reloads(monkeypatch):
     restarted.d = FakeDict(saved)
     with TestClient(create_app(store=restarted)) as c:
         res = c.get("/results.json").json()
-        assert res["count"] == 1 and res["questions"][1]["revealed"] is True
+        assert res["count"] == 1 and res["questions"][N1 + 1]["revealed"] is True
         c.post("/api/reset")
     assert restarted.d.data == {}

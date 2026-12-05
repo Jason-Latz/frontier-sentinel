@@ -1,10 +1,40 @@
 {
-  "title": "Frontier Sentinel: 4 quick guesses",
+  "title": "Frontier Sentinel: 5 quick guesses",
   "questions": [
+    {
+      "id": "q0",
+      "prompt": "What killed the most people in the 20th century?",
+      "options": [
+        "World War I",
+        "World War II",
+        "Every war of the century combined",
+        "The 1918 flu",
+        "Smallpox",
+        "HIV/AIDS"
+      ],
+      "answer": 4,
+      "truth": "Smallpox",
+      "detail": "About 300 million deaths in the 20th century alone, more than every war of the century combined (about 231 million, counting war-caused famine and disease) and about 6x the 1918 flu (about 50 million)",
+      "reveal": "The room said {room}; it was smallpox, about 300 million.",
+      "source": "Smallpox: D.A. Henderson, 'The eradication of smallpox' (quoted by Our World in Data; WHO range 300-500M). Wars: Leitenberg 2006, Deaths in Wars and Conflicts in the 20th Century (UMD CISSM), 231M. 1918 flu: CDC, about 50M worldwide.",
+      "source_url": "https://ourworldindata.org/smallpox",
+      "figures_millions": {
+        "smallpox_20th_century": 300,
+        "all_20th_century_wars_leitenberg": 231,
+        "flu_1918": 50
+      }
+    },
     {
       "id": "q1",
       "prompt": "NIH spent about how many times more on cancer than on pneumonia research in FY2025?",
-      "options": ["Less than 2x", "2x to 5x", "6x to 10x", "11x to 25x", "26x to 60x", "More than 60x"],
+      "options": [
+        "Less than 2x",
+        "2x to 5x",
+        "6x to 10x",
+        "11x to 25x",
+        "26x to 60x",
+        "More than 60x"
+      ],
       "answer": 4,
       "truth": "49x",
       "detail": "Cancer $7,853M vs pneumonia $159M (NIH RCDC, FY2025)",
@@ -15,7 +45,14 @@
     {
       "id": "q2",
       "prompt": "After the first month of life, what is the single largest killer of children under 5 worldwide?",
-      "options": ["Pneumonia", "Diarrhoea", "Malaria", "Measles", "HIV/AIDS", "Injuries"],
+      "options": [
+        "Pneumonia",
+        "Diarrhoea",
+        "Malaria",
+        "Measles",
+        "HIV/AIDS",
+        "Injuries"
+      ],
       "answer": 2,
       "truth": "Malaria",
       "detail": "17% of deaths after the first month (UN IGME 2024 data)",
@@ -26,7 +63,13 @@
     {
       "id": "q3",
       "prompt": "In the 2014 West Africa Ebola outbreak, how long from the first case until the world was notified?",
-      "options": ["Under 1 week", "1 to 4 weeks", "5 to 8 weeks", "9 to 13 weeks", "More than 13 weeks"],
+      "options": [
+        "Under 1 week",
+        "1 to 4 weeks",
+        "5 to 8 weeks",
+        "9 to 13 weeks",
+        "More than 13 weeks"
+      ],
       "answer": 3,
       "truth": "About 12 weeks",
       "detail": "Index child fell ill 26 Dec 2013; WHO notified 23 Mar 2014 (87 days)",
@@ -37,7 +80,13 @@
     {
       "id": "q4",
       "prompt": "Who do you think is the first person to see a sick child in rural sub-Saharan Africa?",
-      "options": ["A doctor", "A nurse at a clinic", "A community health worker", "A traditional healer", "A drug shop or pharmacy"],
+      "options": [
+        "A doctor",
+        "A nurse at a clinic",
+        "A community health worker",
+        "A traditional healer",
+        "A drug shop or pharmacy"
+      ],
       "answer": 2,
       "truth": "A community health worker",
       "detail": "Often a volunteer with a cheap phone and no signal",
