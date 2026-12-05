@@ -214,17 +214,22 @@ SENSITIVITY = {
     "funeral_recall_40pct": {"p_report_event": 0.4},
     "households_recorded_50pct": {"p_report_household": 0.5},
     "no_household_or_event_recorded": {"p_report_event": 0.0, "p_report_household": 0.0},
+    "funeral_draws_from_whole_district": {"p_attendee_far": 0.8},
+    "far_funeral_and_no_links_recorded": {"p_attendee_far": 0.8, "p_report_event": 0.0, "p_report_household": 0.0},
     "chw_coverage_40pct": {"p_chw": 0.4},
     "status_quo_fast_3d_review_90pct_on_time": {"review_lag_days": 3, "facility_report_on_time": 0.9},
     "background_unusual_8pct": {"background_unusual": 0.08},
 }
 
 
-def sensitivity(ex, worlds_per_cell, null_worlds, seed, out):
+def sensitivity(ex, worlds_per_cell, null_worlds, seed, out, only=None):
     """Re-run the benchmark under one changed assumption at a time (smaller n), headline numbers only."""
     h = str(HEADLINE)
-    rows = {}
+    path = out / "sensitivity.json"
+    rows = json.loads(path.read_text())["scenarios"] if only and path.exists() else {}
     for name, o in SENSITIVITY.items():
+        if only and name not in only:
+            continue
         res = list(ex.map(run_world, jobs(worlds_per_cell, null_worlds, seed, o), chunksize=4))
         rep = analyse(res, targets=[HEADLINE])
         rows[name] = {"overrides": o, "median_days": {k: (d["matched"][h] or {}).get("median_days")
@@ -239,8 +244,8 @@ def sensitivity(ex, worlds_per_cell, null_worlds, seed, out):
               f"A-C paired={rows[name]['paired_days_earlier'].get('A_status_quo_c2_minus_C_records_server_rule')}")
     payload = {"headline_false_alarms_per_district_month": HEADLINE, "worlds_per_cell": worlds_per_cell,
                "n_cluster_worlds": worlds_per_cell * len(GRID_R) * len(GRID_G), "n_null_worlds": null_worlds,
-               "scenarios": rows}
-    (out / "sensitivity.json").write_text(json.dumps(payload, indent=1))
+               "scenarios": {k: rows[k] for k in SENSITIVITY if k in rows}}
+    path.write_text(json.dumps(payload, indent=1))
 
 
 def main():
@@ -251,12 +256,13 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--sensitivity", action="store_true", help="only run the one-assumption-at-a-time sweep")
+    ap.add_argument("--scenarios", nargs="*", help="with --sensitivity: only these rows (others kept from json)")
     a = ap.parse_args()
     t0 = time.time()
     if a.sensitivity:
         a.out.mkdir(parents=True, exist_ok=True)
         with ProcessPoolExecutor(a.jobs) as ex:
-            sensitivity(ex, max(20, a.worlds_per_cell // 3), max(60, a.null_worlds // 2), a.seed, a.out)
+            sensitivity(ex, max(20, a.worlds_per_cell // 3), max(60, a.null_worlds // 2), a.seed, a.out, a.scenarios)
         print(f"sensitivity done in {time.time() - t0:.0f} s")
         return
     js = jobs(a.worlds_per_cell, a.null_worlds, a.seed)

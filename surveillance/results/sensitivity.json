@@ -111,6 +111,62 @@
     "B_weekly_no_delay_c2_minus_C_records_scan": 0.0
    }
   },
+  "funeral_draws_from_whole_district": {
+   "overrides": {
+    "p_attendee_far": 0.8
+   },
+   "median_days": {
+    "A_status_quo_c2": 55.0,
+    "A_status_quo_threshold": 55.0,
+    "B_weekly_no_delay_c2": 41.0,
+    "C_records_server_rule": 29.0,
+    "C_records_scan": 46.0
+   },
+   "p_detect_before_30_cases": {
+    "A_status_quo_c2": 0.15789473684210525,
+    "A_status_quo_threshold": 0.10902255639097744,
+    "B_weekly_no_delay_c2": 0.31203007518796994,
+    "C_records_server_rule": 0.9060150375939849,
+    "C_records_scan": 0.39097744360902253
+   },
+   "paired_days_earlier": {
+    "A_status_quo_c2_minus_C_records_server_rule": 21.0,
+    "A_status_quo_threshold_minus_C_records_server_rule": 21.0,
+    "B_weekly_no_delay_c2_minus_C_records_server_rule": 11.0,
+    "A_status_quo_c2_minus_C_records_scan": 9.0,
+    "A_status_quo_threshold_minus_C_records_scan": 7.0,
+    "B_weekly_no_delay_c2_minus_C_records_scan": 0.0
+   }
+  },
+  "far_funeral_and_no_links_recorded": {
+   "overrides": {
+    "p_attendee_far": 0.8,
+    "p_report_event": 0.0,
+    "p_report_household": 0.0
+   },
+   "median_days": {
+    "A_status_quo_c2": 55.0,
+    "A_status_quo_threshold": 55.0,
+    "B_weekly_no_delay_c2": 41.0,
+    "C_records_server_rule": 32.0,
+    "C_records_scan": 46.0
+   },
+   "p_detect_before_30_cases": {
+    "A_status_quo_c2": 0.15789473684210525,
+    "A_status_quo_threshold": 0.10902255639097744,
+    "B_weekly_no_delay_c2": 0.31203007518796994,
+    "C_records_server_rule": 0.8759398496240601,
+    "C_records_scan": 0.39097744360902253
+   },
+   "paired_days_earlier": {
+    "A_status_quo_c2_minus_C_records_server_rule": 20.5,
+    "A_status_quo_threshold_minus_C_records_server_rule": 19.5,
+    "B_weekly_no_delay_c2_minus_C_records_server_rule": 10.0,
+    "A_status_quo_c2_minus_C_records_scan": 9.0,
+    "A_status_quo_threshold_minus_C_records_scan": 7.0,
+    "B_weekly_no_delay_c2_minus_C_records_scan": 0.0
+   }
+  },
   "chw_coverage_40pct": {
    "overrides": {
     "p_chw": 0.4

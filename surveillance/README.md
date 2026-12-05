@@ -31,6 +31,8 @@ noise of about one week, the weekly review step):**
 | Funeral mentioned by 40% (not 80%) | 55 | 27 | 20 |
 | Households recorded for 50% | 55 | 27 | 20 |
 | No household or event recorded at all | 55 | 28 | 19 |
+| Funeral draws 80% of attendees from anywhere in the district | 55 | 29 | 21 |
+| Same, and no household or event recorded | 55 | 32 | 20.5 |
 | CHW sees 40% of cases (not 70%) | 48 | 32.5 | 14.5 |
 | Faster status quo: 3-day review, 90% on time | 47.5 | 27 | 16 |
 | Twice the background unusual cases (8%) | 55 | 34 | 21 |
@@ -38,8 +40,10 @@ noise of about one week, the weekly review step):**
 Honest reading: in this simulator the explicit household and funeral fields add about one day, because
 cluster cases are close together and the server rule already links unusual cases seen within 7 days in the
 same or a nearby village (2 km). The gain comes from daily, per-patient reports with warning signals and a
-rule that chains nearby unusual cases. Household and event links would matter more when a shared event
-draws people from far apart; our funeral only draws from the home village and its 4 nearest neighbours.
+rule that chains nearby unusual cases. Even when the funeral draws people from across the district,
+dropping the links costs only 3 days: after the funeral, each scattered attendee seeds a local chain of
+nearby cases that the proximity rule catches on its own. Links would matter more for sparse, fast
+scattering (few cases per village), which this generic branching process rarely produces.
 CHW coverage is the assumption that moves the result most.
 
 ![days to alert](results/detection.png)
