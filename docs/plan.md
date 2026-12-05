@@ -19,7 +19,7 @@ payoff: every conversation leaves a structured case record that flows into the s
    vs a Whisper baseline, vs our LoRA-tuned E4B. AfriSpeech-200 (200 h, clinical) requested Fri 9:20 pm;
    approval is manual and other requests have sat for days, so plan without it.
 2. Text: AfriMed-QA v2 (15,275 rows, open to us). Caveat: MedGemma 1 trained on 1,003 AfriMed-QA examples
-   (MedGemma tech report), so dedupe against that and say so on the slide.
+   (MedGemma tech report), so remove that overlap and add a fresh held-out set.
 3. Chart: stock vs tuned, per task. "Better at what you do, measured."
 
 ## MedGemma 2 card facts (read Fri 10:15 pm)
