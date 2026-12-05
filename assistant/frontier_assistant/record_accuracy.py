@@ -29,16 +29,26 @@ class Whisper:
         return out["text"].strip()
 
 
+class Corrected(str):
+    """The corrected transcript; `.draft` keeps the Whisper draft it was fixed from."""
+
+    draft: str = ""
+
+
 class RecordAccuracyPass:
     def __init__(self, draft: Callable[[Any], str], fix: Callable[[Any, str], str]):
         self.draft = draft
         self.fix = fix
 
-    def __call__(self, wav_16k: Any) -> str:
-        corrected = []
+    def __call__(self, wav_16k: Any) -> Corrected:
+        drafts, corrected = [], []
         for clip in chunk(wav_16k):
-            text = self.fix(clip, self.draft(clip)).strip()
+            draft = self.draft(clip).strip()
+            text = self.fix(clip, draft).strip()
             if not text:
                 raise ValueError("fixer returned an empty transcript chunk")
+            drafts.append(draft)
             corrected.append(text)
-        return " ".join(corrected)
+        out = Corrected(" ".join(corrected))
+        out.draft = " ".join(drafts)
+        return out

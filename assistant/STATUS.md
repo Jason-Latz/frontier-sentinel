@@ -24,7 +24,7 @@ reporter, location and pseudonymous identity metadata. It drafts the transcript 
 and fixes the draft using the [overnight benchmark prompt](../bench/modal_scripts/sentinel_overnight.py).
 It extracts the clinical fields and recalculates the signals from the corrected transcript before saving
 and forwarding the rebuilt record. The response has the usual consult shape. The sync path does not save
-the uploaded audio or expose the draft. The corrected transcript is part of the returned and forwarded record.
+the uploaded audio. The record carries the corrected `transcript` and the Whisper draft as `transcript_draft` (omitted when they match), so the dashboard can show what the fixer changed.
 
 If correction or extraction fails, nothing is forwarded. The sync caller should keep the record queued
 on a response with `record: null` and an `error`, even when the HTTP status is OK.

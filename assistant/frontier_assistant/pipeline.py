@@ -172,7 +172,7 @@ class Assistant:
                  forward: Callable[[dict[str, Any]], Any] | None = None,
                  audio_saver: Callable[[bytes, str, str], str | None] | None = None,
                  correct_transcript: Callable[[Any], str] | None = None,
-                 record_sync_model_id: str | None = None,
+                 record_sync_model_id: str | None = None, fix_consult_audio: bool = False,
                  max_follow_ups: int = 3, today: Callable[[], date] | None = None):
         self.model = model
         self.store = store
@@ -181,6 +181,7 @@ class Assistant:
         self.audio_saver = audio_saver
         self.correct_transcript = correct_transcript
         self.record_sync_model_id = record_sync_model_id or model_id
+        self.fix_consult_audio = fix_consult_audio and correct_transcript is not None
         self.max_follow_ups = max_follow_ups
         self.today = today or (lambda: datetime.now(timezone.utc).date())
 
@@ -200,7 +201,8 @@ class Assistant:
         transcript = ""
         if audio_bytes:
             try:
-                transcript = self._transcribe(audio_bytes)
+                first_report = not (fields.get("record_id") or "").strip() and not (fields.get("question") or "").strip()
+                transcript = self._transcribe(audio_bytes, fix=first_report)
             except audio_mod.AudioError as e:
                 log.warning("audio decode failed: %s", e)
             except Exception:  # noqa: BLE001
@@ -219,7 +221,8 @@ class Assistant:
         if entry is not None and not question:
             question = "Additional information"
             return self._follow_up(entry, question, transcript, audio_bytes, audio_filename)
-        return self._new_case(fields, transcript, audio_bytes, audio_filename, record_id, question)
+        return self._new_case(fields, transcript, audio_bytes, audio_filename, record_id, question,
+                              draft=_metadata_string(getattr(transcript, "draft", None)))
 
     def sync_record(self, source: dict[str, Any], audio_bytes: bytes | None) -> dict[str, Any]:
         """Rebuild a phone-generated case from audio without persisting the upload."""
@@ -230,7 +233,9 @@ class Assistant:
             raise RecordSyncError("record accuracy pass is unavailable")
         try:
             wav = audio_mod.decode_to_16k_mono(audio_bytes)
-            transcript = self.correct_transcript(wav).strip()
+            corrected = self.correct_transcript(wav)
+            transcript = corrected.strip()
+            draft = _metadata_string(getattr(corrected, "draft", None))
         except Exception:  # noqa: BLE001
             log.exception("record transcript correction failed")
             raise RecordSyncError("record transcript correction failed") from None
@@ -241,12 +246,19 @@ class Assistant:
             "reporter_id": _metadata_string(source.get("reporter_id")),
             "village": _metadata_string(village.get("name")) if isinstance(village, dict) else None,
         }
-        return self._new_case(fields, transcript, None, None, record_id, None, source=source)
+        return self._new_case(fields, transcript, None, None, record_id, None, source=source, draft=draft)
 
     # ---------- steps ----------
 
-    def _transcribe(self, audio_bytes: bytes) -> str:
+    def _transcribe(self, audio_bytes: bytes, fix: bool = False) -> str:
         wav = audio_mod.decode_to_16k_mono(audio_bytes)
+        if fix and self.fix_consult_audio:
+            try:
+                corrected = self.correct_transcript(wav)
+                if corrected.strip():
+                    return corrected
+            except Exception:  # noqa: BLE001
+                log.exception("record accuracy pass failed on consult audio; using MedGemma alone")
         parts = [self.model.transcribe(c) for c in audio_mod.chunk(wav)]
         return re.sub(r"\s+", " ", " ".join(p.strip() for p in parts if p and p.strip())).strip()
 
@@ -262,7 +274,8 @@ class Assistant:
         return parsed
 
     def _new_case(self, fields, transcript, audio_bytes, audio_filename, record_id, question, *,
-                  source: dict[str, Any] | None = None) -> dict[str, Any]:
+                  source: dict[str, Any] | None = None, draft: str | None = None) -> dict[str, Any]:
+        transcript = str(transcript)
         village = (fields.get("village") or "").strip() or None
         parsed = self._ask_model(consult_prompt(transcript, village))
         if source is not None and not parsed:
@@ -322,8 +335,26 @@ class Assistant:
             "audio_uri": self._save_audio(audio_bytes, audio_filename, rid),
             "model_id": self.record_sync_model_id if source is not None else self.model_id,
         }
+        if draft and draft != transcript:
+            record["transcript_draft"] = draft
         context = {"others_sick_at_home": _bool(p.get("others_sick_at_home")),
                    "patient_died": _bool(p.get("patient_died")), "asked": []}
+        if source is not None:
+            # Follow-up answers live only in the phone's record (the audio is the first report): keep them.
+            def event_key(e: dict[str, Any]) -> tuple:
+                return (str(e.get("type") or "").lower(), str(e.get("village") or "").strip().lower(), e.get("date"))
+            seen = {event_key(e) for e in record["events"] if isinstance(e, dict)}
+            for event in source.get("events") or []:
+                if isinstance(event, dict) and event_key(event) not in seen:
+                    seen.add(event_key(event))
+                    record["events"].append(event)
+            if source.get("animal_deaths_nearby") is True:
+                record["animal_deaths_nearby"] = True
+            source_signals = source.get("signals") or []
+            if "household_cluster" in source_signals:
+                context["others_sick_at_home"] = True
+            if "death" in source_signals or source.get("outcome") == "died":
+                context["patient_died"] = True
         record["signals"] = clinical.compute_signals(record, context)
 
         cats = clinical.rule_categories(record, record["signals"])
@@ -339,7 +370,10 @@ class Assistant:
             clinical.safe_answer_text("", danger) if danger else clinical.SAFE_ANSWER)
         if questions and parsed:
             answer = f"{answer} I have {self._count(len(questions))} quick question{'s' if len(questions) > 1 else ''}."
-        self._put(rid, record, context)
+        forwarded = self._put(rid, record, context)
+        if source is not None and not forwarded:
+            # The phone deletes its copy on success, so a record the dashboard never got must fail the sync.
+            raise RecordSyncError("corrected record could not be forwarded to the dashboard")
         return {"transcript": transcript, "answer_text": answer, "answer_audio_url": "",
                 "follow_up_questions": questions, "record": record}
 
@@ -458,15 +492,17 @@ class Assistant:
             return None
         return v if isinstance(v, dict) and isinstance(v.get("record"), dict) else None
 
-    def _put(self, rid: str, record: dict[str, Any], context: dict[str, Any]) -> None:
+    def _put(self, rid: str, record: dict[str, Any], context: dict[str, Any]) -> bool:
+        """Stores and forwards; False only when the forwarder reports a failure."""
         try:
             self.store[rid] = {"record": record, "context": context}
         except Exception:  # noqa: BLE001
             log.exception("record store write failed")
         try:
-            self.forward(record)
+            return self.forward(record) is not False
         except Exception:  # noqa: BLE001
             log.exception("dashboard forward failed")
+            return False
 
     def _safe_response(self, fields: dict[str, Any], transcript: str) -> dict[str, Any]:
         rid = (fields.get("record_id") or "").strip() or str(uuid.uuid4())

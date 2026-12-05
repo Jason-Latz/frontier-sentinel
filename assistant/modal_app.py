@@ -89,6 +89,7 @@ class Assistant:
             self.model, records, model_id=self.model_id, forward=make_forwarder(), audio_saver=save_audio,
             correct_transcript=RecordAccuracyPass(Whisper().transcribe, self.model.fix_transcript),
             record_sync_model_id=TUNED_MODEL_ID if self.fixer_adapter else self.model_id,
+            fix_consult_audio=bool(self.fixer_adapter),
             max_follow_ups=int(os.environ.get("MAX_FOLLOW_UPS", "3")))
 
     @modal.asgi_app(label=APP_NAME)

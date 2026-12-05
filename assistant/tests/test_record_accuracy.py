@@ -63,6 +63,7 @@ def test_sync_rebuilds_and_forwards_only_corrected_case():
     assert corrected["events"] == [{"type": "travel", "date": "2026-12-04", "village": "Gueckedou"}]
     assert corrected["symptoms"] == reply["symptoms"]
     assert corrected["transcript"] == result["transcript"] == REPORT_TRANSCRIPT
+    assert corrected["transcript_draft"] == draft.return_value
     assert "fever_rdt_negative_with_danger_sign" in corrected["signals"]
     assert "animal_die_off" not in corrected["signals"]
     assert corrected["audio_uri"] is None
@@ -150,3 +151,63 @@ def test_whisper_large_v3_is_loaded_once(monkeypatch):
     assert asr.call_args.args[0]["raw"] is wav
     assert asr.call_args.args[0]["sampling_rate"] == TARGET_SAMPLE_RATE
     assert asr.call_args.kwargs == {"generate_kwargs": {"language": "en", "task": "transcribe"}}
+
+
+def test_consult_audio_uses_fixer_when_enabled_and_keeps_draft():
+    draft = Mock(return_value="She cannot think.")
+    fix = Mock(return_value=REPORT_TRANSCRIPT)
+    model = FakeModel()
+    assistant = Assistant(model, {}, correct_transcript=RecordAccuracyPass(draft, fix), fix_consult_audio=True)
+    body, headers = swift_multipart({"reporter_id": "chw-1"}, REPORT_M4A)
+    result = TestClient(create_app(lambda: assistant)).post("/consult", content=body, headers=headers).json()
+    assert model.transcribe_calls == []
+    assert result["record"]["transcript"] == REPORT_TRANSCRIPT
+    assert result["record"]["transcript_draft"] == "She cannot think."
+    json.dumps(result["record"])
+
+
+def test_consult_falls_back_to_medgemma_when_fixer_fails():
+    model = FakeModel()
+    assistant = Assistant(model, {}, correct_transcript=Mock(side_effect=RuntimeError), fix_consult_audio=True)
+    body, headers = swift_multipart({"reporter_id": "chw-1"}, REPORT_M4A)
+    result = TestClient(create_app(lambda: assistant)).post("/consult", content=body, headers=headers).json()
+    assert model.transcribe_calls
+    assert result["record"]["transcript"] == REPORT_TRANSCRIPT
+    assert "transcript_draft" not in result["record"]
+
+
+def test_sync_keeps_follow_up_facts_from_the_phone_record():
+    record = {"record_id": "fu-case", "events": [{"type": "funeral", "date": "2026-12-01", "village": "Meliandou"}],
+              "signals": ["household_cluster"], "animal_deaths_nearby": True}
+    assistant = Assistant(FakeModel(), {}, correct_transcript=Mock(return_value=REPORT_TRANSCRIPT))
+    corrected = post_sync(TestClient(create_app(lambda: assistant)), record)["record"]
+    assert {"type": "funeral", "date": "2026-12-01", "village": "Meliandou"} in corrected["events"]
+    assert "household_cluster" in corrected["signals"]
+    assert "animal_die_off" in corrected["signals"]
+
+
+def test_sync_fails_when_dashboard_forward_fails():
+    store = {}
+    assistant = Assistant(FakeModel(), store, forward=Mock(return_value=False),
+                          correct_transcript=Mock(return_value=REPORT_TRANSCRIPT))
+    result = post_sync(TestClient(create_app(lambda: assistant)), {"record_id": "lost-case"})
+    assert result["record"] is None and result["error"]
+
+
+def test_follow_up_answers_skip_the_fixer():
+    correct = Mock(return_value="a long hallucinated line")
+    model = FakeModel()
+    assistant = Assistant(model, {}, correct_transcript=correct, fix_consult_audio=True)
+    body, headers = swift_multipart({"record_id": "case-1", "question": "Is anyone else sick at home?"}, REPORT_M4A)
+    TestClient(create_app(lambda: assistant)).post("/consult", content=body, headers=headers)
+    correct.assert_not_called()
+    assert model.transcribe_calls
+
+
+def test_sync_merges_events_without_near_duplicates():
+    record = {"record_id": "dup", "events": [{"type": "Travel", "date": "2026-12-04", "village": "gueckedou"}]}
+    reply = dict(REPORT_JSON, events=[{"type": "travel", "days_ago": 1, "village": "Gueckedou"}])
+    assistant = Assistant(FakeModel(replies=[json.dumps(reply)]), {}, correct_transcript=Mock(return_value=REPORT_TRANSCRIPT),
+                          today=lambda: __import__("datetime").date(2026, 12, 5))
+    corrected = post_sync(TestClient(create_app(lambda: assistant)), record)["record"]
+    assert len([e for e in corrected["events"] if e["type"].lower() == "travel"]) == 1
