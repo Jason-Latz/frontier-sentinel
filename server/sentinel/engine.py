@@ -207,7 +207,7 @@ class Engine:
             villages = sorted({r.village.name for r in recs if r.village})
             ev_counts: dict[str, int] = {}
             for r in recs:
-                for e in set(r.events):
+                for e in dict.fromkeys(r.events):
                     ev_counts[e] = ev_counts.get(e, 0) + 1
             shared = [self.nodes[e]["label"] for e, c in sorted(ev_counts.items(), key=lambda x: -x[1]) if c >= 2]
             level = "alert" if len(members) >= s.alert_size and len(households) >= s.min_households else "watch"
