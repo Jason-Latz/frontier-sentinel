@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.onDeviceWhenOffline) private var onDeviceWhenOffline = true
     @AppStorage(SettingsKey.dashboardURL) private var dashboardURL = ""
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(SettingsKey.mockMode) private var mockMode = true
     @AppStorage(SettingsKey.baseURL) private var baseURL = ""
     @AppStorage(SettingsKey.simulateOffline) private var simulateOffline = false
@@ -31,7 +32,7 @@ struct SettingsView: View {
                     Toggle("Built-in mock server", isOn: $mockMode)
                         .accessibilityIdentifier("mockModeToggle")
                     if !mockMode {
-                        TextField("Server URL", text: $baseURL)
+                        TextField("Assistant server URL", text: $baseURL)
                             .keyboardType(.URL)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
@@ -44,16 +45,8 @@ struct SettingsView: View {
                                   : "Requests go to \(baseURL)/consult.")
                 }
                 Section("Field worker") {
-                    LabeledContent("Reporter ID") {
-                        TextField("Reporter ID", text: $reporterId)
-                            .multilineTextAlignment(.trailing)
-                            .accessibilityIdentifier("reporterField")
-                    }
-                    LabeledContent("Village") {
-                        TextField("Village", text: $village)
-                            .multilineTextAlignment(.trailing)
-                            .accessibilityIdentifier("villageField")
-                    }
+                    field("Reporter ID", text: $reporterId, id: "reporterField")
+                    field("Village", text: $village, id: "villageField")
                     Toggle("Speak answers aloud", isOn: $speakAnswers)
                 }
                 Section {
@@ -73,11 +66,11 @@ struct SettingsView: View {
                 Section {
                     Toggle("Answer on this phone without signal", isOn: $onDeviceWhenOffline)
                         .accessibilityIdentifier("onDeviceToggle")
-                    LabeledContent("Model", value: onDevice.displayName)
-                    LabeledContent("Status", value: onDeviceStatus).accessibilityIdentifier("onDeviceStatus")
+                    settingValue("Model", onDevice.displayName)
+                    settingValue("Status", onDeviceStatus).accessibilityIdentifier("onDeviceStatus")
                     if let s = onDevice.lastStats {
-                        LabeledContent("Last answer", value: String(format: "%.1f tok/s, first token %.2f s, %.1f s total",
-                                                                   s.decodeTokensPerSecond, s.timeToFirstTokenSeconds, s.answerSeconds))
+                        settingValue("Last answer", String(format: "%.1f tok/s, first token %.2f s, %.1f s total",
+                                                           s.decodeTokensPerSecond, s.timeToFirstTokenSeconds, s.answerSeconds))
                     }
                     if case .failed = onDevice.state {
                         Button("Retry loading the model") { onDevice.prewarm() }
@@ -88,10 +81,11 @@ struct SettingsView: View {
                     Text("With no signal, MedGemma 2 E4B answers on the phone (LiteRT-LM), Apple's on-device recognizer transcribes, and the case record waits here until signal returns.")
                 }
                 Section {
-                    TextField("http://192.168.1.20:8000", text: $dashboardURL)
+                    TextField("Dashboard URL", text: $dashboardURL, prompt: Text("http://192.168.1.20:8000"))
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .accessibilityLabel("Dashboard URL")
                         .accessibilityIdentifier("dashboardURLField")
                     LabeledContent("Records waiting", value: "\(recordSync.pending.count)")
                         .accessibilityIdentifier("recordsWaiting")
@@ -106,8 +100,6 @@ struct SettingsView: View {
                     Text("Case records made on the phone are posted to this server (POST /records) when there is signal.")
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -119,5 +111,34 @@ struct SettingsView: View {
             .onChange(of: onDeviceWhenOffline) { _, on in if on { onDevice.prewarm() } }
         }
         .tint(Theme.accent)
+    }
+
+    private func field(_ label: String, text: Binding<String>, id: String) -> some View {
+        settingRow(label) {
+            TextField(label, text: text)
+                .multilineTextAlignment(typeSize >= .xxLarge ? .leading : .trailing)
+                .frame(minHeight: 44)
+                .accessibilityLabel(label)
+                .accessibilityIdentifier(id)
+        }
+    }
+
+    private func settingValue(_ label: String, _ value: String) -> some View {
+        settingRow(label) {
+            Text(value).fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func settingRow<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
+        if typeSize >= .xxLarge {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(label).foregroundStyle(.secondary)
+                content()
+            }
+        } else {
+            LabeledContent(label, content: content)
+        }
     }
 }

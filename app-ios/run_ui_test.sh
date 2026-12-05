@@ -22,7 +22,7 @@ TEST_RUNNER_SCREENSHOT_DIR="$PWD/screenshots" xcodebuild -project FrontierSentin
   -scheme FrontierSentinel -destination "id=$UDID" -derivedDataPath build \
   -resultBundlePath build/ui.xcresult test-without-building > build/test.log 2>&1 &
 PID=$!
-for _ in $(seq 1 90); do
+for _ in $(seq 1 180); do
   sleep 2
   grep -q "Executed 1 test" build/test.log && break
   kill -0 $PID 2>/dev/null || break

@@ -145,6 +145,7 @@ enum RecordFieldKey: String, CaseIterable, Identifiable {
 
 /// The Review card: the structured record exactly as it will be sent. Tap a field to fix it, then Send.
 struct ReviewCard: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let record: CaseRecord
     let status: Delivery
     let online: Bool
@@ -192,11 +193,14 @@ struct ReviewCard: View {
             Button(action: onSend) {
                 Label(sendTitle, systemImage: sendSymbol)
                     .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
                     .foregroundStyle(status == .review ? .white : Theme.accent)
                     .background(status == .review ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.accent.opacity(0.12)),
                                 in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .contentTransition(.symbolEffect(.replace))
+                    .animation(reduceMotion ? nil : .spring(duration: 0.34), value: sendTitle)
             }
             .buttonStyle(PressScaleStyle())
             .disabled(status != .review)
@@ -205,11 +209,14 @@ struct ReviewCard: View {
             Text(footer)
                 .font(.caption)
                 .foregroundStyle(.tertiary)
-                .lineLimit(1)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .sentinelCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reviewCard")
+        .sensoryFeedback(.impact(weight: .light), trigger: status) { _, newValue in
+            newValue == .sent
+        }
     }
 
     private func isAlarm(_ key: RecordFieldKey) -> Bool {
@@ -250,12 +257,14 @@ struct ReviewCard: View {
 }
 
 struct DeliveryPill: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let status: Delivery
     let online: Bool
 
     var body: some View {
         Label(text, systemImage: symbol)
             .font(.subheadline.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(color)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
@@ -263,7 +272,7 @@ struct DeliveryPill: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("status_\(text.lowercased())")
             .contentTransition(.symbolEffect(.replace))
-            .animation(.spring(duration: 0.3), value: text)
+            .animation(reduceMotion ? nil : .spring(duration: 0.34), value: text)
     }
 
     private var text: String {
@@ -304,16 +313,20 @@ struct FieldRow: View {
                 .foregroundStyle(alarm ? Theme.alarm : Theme.accent)
                 .frame(width: 30)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(key.label)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    if edited {
-                        Text("Edited")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .accessibilityIdentifier("editedMark_\(key.rawValue)")
+                if edited {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) {
+                            fieldName
+                            editedMark
+                        }
+                        .fixedSize(horizontal: true, vertical: false)
+                        VStack(alignment: .leading, spacing: 2) {
+                            fieldName
+                            editedMark
+                        }
                     }
+                } else {
+                    fieldName
                 }
                 Text(value ?? "Not recorded")
                     .font(.body)
@@ -327,8 +340,23 @@ struct FieldRow: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(.vertical, 10)
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+
+    private var fieldName: some View {
+        Text(key.label)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var editedMark: some View {
+        Text("Edited")
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(Theme.accent)
+            .accessibilityIdentifier("editedMark_\(key.rawValue)")
     }
 }
 
@@ -351,6 +379,7 @@ struct SignalChip: View {
     var body: some View {
         Label(Signal.label(signal), systemImage: urgent ? "exclamationmark.triangle.fill" : "info.circle.fill")
             .font(.subheadline.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(urgent ? Theme.alarm : .secondary)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
@@ -366,6 +395,7 @@ struct EditFieldSheet: View {
     @State var text: String
     var onSave: (String) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -375,11 +405,13 @@ struct EditFieldSheet: View {
                     TextField(key.label, text: $text, axis: key == .events ? .vertical : .horizontal)
                         .keyboardType(key.keyboard)
                         .focused($focused)
+                        .frame(minHeight: 44)
                         .accessibilityIdentifier("editFieldText")
                 } footer: {
                     Text(key.hint)
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(key.label)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -394,15 +426,17 @@ struct EditFieldSheet: View {
             }
             .onAppear { focused = true }
         }
-        .presentationDetents([.medium])
+        .presentationDetents(typeSize >= .xxLarge ? [.large] : [.medium, .large])
         .tint(Theme.accent)
     }
 }
 
 struct PressScaleStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(duration: 0.15), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
+            .animation(reduceMotion ? nil : .spring(duration: 0.15), value: configuration.isPressed)
     }
 }
