@@ -22,7 +22,12 @@ get eval/sprint-dialog-prompt-frozen/dialog_0.jsonl robello_prompt_plus_fixer.di
 for f in cv_b cv_c; do
   get eval/sprint-dialog-t4_$f/dialog_$f.jsonl t4_$f.dialog_$f.jsonl
   get eval/sprint-dialog-t4_$f/dialog_long.jsonl t4_$f.windows.jsonl
+  get eval/sprint-dialog-t5_$f/dialog_$f.jsonl t5_$f.dialog_$f.jsonl
+  get eval/sprint-dialog-t5_$f/dialog_long.jsonl t5_$f.windows.jsonl
 done
+# T5 fold a (the 6 held-out conversations) has its own files, like T4's t4_dialog.
+get eval/sprint-dialog-t5_a/dialog_test.jsonl t5_dialog.dialog_test.jsonl
+get eval/sprint-dialog-t5_a/dialog_long.jsonl t5_dialog.dialog_long.jsonl
 # Cross-validated T4: each conversation fixed by the fold model that never heard it.
 python3 - "$D" <<'PY'
 import json, sys
@@ -30,16 +35,18 @@ from pathlib import Path
 D = Path(sys.argv[1])
 refs = json.loads((D / "refs.json").read_text())
 rest = sorted({m["speaker"] for m in refs if not m["held_out_split"]})
-fold = {m["id"]: "t4_dialog" if m["held_out_split"] else ("t4_cv_b" if m["speaker"] in rest[:6] else "t4_cv_c")
-        for m in refs}
 rd = lambda p: [json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
-rows = rd(D / "t4_dialog.dialog_test.jsonl") + rd(D / "t4_cv_b.dialog_cv_b.jsonl") + rd(D / "t4_cv_c.dialog_cv_c.jsonl")
-if len(rows) == len(refs):
-    (D / "t4_crossval.dialog_0.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    src = {"t4_dialog": D / "t4_dialog.dialog_long.jsonl", "t4_cv_b": D / "t4_cv_b.windows.jsonl", "t4_cv_c": D / "t4_cv_c.windows.jsonl"}
-    win = [r for k, p in src.items() for r in rd(p) if fold[r["id"].split("__")[0]] == k]
-    if win:
-        (D / "t4_crossval.dialog_long.jsonl").write_text("".join(json.dumps(r) + "\n" for r in win))
-print("crossval rows", len(rows), "of", len(refs))
+for t in ("t4", "t5"):
+    fold = {m["id"]: f"{t}_dialog" if m["held_out_split"] else (f"{t}_cv_b" if m["speaker"] in rest[:6] else f"{t}_cv_c")
+            for m in refs}
+    rows = rd(D / f"{t}_dialog.dialog_test.jsonl") + rd(D / f"{t}_cv_b.dialog_cv_b.jsonl") + rd(D / f"{t}_cv_c.dialog_cv_c.jsonl")
+    if len(rows) == len(refs):
+        (D / f"{t}_crossval.dialog_0.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        src = {f"{t}_dialog": D / f"{t}_dialog.dialog_long.jsonl", f"{t}_cv_b": D / f"{t}_cv_b.windows.jsonl",
+               f"{t}_cv_c": D / f"{t}_cv_c.windows.jsonl"}
+        win = [r for k, p in src.items() for r in rd(p) if fold[r["id"].split("__")[0]] == k]
+        if win:
+            (D / f"{t}_crossval.dialog_long.jsonl").write_text("".join(json.dumps(r) + "\n" for r in win))
+    print(t, "crossval rows", len(rows), "of", len(refs))
 PY
 wc -l $D/*.jsonl

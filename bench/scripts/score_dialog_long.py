@@ -22,7 +22,7 @@ CLINICAL = set(json.loads((ROOT / "bench/src/frontier_bench/assets/lexicons.json
 PAIRS = {  # fixer system -> the draft it corrects
     "robello_plus_fixer": "robello_alone", "medium_plus_fixer": "medium_alone", "large_plus_fixer": "large_alone",
     "t1_robello": "robello_alone", "t2_robello_outbreak": "robello_alone", "t3_two_draft": "robello_alone",
-    "t4_dialog": "robello_alone", "t4_crossval": "robello_alone",
+    "t4_dialog": "robello_alone", "t4_crossval": "robello_alone", "t5_crossval": "robello_alone",
 }
 
 
