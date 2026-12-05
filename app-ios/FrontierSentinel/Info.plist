@@ -28,9 +28,9 @@
 		<true/>
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Frontier Sentinel records your spoken field report so the assistant can answer and fill in the case record.</string>
+	<string>Sentinel records your spoken field report so the assistant can answer and fill in the case record.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Frontier Sentinel turns your spoken report into text on the phone when there is no signal.</string>
+	<string>Sentinel turns your spoken report into text on the phone when there is no signal.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>UILaunchScreen</key>
@@ -42,7 +42,5 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
-	<key>UIUserInterfaceStyle</key>
-	<string>Dark</string>
 </dict>
 </plist>

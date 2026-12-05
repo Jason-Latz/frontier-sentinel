@@ -109,6 +109,6 @@ struct SettingsView: View {
             .onChange(of: simulateOffline) { _, off in if !off { model.flush() } }
             .onChange(of: onDeviceWhenOffline) { _, on in if on { onDevice.prewarm() } }
         }
-        .preferredColorScheme(.dark)
+        .tint(Theme.accent)
     }
 }

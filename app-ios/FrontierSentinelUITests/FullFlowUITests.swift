@@ -14,7 +14,7 @@ final class FullFlowUITests: XCTestCase {
     }
 
     func testFullVoiceFlow() {
-        XCTAssertTrue(app.descendants(matching: .any)["introText"].firstMatch.waitForExistence(timeout: 10) || app.staticTexts["Talk, do not fill in forms."].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["introText"].firstMatch.waitForExistence(timeout: 10))
         snap("01_home")
 
         // Hold to talk: field report.
