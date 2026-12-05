@@ -2,6 +2,13 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## iPhone fixes, 12:36 pm (Claude)
+Jason asked for live captions plus a waveform while recording, and for Review to be optional. Done and installed on his iPhone:
+the recorder shows Apple's on-device partial transcript and a 40-bar waveform (preview only; the m4a is still what is sent);
+an online report is marked Sent once the server forwards it. A 0.9 s test clip at 12:34 was not a rehearsal (Jason).
+On-device model = stock MedGemma 2 E4B (.litertlm, 4.37 GB); our fine-tunes run only on the server at /consult and at sync.
+Online, the phone waits for the server (~26 s); offline, the on-device answer took ~4.4 s on this phone earlier.
+
 ## Final model runs, Devin, live check, 12:30 pm (Claude)
 - **All sprint runs finished** (every bench app stopped by 12:04). Final scores in `results/sprint/final/*.json`, ledger `sprint.final_test_1000` and `sprint.final_oeval_240` (check_ledger: 0 mismatches).
 - **1,000 held-out AfriSpeech clips:** robello alone 16.47% WER, 39/565 medical errors. Best WER is T3 (two-draft fixer) 12.38%, rare recall 81.6%, 37/565 medical. T1 (fixer retrained on robello drafts) 12.86% WER, negation errors 2/102 (frozen fixer on robello: 6/102). Medical-term errors stay 34 to 39 of 565 across every system: no clear medical-word gain on read AfriSpeech.
