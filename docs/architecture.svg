@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title description">
+  <title id="title">Sentinel architecture</title>
+  <desc id="description">MedGemma 2 answers on the iPhone offline and queues audio and the case record. At reconnect, the phone syncs to the server. Whisper large-v3 drafts the transcript, a fine-tuned MedGemma 2 fixer corrects it, and the server rebuilds the structured case record. Records feed the outbreak map and can be exported to DHIS2, Go.Data and FHIR.</desc>
+  <rect x="1" y="1" width="958" height="338" rx="28" fill="#f5f7fa" stroke="#dde4eb"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="24" y="46" font-size="25" font-weight="750" fill="#172435">From voice report to outbreak signal</text>
+    <text x="24" y="73" font-size="15" fill="#435569">Answer on the phone. Correct and share the case record when signal returns.</text>
+
+    <g fill="#ffffff" stroke="#dce5ed">
+      <rect x="24" y="99" width="210" height="214" rx="18"/>
+      <rect x="258" y="99" width="210" height="214" rx="18"/>
+      <rect x="492" y="99" width="210" height="214" rx="18"/>
+      <rect x="726" y="99" width="210" height="214" rx="18"/>
+    </g>
+    <g fill="none" stroke="#007581" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M238 206h15m-5-5 5 5-5 5"/>
+      <path d="M472 206h15m-5-5 5 5-5 5"/>
+      <path d="M706 206h15m-5-5 5 5-5 5"/>
+    </g>
+
+    <g font-size="12" font-weight="750" letter-spacing="1.4" fill="#006873">
+      <text x="42" y="132">PHONE</text>
+      <text x="276" y="132">SYNC</text>
+      <text x="510" y="132">SERVER</text>
+      <text x="744" y="132">OUTPUTS</text>
+    </g>
+    <g font-size="19" font-weight="700" fill="#172435">
+      <text x="42" y="163">Answer offline</text>
+      <text x="276" y="163">Reconnect</text>
+      <text x="510" y="163">Correct &amp; rebuild</text>
+      <text x="744" y="163">Use the record</text>
+    </g>
+    <g font-size="15" fill="#435569">
+      <text x="42" y="198" font-weight="650" fill="#172435">MedGemma 2</text>
+      <text x="42" y="221">answers on the phone</text>
+      <text x="42" y="258">Audio and case record</text>
+      <text x="42" y="281">stay in the local queue</text>
+
+      <text x="276" y="198" font-weight="650" fill="#172435">POST /consult</text>
+      <text x="276" y="221">Audio and case record</text>
+      <text x="276" y="244">upload automatically</text>
+      <text x="276" y="267">when signal returns</text>
+
+      <text x="510" y="193" font-weight="650" fill="#172435">Whisper large-v3</text>
+      <text x="510" y="212">Draft transcript</text>
+      <path d="M514 222v10m-3-3 3 3 3-3" fill="none" stroke="#007581" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="510" y="251" font-weight="650" fill="#172435">MedGemma 2 fixer</text>
+      <text x="510" y="270">Fine-tuned correction</text>
+      <text x="510" y="289">and record extraction</text>
+
+      <text x="744" y="198" font-weight="650" fill="#172435">Live outbreak map</text>
+      <text x="744" y="221">Linked cases and alerts</text>
+      <path d="M744 237h174" stroke="#dce5ed"/>
+      <text x="744" y="261" font-weight="650" fill="#172435">Case exporters</text>
+      <text x="744" y="284">DHIS2 / Go.Data / FHIR</text>
+    </g>
+  </g>
+</svg>
