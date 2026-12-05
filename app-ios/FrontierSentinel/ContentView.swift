@@ -87,14 +87,8 @@ struct ContentView: View {
             }
             .background(Theme.background.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { talkBar }
-            .navigationTitle("Sentinel")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { model.newCase() } label: { Image(systemName: "square.and.pencil") }
-                        .accessibilityIdentifier("newCaseButton")
-                        .accessibilityLabel("New case")
-                }
                 if !online {
                     ToolbarItem(placement: .topBarTrailing) {
                         Label("No signal", systemImage: "airplane")
@@ -151,12 +145,7 @@ struct ContentView: View {
 
     @ViewBuilder private var connectivity: some View {
         if online {
-            HStack(spacing: 8) {
-                StatusPill(symbol: "antenna.radiowaves.left.and.right", text: "Online", tint: Theme.accent)
-                    .accessibilityIdentifier("networkStatus")
-                if onDevice.state != .noModel && onPhone { OnDeviceBadge() }
-                Spacer(minLength: 0)
-            }
+            EmptyView()
         } else {
             HStack(alignment: .center, spacing: 14) {
                 Image(systemName: "airplane")
