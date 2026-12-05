@@ -1,0 +1,59 @@
+{
+ "what": "Simulated outbreak detection (synthetic Gueckedou district, generic branching clusters, no pathogen). Days from first case to alert at <= 0.1 false alarms per district-month. Reproduce: cd surveillance && uv run python bench.py --all. Assumptions: surveillance/README.md.",
+ "n_cluster_worlds": {
+  "value": 900,
+  "src": "surveillance/results/headline.json#n_cluster_worlds"
+ },
+ "n_null_worlds": {
+  "value": 200,
+  "src": "surveillance/results/headline.json#n_null_worlds"
+ },
+ "median_days_status_quo": {
+  "value": 55.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.median_days_status_quo"
+ },
+ "median_days_linked_rule": {
+  "value": 28.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.median_days_linked_rule"
+ },
+ "paired_median_days_earlier": {
+  "value": 21.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.paired_median_days_earlier"
+ },
+ "paired_p25_days": {
+  "value": 9.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.paired_p25_days"
+ },
+ "paired_p75_days": {
+  "value": 38.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.paired_p75_days"
+ },
+ "earlier_in_pct": {
+  "value": 84,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.earlier_in_pct"
+ },
+ "before_30_cases_pct_status_quo": {
+  "value": 20,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.before_30_cases_pct_status_quo"
+ },
+ "before_30_cases_pct_linked_rule": {
+  "value": 92,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.before_30_cases_pct_linked_rule"
+ },
+ "gap_in_medians_days": {
+  "value": 27.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.gap_in_medians_days"
+ },
+ "gap_from_delay_and_missing_reports_days": {
+  "value": 14.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.gap_from_delay_and_missing_reports_days"
+ },
+ "gap_from_daily_linked_records_days": {
+  "value": 13.0,
+  "src": "surveillance/results/headline.json#status_quo_vs_linked_rule.gap_from_daily_linked_records_days"
+ },
+ "chw_coverage_40pct_paired_days_earlier": {
+  "value": 14.5,
+  "src": "surveillance/results/headline.json#sensitivity.scenarios.chw_coverage_40pct.paired_median_days_earlier"
+ }
+}

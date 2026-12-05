@@ -32374,6 +32374,7 @@
   "p_facility": 0.5,
   "p_cluster_unusual": 0.7,
   "p_report_event": 0.8,
+  "p_attendee_far": 0.0,
   "p_report_household": 1.0,
   "n_facilities": 15,
   "facility_report_on_time": 0.75,
@@ -32384,5 +32385,5 @@
   "cluster_cap": 200
  },
  "seed": 0,
- "runtime_seconds": 127.3
+ "runtime_seconds": 139.0
 }

@@ -1,7 +1,8 @@
-"""Detection benchmark. Usage: uv run python bench.py [--worlds-per-cell 150 --null-worlds 200 --jobs 8]
+"""Detection benchmark. One command reproduces every quoted number: uv run python bench.py --all
 
 Same simulated worlds, five detectors, thresholds matched on false alarms per district-month.
-Writes results/detection.json and results/detection.png.
+Writes results/detection.json and results/detection.png (--sensitivity: results/sensitivity.json), then
+results/headline.json, results/ledger_fragment.json and results/detection.svg from those files.
 """
 
 import argparse
@@ -14,6 +15,7 @@ import numpy as np
 
 from detection.detectors import ears_c2, engine_scores, scan_scores, weekly_counts
 from detection.metrics import false_alarms_per_month, first_alert, summarize
+from detection.report import write_all
 from detection.scan import ScanGeometry
 from detection.world import Geography, Params, simulate
 
@@ -256,15 +258,26 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--sensitivity", action="store_true", help="only run the one-assumption-at-a-time sweep")
+    ap.add_argument("--all", action="store_true", help="main benchmark, then the sensitivity sweep, then headline")
     ap.add_argument("--scenarios", nargs="*", help="with --sensitivity: only these rows (others kept from json)")
     a = ap.parse_args()
     t0 = time.time()
-    if a.sensitivity:
+    if not a.sensitivity:
+        run_main(a)
+    if a.sensitivity or a.all:
         a.out.mkdir(parents=True, exist_ok=True)
         with ProcessPoolExecutor(a.jobs) as ex:
             sensitivity(ex, max(20, a.worlds_per_cell // 3), max(60, a.null_worlds // 2), a.seed, a.out, a.scenarios)
         print(f"sensitivity done in {time.time() - t0:.0f} s")
-        return
+    if (a.out / "detection.json").exists():
+        h = write_all(a.out)["status_quo_vs_linked_rule"]
+        print(f"headline: status quo {h['median_days_status_quo']:g} d, linked rule {h['median_days_linked_rule']:g} d, "
+              f"paired {h['paired_median_days_earlier']:g} d earlier; wrote headline.json, ledger_fragment.json, "
+              f"detection.svg in {a.out}")
+
+
+def run_main(a):
+    t0 = time.time()
     js = jobs(a.worlds_per_cell, a.null_worlds, a.seed)
     with ProcessPoolExecutor(a.jobs) as ex:
         results = list(ex.map(run_world, js, chunksize=4))
