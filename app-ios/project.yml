@@ -1,0 +1,60 @@
+name: FrontierSentinel
+options:
+  bundleIdPrefix: org.frontiersentinel
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  FrontierSentinel:
+    type: application
+    platform: iOS
+    sources:
+      - path: FrontierSentinel
+    info:
+      path: FrontierSentinel/Info.plist
+      properties:
+        CFBundleDisplayName: Sentinel
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSMicrophoneUsageDescription: Frontier Sentinel records your spoken field report so the assistant can answer and fill in the case record.
+        UILaunchScreen:
+          UIColorName: ""
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.frontiersentinel.app
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+  FrontierSentinelUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FrontierSentinelUITests
+    dependencies:
+      - target: FrontierSentinel
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.frontiersentinel.app.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  FrontierSentinel:
+    build:
+      targets:
+        FrontierSentinel: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - FrontierSentinelUITests

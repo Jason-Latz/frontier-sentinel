@@ -1,0 +1,472 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		002E04FD41F12BC99CCCB553 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BA1C277556316F61A51AF2 /* Speaker.swift */; };
+		09DE24DCB4CBDB822FB55013 /* synthetic_field_report.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F94D270FB225308F03B9B740 /* synthetic_field_report.m4a */; };
+		3897818AE01B86385EFF7C65 /* CaseRecordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91FACC11A644B359D89CB9E /* CaseRecordCard.swift */; };
+		55F6B8F158A33B4D038A18D8 /* ConsultClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93110AFD173F8EC2DE37EE02 /* ConsultClient.swift */; };
+		5DAE703F39F980CED227AF42 /* FullFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82C580B55A277C0E37877FA8 /* FullFlowUITests.swift */; };
+		66B29D38BB7D50CA6DD905E0 /* FollowUpSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2028D4C494B7602732B0DBA /* FollowUpSection.swift */; };
+		7E4C1222AB37115C1CF1017F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F72F42E8D2A1EC659EE3C8 /* Theme.swift */; };
+		80618296535CC8A3F039CBD3 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C5A05B672C7771BBA324E0 /* Models.swift */; };
+		86CD1E4770C941A3D775614D /* UploadQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 256DF405CECF8802D8FAA77C /* UploadQueue.swift */; };
+		8DB443D174A027FEF03E5AA5 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D88D40455A33A304A1D40C /* AppModel.swift */; };
+		8E2440FDB3E4DBF93EFFA88E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10EBB2B7EB9E536D5EEF55E /* ContentView.swift */; };
+		8EC1EAF9C144D2414B0923C4 /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E28A2DDEE7C7AB42F593E0 /* Recorder.swift */; };
+		A7DDAC3B4E8DC11687B97A6A /* MockServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C2CD81EC98813FA0F37F00 /* MockServer.swift */; };
+		C6A73DB7ABFB2CC5AF825685 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F97328888167447BFA7194E5 /* SettingsView.swift */; };
+		DC59E9E13B69A126EBD69287 /* synthetic_followup_answer.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FAB183B550000E553B724F49 /* synthetic_followup_answer.m4a */; };
+		DC904BD2100D7FE45A07FAF8 /* FrontierSentinelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC51489B6B131226EA34353 /* FrontierSentinelApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6A4AA74A0234EC790D243794 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0C3D7CC561F96107E9AFB0A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A9B8261BF58DA2508D4BB34C;
+			remoteInfo = FrontierSentinel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		17D88D40455A33A304A1D40C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		256DF405CECF8802D8FAA77C /* UploadQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadQueue.swift; sourceTree = "<group>"; };
+		25BA1C277556316F61A51AF2 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		2CBF27C8D90FDF9297055F37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		54C5A05B672C7771BBA324E0 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		82C580B55A277C0E37877FA8 /* FullFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullFlowUITests.swift; sourceTree = "<group>"; };
+		93110AFD173F8EC2DE37EE02 /* ConsultClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsultClient.swift; sourceTree = "<group>"; };
+		98C2CD81EC98813FA0F37F00 /* MockServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockServer.swift; sourceTree = "<group>"; };
+		A0E28A2DDEE7C7AB42F593E0 /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
+		C2028D4C494B7602732B0DBA /* FollowUpSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowUpSection.swift; sourceTree = "<group>"; };
+		D89C56D9235B48534B0D8BE8 /* FrontierSentinel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FrontierSentinel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E4F72F42E8D2A1EC659EE3C8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		E91FACC11A644B359D89CB9E /* CaseRecordCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseRecordCard.swift; sourceTree = "<group>"; };
+		F10EBB2B7EB9E536D5EEF55E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F94D270FB225308F03B9B740 /* synthetic_field_report.m4a */ = {isa = PBXFileReference; path = synthetic_field_report.m4a; sourceTree = "<group>"; };
+		F97328888167447BFA7194E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FAB183B550000E553B724F49 /* synthetic_followup_answer.m4a */ = {isa = PBXFileReference; path = synthetic_followup_answer.m4a; sourceTree = "<group>"; };
+		FC4E51471F3A29C9FFD23423 /* FrontierSentinelUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FrontierSentinelUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FCC51489B6B131226EA34353 /* FrontierSentinelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrontierSentinelApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0013DE5FF8FBADF7393CF43F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F94D270FB225308F03B9B740 /* synthetic_field_report.m4a */,
+				FAB183B550000E553B724F49 /* synthetic_followup_answer.m4a */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		35D1C3642AA023C5E30A260C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D89C56D9235B48534B0D8BE8 /* FrontierSentinel.app */,
+				FC4E51471F3A29C9FFD23423 /* FrontierSentinelUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		494C974BDE088E833B9FB379 = {
+			isa = PBXGroup;
+			children = (
+				9FB70B16EFF75C0B79C149A5 /* FrontierSentinel */,
+				CFAED1AC2FE244622A78E09D /* FrontierSentinelUITests */,
+				35D1C3642AA023C5E30A260C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9FB70B16EFF75C0B79C149A5 /* FrontierSentinel */ = {
+			isa = PBXGroup;
+			children = (
+				17D88D40455A33A304A1D40C /* AppModel.swift */,
+				E91FACC11A644B359D89CB9E /* CaseRecordCard.swift */,
+				93110AFD173F8EC2DE37EE02 /* ConsultClient.swift */,
+				F10EBB2B7EB9E536D5EEF55E /* ContentView.swift */,
+				C2028D4C494B7602732B0DBA /* FollowUpSection.swift */,
+				FCC51489B6B131226EA34353 /* FrontierSentinelApp.swift */,
+				2CBF27C8D90FDF9297055F37 /* Info.plist */,
+				98C2CD81EC98813FA0F37F00 /* MockServer.swift */,
+				54C5A05B672C7771BBA324E0 /* Models.swift */,
+				A0E28A2DDEE7C7AB42F593E0 /* Recorder.swift */,
+				F97328888167447BFA7194E5 /* SettingsView.swift */,
+				25BA1C277556316F61A51AF2 /* Speaker.swift */,
+				E4F72F42E8D2A1EC659EE3C8 /* Theme.swift */,
+				256DF405CECF8802D8FAA77C /* UploadQueue.swift */,
+				0013DE5FF8FBADF7393CF43F /* Resources */,
+			);
+			path = FrontierSentinel;
+			sourceTree = "<group>";
+		};
+		CFAED1AC2FE244622A78E09D /* FrontierSentinelUITests */ = {
+			isa = PBXGroup;
+			children = (
+				82C580B55A277C0E37877FA8 /* FullFlowUITests.swift */,
+			);
+			path = FrontierSentinelUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A9B8261BF58DA2508D4BB34C /* FrontierSentinel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B546F58E72D41D4252C2407D /* Build configuration list for PBXNativeTarget "FrontierSentinel" */;
+			buildPhases = (
+				2AD09A19849C4C1121B79007 /* Sources */,
+				1277E322A6984E6283BBD9D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FrontierSentinel;
+			packageProductDependencies = (
+			);
+			productName = FrontierSentinel;
+			productReference = D89C56D9235B48534B0D8BE8 /* FrontierSentinel.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DEF6C8F5405DDB876B16C08A /* FrontierSentinelUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 820D64BD2468D991B4019FA7 /* Build configuration list for PBXNativeTarget "FrontierSentinelUITests" */;
+			buildPhases = (
+				9A1539A8202129CA09BA2635 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B4BEDCFEEF9F888125A6A02C /* PBXTargetDependency */,
+			);
+			name = FrontierSentinelUITests;
+			packageProductDependencies = (
+			);
+			productName = FrontierSentinelUITests;
+			productReference = FC4E51471F3A29C9FFD23423 /* FrontierSentinelUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0C3D7CC561F96107E9AFB0A9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A9B8261BF58DA2508D4BB34C = {
+						ProvisioningStyle = Automatic;
+					};
+					DEF6C8F5405DDB876B16C08A = {
+						TestTargetID = A9B8261BF58DA2508D4BB34C;
+					};
+				};
+			};
+			buildConfigurationList = F3D028D5D55AB2C62D1043DA /* Build configuration list for PBXProject "FrontierSentinel" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 494C974BDE088E833B9FB379;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 35D1C3642AA023C5E30A260C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A9B8261BF58DA2508D4BB34C /* FrontierSentinel */,
+				DEF6C8F5405DDB876B16C08A /* FrontierSentinelUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1277E322A6984E6283BBD9D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09DE24DCB4CBDB822FB55013 /* synthetic_field_report.m4a in Resources */,
+				DC59E9E13B69A126EBD69287 /* synthetic_followup_answer.m4a in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2AD09A19849C4C1121B79007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8DB443D174A027FEF03E5AA5 /* AppModel.swift in Sources */,
+				3897818AE01B86385EFF7C65 /* CaseRecordCard.swift in Sources */,
+				55F6B8F158A33B4D038A18D8 /* ConsultClient.swift in Sources */,
+				8E2440FDB3E4DBF93EFFA88E /* ContentView.swift in Sources */,
+				66B29D38BB7D50CA6DD905E0 /* FollowUpSection.swift in Sources */,
+				DC904BD2100D7FE45A07FAF8 /* FrontierSentinelApp.swift in Sources */,
+				A7DDAC3B4E8DC11687B97A6A /* MockServer.swift in Sources */,
+				80618296535CC8A3F039CBD3 /* Models.swift in Sources */,
+				8EC1EAF9C144D2414B0923C4 /* Recorder.swift in Sources */,
+				C6A73DB7ABFB2CC5AF825685 /* SettingsView.swift in Sources */,
+				002E04FD41F12BC99CCCB553 /* Speaker.swift in Sources */,
+				7E4C1222AB37115C1CF1017F /* Theme.swift in Sources */,
+				86CD1E4770C941A3D775614D /* UploadQueue.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A1539A8202129CA09BA2635 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5DAE703F39F980CED227AF42 /* FullFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B4BEDCFEEF9F888125A6A02C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A9B8261BF58DA2508D4BB34C /* FrontierSentinel */;
+			targetProxy = 6A4AA74A0234EC790D243794 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0284702427F61A5D5B9CD923 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.frontiersentinel.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FrontierSentinel;
+			};
+			name = Debug;
+		};
+		0C113129790944CAD0398F67 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2704AA1ADFCB648E1F55DBD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		40BC1AB3BD2B033D95BA7E79 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.frontiersentinel.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FrontierSentinel;
+			};
+			name = Release;
+		};
+		638BCBDF100EB4DA2366EDE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = FrontierSentinel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.frontiersentinel.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		EA2E93C5301C25B973142F20 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = FrontierSentinel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.frontiersentinel.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		820D64BD2468D991B4019FA7 /* Build configuration list for PBXNativeTarget "FrontierSentinelUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0284702427F61A5D5B9CD923 /* Debug */,
+				40BC1AB3BD2B033D95BA7E79 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B546F58E72D41D4252C2407D /* Build configuration list for PBXNativeTarget "FrontierSentinel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA2E93C5301C25B973142F20 /* Debug */,
+				638BCBDF100EB4DA2366EDE6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F3D028D5D55AB2C62D1043DA /* Build configuration list for PBXProject "FrontierSentinel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C113129790944CAD0398F67 /* Debug */,
+				2704AA1ADFCB648E1F55DBD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0C3D7CC561F96107E9AFB0A9 /* Project object */;
+}
