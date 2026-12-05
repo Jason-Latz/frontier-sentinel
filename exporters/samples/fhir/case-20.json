@@ -1,0 +1,406 @@
+{
+  "id": "8750c7bf-2775-5935-86b6-ca5e6678e8c1",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f",
+      "request": {
+        "ifNoneExist": "identifier=https://jason-latz.github.io/frontier-sentinel/fhir/sid/patient-pseudonym|pseudonym-dcb4",
+        "method": "POST",
+        "url": "Patient"
+      },
+      "resource": {
+        "id": "dbc20d87-9d95-5e4d-a22b-9c50a40afc9f",
+        "meta": {
+          "security": [
+            {
+              "code": "PSEUDED",
+              "display": "pseudonymized",
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationValue"
+            }
+          ]
+        },
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Pseudonymous patient pseudonym-dcb4</div>",
+          "status": "generated"
+        },
+        "gender": "female",
+        "identifier": [
+          {
+            "system": "https://jason-latz.github.io/frontier-sentinel/fhir/sid/patient-pseudonym",
+            "value": "pseudonym-dcb4"
+          }
+        ],
+        "resourceType": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7188cea9-79e9-5657-8ca7-c8185eeaf786",
+      "request": {
+        "method": "POST",
+        "url": "Encounter"
+      },
+      "resource": {
+        "id": "7188cea9-79e9-5657-8ca7-c8185eeaf786",
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Community health worker consultation, outcome: recovered</div>",
+          "status": "generated"
+        },
+        "class": {
+          "code": "HH",
+          "display": "home health",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+        },
+        "hospitalization": {
+          "dischargeDisposition": {
+            "coding": [
+              {
+                "code": "home",
+                "display": "Home",
+                "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition"
+              }
+            ],
+            "text": "recovered"
+          }
+        },
+        "identifier": [
+          {
+            "system": "https://jason-latz.github.io/frontier-sentinel/fhir/sid/case-record",
+            "value": "2c452434-d282-5bd7-8035-77725fe298e0"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "display": "Foya"
+            }
+          }
+        ],
+        "participant": [
+          {
+            "individual": {
+              "identifier": {
+                "system": "https://jason-latz.github.io/frontier-sentinel/fhir/sid/chw-reporter",
+                "value": "chw-010"
+              }
+            }
+          }
+        ],
+        "period": {
+          "end": "2026-12-05T02:00:00+00:00",
+          "start": "2026-12-05T02:00:00+00:00"
+        },
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:c69504bc-d6c7-592f-8b1d-54c0c5003bcc"
+          },
+          {
+            "reference": "urn:uuid:cf99de3d-fc12-58af-9989-391442b65677"
+          }
+        ],
+        "status": "finished",
+        "subject": {
+          "reference": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f"
+        },
+        "resourceType": "Encounter"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c69504bc-d6c7-592f-8b1d-54c0c5003bcc",
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      },
+      "resource": {
+        "id": "c69504bc-d6c7-592f-8b1d-54c0c5003bcc",
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Reported finding: headache</div>",
+          "status": "generated"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "encounter-diagnosis",
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "25064002",
+              "display": "Headache",
+              "system": "http://snomed.info/sct"
+            }
+          ],
+          "text": "headache"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7188cea9-79e9-5657-8ca7-c8185eeaf786"
+        },
+        "note": [
+          {
+            "text": "Reported as symptom by community health worker"
+          }
+        ],
+        "onsetDateTime": "2026-12-03",
+        "recordedDate": "2026-12-05T02:00:00+00:00",
+        "subject": {
+          "reference": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "provisional",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        },
+        "resourceType": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cf99de3d-fc12-58af-9989-391442b65677",
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      },
+      "resource": {
+        "id": "cf99de3d-fc12-58af-9989-391442b65677",
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Reported finding: fatigue</div>",
+          "status": "generated"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "encounter-diagnosis",
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "84229001",
+              "display": "Fatigue",
+              "system": "http://snomed.info/sct"
+            }
+          ],
+          "text": "fatigue"
+        },
+        "encounter": {
+          "reference": "urn:uuid:7188cea9-79e9-5657-8ca7-c8185eeaf786"
+        },
+        "note": [
+          {
+            "text": "Reported as symptom by community health worker"
+          }
+        ],
+        "onsetDateTime": "2026-12-03",
+        "recordedDate": "2026-12-05T02:00:00+00:00",
+        "subject": {
+          "reference": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "provisional",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        },
+        "resourceType": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6ea06794-2556-58ad-bdf8-7d0f24785904",
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      },
+      "resource": {
+        "id": "6ea06794-2556-58ad-bdf8-7d0f24785904",
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Age</div>",
+          "status": "generated"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "social-history",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "code": "30525-0",
+              "display": "Age",
+              "system": "http://loinc.org"
+            }
+          ],
+          "text": "Age"
+        },
+        "effectiveDateTime": "2026-12-05T02:00:00+00:00",
+        "encounter": {
+          "reference": "urn:uuid:7188cea9-79e9-5657-8ca7-c8185eeaf786"
+        },
+        "performer": [
+          {
+            "identifier": {
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/sid/chw-reporter",
+              "value": "chw-010"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f"
+        },
+        "valueQuantity": {
+          "code": "a",
+          "system": "http://unitsofmeasure.org",
+          "unit": "year",
+          "value": 40
+        },
+        "resourceType": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6e2b6008-273c-5ec2-b6b2-dac6bef29889",
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      },
+      "resource": {
+        "id": "6e2b6008-273c-5ec2-b6b2-dac6bef29889",
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Malaria rapid diagnostic test</div>",
+          "status": "generated"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "laboratory",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "code": "rdt-malaria",
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/CodeSystem/observation"
+            }
+          ],
+          "text": "Malaria rapid diagnostic test"
+        },
+        "effectiveDateTime": "2026-12-05T02:00:00+00:00",
+        "encounter": {
+          "reference": "urn:uuid:7188cea9-79e9-5657-8ca7-c8185eeaf786"
+        },
+        "performer": [
+          {
+            "identifier": {
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/sid/chw-reporter",
+              "value": "chw-010"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "code": "260385009",
+              "display": "Negative",
+              "system": "http://snomed.info/sct"
+            }
+          ],
+          "text": "negative"
+        },
+        "resourceType": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:49e3b678-28a5-535b-8cf1-6f65c94245c7",
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      },
+      "resource": {
+        "id": "49e3b678-28a5-535b-8cf1-6f65c94245c7",
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sick or dead animals nearby</div>",
+          "status": "generated"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "social-history",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "code": "animal-deaths-nearby",
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/CodeSystem/observation"
+            }
+          ],
+          "text": "Sick or dead animals nearby"
+        },
+        "effectiveDateTime": "2026-12-05T02:00:00+00:00",
+        "encounter": {
+          "reference": "urn:uuid:7188cea9-79e9-5657-8ca7-c8185eeaf786"
+        },
+        "performer": [
+          {
+            "identifier": {
+              "system": "https://jason-latz.github.io/frontier-sentinel/fhir/sid/chw-reporter",
+              "value": "chw-010"
+            }
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "urn:uuid:dbc20d87-9d95-5e4d-a22b-9c50a40afc9f"
+        },
+        "valueBoolean": false,
+        "resourceType": "Observation"
+      }
+    }
+  ],
+  "type": "transaction",
+  "resourceType": "Bundle"
+}

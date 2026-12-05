@@ -1,0 +1,294 @@
+{
+  "format": "godata",
+  "source_record_id": "b6041f66-cd0e-5d36-b91f-263ba0f51073",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "0e875fa4-d308-5ed9-b1c9-e339878bb548",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-36c8",
+    "firstName": "pseudonym-36c8",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-02T08:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+    "riskReason": "animal_die_off",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Kolobengou",
+        "date": "2026-12-02T08:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900003",
+        "geoLocation": {
+          "lat": 8.51,
+          "lng": -10.02
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "fever",
+            "headache"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": []
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "negative"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "yes"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "treated_at_home"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": [
+            "animal_die_off"
+          ]
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-011"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "b6041f66-cd0e-5d36-b91f-263ba0f51073"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+    "age": {
+      "years": 38,
+      "months": 0
+    },
+    "dateOfOnset": "2026-11-30T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "bd55cdf1-86e3-5cce-baef-8e55d12a11ab",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-13-contact-1",
+      "firstName": "hh-13-contact-1",
+      "dateOfReporting": "2026-12-02T08:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-02T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-36c8",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Kolobengou",
+          "date": "2026-12-02T08:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900003",
+          "geoLocation": {
+            "lat": 8.51,
+            "lng": -10.02
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [],
+  "relationships": [
+    {
+      "id": "475e6b1c-65bc-5e56-938f-a4a472098b8f",
+      "persons": [
+        {
+          "id": "0e875fa4-d308-5ed9-b1c9-e339878bb548",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "bd55cdf1-86e3-5cce-baef-8e55d12a11ab",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-02T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "0e875fa4-d308-5ed9-b1c9-e339878bb548",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-36c8",
+        "firstName": "pseudonym-36c8",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-02T08:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "animal_die_off",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Kolobengou",
+            "date": "2026-12-02T08:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900003",
+            "geoLocation": {
+              "lat": 8.51,
+              "lng": -10.02
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "fever",
+                "headache"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": []
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "negative"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "yes"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "treated_at_home"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": [
+                "animal_die_off"
+              ]
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-011"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "b6041f66-cd0e-5d36-b91f-263ba0f51073"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+        "age": {
+          "years": 38,
+          "months": 0
+        },
+        "dateOfOnset": "2026-11-30T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "bd55cdf1-86e3-5cce-baef-8e55d12a11ab",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-13-contact-1",
+        "firstName": "hh-13-contact-1",
+        "dateOfReporting": "2026-12-02T08:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-02T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-36c8",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Kolobengou",
+            "date": "2026-12-02T08:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900003",
+            "geoLocation": {
+              "lat": 8.51,
+              "lng": -10.02
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/0e875fa4-d308-5ed9-b1c9-e339878bb548/relationships/contacts",
+      "body": {
+        "id": "475e6b1c-65bc-5e56-938f-a4a472098b8f",
+        "persons": [
+          {
+            "id": "0e875fa4-d308-5ed9-b1c9-e339878bb548",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "bd55cdf1-86e3-5cce-baef-8e55d12a11ab",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-02T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    }
+  ]
+}

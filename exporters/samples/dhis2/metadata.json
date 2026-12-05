@@ -1,0 +1,376 @@
+{
+  "dataElements": [
+    {
+      "id": "CQmGt7gbtkL",
+      "code": "FS_SOURCE_RECORD_ID",
+      "name": "FS source record id",
+      "shortName": "FS_SOURCE_RECORD_ID",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "zkAVsYhlpOt",
+      "code": "FS_PATIENT_PSEUDONYM",
+      "name": "FS patient pseudonym",
+      "shortName": "FS_PATIENT_PSEUDONYM",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "NVZVSIPguch",
+      "code": "FS_HOUSEHOLD_REF",
+      "name": "FS household reference",
+      "shortName": "FS_HOUSEHOLD_REF",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "UNTTOF2nB1O",
+      "code": "FS_AGE_YEARS",
+      "name": "FS age in years",
+      "shortName": "FS_AGE_YEARS",
+      "valueType": "NUMBER",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "cdWTa9SdJBd",
+      "code": "FS_SEX",
+      "name": "FS sex",
+      "shortName": "FS_SEX",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "UdenPca5Dxm",
+      "code": "FS_SYMPTOMS",
+      "name": "FS symptoms",
+      "shortName": "FS_SYMPTOMS",
+      "valueType": "LONG_TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "S6y8htkJ8Jl",
+      "code": "FS_ONSET_DAYS_AGO",
+      "name": "FS days since symptom onset",
+      "shortName": "FS_ONSET_DAYS_AGO",
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "SlMg7ukDOyt",
+      "code": "FS_DANGER_SIGNS",
+      "name": "FS danger signs",
+      "shortName": "FS_DANGER_SIGNS",
+      "valueType": "LONG_TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "AVNbHvGh5it",
+      "code": "FS_DANGER_SIGN_PRESENT",
+      "name": "FS any danger sign",
+      "shortName": "FS_DANGER_SIGN_PRESENT",
+      "valueType": "BOOLEAN",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "XZnzoCJRu3o",
+      "code": "FS_RDT_MALARIA",
+      "name": "FS malaria RDT result",
+      "shortName": "FS_RDT_MALARIA",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "cgh2dBAnn5a",
+      "code": "FS_EXPOSURE_EVENTS",
+      "name": "FS exposure events",
+      "shortName": "FS_EXPOSURE_EVENTS",
+      "valueType": "LONG_TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "qOAJgreuHy4",
+      "code": "FS_FUNERAL_EXPOSURE",
+      "name": "FS funeral attended in last 21 days",
+      "shortName": "FS_FUNERAL_EXPOSURE",
+      "valueType": "BOOLEAN",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "vmTDGSLvIt4",
+      "code": "FS_ANIMAL_DEATHS_NEARBY",
+      "name": "FS sick or dead animals nearby",
+      "shortName": "FS_ANIMAL_DEATHS_NEARBY",
+      "valueType": "BOOLEAN",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "xYTWHbAxOPS",
+      "code": "FS_OUTCOME",
+      "name": "FS outcome",
+      "shortName": "FS_OUTCOME",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "tldlFNDYxNf",
+      "code": "FS_SIGNALS",
+      "name": "FS surveillance signals",
+      "shortName": "FS_SIGNALS",
+      "valueType": "LONG_TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "TKOUY11KxaH",
+      "code": "FS_REPORTER_ID",
+      "name": "FS reporter id",
+      "shortName": "FS_REPORTER_ID",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "Lj98Q5Ej73O",
+      "code": "FS_MODEL_ID",
+      "name": "FS model id",
+      "shortName": "FS_MODEL_ID",
+      "valueType": "TEXT",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "sBcpCtHnLFb",
+      "code": "FS_SIG_ANIMAL_DIE_OFF",
+      "name": "FS signal animal die off",
+      "shortName": "FS_SIG_ANIMAL_DIE_OFF",
+      "valueType": "TRUE_ONLY",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "Ks6wmCJO2sg",
+      "code": "FS_SIG_DEATH",
+      "name": "FS signal death",
+      "shortName": "FS_SIG_DEATH",
+      "valueType": "TRUE_ONLY",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "nTcwxVqUJ0Z",
+      "code": "FS_SIG_FEVER_RDT_NEGATIVE_WITH_DANGER_SIGN",
+      "name": "FS signal fever rdt negative with danger sign",
+      "shortName": "FS_SIG_FEVER_RDT_NEGATIVE_WITH_DANGER_SIGN",
+      "valueType": "TRUE_ONLY",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "PaMRlZZuGR3",
+      "code": "FS_SIG_HOUSEHOLD_CLUSTER",
+      "name": "FS signal household cluster",
+      "shortName": "FS_SIG_HOUSEHOLD_CLUSTER",
+      "valueType": "TRUE_ONLY",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "mUOa30BzVk2",
+      "code": "FS_SIG_OUT_OF_PROTOCOL",
+      "name": "FS signal out of protocol",
+      "shortName": "FS_SIG_OUT_OF_PROTOCOL",
+      "valueType": "TRUE_ONLY",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    },
+    {
+      "id": "VCADO4F0cWW",
+      "code": "FS_SIG_TREATMENT_FAILURE",
+      "name": "FS signal treatment failure",
+      "shortName": "FS_SIG_TREATMENT_FAILURE",
+      "valueType": "TRUE_ONLY",
+      "domainType": "TRACKER",
+      "aggregationType": "NONE"
+    }
+  ],
+  "programs": [
+    {
+      "id": "meV4vkr75Un",
+      "code": "FS_CHW_CASE_REPORT",
+      "name": "Frontier Sentinel CHW case report",
+      "shortName": "FS CHW case report",
+      "programType": "WITHOUT_REGISTRATION",
+      "featureType": "POINT",
+      "programStages": [
+        {
+          "id": "pbFFcfyL0rq"
+        }
+      ]
+    }
+  ],
+  "programStages": [
+    {
+      "id": "pbFFcfyL0rq",
+      "name": "CHW consultation",
+      "program": {
+        "id": "meV4vkr75Un"
+      },
+      "featureType": "POINT",
+      "programStageDataElements": [
+        {
+          "dataElement": {
+            "id": "CQmGt7gbtkL"
+          },
+          "compulsory": true
+        },
+        {
+          "dataElement": {
+            "id": "zkAVsYhlpOt"
+          },
+          "compulsory": true
+        },
+        {
+          "dataElement": {
+            "id": "NVZVSIPguch"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "UNTTOF2nB1O"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "cdWTa9SdJBd"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "UdenPca5Dxm"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "S6y8htkJ8Jl"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "SlMg7ukDOyt"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "AVNbHvGh5it"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "XZnzoCJRu3o"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "cgh2dBAnn5a"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "qOAJgreuHy4"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "vmTDGSLvIt4"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "xYTWHbAxOPS"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "tldlFNDYxNf"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "TKOUY11KxaH"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "Lj98Q5Ej73O"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "sBcpCtHnLFb"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "Ks6wmCJO2sg"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "nTcwxVqUJ0Z"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "PaMRlZZuGR3"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "mUOa30BzVk2"
+          },
+          "compulsory": false
+        },
+        {
+          "dataElement": {
+            "id": "VCADO4F0cWW"
+          },
+          "compulsory": false
+        }
+      ]
+    }
+  ]
+}

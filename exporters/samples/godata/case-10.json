@@ -1,0 +1,292 @@
+{
+  "format": "godata",
+  "source_record_id": "837a123f-a9bc-581d-a47d-44dd1480c6ec",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "dcb0c61b-9cae-58b6-8d05-53d2835d3cfc",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-dd37",
+    "firstName": "pseudonym-dd37",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-01T22:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+    "riskReason": "no surveillance signal",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Foya",
+        "date": "2026-12-01T22:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900005",
+        "geoLocation": {
+          "lat": 8.36,
+          "lng": -10.21
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "fever",
+            "headache"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": []
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "positive"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "treated_at_home"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": []
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-010"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "837a123f-a9bc-581d-a47d-44dd1480c6ec"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+    "age": {
+      "years": 6,
+      "months": 0
+    },
+    "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+    "dateOfOnset": "2026-11-28T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "0872ec1e-9f3e-5d3a-b6d1-45ab59a90ca7",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-50-contact-1",
+      "firstName": "hh-50-contact-1",
+      "dateOfReporting": "2026-12-01T22:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-01T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-dd37",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Foya",
+          "date": "2026-12-01T22:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900005",
+          "geoLocation": {
+            "lat": 8.36,
+            "lng": -10.21
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [],
+  "relationships": [
+    {
+      "id": "1d96ad18-ce22-5972-977a-e592c4b0d6cc",
+      "persons": [
+        {
+          "id": "dcb0c61b-9cae-58b6-8d05-53d2835d3cfc",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "0872ec1e-9f3e-5d3a-b6d1-45ab59a90ca7",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-01T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "dcb0c61b-9cae-58b6-8d05-53d2835d3cfc",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-dd37",
+        "firstName": "pseudonym-dd37",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-01T22:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+        "riskReason": "no surveillance signal",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Foya",
+            "date": "2026-12-01T22:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900005",
+            "geoLocation": {
+              "lat": 8.36,
+              "lng": -10.21
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "fever",
+                "headache"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": []
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "positive"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "treated_at_home"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": []
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-010"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "837a123f-a9bc-581d-a47d-44dd1480c6ec"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+        "age": {
+          "years": 6,
+          "months": 0
+        },
+        "occupation": "LNG_REFERENCE_DATA_CATEGORY_OCCUPATION_CHILD",
+        "dateOfOnset": "2026-11-28T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "0872ec1e-9f3e-5d3a-b6d1-45ab59a90ca7",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-50-contact-1",
+        "firstName": "hh-50-contact-1",
+        "dateOfReporting": "2026-12-01T22:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-01T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-dd37",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Foya",
+            "date": "2026-12-01T22:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900005",
+            "geoLocation": {
+              "lat": 8.36,
+              "lng": -10.21
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/dcb0c61b-9cae-58b6-8d05-53d2835d3cfc/relationships/contacts",
+      "body": {
+        "id": "1d96ad18-ce22-5972-977a-e592c4b0d6cc",
+        "persons": [
+          {
+            "id": "dcb0c61b-9cae-58b6-8d05-53d2835d3cfc",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "0872ec1e-9f3e-5d3a-b6d1-45ab59a90ca7",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-01T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    }
+  ]
+}

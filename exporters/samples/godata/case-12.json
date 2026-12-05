@@ -1,0 +1,288 @@
+{
+  "format": "godata",
+  "source_record_id": "373c9dc1-6726-5deb-880a-10e9ed9138a4",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "c6211bcd-ad4b-561f-b20d-1d61f4ee88d1",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-da82",
+    "firstName": "pseudonym-da82",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-02T12:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_RECOVERED",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+    "riskReason": "no surveillance signal",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Kailahun",
+        "date": "2026-12-02T12:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900006",
+        "geoLocation": {
+          "lat": 8.28,
+          "lng": -10.57
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "fever"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": []
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "positive"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "recovered"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": []
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-012"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "373c9dc1-6726-5deb-880a-10e9ed9138a4"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_FEMALE",
+    "age": {
+      "years": 25,
+      "months": 0
+    },
+    "dateOfOnset": "2026-11-30T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "04713e07-26a4-5069-8c5c-9dace8463fe4",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-60-contact-1",
+      "firstName": "hh-60-contact-1",
+      "dateOfReporting": "2026-12-02T12:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-02T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-da82",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Kailahun",
+          "date": "2026-12-02T12:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900006",
+          "geoLocation": {
+            "lat": 8.28,
+            "lng": -10.57
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [],
+  "relationships": [
+    {
+      "id": "79da81f8-ff65-5f97-82fc-75d250a2e5ed",
+      "persons": [
+        {
+          "id": "c6211bcd-ad4b-561f-b20d-1d61f4ee88d1",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "04713e07-26a4-5069-8c5c-9dace8463fe4",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-02T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "c6211bcd-ad4b-561f-b20d-1d61f4ee88d1",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-da82",
+        "firstName": "pseudonym-da82",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-02T12:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_RECOVERED",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_1_LOW",
+        "riskReason": "no surveillance signal",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Kailahun",
+            "date": "2026-12-02T12:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900006",
+            "geoLocation": {
+              "lat": 8.28,
+              "lng": -10.57
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "fever"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": []
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "positive"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "recovered"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": []
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-012"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "373c9dc1-6726-5deb-880a-10e9ed9138a4"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_FEMALE",
+        "age": {
+          "years": 25,
+          "months": 0
+        },
+        "dateOfOnset": "2026-11-30T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "04713e07-26a4-5069-8c5c-9dace8463fe4",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-60-contact-1",
+        "firstName": "hh-60-contact-1",
+        "dateOfReporting": "2026-12-02T12:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-02T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-da82",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Kailahun",
+            "date": "2026-12-02T12:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900006",
+            "geoLocation": {
+              "lat": 8.28,
+              "lng": -10.57
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/c6211bcd-ad4b-561f-b20d-1d61f4ee88d1/relationships/contacts",
+      "body": {
+        "id": "79da81f8-ff65-5f97-82fc-75d250a2e5ed",
+        "persons": [
+          {
+            "id": "c6211bcd-ad4b-561f-b20d-1d61f4ee88d1",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "04713e07-26a4-5069-8c5c-9dace8463fe4",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-02T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "events": [
+    {
+      "event": "UxLNjxz4Ccn",
+      "program": "meV4vkr75Un",
+      "programStage": "pbFFcfyL0rq",
+      "orgUnit": "l5PAimnof8X",
+      "occurredAt": "2026-12-02T12:00:00.000Z",
+      "status": "COMPLETED",
+      "completedAt": "2026-12-02T12:00:00.000Z",
+      "storedBy": "chw-012",
+      "dataValues": [
+        {
+          "dataElement": "CQmGt7gbtkL",
+          "value": "373c9dc1-6726-5deb-880a-10e9ed9138a4"
+        },
+        {
+          "dataElement": "zkAVsYhlpOt",
+          "value": "pseudonym-da82"
+        },
+        {
+          "dataElement": "NVZVSIPguch",
+          "value": "hh-60"
+        },
+        {
+          "dataElement": "UNTTOF2nB1O",
+          "value": "25"
+        },
+        {
+          "dataElement": "cdWTa9SdJBd",
+          "value": "F"
+        },
+        {
+          "dataElement": "UdenPca5Dxm",
+          "value": "fever"
+        },
+        {
+          "dataElement": "S6y8htkJ8Jl",
+          "value": "2"
+        },
+        {
+          "dataElement": "AVNbHvGh5it",
+          "value": "false"
+        },
+        {
+          "dataElement": "XZnzoCJRu3o",
+          "value": "positive"
+        },
+        {
+          "dataElement": "qOAJgreuHy4",
+          "value": "false"
+        },
+        {
+          "dataElement": "vmTDGSLvIt4",
+          "value": "false"
+        },
+        {
+          "dataElement": "xYTWHbAxOPS",
+          "value": "recovered"
+        },
+        {
+          "dataElement": "TKOUY11KxaH",
+          "value": "chw-012"
+        },
+        {
+          "dataElement": "Lj98Q5Ej73O",
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -10.57,
+          8.28
+        ]
+      }
+    }
+  ]
+}

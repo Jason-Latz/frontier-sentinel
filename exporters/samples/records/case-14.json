@@ -1,0 +1,31 @@
+{
+  "record_id": "f29d1ccc-75d6-5651-8fc5-a64c08f2e3af",
+  "created_at": "2026-12-03T04:00:00Z",
+  "reporter_id": "chw-014",
+  "village": {
+    "name": "Guéckédou",
+    "osm_id": "node/900002",
+    "lat": 8.56,
+    "lon": -10.13
+  },
+  "patient": {
+    "ref": "pseudonym-5671",
+    "age_years": 2,
+    "sex": "F",
+    "household_ref": "hh-44"
+  },
+  "symptoms": [
+    "cough",
+    "difficulty breathing"
+  ],
+  "onset_days_ago": 4,
+  "danger_signs": [],
+  "rdt_malaria": "not_done",
+  "events": [],
+  "animal_deaths_nearby": false,
+  "outcome": "treated_at_home",
+  "signals": [],
+  "transcript": "[synthetic consultation 14; transcript is never exported]",
+  "audio_uri": "local://synthetic/consult-14.wav",
+  "model_id": "medgemma-2-e4b-tuned"
+}

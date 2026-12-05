@@ -1,0 +1,389 @@
+{
+  "format": "godata",
+  "source_record_id": "ecb00c27-685e-53d4-b410-a8ba40a24388",
+  "outbreakId": "frontier-sentinel-demo-outbreak",
+  "case": {
+    "id": "682227c9-26ea-56c5-bc95-47255b2a03ec",
+    "outbreakId": "frontier-sentinel-demo-outbreak",
+    "visualId": "pseudonym-7122",
+    "firstName": "pseudonym-7122",
+    "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+    "dateOfReporting": "2026-12-03T14:00:00.000Z",
+    "isDateOfReportingApproximate": false,
+    "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+    "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_3_HIGH",
+    "riskReason": "fever_rdt_negative_with_danger_sign; out_of_protocol; danger sign: lethargic",
+    "wasContact": false,
+    "transferRefused": false,
+    "addresses": [
+      {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Meliandou",
+        "date": "2026-12-03T14:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900001",
+        "geoLocation": {
+          "lat": 8.62,
+          "lng": -10.06
+        }
+      }
+    ],
+    "questionnaireAnswers": {
+      "fs_symptoms": [
+        {
+          "value": [
+            "fever",
+            "diarrhea",
+            "muscle pain"
+          ]
+        }
+      ],
+      "fs_danger_signs": [
+        {
+          "value": [
+            "lethargic"
+          ]
+        }
+      ],
+      "fs_rdt_malaria": [
+        {
+          "value": "negative"
+        }
+      ],
+      "fs_animal_deaths_nearby": [
+        {
+          "value": "no"
+        }
+      ],
+      "fs_outcome": [
+        {
+          "value": "referred"
+        }
+      ],
+      "fs_signals": [
+        {
+          "value": [
+            "out_of_protocol",
+            "fever_rdt_negative_with_danger_sign"
+          ]
+        }
+      ],
+      "fs_reporter_id": [
+        {
+          "value": "chw-013"
+        }
+      ],
+      "fs_source_record_id": [
+        {
+          "value": "ecb00c27-685e-53d4-b410-a8ba40a24388"
+        }
+      ],
+      "fs_model_id": [
+        {
+          "value": "medgemma-2-e4b-tuned"
+        }
+      ]
+    },
+    "vaccinesReceived": [],
+    "documents": [],
+    "dateRanges": [],
+    "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+    "age": {
+      "years": 46,
+      "months": 0
+    },
+    "dateOfOnset": "2026-11-29T00:00:00.000Z",
+    "isDateOfOnsetApproximate": true
+  },
+  "contacts": [
+    {
+      "id": "c9c4556d-f874-58f9-b13e-b5cf5ac03b78",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "visualId": "hh-07-contact-1",
+      "firstName": "hh-07-contact-1",
+      "dateOfReporting": "2026-12-03T14:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "dateOfLastContact": "2026-12-03T00:00:00.000Z",
+      "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+      "riskReason": "household member of pseudonym-7122",
+      "addresses": [
+        {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Meliandou",
+          "date": "2026-12-03T14:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900001",
+          "geoLocation": {
+            "lat": 8.62,
+            "lng": -10.06
+          }
+        }
+      ],
+      "vaccinesReceived": [],
+      "documents": []
+    }
+  ],
+  "events": [
+    {
+      "id": "c971aac0-4921-5c58-a62e-b00694b91deb",
+      "outbreakId": "frontier-sentinel-demo-outbreak",
+      "name": "funeral in Meliandou",
+      "date": "2026-11-28T00:00:00.000Z",
+      "dateOfReporting": "2026-12-03T14:00:00.000Z",
+      "isDateOfReportingApproximate": false,
+      "description": "Exposure event reported by chw-013 for pseudonym-7122",
+      "address": {
+        "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+        "city": "Meliandou",
+        "date": "2026-11-28T00:00:00.000Z",
+        "geoLocationAccurate": false,
+        "locationId": "osm:node/900001",
+        "geoLocation": {
+          "lat": 8.62,
+          "lng": -10.06
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "4cbd0be1-1478-551e-ab69-beeb67c0f0f6",
+      "persons": [
+        {
+          "id": "682227c9-26ea-56c5-bc95-47255b2a03ec",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "source": true
+        },
+        {
+          "id": "c9c4556d-f874-58f9-b13e-b5cf5ac03b78",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-12-03T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+      "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+    },
+    {
+      "id": "9447ba3e-cecd-5adc-92c8-64803bf67148",
+      "persons": [
+        {
+          "id": "c971aac0-4921-5c58-a62e-b00694b91deb",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_EVENT",
+          "source": true
+        },
+        {
+          "id": "682227c9-26ea-56c5-bc95-47255b2a03ec",
+          "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+          "target": true
+        }
+      ],
+      "contactDate": "2026-11-28T00:00:00.000Z",
+      "contactDateEstimated": false,
+      "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_2_MEDIUM",
+      "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FUNERAL"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases",
+      "body": {
+        "id": "682227c9-26ea-56c5-bc95-47255b2a03ec",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "pseudonym-7122",
+        "firstName": "pseudonym-7122",
+        "classification": "LNG_REFERENCE_DATA_CATEGORY_CASE_CLASSIFICATION_SUSPECT",
+        "dateOfReporting": "2026-12-03T14:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "outcomeId": "LNG_REFERENCE_DATA_CATEGORY_OUTCOME_ALIVE",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_3_HIGH",
+        "riskReason": "fever_rdt_negative_with_danger_sign; out_of_protocol; danger sign: lethargic",
+        "wasContact": false,
+        "transferRefused": false,
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Meliandou",
+            "date": "2026-12-03T14:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900001",
+            "geoLocation": {
+              "lat": 8.62,
+              "lng": -10.06
+            }
+          }
+        ],
+        "questionnaireAnswers": {
+          "fs_symptoms": [
+            {
+              "value": [
+                "fever",
+                "diarrhea",
+                "muscle pain"
+              ]
+            }
+          ],
+          "fs_danger_signs": [
+            {
+              "value": [
+                "lethargic"
+              ]
+            }
+          ],
+          "fs_rdt_malaria": [
+            {
+              "value": "negative"
+            }
+          ],
+          "fs_animal_deaths_nearby": [
+            {
+              "value": "no"
+            }
+          ],
+          "fs_outcome": [
+            {
+              "value": "referred"
+            }
+          ],
+          "fs_signals": [
+            {
+              "value": [
+                "out_of_protocol",
+                "fever_rdt_negative_with_danger_sign"
+              ]
+            }
+          ],
+          "fs_reporter_id": [
+            {
+              "value": "chw-013"
+            }
+          ],
+          "fs_source_record_id": [
+            {
+              "value": "ecb00c27-685e-53d4-b410-a8ba40a24388"
+            }
+          ],
+          "fs_model_id": [
+            {
+              "value": "medgemma-2-e4b-tuned"
+            }
+          ]
+        },
+        "vaccinesReceived": [],
+        "documents": [],
+        "dateRanges": [],
+        "gender": "LNG_REFERENCE_DATA_CATEGORY_GENDER_MALE",
+        "age": {
+          "years": 46,
+          "months": 0
+        },
+        "dateOfOnset": "2026-11-29T00:00:00.000Z",
+        "isDateOfOnsetApproximate": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/events",
+      "body": {
+        "id": "c971aac0-4921-5c58-a62e-b00694b91deb",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "name": "funeral in Meliandou",
+        "date": "2026-11-28T00:00:00.000Z",
+        "dateOfReporting": "2026-12-03T14:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "description": "Exposure event reported by chw-013 for pseudonym-7122",
+        "address": {
+          "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+          "city": "Meliandou",
+          "date": "2026-11-28T00:00:00.000Z",
+          "geoLocationAccurate": false,
+          "locationId": "osm:node/900001",
+          "geoLocation": {
+            "lat": 8.62,
+            "lng": -10.06
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/contacts",
+      "body": {
+        "id": "c9c4556d-f874-58f9-b13e-b5cf5ac03b78",
+        "outbreakId": "frontier-sentinel-demo-outbreak",
+        "visualId": "hh-07-contact-1",
+        "firstName": "hh-07-contact-1",
+        "dateOfReporting": "2026-12-03T14:00:00.000Z",
+        "isDateOfReportingApproximate": false,
+        "dateOfLastContact": "2026-12-03T00:00:00.000Z",
+        "riskLevel": "LNG_REFERENCE_DATA_CATEGORY_RISK_LEVEL_2_MEDIUM",
+        "riskReason": "household member of pseudonym-7122",
+        "addresses": [
+          {
+            "typeId": "LNG_REFERENCE_DATA_CATEGORY_ADDRESS_TYPE_USUAL_PLACE_OF_RESIDENCE",
+            "city": "Meliandou",
+            "date": "2026-12-03T14:00:00.000Z",
+            "geoLocationAccurate": false,
+            "locationId": "osm:node/900001",
+            "geoLocation": {
+              "lat": 8.62,
+              "lng": -10.06
+            }
+          }
+        ],
+        "vaccinesReceived": [],
+        "documents": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/682227c9-26ea-56c5-bc95-47255b2a03ec/relationships/contacts",
+      "body": {
+        "id": "4cbd0be1-1478-551e-ab69-beeb67c0f0f6",
+        "persons": [
+          {
+            "id": "682227c9-26ea-56c5-bc95-47255b2a03ec",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "source": true
+          },
+          {
+            "id": "c9c4556d-f874-58f9-b13e-b5cf5ac03b78",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-12-03T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_3_HIGH",
+        "exposureTypeId": "LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE_DIRECT_PHYSICAL_CONTACT",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FAMILY"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/outbreaks/frontier-sentinel-demo-outbreak/cases/682227c9-26ea-56c5-bc95-47255b2a03ec/relationships/exposures",
+      "body": {
+        "id": "9447ba3e-cecd-5adc-92c8-64803bf67148",
+        "persons": [
+          {
+            "id": "c971aac0-4921-5c58-a62e-b00694b91deb",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_EVENT",
+            "source": true
+          },
+          {
+            "id": "682227c9-26ea-56c5-bc95-47255b2a03ec",
+            "type": "LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE",
+            "target": true
+          }
+        ],
+        "contactDate": "2026-11-28T00:00:00.000Z",
+        "contactDateEstimated": false,
+        "certaintyLevelId": "LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL_2_MEDIUM",
+        "socialRelationshipTypeId": "LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION_FUNERAL"
+      }
+    }
+  ]
+}
