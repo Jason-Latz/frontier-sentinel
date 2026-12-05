@@ -58,3 +58,12 @@
 - Live dashboard + server (devin/dashboard), benchmark data + harness (devin/bench): see Devin sidebar.
 - Voice-first iPhone app on macOS (devin/ios-app): https://app.devin.ai/sessions/1689187d56c242fe92d154db5094072e
 - Secrets still missing in Devin: MODAL_TOKEN_ID, MODAL_TOKEN_SECRET, HF_TOKEN (add in Devin settings, not git).
+
+## Round 2 (Fri 2026-12-04 ~11:05 pm ET; four PRs above merged to main; Modal logged in on Jason's Mac)
+- 6 Assistant `/consult` endpoint on Modal (devin/assistant, `assistant/`): https://app.devin.ai/sessions/39cc69a6049d40459f2cbd2f1a816ed8
+- 5 Pitch: facts, timed script, HTML deck (devin/pitch, `pitch/`): https://app.devin.ai/sessions/07194ab613a440b1b336ff2515cf4de0
+- 7 Live audience poll for the breakfast (devin/poll, `poll/`): see Devin sidebar
+- 8 Per-item predictions, `/compare` and `/benchmark` views (devin/benchviews): https://app.devin.ai/sessions/06981d5e56fb405a9c9ea9696c6210f1
+- 9 Detection benchmark: days-to-alert vs status quo, space-time scan (devin/detection, `surveillance/`): https://app.devin.ai/sessions/207ab50ad1d142608bb52b2369e8350c
+- Blocker 11:15 pm: Modal needs a payment method on file before any GPU job (credits $230 cover it).
+- HQ runs the Modal jobs (smoke, stock eval, small LoRA) from Jason's Mac with `--detach`, and deploys.
