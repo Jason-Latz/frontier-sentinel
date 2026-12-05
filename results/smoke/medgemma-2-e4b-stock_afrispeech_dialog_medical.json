@@ -1,0 +1,23 @@
+{
+  "model_id": "medgemma-2-e4b-stock",
+  "task": "afrispeech_dialog_medical",
+  "metric": "wer",
+  "value": 0.36,
+  "n_items": 1,
+  "split": "smoke",
+  "notes": "AfriSpeech-Dialog medical conversations (intronhealth/afrispeech-dialog, CC-BY-NC-SA-4.0), whole-conversation held-out test split (<=28s segments for MedGemma 2 E4B 30s audio cap).",
+  "medical_term_error_rate": 0.333333,
+  "extra_metrics": {
+    "medical_term_errors": 1,
+    "medical_term_occurrences": 3,
+    "african_name_error_rate": null,
+    "african_name_errors": 0,
+    "african_name_occurrences": 0,
+    "african_place_error_rate": null,
+    "african_place_errors": 0,
+    "african_place_occurrences": 0,
+    "combined_entity_error_rate": 0.333333,
+    "combined_entity_errors": 1,
+    "combined_entity_occurrences": 3
+  }
+}

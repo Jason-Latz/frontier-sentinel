@@ -1,0 +1,16 @@
+{
+  "model_id": "medgemma-2-e4b-stock",
+  "task": "afrimedqa_v2_mcq",
+  "metric": "accuracy",
+  "value": 0.0,
+  "n_items": 1,
+  "split": "smoke",
+  "notes": "AfriMed-QA v2 expert single-answer MCQ held-out test split; all 9,372 official split=='train' rows (incl. MedGemma 1's 1,003-example pool) excluded; zero overlap with LoRA train split.",
+  "extra_metrics": {
+    "correct": 0,
+    "unparsed": 0,
+    "region_specific_n": 0,
+    "region_specific_accuracy": null,
+    "n_specialties": 1
+  }
+}
