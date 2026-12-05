@@ -1,22 +1,22 @@
 # Devin sprint report (chief of staff, Sat Dec 5)
 
-Written at 11:50 ET by the chief-of-staff session ([Devin session](https://app.devin.ai/sessions/bab807bb0b424e7996250a1a991b8504)). Nothing was deployed: Claude deploys from Jason's Mac. Nothing in `bench/` or `results/` was touched by this session. All merges are merge commits into `main`.
+Written at 11:50 ET, updated at the 12:10 ET code freeze by the chief-of-staff session ([Devin session](https://app.devin.ai/sessions/bab807bb0b424e7996250a1a991b8504)). Nothing was deployed: Claude deploys from Jason's Mac. Nothing in `bench/` or `results/` was touched by this session. All merges are merge commits into `main`.
 
 ## Main is green
 
-Gates run by this session on merged `main` (`1b9de68`):
+Gates run by this session on merged `main` at the freeze (`94e1c07`):
 
 | Area | Gate | Result |
 |---|---|---|
 | server | `cd server && uv run --with pytest python -m pytest -q` | 19 passed |
-| dashboard | `cd dashboard && node --test` | 7 passed |
+| dashboard | `cd dashboard && node --test` | 9 passed |
 | assistant | `cd assistant && uv run --python 3.12 pytest -q` | 83 passed |
-| results page | `uv run --with pytest python -m pytest -q results_page` | 3 passed |
-| demo | `pytest demo` and `python demo/check.py --dry-run` | 6 passed; dry run all green |
-| exporters | `cd exporters && uv run --with pytest python -m pytest -q` | 89 passed |
+| results page | `uv run --with pytest python -m pytest -q results_page` | 4 passed |
+| demo | `pytest demo` and `python demo/check.py --dry-run` | 7 passed; dry run all green |
+| exporters | `cd exporters && uv run --with pytest python -m pytest -q` | 90 passed |
 | surveillance | `cd surveillance && uv run pytest -q` and `bench.py` | 18 passed; bench reproduced the committed numbers |
 | e2e | `npx playwright test` against a local server on merged main | 8 passed |
-| app | `./run_ui_test.sh` | Not run here (no Xcode on this VM); the app session's simulator run: 1 test, 0 failures |
+| app | `./run_ui_test.sh` | Not run here (no Xcode on this VM); the app sessions' simulator runs pass on iPhone 17 Pro, iPhone 16 Pro (Large) and iPhone SE (XXL) per #41 |
 
 ## What merged
 
@@ -45,12 +45,13 @@ Gates run by this session on merged `main` (`1b9de68`):
 | [#39](https://github.com/Jason-Latz/frontier-sentinel/pull/39) | wave 3 workflows | `docs/workflows-qa.md` walkthroughs; FHIR no longer duplicates a repeated finding |
 | [#40](https://github.com/Jason-Latz/frontier-sentinel/pull/40) | wave 2 app QA | Edited records sync straight to `/records`, so Review-card edits reach the map; event without a date; one recording at a time |
 | [#41](https://github.com/Jason-Latz/frontier-sentinel/pull/41) | wave 2 app polish | Dynamic Type, native Settings form, reduced motion, haptics |
+| [#42](https://github.com/Jason-Latz/frontier-sentinel/pull/42) | wave 2 map polish | Projector type and spacing, calmer alert animation, selected case survives refresh |
 
 All merges are merge commits; no squash. No PR changed `docs/contracts.md`, the fixer prompt, on-device model code or live URLs.
 
 ## What is open
 
-- Branch `devin/wave2-map-polish` (no PR yet at 11:50): projector polish, keeps the open case across reloads. Dashboard tests 9/9 with main merged in.
+- No open PRs and no unmerged sprint or wave branches at the 12:10 freeze. Report PRs [#38](https://github.com/Jason-Latz/frontier-sentinel/pull/38) and [#43](https://github.com/Jason-Latz/frontier-sentinel/pull/43) are docs only.
 - Follow-up fixes requested on merged PRs and not yet delivered: server save failure ([#22](https://github.com/Jason-Latz/frontier-sentinel/pull/22)), map reconnect ([#21](https://github.com/Jason-Latz/frontier-sentinel/pull/21)), all-empty Whisper drafts test ([#19](https://github.com/Jason-Latz/frontier-sentinel/pull/19)), e2e live reset guard ([#32](https://github.com/Jason-Latz/frontier-sentinel/pull/32)).
 
 ## What is risky for the 12:45 demo
@@ -61,7 +62,7 @@ Demo path (iPhone to `/consult` to map, offline queue, alert):
 - **e2e wipes the live map ([#32](https://github.com/Jason-Latz/frontier-sentinel/pull/32)).** `e2e/` targets the live dashboard by default and its teardown calls `POST /reset`. Do not run it after 12:15, or set `E2E_BASE_URL` to a local server or `E2E_SKIP_RESET=1`.
 - **Feed reconnects every 45 s ([#21](https://github.com/Jason-Latz/frontier-sentinel/pull/21), [#22](https://github.com/Jason-Latz/frontier-sentinel/pull/22)).** The browser reconnects on its own (`retry: 1000`), but a reconnect can briefly show "Live feed unavailable", and a case that arrives during the gap appears without the arrival animation. Reload the map if it sticks.
 - **Modal Dict save failure rejects the record ([#22](https://github.com/Jason-Latz/frontier-sentinel/pull/22)).** A failed save returns 503 and drops the record from memory. The app keeps it queued and retries, so it shows up late rather than never.
-- **App gate not run here.** This VM has no Xcode. The app session ran `./run_ui_test.sh` on the iPhone 17 Pro simulator: 1 test, 0 failures. Run it once on the Mac before the demo.
+- **App gate not run here.** This VM has no Xcode. The app sessions report `./run_ui_test.sh` passing on three simulators (#30, #40, #41). Run it once on the Mac before the demo.
 - **Seed and alert.** `demo/check.py --dry-run` is all green. Run `python3 demo/check.py` (live) after Claude deploys and before 12:40.
 
 Claims and safety (from [safety review](safety-review.md) and [factcheck](factcheck.md)):
