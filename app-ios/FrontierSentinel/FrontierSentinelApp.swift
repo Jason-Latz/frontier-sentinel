@@ -7,13 +7,13 @@ struct FrontierSentinelApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(.light)
                 .environmentObject(model)
                 .environmentObject(model.queue)
                 .environmentObject(model.recorder)
                 .environmentObject(model.speaker)
                 .environmentObject(model.onDevice)
                 .environmentObject(model.recordSync)
-                .preferredColorScheme(.dark)
         }
     }
 }

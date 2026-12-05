@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// The structured case record built from the conversation. Red is used only for urgent signals and danger signs.
 struct CaseRecordCard: View {
     let record: CaseRecord
 
@@ -7,57 +8,77 @@ struct CaseRecordCard: View {
     private var other: [String] { (record.signals ?? []).filter { !Signal.urgent.contains($0) } }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("CASE RECORD")
-                    .font(.caption.weight(.heavy)).kerning(1.2)
-                    .foregroundStyle(Theme.secondaryText)
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
+                Label("Case record", systemImage: "doc.text.fill")
+                    .font(.headline)
+                    .foregroundStyle(Theme.accent)
                 Spacer()
                 Text(String(record.recordId.prefix(8)))
-                    .font(.callout.monospaced())
-                    .foregroundStyle(Theme.secondaryText)
-            }
-
-            if !urgent.isEmpty || !other.isEmpty {
-                FlowChips(signals: urgent, alarm: true)
-                if !other.isEmpty { FlowChips(signals: other, alarm: false) }
+                    .font(.footnote.monospaced())
+                    .foregroundStyle(.secondary)
             }
 
             if let p = record.patient {
                 Text(patientLine(p))
-                    .font(.title.bold())
-                    .foregroundStyle(.white)
+                    .font(.title2.bold())
             }
-            VStack(alignment: .leading, spacing: 10) {
-                row("Village", record.village?.name)
-                row("Symptoms", record.symptoms?.joined(separator: ", "))
-                row("Onset", record.onsetDaysAgo.map { "\($0) days ago" })
-                row("Danger signs", record.dangerSigns?.isEmpty == false ? record.dangerSigns!.joined(separator: ", ") : "None reported",
-                    alarm: record.dangerSigns?.isEmpty == false)
-                row("Malaria RDT", record.rdtMalaria)
-                row("Events", eventsText)
-                row("Animal deaths", record.animalDeathsNearby.map { $0 ? "Yes" : "No" } ?? "Not asked yet")
-                row("Outcome", record.outcome?.capitalized)
-                row("Reporter", record.reporterId)
-                row("Model", record.modelId)
-            }
-            if let json = try? String(data: JSON.encoder.encode(record), encoding: .utf8) {
-                ShareLink(item: json, subject: Text("Case record"), message: Text("Frontier Sentinel case record")) {
-                    Label("Share record JSON", systemImage: "square.and.arrow.up")
-                        .font(.headline)
+
+            if !urgent.isEmpty || !other.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(urgent, id: \.self) { SignalChip(signal: $0, urgent: true) }
+                    ForEach(other, id: \.self) { SignalChip(signal: $0, urgent: false) }
                 }
-                .padding(.top, 2)
+            }
+
+            VStack(spacing: 0) {
+                let rows = fields
+                ForEach(Array(rows.enumerated()), id: \.offset) { i, f in
+                    FieldRow(field: f)
+                    if i < rows.count - 1 { Divider().padding(.leading, 40) }
+                }
+            }
+
+            if let json = try? String(data: JSON.encoder.encode(record), encoding: .utf8) {
+                ShareLink(item: json, subject: Text("Case record"), message: Text("Sentinel case record")) {
+                    Label("Share record", systemImage: "square.and.arrow.up")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Theme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
             }
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 20))
+        .sentinelCard()
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .strokeBorder(urgent.isEmpty ? AnyShapeStyle(Color.white.opacity(0.12)) : AnyShapeStyle(Theme.alarm), lineWidth: urgent.isEmpty ? 1 : 3)
+            RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
+                .strokeBorder(Theme.alarm.opacity(urgent.isEmpty ? 0 : 0.6), lineWidth: 1.5)
         )
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("caseRecordCard")
+    }
+
+    private var fields: [RecordField] {
+        let danger = record.dangerSigns ?? []
+        let candidates: [RecordField?] = [
+            RecordField(symbol: "mappin.and.ellipse", label: "Village", value: record.village?.name),
+            RecordField(symbol: "thermometer.medium", label: "Symptoms", value: record.symptoms?.joined(separator: ", ")),
+            RecordField(symbol: "calendar", label: "Onset", value: record.onsetDaysAgo.map { $0 == 1 ? "1 day ago" : "\($0) days ago" }),
+            RecordField(symbol: "exclamationmark.triangle", label: "Danger signs",
+                        value: danger.isEmpty ? "None reported" : danger.joined(separator: ", "), alarm: !danger.isEmpty),
+            RecordField(symbol: "testtube.2", label: "Malaria RDT", value: record.rdtMalaria?.capitalized),
+            RecordField(symbol: "person.3", label: "Events", value: eventsText),
+            RecordField(symbol: "pawprint", label: "Animal deaths",
+                        value: record.animalDeathsNearby.map { $0 ? "Yes" : "No" } ?? "Not asked yet",
+                        alarm: record.animalDeathsNearby == true),
+            RecordField(symbol: "heart.text.square", label: "Outcome", value: record.outcome?.capitalized),
+            RecordField(symbol: "person.text.rectangle", label: "Reporter", value: record.reporterId),
+            RecordField(symbol: "cpu", label: "Model", value: record.modelId),
+        ]
+        return candidates.compactMap { f in
+            guard let f, let v = f.value, !v.isEmpty else { return nil }
+            return f
+        }
     }
 
     private var eventsText: String {
@@ -68,43 +89,56 @@ struct CaseRecordCard: View {
 
     private func patientLine(_ p: Patient) -> String {
         var parts: [String] = []
-        if let a = p.ageYears { parts.append(a == a.rounded() ? "\(Int(a)) y" : String(format: "%.1f y", a)) }
+        if let a = p.ageYears { parts.append(a == a.rounded() ? "\(Int(a)) years" : String(format: "%.1f years", a)) }
         if let s = p.sex { parts.append(s) }
         if let r = p.ref { parts.append(r) }
         return parts.joined(separator: " · ")
     }
+}
 
-    @ViewBuilder
-    private func row(_ label: String, _ value: String?, alarm: Bool = false) -> some View {
-        if let value, !value.isEmpty {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Text(label)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.secondaryText)
-                    .frame(width: 122, alignment: .leading)
-                Text(value)
-                    .font(.title3)
-                    .foregroundStyle(alarm ? AnyShapeStyle(Theme.amber) : AnyShapeStyle(Color.white))
+struct RecordField {
+    var symbol: String
+    var label: String
+    var value: String?
+    var alarm = false
+}
+
+struct FieldRow: View {
+    let field: RecordField
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: field.symbol)
+                .font(.body)
+                .foregroundStyle(field.alarm ? Theme.alarm : .secondary)
+                .frame(width: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(field.label)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text(field.value ?? "")
+                    .font(.body)
+                    .foregroundStyle(field.alarm ? Theme.alarm : .primary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
         }
+        .padding(.vertical, 8)
+        .accessibilityElement(children: .combine)
     }
 }
 
-struct FlowChips: View {
-    let signals: [String]
-    let alarm: Bool
+struct SignalChip: View {
+    let signal: String
+    let urgent: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ForEach(signals, id: \.self) { s in
-                Label(Signal.label(s), systemImage: alarm ? "exclamationmark.triangle.fill" : "info.circle")
-                    .font(.headline.weight(.heavy))
-                    .foregroundStyle(alarm ? Color.black : Color.white)
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-                    .background(alarm ? AnyShapeStyle(Theme.alarm) : AnyShapeStyle(Theme.cardRaised), in: Capsule())
-                    .accessibilityIdentifier("signal_\(s)")
-            }
-        }
+        Label(Signal.label(signal), systemImage: urgent ? "exclamationmark.triangle.fill" : "info.circle")
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(urgent ? .white : .primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(urgent ? AnyShapeStyle(Theme.alarm) : AnyShapeStyle(Theme.fill), in: Capsule())
+            .accessibilityIdentifier("signal_\(signal)")
     }
 }

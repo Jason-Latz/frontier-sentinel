@@ -30,21 +30,30 @@ struct SettingsView: View {
                 Section {
                     Toggle("Built-in mock server", isOn: $mockMode)
                         .accessibilityIdentifier("mockModeToggle")
-                    TextField("https://...modal.run", text: $baseURL)
-                        .keyboardType(.URL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .disabled(mockMode)
-                        .accessibilityIdentifier("baseURLField")
+                    if !mockMode {
+                        TextField("Server URL", text: $baseURL)
+                            .keyboardType(.URL)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .accessibilityIdentifier("baseURLField")
+                    }
                 } header: {
                     Text("Assistant server")
                 } footer: {
-                    Text(mockMode ? "Mock mode answers on the phone with synthetic, contract-shaped responses. Turn it off to send to the base URL above (POST /consult)."
+                    Text(mockMode ? "Mock mode uses synthetic responses. Turn it off to enter your assistant server URL."
                                   : "Requests go to \(baseURL)/consult.")
                 }
                 Section("Field worker") {
-                    TextField("Reporter ID", text: $reporterId).accessibilityIdentifier("reporterField")
-                    TextField("Village", text: $village).accessibilityIdentifier("villageField")
+                    LabeledContent("Reporter ID") {
+                        TextField("Reporter ID", text: $reporterId)
+                            .multilineTextAlignment(.trailing)
+                            .accessibilityIdentifier("reporterField")
+                    }
+                    LabeledContent("Village") {
+                        TextField("Village", text: $village)
+                            .multilineTextAlignment(.trailing)
+                            .accessibilityIdentifier("villageField")
+                    }
                     Toggle("Speak answers aloud", isOn: $speakAnswers)
                 }
                 Section {
@@ -109,6 +118,6 @@ struct SettingsView: View {
             .onChange(of: simulateOffline) { _, off in if !off { model.flush() } }
             .onChange(of: onDeviceWhenOffline) { _, on in if on { onDevice.prewarm() } }
         }
-        .preferredColorScheme(.dark)
+        .tint(Theme.accent)
     }
 }

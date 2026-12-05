@@ -27,13 +27,12 @@ targets:
         CFBundleDisplayName: Sentinel
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSSpeechRecognitionUsageDescription: Frontier Sentinel turns your spoken report into text on the phone when there is no signal.
+        NSSpeechRecognitionUsageDescription: Sentinel turns your spoken report into text on the phone when there is no signal.
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
-        NSMicrophoneUsageDescription: Frontier Sentinel records your spoken field report so the assistant can answer and fill in the case record.
+        NSMicrophoneUsageDescription: Sentinel records your spoken field report so the assistant can answer and fill in the case record.
         UILaunchScreen:
           UIColorName: ""
-        UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSAppTransportSecurity:

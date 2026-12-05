@@ -1,21 +1,20 @@
-# app-ios STATUS (workstream 2: voice-first iPhone app)
+# Sentinel iPhone app status
 
-Updated: Fri 2026-12-04, about 10:30 pm ET. Branch `devin/ios-app`.
+Branch: `devin/sentinel-app`, based on `claude/ondevice-d42818`.
 
 ## In plain English
-This is the iPhone app Jason talks to on stage. He holds one big button and speaks a field report. When he
-lets go, the app sends the recording to the assistant server, reads the answer out loud, shows the
-follow-up questions the server asks (anyone else sick at home, funerals, sick or dead animals), and lets him
-answer each one by holding a small mic next to it. Everything the server learns lands in a case record card
-at the bottom. Urgent signals such as "Out of protocol" and "Household cluster" are the only things painted
-in the alarm color (amber fading to red). If there is no signal, recordings are saved on the phone and sent
-automatically when the network comes back.
+Sentinel is a voice-first iPhone app for field reports. Hold the large microphone button to speak and release
+it to submit. Sentinel shows the reply in an answer card and can read it aloud. Hold a follow-up chip to
+answer it, then review the structured case record and share its JSON. The redesign uses system fonts,
+SF Symbols, a light grouped background, and a teal accent. Red is reserved for urgent case signals.
 
-The real Modal endpoint (workstream 1) does not exist yet, so the app ships with a built-in mock server that
-answers on the phone with realistic, contract-shaped synthetic responses. Mock mode is the default, so the
-whole demo works with no backend and no internet. Flip it off in Settings and type the Modal base URL to go live.
+The redesign leaves routing unchanged. With no signal and a model installed, MedGemma 2 E4B can answer on
+the phone and Sentinel queues the structured record for dashboard sync. Without the on-device model,
+recordings are queued for the assistant server. See [ONDEVICE.md](ONDEVICE.md) for model setup.
+The built-in mock server is on by default and uses synthetic responses. Turn it off in Settings to set the
+assistant server URL.
 
-## What works (verified in the iOS Simulator by the UI test)
+## App capabilities
 - Hold-to-talk records AAC m4a (16 kHz mono) with a live level ring; release to send.
 - `POST {base}/consult` multipart (contract 2): `audio` (m4a, `audio/mp4`) plus `reporter_id` and `village`.
   Follow-up answers also send `record_id` and `question` so the server can update the same record.
@@ -23,23 +22,22 @@ whole demo works with no backend and no internet. Flip it off in Settings and ty
 - Decodes the contract 2 response and contract 1 case record (snake_case). Unknown or missing fields are tolerated.
 - Speaks `answer_text` with AVSpeechSynthesizer. If `answer_audio_url` is an http(s) URL it plays that instead,
   and falls back to speech if the download fails.
-- Follow-up questions list, each answered by voice; answered rows show the transcript with a check.
-- Case record card: signals as chips (urgent ones in the alarm gradient, plus an alarm border), patient pseudonym,
+- Follow-up chips that can each be answered by voice; answered rows show the transcript with a check.
+- Case record card: red chips for urgent signals, patient pseudonym,
   age, sex, village, symptoms, onset, danger signs, malaria RDT, events (funeral), animal deaths, outcome,
-  reporter, model; "Share record JSON" exports the record.
+  reporter, model; "Share record" exports the record as JSON.
 - Offline queue: disk-backed outbox in Application Support (survives relaunch). Sends automatically when
   NWPathMonitor reports the network is back, when the Settings sheet closes, or with "Send queued now".
   "Simulate no signal" in Settings makes this demoable (and testable) without touching Wi-Fi.
-- Settings: mock server toggle (default on), base URL, reporter ID, village, speak answers, offline queue.
-- Dark UI, large type, portrait iPhone, iOS 17.0 deployment target.
+- Settings: mock server toggle (default on), base URL, reporter ID, village, speak answers, offline queue,
+  on-device model, and dashboard record sync.
+- Light UI, portrait iPhone, iOS 17.0 deployment target.
 - Microphone permission string is in Info.plist (`NSMicrophoneUsageDescription`), so real mic recording works on device.
 
-## Not done / next
-- Not yet run on Jason's iPhone 16 Pro (needs his Apple ID as signing team; see below). The Simulator here has
-  no iPhone 16 Pro image (Xcode 26.6 ships iPhone 17 family), so tests run on iPhone 17 Pro (same 6.3 inch size class).
-- Real endpoint untested until workstream 1 is up. Then: Settings, turn off mock, paste the Modal URL.
-- Mock mode does not transcribe: it always returns the same synthetic report and answers chosen by question.
-- No posting to the dashboard (`POST /records`, contract 4) from the phone; the server is expected to do that.
+## Verification scope
+- The redesign was built and visually checked on iPhone 17 Pro (iOS 26.5 Simulator), not on a physical iPhone.
+- The UI test uses bundled synthetic audio and the mock server. It does not exercise microphone capture,
+  spoken playback, live inference, the Modal endpoint, or dashboard record sync.
 
 ## Demo and test hooks (launch arguments)
 - `-useBundledClip`: skip the microphone and send a bundled synthetic m4a (`Resources/synthetic_*.m4a`, made with macOS `say`).
@@ -67,24 +65,24 @@ Management, trust your Apple ID.
 
 ## UI test: what it does
 `FrontierSentinelUITests/FullFlowUITests.swift` launches with `-resetState -useBundledClip -muteSpeech` and:
-home, hold to talk, spoken answer appears, answers all three follow-ups by holding each mic, checks the
+home, hold to talk, answer card appears, answers all three follow-ups by holding each chip, checks the
 `out_of_protocol` and `household_cluster` signals are on the card, then turns on "Simulate no signal", records
 a new case (queued banner), turns signal back on and checks the queued report is sent. Screenshots:
 
 | Step | File |
 |---|---|
-| Home | `screenshots/01_home.png` |
-| Spoken answer | `screenshots/02_answer.png` |
-| Follow-up questions | `screenshots/03_followups.png` |
-| Follow-ups answered | `screenshots/04_followups_answered.png` |
-| Case record with alarm signals | `screenshots/05_case_record.png` |
-| Case record details | `screenshots/06_case_record_detail.png` |
-| Settings, no signal | `screenshots/07_settings_offline.png` |
-| Queued offline | `screenshots/08_queued_offline.png` |
-| Sent after reconnect | `screenshots/09_sent_after_reconnect.png` |
+| Sentinel home and hold-to-talk button | [01_home.png](screenshots/01_home.png) |
+| Sentinel answer card | [02_answer.png](screenshots/02_answer.png) |
+| All three hold-to-answer chips | [03_followups.png](screenshots/03_followups.png) |
+| Follow-ups with recorded responses | [04_followups_answered.png](screenshots/04_followups_answered.png) |
+| Case record with urgent signal chips and clinical fields | [05_case_record.png](screenshots/05_case_record.png) |
+| Case record details and JSON share control | [06_case_record_detail.png](screenshots/06_case_record_detail.png) |
+| Settings with simulated signal loss | [07_settings_offline.png](screenshots/07_settings_offline.png) |
+| Offline recording saved in the queue | [08_queued_offline.png](screenshots/08_queued_offline.png) |
+| Answer received and queue cleared after reconnect | [09_sent_after_reconnect.png](screenshots/09_sent_after_reconnect.png) |
 
 ## Last output
-Fri 2026-12-04 ~10:25 pm ET, Xcode 26.6, iOS Simulator iPhone 17 Pro (iOS 26.5):
+Sat 2026-12-05, Xcode 26.6, iPhone 17 Pro Simulator (iOS 26.5):
 
 ```
 $ xcodebuild -project FrontierSentinel.xcodeproj -scheme FrontierSentinel \
@@ -92,8 +90,18 @@ $ xcodebuild -project FrontierSentinel.xcodeproj -scheme FrontierSentinel \
 ** BUILD SUCCEEDED **
 
 $ ./run_ui_test.sh
-Executed 1 test, with 0 failures (0 unexpected) in 64.100 (64.103) seconds
-01_home.png ... 09_sent_after_reconnect.png
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.300 (63.301) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.300 (63.302) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.300 (63.303) seconds
+01_home.png
+02_answer.png
+03_followups.png
+04_followups_answered.png
+05_case_record.png
+06_case_record_detail.png
+07_settings_offline.png
+08_queued_offline.png
+09_sent_after_reconnect.png
 ```
 
 ## Files
