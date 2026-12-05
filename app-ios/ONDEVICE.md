@@ -54,6 +54,8 @@ xcrun simctl launch booted org.frontiersentinel.app -simulateOffline YES -useBun
   -dashboardURL http://127.0.0.1:8000 -modelPath ~/models/medgemma-2-e4b/medgemma-2-e4b-it.litertlm
 ```
 
+`-autoReport` (with `-useBundledClip`) presses the button for you once the model is loaded, then answers the
+first follow-up: a measurement hook for a phone on USB; inference is live as usual.
 Launch arguments set UserDefaults for that run only (`-simulateOffline YES` pins the toggle on).
 `-useBundledClip` sends `Resources/synthetic_field_report.m4a`, the demo report spoken by macOS `say`.
 
@@ -83,7 +85,9 @@ cd server && uv run uvicorn sentinel.app:app --host 0.0.0.0 --port 8000
 ipconfig getifaddr en0                               # the Mac's LAN IP
 ```
 
-In the app: Settings, Outbreak dashboard, `http://<LAN IP>:8000`. If the server sets `SENTINEL_API_KEY`,
+The app's default dashboard is the live Modal one
+(`https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run`). For a local server: Settings,
+Outbreak dashboard, `http://<LAN IP>:8000`. If the server sets `SENTINEL_API_KEY`,
 pass the same key with `-dashboardKey <key>`.
 
 ## Demo flow (what Jason does on stage)
@@ -97,14 +101,29 @@ pass the same key with `-dashboardKey <key>`.
 
 ## Measured
 
-| Where | Backend | Load + warm-up | First token | Decode | Answer (new case) |
-|---|---|---|---|---|---|
-| Simulator on the M4 Pro Mac (not a phone number) | CPU | ~27 s | 0.66 s | 30.1 tok/s (46 tokens) | 2.2 s after the transcript |
-| Jason's iPhone 16 Pro | GPU | pending: phone not connected yet | | | |
+Jason's iPhone 16 Pro (8 GB), GPU backend, Sat 2026-12-05 ~00:20 ET, demo report from the bundled clip,
+answers spoken aloud muted (`-autoReport -useBundledClip -muteSpeech -simulateOffline YES`):
 
-MedGemma 2 E4B's on-device answer to the demo report (Simulator, greedy, verbatim): "The bleeding gums do not
-fit the usual malaria or common childhood illness patterns. Refer to the health facility now and give the child
-a small drink of water on the way. Use gloves when handling the child and avoid body fluids."
+| Step | First token | Decode | Model time | Release of button to full answer |
+|---|---|---|---|---|
+| Model load + warm-up, first launch ever (GPU kernels compiled and cached) | | | 130.7 s | |
+| Model load + warm-up, every later launch | | | 2.6 to 4.1 s | |
+| New case (Meliandou report, 44 tokens) | 1.19 s | **17.6 tok/s** | 3.66 s | **4.37 s** (speech to text 0.69 s) |
+| Follow-up answer (29 tokens) | 1.19 s | 17.4 tok/s | 2.82 s | 2.98 s |
+
+- While the previous answer was still being read aloud, a follow-up was much slower (3.6 to 14.5 tok/s,
+  first token up to 6 s, 13 to 14 s total). On stage, let the answer finish (or hold the mic, which stops
+  the speech) before answering a follow-up.
+- After installing, open the app once well before the demo: the first launch compiles GPU kernels (about 2 min).
+- Simulator on the M4 Pro Mac, CPU backend, for comparison: 30.1 tok/s, first token 0.66 s.
+
+MedGemma 2 E4B's answer on the phone (verbatim): "The bleeding gums do not fit common childhood illness or
+malaria patterns. Refer to the health facility now and give the child a small drink of water on the way. Use
+gloves when handling the child and avoid body fluids." Then "I have 3 quick questions." (household, animals,
+travel; funerals skipped because the report already names a death).
+
+Sync: a record made on the phone with no signal (`record_id` f84b8bed) reached the live Modal dashboard as soon
+as the app had signal again, with `model_id` `medgemma-2-e4b-it-litertlm-ondevice` and Méliandou on the map.
 
 ## Verified
 
