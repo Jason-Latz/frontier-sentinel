@@ -59,3 +59,27 @@ def test_chart_precedes_tables_and_uses_local_assets():
     for module in PAGE.glob("*.mjs"):
         source = module.read_text().replace("http://www.w3.org/2000/svg", "")
         assert not re.search(r'https?://', source)
+
+
+def test_headline_difference_uses_the_paired_score_in_either_direction():
+    subprocess.run(
+        ["node", "--input-type=module", "-e", """
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {pairedComparison} from './recall.mjs';
+
+const {paired} = JSON.parse(readFileSync('../results/sentinel/scores.json', 'utf8'));
+const a = 'whisper+sentinel-medgemma2';
+const b = 'whisper-large-v3';
+const metric = 'lexicon_recall';
+const match = paired.find(row => row.a === a && row.b === b && row.metric === metric);
+const expected = {diff: match.diff, lo: match.ci_lo, hi: match.ci_hi, n: match.n_clips};
+assert.deepEqual(pairedComparison(paired, a, b, metric), expected);
+const reversed = [{a: b, b: a, metric, diff: -match.diff, ci_lo: -match.ci_hi,
+  ci_hi: -match.ci_lo, n_clips: match.n_clips}];
+assert.deepEqual(pairedComparison(reversed, a, b, metric), expected);
+assert.equal(pairedComparison(paired, a, 'missing', metric), null);
+"""],
+        cwd=PAGE,
+        check=True,
+    )

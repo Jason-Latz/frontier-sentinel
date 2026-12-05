@@ -2,6 +2,15 @@ export function confidenceLevel(meta) {
   return typeof meta?.notes === "string" ? meta.notes.match(/CIs:\s*(\d+(?:\.\d+)?%)/)?.[1] ?? null : null;
 }
 
+export function pairedComparison(paired, model, rival, metric) {
+  if (!Array.isArray(paired)) return null;
+  const hit = paired.find(({ a, b, metric: key }) => key === metric &&
+    ((a === model && b === rival) || (a === rival && b === model)));
+  if (!hit || ![hit.diff, hit.ci_lo, hit.ci_hi].every(Number.isFinite)) return null;
+  const [diff, lo, hi] = hit.a === model ? [hit.diff, hit.ci_lo, hit.ci_hi] : [-hit.diff, -hit.ci_hi, -hit.ci_lo];
+  return { diff, lo, hi, n: hit.n_clips ?? null };
+}
+
 export function recallChart(models) {
   const valid = value => Number.isFinite(value) && value >= 0 && value <= 1;
   const rows = models.filter(row => valid(row.lexicon_recall))
