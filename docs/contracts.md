@@ -19,7 +19,11 @@ Pseudonyms only (`patient.ref`), never names. `signals` subset: `out_of_protocol
 
 ## 2. Assistant endpoint (Modal)
 `POST /consult` multipart: `audio` (wav/m4a) or `text`; returns
-`{"transcript": "...", "answer_text": "...", "answer_audio_url": "...", "record": <case record>}`.
+`{"transcript": "...", "answer_text": "...", "answer_audio_url": "...", "follow_up_questions": ["Is anyone else sick at home?", "Any funerals in the last 3 weeks?", "Any sick or dead animals nearby?"], "record": <case record>}`.
+Follow-ups come from WHO case-investigation checklists, asked only when relevant.
+
+## 4. Dashboard server
+`POST /records` takes a case record; dashboard subscribes to a live feed and animates each new record.
 
 ## 3. Benchmark result (`results/<model>_<task>.json`)
 ```json

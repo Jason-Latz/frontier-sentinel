@@ -22,6 +22,12 @@ payoff: every conversation leaves a structured case record that flows into the s
    (MedGemma tech report), so dedupe against that and say so on the slide.
 3. Chart: stock vs tuned, per task. "Better at what you do, measured."
 
+## MedGemma 2 card facts (read Fri 10:15 pm)
+- Card reports MedGemma 2 4B AfriMed-QA accuracy 68: there is headroom.
+- Post-training data is described only as de-identified and licensed medical data; AfriSpeech is not named, so we cannot rule it in or out.
+- Audio evals on the card: de-identified medical dictation (WER 10-15%), not African accents.
+- Decision: remove overlap from AfriMed-QA and add a fresh held-out set; no contamination line on the slide.
+
 ## The demo (3:00)
 Neglect slide (NIH: cancer $7.85B vs pneumonia $159M) and the problem; Jason speaks a field report into the
 iPhone; it answers by voice and a structured case record appears; the record shows up in Go.Data/DHIS2/FHIR
