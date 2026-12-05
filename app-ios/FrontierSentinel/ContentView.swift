@@ -9,25 +9,25 @@ struct ContentView: View {
     @EnvironmentObject var recordSync: RecordSync
     @AppStorage(SettingsKey.simulateOffline) private var simulateOffline = false
     @State private var showSettings = false
+    @State private var editing: RecordFieldKey?
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: Theme.spacing) {
-                        statusRow.id("top")
-                        if !recordSync.pending.isEmpty {
-                            StatusBanner(symbol: "arrow.triangle.2.circlepath",
-                                         title: recordSync.pending.count == 1 ? "1 record waiting to sync"
-                                                                               : "\(recordSync.pending.count) records waiting to sync",
-                                         detail: "Goes to the outbreak dashboard when signal returns.")
-                                .accessibilityIdentifier("recordSyncBanner")
-                        }
+                        connectivity.id("top")
                         if !queue.pending.isEmpty {
                             StatusBanner(symbol: "tray.and.arrow.up.fill",
-                                         title: "\(queue.pending.count) waiting to send",
-                                         detail: "Saved on this phone. Sends automatically when signal returns.")
+                                         title: queue.pending.count == 1 ? "1 report queued" : "\(queue.pending.count) reports queued",
+                                         detail: "Saved on this phone. Sends by itself when signal returns.")
                                 .accessibilityIdentifier("queueBanner")
+                        }
+                        if otherRecordsWaiting > 0 {
+                            StatusBanner(symbol: "clock.fill",
+                                         title: otherRecordsWaiting == 1 ? "1 earlier record queued" : "\(otherRecordsWaiting) earlier records queued",
+                                         detail: "Goes to the district dashboard when signal returns.")
+                                .accessibilityIdentifier("recordSyncBanner")
                         }
                         if let err = model.errorMessage {
                             Label(err, systemImage: "exclamationmark.circle.fill")
@@ -37,8 +37,7 @@ struct ContentView: View {
                                 .sentinelCard(padding: 16)
                                 .accessibilityIdentifier("errorMessage")
                         }
-                        if model.turns.isEmpty && queue.pending.isEmpty && model.liveTranscript == nil
-                            && !model.isSending && !model.isThinkingOnDevice { emptyState }
+                        if showIntro { emptyState }
                         ForEach(model.turns) { turn in
                             TurnView(turn: turn).id(turn.id.uuidString)
                         }
@@ -48,24 +47,29 @@ struct ContentView: View {
                         if let a = model.liveAnswer, !a.isEmpty {
                             TurnView(turn: Turn(speaker: .assistant, text: a))
                         }
-                        if model.isThinkingOnDevice && (model.liveAnswer ?? "").isEmpty {
-                            ProgressRow(text: model.liveTranscript == nil ? "Listening on this phone" : "Thinking on this phone")
-                                .accessibilityIdentifier("onDeviceThinking")
-                        }
-                        if model.isSending {
-                            ProgressRow(text: "Sending")
-                                .accessibilityIdentifier("sendingIndicator")
+                        if (model.isThinkingOnDevice && (model.liveAnswer ?? "").isEmpty) || model.isSending {
+                            ThinkingCard(text: thinkingText)
+                                .id("thinking")
+                                .accessibilityIdentifier(model.isSending ? "sendingIndicator" : "onDeviceThinking")
                         }
                         if !model.followUps.isEmpty {
                             FollowUpSection().id("followups")
                         }
                         if let record = model.record {
-                            CaseRecordCard(record: record).id("record")
+                            ReviewCard(record: record,
+                                       status: model.delivery[record.recordId] ?? .review,
+                                       online: online,
+                                       edited: model.editedFields,
+                                       onEdit: { editing = $0 },
+                                       onSend: { model.sendRecord() })
+                                .id("record")
                         }
                         Color.clear.frame(height: 4)
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 16)
                     .padding(.top, 4)
+                    .animation(.spring(duration: 0.35), value: model.turns.count)
+                    .animation(.spring(duration: 0.35), value: online)
                 }
                 .scrollIndicators(.hidden)
                 .onChange(of: model.scrollAnchor) { _, anchor in
@@ -73,13 +77,14 @@ struct ContentView: View {
                     withAnimation(.easeOut(duration: 0.35)) { proxy.scrollTo(anchor, anchor: .top) }
                     model.scrollAnchor = nil
                 }
+                .onChange(of: model.isSending || model.isThinkingOnDevice) { _, busy in
+                    if busy { withAnimation(.easeOut(duration: 0.3)) { proxy.scrollTo("thinking", anchor: .bottom) } }
+                }
             }
             .background(Theme.background.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { talkBar }
             .navigationTitle("Sentinel")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { model.newCase() } label: { Image(systemName: "square.and.pencil") }
@@ -96,86 +101,153 @@ struct ContentView: View {
                 SettingsView().environmentObject(model).environmentObject(queue)
                     .environmentObject(onDevice).environmentObject(recordSync)
             }
+            .sheet(item: $editing) { key in
+                EditFieldSheet(key: key, text: model.record.flatMap { key.value($0) } ?? "") { text in
+                    model.update(key, to: text)
+                }
+            }
+            // Signal coming back (real or simulated) sends everything queued, with no tap.
+            .onChange(of: online) { _, isOnline in
+                if isOnline { model.flush() }
+            }
         }
         .tint(Theme.accent)
     }
 
     private var online: Bool { !simulateOffline && queue.networkAvailable }
 
-    private var showOnDeviceBadge: Bool {
-        model.lastAnswerOnDevice || model.isThinkingOnDevice || (!online && onDevice.state != .noModel)
+    private var showIntro: Bool {
+        model.turns.isEmpty && queue.pending.isEmpty && model.liveTranscript == nil
+            && !model.isSending && !model.isThinkingOnDevice && model.recordingTarget == nil
     }
 
-    private var statusRow: some View {
-        HStack(spacing: 8) {
-            StatusPill(symbol: online ? "wifi" : "wifi.slash", text: online ? "Online" : "Offline",
-                       highlighted: false)
-                .accessibilityIdentifier("networkStatus")
-            if showOnDeviceBadge { OnDeviceBadge() }
-            Spacer(minLength: 0)
+    private var otherRecordsWaiting: Int {
+        recordSync.pending.filter { $0.recordId != model.record?.recordId }.count
+    }
+
+    private var thinkingText: String {
+        if model.isThinkingOnDevice {
+            return model.liveTranscript == nil ? "Listening on this phone" : "Thinking on this phone"
+        }
+        return "Sentinel is thinking"
+    }
+
+    private var onPhone: Bool {
+        model.lastAnswerOnDevice || model.answeredOnPhone || model.isThinkingOnDevice
+    }
+
+    @ViewBuilder private var connectivity: some View {
+        if online {
+            HStack(spacing: 8) {
+                StatusPill(symbol: "antenna.radiowaves.left.and.right", text: "Online", tint: Theme.accent)
+                    .accessibilityIdentifier("networkStatus")
+                if onDevice.state != .noModel && onPhone { OnDeviceBadge() }
+                Spacer(minLength: 0)
+            }
+        } else {
+            HStack(alignment: .center, spacing: 14) {
+                Image(systemName: "airplane")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Color(uiColor: .systemGray), in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("No signal").font(.headline)
+                    Text(onDevice.state != .noModel ? "\(onDevice.displayName) answers on this phone. Records queue and send by themselves."
+                                                    : "Answers on this phone. Records queue and send by themselves when signal returns.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            .sentinelCard(padding: 14)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("networkStatus")
+            .transition(.move(edge: .top).combined(with: .opacity))
         }
     }
 
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Image(systemName: "waveform")
-                .font(.system(size: 40, weight: .semibold))
-                .foregroundStyle(Theme.accent)
-                .padding(.bottom, 4)
+        VStack(alignment: .leading, spacing: 10) {
             Text("Describe the patient")
                 .font(.title.bold())
-            Text("Hold the button and say their age, symptoms, how long they have been sick, and any test results.")
+            Text("Tap the button and say their age, symptoms, how long they have been sick, and any test results.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.top, 36)
+        .padding(.top, 24)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("introText")
     }
 
+    private var answeringQuestion: String? {
+        if case .followUp(let i) = model.recordingTarget ?? model.nextTarget, model.followUps.indices.contains(i) {
+            return model.followUps[i].question
+        }
+        return nil
+    }
+
+    private var isRecording: Bool { model.recordingTarget != nil }
+
     private var hint: String {
-        if model.recordingTarget == .report { return "Listening. Release to send." }
-        if speaker.isSpeaking { return "Speaking. Hold to interrupt." }
-        return model.record == nil ? "Hold to talk" : "Hold to add to this case"
+        if isRecording { return "Listening. Tap to stop." }
+        if speaker.isSpeaking { return "Speaking. Tap to interrupt." }
+        if answeringQuestion != nil { return "Tap to answer" }
+        return "Tap to talk"
     }
 
     private var talkBar: some View {
-        VStack(spacing: 6) {
-            HoldToTalkButton(
-                isRecording: model.recordingTarget == .report,
-                level: recorder.level,
-                size: model.record == nil ? 96 : 76,
-                identifier: "holdToTalk",
-                onStart: { model.beginHold(.report) },
-                onEnd: { model.endHold() })
-            Text(hint)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .accessibilityIdentifier("talkHint")
+        VStack(spacing: 10) {
+            if let q = answeringQuestion {
+                Text(q)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 24)
+                    .accessibilityIdentifier("nextQuestion")
+                    .transition(.opacity)
+            }
+            TapToTalkButton(isRecording: isRecording, level: recorder.level,
+                            size: model.record == nil && model.turns.isEmpty ? 132 : 96) {
+                model.toggleTalk()
+            }
+            HStack(spacing: 6) {
+                Text(hint)
+                if let start = model.recordingStartedAt {
+                    TimelineView(.periodic(from: start, by: 1)) { ctx in
+                        Text(Duration.seconds(max(0, ctx.date.timeIntervalSince(start))).formatted(.time(pattern: .minuteSecond)))
+                            .monospacedDigit()
+                    }
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(isRecording ? Theme.alarm : .secondary)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("talkHint")
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 6)
-        .padding(.bottom, 6)
-        .background(Theme.card)
-        .overlay(alignment: .top) { Divider() }
+        .padding(.top, 12)
+        .padding(.bottom, 4)
+        .background(.bar)
         .animation(.spring(duration: 0.3), value: model.record == nil)
+        .animation(.spring(duration: 0.25), value: answeringQuestion)
     }
 }
 
 struct StatusPill: View {
     let symbol: String
     let text: String
-    var highlighted: Bool
+    var tint: Color = .secondary
 
     var body: some View {
         Label(text, systemImage: symbol)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(highlighted ? Theme.accent : .secondary)
+            .foregroundStyle(tint)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
-            .background(highlighted ? AnyShapeStyle(Theme.accent.opacity(0.12)) : AnyShapeStyle(Theme.fill),
-                        in: Capsule())
+            .background(tint.opacity(0.12), in: Capsule())
             .lineLimit(1)
             .accessibilityElement(children: .combine)
     }
@@ -190,7 +262,7 @@ struct StatusBanner: View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Color(uiColor: .systemGray))
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)
@@ -204,14 +276,23 @@ struct StatusBanner: View {
     }
 }
 
-struct ProgressRow: View {
+/// Shown the moment a recording stops, so the tap always gets an immediate response.
+struct ThinkingCard: View {
     let text: String
+
     var body: some View {
-        HStack(spacing: 10) {
-            ProgressView()
-            Text(text).font(.body).foregroundStyle(.secondary)
+        HStack(spacing: 12) {
+            Image(systemName: "waveform")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .symbolEffect(.variableColor.iterative.dimInactiveLayers, options: .repeating)
+            Text(text)
+                .font(.body)
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 4)
+        .sentinelCard(padding: 16)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -221,14 +302,13 @@ struct TurnView: View {
 
     var body: some View {
         if turn.speaker == .worker {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "person.wave.2.fill")
-                    .font(.subheadline)
+            VStack(alignment: .leading, spacing: 6) {
+                Label("You said", systemImage: "person.wave.2.fill")
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
-                    .padding(.top, 2)
                 Text(turn.text)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 4)
@@ -236,14 +316,14 @@ struct TurnView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("transcriptTurn")
         } else {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 10) {
                 Label("Sentinel", systemImage: "cross.case.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                 Text(turn.text)
                     .font(.title3)
                     .foregroundStyle(.primary)
-                    .lineSpacing(3)
+                    .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .sentinelCard()
@@ -253,53 +333,48 @@ struct TurnView: View {
     }
 }
 
-struct HoldToTalkButton: View {
+/// The one control: tap to start, tap again to stop and send. Teal when idle, Health pink-red while listening.
+struct TapToTalkButton: View {
     var isRecording: Bool
     var level: Float
     var size: CGFloat
-    var identifier: String
-    var label = "Hold to talk"
-    var onStart: () -> Void
-    var onEnd: () -> Void
-    @State private var pressed = false
+    var action: () -> Void
 
     var body: some View {
-        ZStack {
-            Circle()
-                .fill(Theme.accent.opacity(isRecording ? 0.18 : 0))
-                .frame(width: pulseSize, height: pulseSize)
-                .animation(.easeOut(duration: 0.1), value: level)
-            Circle()
-                .fill(Theme.accent)
-                .frame(width: size, height: size)
-                .shadow(color: Theme.accent.opacity(0.35), radius: isRecording ? 14 : 8, y: 4)
-                .scaleEffect(pressed ? 0.94 : 1)
-                .animation(.spring(duration: 0.2), value: pressed)
-            Image(systemName: isRecording ? "waveform" : "mic.fill")
-                .font(.system(size: size * 0.36, weight: .semibold))
-                .foregroundStyle(.white)
-                .symbolEffect(.variableColor.iterative, isActive: isRecording)
+        Button(action: action) {
+            ZStack {
+                Circle()
+                    .fill((isRecording ? Theme.alarm : Theme.accent).opacity(isRecording ? 0.18 : 0))
+                    .frame(width: pulseSize, height: pulseSize)
+                    .animation(.easeOut(duration: 0.1), value: level)
+                Circle()
+                    .fill(isRecording ? Theme.alarm : Theme.accent)
+                    .frame(width: size, height: size)
+                    .shadow(color: (isRecording ? Theme.alarm : Theme.accent).opacity(0.35), radius: isRecording ? 16 : 10, y: 4)
+                Image(systemName: isRecording ? "stop.fill" : "mic.fill")
+                    .font(.system(size: size * (isRecording ? 0.3 : 0.36), weight: .semibold))
+                    .foregroundStyle(.white)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .frame(width: size + 28, height: size + 28)
+            .contentShape(Circle())
         }
-        .frame(width: size + 24, height: size + 24)
-        .contentShape(Circle())
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    if !pressed { pressed = true; onStart() }
-                }
-                .onEnded { _ in
-                    pressed = false
-                    onEnd()
-                }
-        )
-        .sensoryFeedback(.impact(weight: .medium), trigger: pressed)
-        .accessibilityElement()
-        .accessibilityLabel(label)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier(identifier)
+        .buttonStyle(TalkPressStyle())
+        .sensoryFeedback(.impact(weight: .medium), trigger: isRecording)
+        .animation(.spring(duration: 0.25), value: isRecording)
+        .accessibilityLabel(isRecording ? "Stop and send" : "Tap to talk")
+        .accessibilityIdentifier("tapToTalk")
     }
 
-    private var pulseSize: CGFloat { size + 10 + CGFloat(level) * 14 }
+    private var pulseSize: CGFloat { size + 16 + (isRecording ? 8 + CGFloat(level) * 18 : 0) }
+}
+
+private struct TalkPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.92 : 1)
+            .animation(.spring(duration: 0.15), value: configuration.isPressed)
+    }
 }
 
 /// "MedGemma 2 E4B on device" with the measured decode speed of the last answer.
@@ -307,7 +382,7 @@ struct OnDeviceBadge: View {
     @EnvironmentObject var onDevice: OnDeviceEngine
 
     var body: some View {
-        StatusPill(symbol: "cpu", text: "\(onDevice.displayName) on device\(detail)", highlighted: true)
+        StatusPill(symbol: "cpu", text: "\(onDevice.displayName) on device\(detail)", tint: Theme.accent)
             .accessibilityIdentifier("onDeviceBadge")
     }
 

@@ -1,130 +1,337 @@
 import SwiftUI
 
-/// The structured case record built from the conversation. Red is used only for urgent signals and danger signs.
-struct CaseRecordCard: View {
+/// One editable field of the case record (contract 1), with how it reads and how an edit is written back.
+enum RecordFieldKey: String, CaseIterable, Identifiable {
+    case patient, age, sex, village, symptoms, onset, dangerSigns, rdt, events, animalDeaths, outcome
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .patient: return "Patient"
+        case .age: return "Age"
+        case .sex: return "Sex"
+        case .village: return "Village"
+        case .symptoms: return "Symptoms"
+        case .onset: return "Onset"
+        case .dangerSigns: return "Danger signs"
+        case .rdt: return "Malaria RDT"
+        case .events: return "Events"
+        case .animalDeaths: return "Animal deaths nearby"
+        case .outcome: return "Outcome"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .patient: return "person.fill"
+        case .age: return "birthday.cake"
+        case .sex: return "figure.stand"
+        case .village: return "mappin.and.ellipse"
+        case .symptoms: return "thermometer.medium"
+        case .onset: return "calendar"
+        case .dangerSigns: return "exclamationmark.triangle.fill"
+        case .rdt: return "testtube.2"
+        case .events: return "person.3.fill"
+        case .animalDeaths: return "pawprint.fill"
+        case .outcome: return "cross.case.fill"
+        }
+    }
+
+    /// Shown under the text field when editing.
+    var hint: String {
+        switch self {
+        case .patient: return "Pseudonym only. Never a real name."
+        case .age: return "Age in years, for example 2 or 0.5."
+        case .sex: return "F or M."
+        case .symptoms, .dangerSigns: return "Separate with commas."
+        case .onset: return "Days since the first symptom."
+        case .rdt: return "positive, negative or not done."
+        case .events: return "Type, date and village, one event per line."
+        case .animalDeaths: return "Yes or No."
+        case .village: return "Village name."
+        case .outcome: return "For example referred, treated at home, recovered or died."
+        }
+    }
+
+    var keyboard: UIKeyboardType {
+        switch self {
+        case .age: return .decimalPad
+        case .onset: return .numberPad
+        default: return .default
+        }
+    }
+
+    func value(_ r: CaseRecord) -> String? {
+        switch self {
+        case .patient: return r.patient?.ref
+        case .age:
+            guard let a = r.patient?.ageYears else { return nil }
+            return a == a.rounded() ? "\(Int(a))" : String(format: "%.1f", a)
+        case .sex: return r.patient?.sex
+        case .village: return r.village?.name
+        case .symptoms: return Self.list(r.symptoms)
+        case .onset: return r.onsetDaysAgo.map { String($0) }
+        case .dangerSigns: return Self.list(r.dangerSigns)
+        case .rdt: return r.rdtMalaria
+        case .events:
+            let e = r.events ?? []
+            return e.isEmpty ? nil : e.map { [$0.type, $0.date, $0.village].compactMap { $0 }.joined(separator: ", ") }
+                .joined(separator: "\n")
+        case .animalDeaths: return r.animalDeathsNearby.map { $0 ? "Yes" : "No" }
+        case .outcome: return r.outcome
+        }
+    }
+
+    /// How the field reads on the card.
+    func display(_ r: CaseRecord) -> String? {
+        guard let v = value(r), !v.isEmpty else { return nil }
+        switch self {
+        case .age: return v == "1" ? "1 year" : "\(v) years"
+        case .onset: return v == "1" ? "1 day ago" : "\(v) days ago"
+        case .rdt, .outcome, .events: return v.prefix(1).uppercased() + v.dropFirst()
+        default: return v
+        }
+    }
+
+    func set(_ raw: String, on r: inout CaseRecord) {
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let empty = text.isEmpty
+        var p = r.patient ?? Patient()
+        switch self {
+        case .patient: p.ref = empty ? nil : text; r.patient = p
+        case .age: p.ageYears = Double(text.replacingOccurrences(of: ",", with: ".")); r.patient = p
+        case .sex: p.sex = empty ? nil : text.uppercased(); r.patient = p
+        case .village:
+            var v = r.village ?? Village()
+            v.name = empty ? nil : text
+            r.village = v
+        case .symptoms: r.symptoms = Self.split(text)
+        case .onset: r.onsetDaysAgo = Int(text)
+        case .dangerSigns: r.dangerSigns = Self.split(text)
+        case .rdt: r.rdtMalaria = empty ? nil : text.lowercased()
+        case .events:
+            r.events = text.split(separator: "\n").compactMap { line in
+                let parts = line.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+                guard let type = parts.first, !type.isEmpty else { return nil }
+                return CaseEvent(type: type.lowercased(), date: parts.count > 1 ? parts[1] : nil,
+                                 village: parts.count > 2 ? parts[2] : nil)
+            }
+        case .animalDeaths:
+            let t = text.lowercased()
+            r.animalDeathsNearby = empty ? nil : (t.hasPrefix("y") || t == "true")
+        case .outcome: r.outcome = empty ? nil : text.lowercased()
+        }
+    }
+
+    private static func list(_ items: [String]?) -> String? {
+        guard let items, !items.isEmpty else { return nil }
+        return items.joined(separator: ", ")
+    }
+
+    private static func split(_ text: String) -> [String] {
+        text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+    }
+}
+
+/// The Review card: the structured record exactly as it will be sent. Tap a field to fix it, then Send.
+struct ReviewCard: View {
     let record: CaseRecord
+    let status: Delivery
+    let online: Bool
+    let edited: Set<String>
+    var onEdit: (RecordFieldKey) -> Void
+    var onSend: () -> Void
 
     private var urgent: [String] { (record.signals ?? []).filter { Signal.urgent.contains($0) } }
     private var other: [String] { (record.signals ?? []).filter { !Signal.urgent.contains($0) } }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .firstTextBaseline) {
-                Label("Case record", systemImage: "doc.text.fill")
-                    .font(.headline)
-                    .foregroundStyle(Theme.accent)
-                Spacer()
-                Text(String(record.recordId.prefix(8)))
-                    .font(.footnote.monospaced())
-                    .foregroundStyle(.secondary)
-            }
-
-            if let p = record.patient {
-                Text(patientLine(p))
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center) {
+                Text("Review")
                     .font(.title2.bold())
+                Spacer()
+                DeliveryPill(status: status, online: online)
             }
+            Text(subtitle)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("reviewSubtitle")
 
             if !urgent.isEmpty || !other.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    ForEach(urgent, id: \.self) { SignalChip(signal: $0, urgent: true) }
-                    ForEach(other, id: \.self) { SignalChip(signal: $0, urgent: false) }
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Signals").sectionLabel()
+                    FlowChips(urgent: urgent, other: other)
                 }
             }
 
             VStack(spacing: 0) {
-                let rows = fields
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, f in
-                    FieldRow(field: f)
-                    if i < rows.count - 1 { Divider().padding(.leading, 40) }
+                let keys = RecordFieldKey.allCases
+                ForEach(Array(keys.enumerated()), id: \.element) { i, key in
+                    Button { onEdit(key) } label: {
+                        FieldRow(key: key, value: key.display(record),
+                                 alarm: isAlarm(key), edited: edited.contains(key.rawValue))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("field_\(key.rawValue)")
+                    if i < keys.count - 1 { Divider().padding(.leading, 44) }
                 }
             }
 
-            if let json = try? String(data: JSON.encoder.encode(record), encoding: .utf8) {
-                ShareLink(item: json, subject: Text("Case record"), message: Text("Sentinel case record")) {
-                    Label("Share record", systemImage: "square.and.arrow.up")
-                        .font(.body.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(Theme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                }
+            Button(action: onSend) {
+                Label(sendTitle, systemImage: sendSymbol)
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 15)
+                    .foregroundStyle(status == .review ? .white : Theme.accent)
+                    .background(status == .review ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.accent.opacity(0.12)),
+                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
+            .buttonStyle(PressScaleStyle())
+            .disabled(status != .review)
+            .accessibilityIdentifier("sendRecordButton")
+
+            Text(footer)
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+                .lineLimit(1)
         }
         .sentinelCard()
-        .overlay(
-            RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
-                .strokeBorder(Theme.alarm.opacity(urgent.isEmpty ? 0 : 0.6), lineWidth: 1.5)
-        )
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("caseRecordCard")
+        .accessibilityIdentifier("reviewCard")
     }
 
-    private var fields: [RecordField] {
-        let danger = record.dangerSigns ?? []
-        let candidates: [RecordField?] = [
-            RecordField(symbol: "mappin.and.ellipse", label: "Village", value: record.village?.name),
-            RecordField(symbol: "thermometer.medium", label: "Symptoms", value: record.symptoms?.joined(separator: ", ")),
-            RecordField(symbol: "calendar", label: "Onset", value: record.onsetDaysAgo.map { $0 == 1 ? "1 day ago" : "\($0) days ago" }),
-            RecordField(symbol: "exclamationmark.triangle", label: "Danger signs",
-                        value: danger.isEmpty ? "None reported" : danger.joined(separator: ", "), alarm: !danger.isEmpty),
-            RecordField(symbol: "testtube.2", label: "Malaria RDT", value: record.rdtMalaria?.capitalized),
-            RecordField(symbol: "person.3", label: "Events", value: eventsText),
-            RecordField(symbol: "pawprint", label: "Animal deaths",
-                        value: record.animalDeathsNearby.map { $0 ? "Yes" : "No" } ?? "Not asked yet",
-                        alarm: record.animalDeathsNearby == true),
-            RecordField(symbol: "heart.text.square", label: "Outcome", value: record.outcome?.capitalized),
-            RecordField(symbol: "person.text.rectangle", label: "Reporter", value: record.reporterId),
-            RecordField(symbol: "cpu", label: "Model", value: record.modelId),
-        ]
-        return candidates.compactMap { f in
-            guard let f, let v = f.value, !v.isEmpty else { return nil }
-            return f
+    private func isAlarm(_ key: RecordFieldKey) -> Bool {
+        switch key {
+        case .dangerSigns: return !(record.dangerSigns ?? []).isEmpty
+        case .animalDeaths: return record.animalDeathsNearby == true
+        default: return false
         }
     }
 
-    private var eventsText: String {
-        let e = record.events ?? []
-        if e.isEmpty { return "None reported" }
-        return e.map { [$0.type.capitalized, $0.date, $0.village].compactMap { $0 }.joined(separator: ", ") }.joined(separator: "\n")
+    private var subtitle: String {
+        switch status {
+        case .review: return "This is exactly what goes to the district. Tap a field to fix it, then Send."
+        case .pending: return online ? "Uploading to the district dashboard." : "Saved on this phone. Sends by itself when signal returns."
+        case .sent: return "Sent to the district dashboard."
+        }
     }
 
-    private func patientLine(_ p: Patient) -> String {
-        var parts: [String] = []
-        if let a = p.ageYears { parts.append(a == a.rounded() ? "\(Int(a)) years" : String(format: "%.1f years", a)) }
-        if let s = p.sex { parts.append(s) }
-        if let r = p.ref { parts.append(r) }
-        return parts.joined(separator: " · ")
+    private var sendTitle: String {
+        switch status {
+        case .review: return "Send"
+        case .pending: return online ? "Sending" : "Queued"
+        case .sent: return "Sent"
+        }
+    }
+
+    private var sendSymbol: String {
+        switch status {
+        case .review: return "paperplane.fill"
+        case .pending: return online ? "arrow.up.circle" : "clock"
+        case .sent: return "checkmark.circle.fill"
+        }
+    }
+
+    private var footer: String {
+        [record.reporterId, String(record.recordId.prefix(8)), record.modelId].compactMap { $0 }.joined(separator: "  ·  ")
     }
 }
 
-struct RecordField {
-    var symbol: String
-    var label: String
-    var value: String?
-    var alarm = false
+struct DeliveryPill: View {
+    let status: Delivery
+    let online: Bool
+
+    var body: some View {
+        Label(text, systemImage: symbol)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(color)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(color.opacity(0.14), in: Capsule())
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("status_\(text.lowercased())")
+            .contentTransition(.symbolEffect(.replace))
+            .animation(.spring(duration: 0.3), value: text)
+    }
+
+    private var text: String {
+        switch status {
+        case .review: return "Review"
+        case .pending: return online ? "Sending" : "Queued"
+        case .sent: return "Sent"
+        }
+    }
+
+    private var symbol: String {
+        switch status {
+        case .review: return "pencil"
+        case .pending: return online ? "arrow.up.circle.fill" : "clock.fill"
+        case .sent: return "checkmark.circle.fill"
+        }
+    }
+
+    private var color: Color {
+        switch status {
+        case .review: return .secondary
+        case .pending: return online ? Theme.accent : Color(uiColor: .systemGray)
+        case .sent: return Theme.accent
+        }
+    }
 }
 
 struct FieldRow: View {
-    let field: RecordField
+    let key: RecordFieldKey
+    let value: String?
+    var alarm = false
+    var edited = false
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Image(systemName: field.symbol)
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: key.symbol)
                 .font(.body)
-                .foregroundStyle(field.alarm ? Theme.alarm : .secondary)
-                .frame(width: 28)
+                .foregroundStyle(alarm ? Theme.alarm : Theme.accent)
+                .frame(width: 30)
             VStack(alignment: .leading, spacing: 2) {
-                Text(field.label)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                Text(field.value ?? "")
+                HStack(spacing: 6) {
+                    Text(key.label)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    if edited {
+                        Text("Edited")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                            .accessibilityIdentifier("editedMark_\(key.rawValue)")
+                    }
+                }
+                Text(value ?? "Not recorded")
                     .font(.body)
-                    .foregroundStyle(field.alarm ? Theme.alarm : .primary)
+                    .foregroundStyle(value == nil ? AnyShapeStyle(.tertiary) : alarm ? AnyShapeStyle(Theme.alarm) : AnyShapeStyle(.primary))
                     .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
             }
             Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+}
+
+struct FlowChips: View {
+    let urgent: [String]
+    let other: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(urgent, id: \.self) { SignalChip(signal: $0, urgent: true) }
+            ForEach(other, id: \.self) { SignalChip(signal: $0, urgent: false) }
+        }
     }
 }
 
@@ -133,12 +340,60 @@ struct SignalChip: View {
     let urgent: Bool
 
     var body: some View {
-        Label(Signal.label(signal), systemImage: urgent ? "exclamationmark.triangle.fill" : "info.circle")
+        Label(Signal.label(signal), systemImage: urgent ? "exclamationmark.triangle.fill" : "info.circle.fill")
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(urgent ? .white : .primary)
+            .foregroundStyle(urgent ? Theme.alarm : .secondary)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(urgent ? AnyShapeStyle(Theme.alarm) : AnyShapeStyle(Theme.fill), in: Capsule())
+            .background((urgent ? Theme.alarm : Color.gray).opacity(0.12), in: Capsule())
+            .accessibilityElement(children: .combine)
             .accessibilityIdentifier("signal_\(signal)")
+    }
+}
+
+/// Edit one record field. Opens focused, with the current value ready to change.
+struct EditFieldSheet: View {
+    let key: RecordFieldKey
+    @State var text: String
+    var onSave: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField(key.label, text: $text, axis: key == .events ? .vertical : .horizontal)
+                        .keyboardType(key.keyboard)
+                        .focused($focused)
+                        .accessibilityIdentifier("editFieldText")
+                } footer: {
+                    Text(key.hint)
+                }
+            }
+            .navigationTitle(key.label)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }.accessibilityIdentifier("editCancel")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { onSave(text); dismiss() }
+                        .fontWeight(.semibold)
+                        .accessibilityIdentifier("editSave")
+                }
+            }
+            .onAppear { focused = true }
+        }
+        .presentationDetents([.medium])
+        .tint(Theme.accent)
+    }
+}
+
+struct PressScaleStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(duration: 0.15), value: configuration.isPressed)
     }
 }

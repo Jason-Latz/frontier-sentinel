@@ -14,82 +14,103 @@ final class FullFlowUITests: XCTestCase {
     }
 
     func testFullVoiceFlow() {
-        XCTAssertTrue(app.descendants(matching: .any)["introText"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(el("introText").waitForExistence(timeout: 10))
         snap("01_home")
 
-        // Hold to talk: field report.
-        let talk = app.descendants(matching: .any)["holdToTalk"].firstMatch
+        // Tap to talk, tap again to stop and send.
+        let talk = el("tapToTalk")
         XCTAssertTrue(talk.waitForExistence(timeout: 5))
-        talk.press(forDuration: 1.5)
-        XCTAssertTrue(app.descendants(matching: .any)["answerText"].firstMatch.waitForExistence(timeout: 15))
+        talk.tap()
+        XCTAssertTrue(app.staticTexts["Listening. Tap to stop."].firstMatch.waitForExistence(timeout: 3)
+                      || el("talkHint").label.contains("Listening"))
         sleep(1)
-        snap("02_answer")
+        snap("02_recording")
+        talk.tap()
+        XCTAssertTrue(el("answerText").waitForExistence(timeout: 15))
+        XCTAssertTrue(el("transcriptTurn").exists)
+        sleep(1)
+        snap("03_answer")
 
-        // Answer each follow-up by voice.
-        let answer = app.descendants(matching: .any)["answerText"].firstMatch
-        answer.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
-            .press(forDuration: 0.1, thenDragTo: answer.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)),
-                   withVelocity: .slow, thenHoldForDuration: 0.2)
+        // Follow-ups: the big button answers the highlighted question.
+        let first = el("followUpMic_0")
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        scrollIntoView(first)
         for i in 0..<3 {
-            let mic = app.descendants(matching: .any)["followUpMic_\(i)"].firstMatch
-            XCTAssertTrue(mic.waitForExistence(timeout: 10), "follow-up \(i) missing")
-            scrollIntoView(mic)
-            if i == 0 {
-                for index in 0..<3 {
-                    XCTAssertTrue(app.descendants(matching: .any)["followUpMic_\(index)"].firstMatch.isHittable,
-                                  "follow-up \(index) not visible")
-                }
-                snap("03_followups")
-            }
-            mic.press(forDuration: 1.2)
-            XCTAssertTrue(app.descendants(matching: .any)["followUpAnswer_\(i)"].firstMatch.waitForExistence(timeout: 15))
-            sleep(1)
+            XCTAssertTrue(el("followUpMic_\(i)").isHittable, "follow-up \(i) not visible")
         }
-        let firstAnswer = app.descendants(matching: .any)["followUpAnswer_0"].firstMatch
-        var tries = 0
-        while tries < 6 && !firstAnswer.isHittable { app.swipeDown(velocity: .slow); tries += 1 }
+        XCTAssertTrue(el("nextQuestion").exists)
+        snap("04_followups")
+        for i in 0..<3 {
+            talk.tap()
+            sleep(1)
+            talk.tap()
+            XCTAssertTrue(el("followUpAnswer_\(i)").waitForExistence(timeout: 15), "follow-up \(i) not answered")
+        }
         sleep(1)
-        snap("04_followups_answered")
 
-        let card = app.descendants(matching: .any)["caseRecordCard"].firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.descendants(matching: .any)["signal_household_cluster"].firstMatch.exists)
-        XCTAssertTrue(app.descendants(matching: .any)["signal_out_of_protocol"].firstMatch.exists)
-        let cluster = app.descendants(matching: .any)["signal_out_of_protocol"].firstMatch
-        scrollIntoView(cluster)
+        // Review card: the record exactly as it will be sent.
+        let review = el("reviewCard")
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        XCTAssertTrue(el("status_review").exists)
+        XCTAssertTrue(el("signal_household_cluster").exists)
+        XCTAssertTrue(el("signal_out_of_protocol").exists)
+        scrollIntoView(el("field_village"))
         sleep(1)
-        snap("05_case_record")
-        app.swipeUp()
-        sleep(1)
-        snap("06_case_record_detail")
+        snap("05_review")
 
-        // Offline: queue, then retry when signal returns.
+        // Human in the loop: fix a field.
+        let symptoms = el("field_symptoms")
+        scrollIntoView(symptoms)
+        symptoms.tap()
+        let tf = app.textFields["editFieldText"].firstMatch
+        XCTAssertTrue(tf.waitForExistence(timeout: 5))
+        tf.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        tf.typeText(", red eyes")
+        sleep(1)
+        snap("06_edit_field")
+        app.buttons["editSave"].tap()
+        XCTAssertTrue(el("editedMark_symptoms").waitForExistence(timeout: 5))
+        XCTAssertTrue(symptoms.label.contains("red eyes"), symptoms.label)
+
+        // Send with signal: Sent.
+        let send = el("sendRecordButton")
+        scrollIntoView(send)
+        send.tap()
+        XCTAssertTrue(el("status_sent").waitForExistence(timeout: 10))
+        sleep(1)
+        snap("07_sent_reviewed")
+
+        // No signal (stands in for airplane mode): the phone still answers and the record shows Queued.
         app.buttons["settingsButton"].tap()
         let offline = app.switches["simulateOfflineToggle"].firstMatch
         XCTAssertTrue(offline.waitForExistence(timeout: 5))
         flip(offline)
-        sleep(1)
-        snap("07_settings_offline")
         app.buttons["settingsDone"].tap()
-
         app.buttons["newCaseButton"].tap()
+        XCTAssertTrue(app.staticTexts["No signal"].firstMatch.waitForExistence(timeout: 5))
+        talk.tap()
         sleep(1)
-        talk.press(forDuration: 1.5)
-        XCTAssertTrue(app.descendants(matching: .any)["queueBanner"].firstMatch.waitForExistence(timeout: 10))
+        talk.tap()
+        XCTAssertTrue(el("answerText").waitForExistence(timeout: 15))
+        let queued = el("status_queued")
+        XCTAssertTrue(queued.waitForExistence(timeout: 10))
+        scrollIntoView(queued)
         sleep(1)
-        snap("08_queued_offline")
+        snap("08_queued_no_signal")
 
+        // Signal returns: uploads by itself and flips to Sent, no tap on Send.
         app.buttons["settingsButton"].tap()
         XCTAssertTrue(offline.waitForExistence(timeout: 5))
         flip(offline)
         app.buttons["settingsDone"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["answerText"].firstMatch.waitForExistence(timeout: 15))
-        let gone = NSPredicate(format: "exists == false")
-        expectation(for: gone, evaluatedWith: app.descendants(matching: .any)["queueBanner"].firstMatch)
-        waitForExpectations(timeout: 10)
+        XCTAssertTrue(el("status_sent").waitForExistence(timeout: 15))
+        XCTAssertFalse(el("status_queued").exists)
+        scrollIntoView(el("status_sent"))
         sleep(1)
         snap("09_sent_after_reconnect")
     }
+
+    private func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     private func flip(_ sw: XCUIElement) {
         let before = sw.value as? String
@@ -100,7 +121,7 @@ final class FullFlowUITests: XCTestCase {
     private func scrollIntoView(_ el: XCUIElement) {
         var tries = 0
         let window = app.windows.firstMatch.frame
-        while tries < 6 && (el.frame.maxY > window.maxY - 220 || !el.isHittable) {
+        while tries < 6 && (el.frame.maxY > window.maxY - 300 || !el.isHittable) {
             app.swipeUp(velocity: .slow)
             tries += 1
         }
