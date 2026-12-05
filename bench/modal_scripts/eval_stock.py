@@ -1,0 +1,221 @@
+"""Evaluate stock google/medgemma-2-E4B-it (and Whisper large-v3 baseline) on all 4 held-out tasks.
+
+Usage (once MODAL_TOKEN_ID/SECRET and Modal `huggingface-secret` are configured):
+  # Fast smoke test (1 audio clip + 1 text question):
+  uv run --python 3.12 modal run modal_scripts/eval_stock.py --smoke-test
+
+  # Full held-out evaluation on all 4 benchmarks + Whisper baseline:
+  uv run --python 3.12 modal run modal_scripts/eval_stock.py --tasks all
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import modal
+
+from modal_scripts.common import (
+    BASE_MODEL_ID,
+    GPU_TYPE,
+    HF_SECRET_NAME,
+    VOLUME_MOUNT,
+    app,
+    ensure_afrispeech_audio,
+    generate_text,
+    image,
+    load_audio_segment,
+    load_medgemma2,
+    transcribe_audio_clip,
+    volume,
+)
+
+
+@app.function(
+    image=image,
+    gpu=GPU_TYPE,
+    timeout=3600,
+    secrets=[modal.Secret.from_name(HF_SECRET_NAME)],
+    volumes={VOLUME_MOUNT: volume},
+)
+def run_stock_eval(
+    tasks: list[str],
+    smoke_test: bool = False,
+    lora_adapter_path: str | None = None,
+    model_label: str = "medgemma-2-e4b-stock",
+) -> dict[str, dict[str, Any]]:
+    """Run MedGemma 2 E4B evaluation on selected held-out tasks and return Contract 3 dicts."""
+    from frontier_bench.followups import (
+        format_followup_prompt,
+        load_followup_scenarios,
+        score_followup_predictions,
+    )
+    from frontier_bench.speech_afrispeech import (
+        build_afrispeech_medical_splits,
+        load_afrispeech_dialog_metadata,
+        score_afrispeech_predictions,
+    )
+    from frontier_bench.text_afrimedqa import (
+        build_clean_afrimedqa_splits,
+        format_mcq_prompt,
+        load_afrimedqa_raw,
+        score_afrimedqa_predictions,
+    )
+    from frontier_bench.text_iyawobench import (
+        format_triage_prompt,
+        load_iyawobench,
+        score_iyawobench_predictions,
+    )
+
+    cache_root = Path(VOLUME_MOUNT) / "cache"
+    results_dir = Path(VOLUME_MOUNT) / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+
+    model, processor = load_medgemma2(BASE_MODEL_ID, lora_adapter_path=lora_adapter_path)
+    outputs: dict[str, dict[str, Any]] = {}
+
+    if "afrimedqa" in tasks:
+        raw_rows, src = load_afrimedqa_raw(cache_dir=cache_root / "afrimedqa")
+        splits = build_clean_afrimedqa_splits(raw_rows, source=src)
+        items = splits.test[:1] if smoke_test else splits.test
+        preds = [generate_text(model, processor, format_mcq_prompt(it), max_new_tokens=64) for it in items]
+        res = score_afrimedqa_predictions(
+            items,
+            preds,
+            model_id=model_label,
+            split="smoke" if smoke_test else "test",
+        )
+        res.write(results_dir)
+        outputs[res.task] = res.to_dict()
+
+    if "iyawobench" in tasks:
+        vignettes, _ = load_iyawobench(cache_dir=cache_root / "iyawobench")
+        items = vignettes[:1] if smoke_test else vignettes
+        preds = [generate_text(model, processor, format_triage_prompt(v), max_new_tokens=96) for v in items]
+        res = score_iyawobench_predictions(
+            items,
+            preds,
+            model_id=model_label,
+            split="smoke" if smoke_test else "test",
+        )
+        res.write(results_dir)
+        outputs[res.task] = res.to_dict()
+
+    if "followups" in tasks:
+        scenarios = load_followup_scenarios(split="test")
+        items = scenarios[:1] if smoke_test else scenarios
+        preds = [
+            generate_text(model, processor, format_followup_prompt(sc), max_new_tokens=192)
+            for sc in items
+        ]
+        res = score_followup_predictions(
+            items,
+            preds,
+            model_id=model_label,
+            split="smoke" if smoke_test else "test",
+        )
+        res.write(results_dir)
+        outputs[res.task] = res.to_dict()
+
+    if "speech" in tasks:
+        speech_rows = load_afrispeech_dialog_metadata(cache_dir=cache_root / "afrispeech_dialog")
+        speech_splits = build_afrispeech_medical_splits(speech_rows)
+        segs = speech_splits.test_segments[:1] if smoke_test else speech_splits.test_segments
+        audio_map = ensure_afrispeech_audio(
+            [s.file_name for s in segs], cache_root / "afrispeech_dialog/audio"
+        )
+        refs: list[str] = []
+        hyps: list[str] = []
+        for seg in segs:
+            wav = load_audio_segment(audio_map[seg.file_name], seg.start_sec, seg.end_sec)
+            hyp = transcribe_audio_clip(model, processor, wav, max_new_tokens=256)
+            refs.append(seg.text)
+            hyps.append(hyp)
+        res = score_afrispeech_predictions(
+            refs,
+            hyps,
+            model_id=model_label,
+            split="smoke" if smoke_test else "test",
+        )
+        res.write(results_dir)
+        outputs[res.task] = res.to_dict()
+
+    volume.commit()
+    return outputs
+
+
+@app.function(
+    image=image,
+    gpu="L4",
+    timeout=1800,
+    volumes={VOLUME_MOUNT: volume},
+)
+def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
+    """Evaluate Whisper large-v3 baseline on the exact same AfriSpeech-Dialog held-out segments."""
+    from faster_whisper import WhisperModel
+
+    from frontier_bench.speech_afrispeech import (
+        build_afrispeech_medical_splits,
+        load_afrispeech_dialog_metadata,
+        score_afrispeech_predictions,
+    )
+
+    cache_root = Path(VOLUME_MOUNT) / "cache"
+    results_dir = Path(VOLUME_MOUNT) / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+
+    speech_rows = load_afrispeech_dialog_metadata(cache_dir=cache_root / "afrispeech_dialog")
+    speech_splits = build_afrispeech_medical_splits(speech_rows)
+    segs = speech_splits.test_segments[:1] if smoke_test else speech_splits.test_segments
+    audio_map = ensure_afrispeech_audio(
+        [s.file_name for s in segs], cache_root / "afrispeech_dialog/audio"
+    )
+
+    whisper = WhisperModel("large-v3", device="cuda", compute_type="float16")
+    refs: list[str] = []
+    hyps: list[str] = []
+    for seg in segs:
+        wav = load_audio_segment(audio_map[seg.file_name], seg.start_sec, seg.end_sec)
+        segments_iter, _ = whisper.transcribe(wav, language="en", beam_size=5)
+        hyp = " ".join(s.text.strip() for s in segments_iter).strip()
+        refs.append(seg.text)
+        hyps.append(hyp)
+
+    res = score_afrispeech_predictions(
+        refs,
+        hyps,
+        model_id="whisper-large-v3",
+        split="smoke" if smoke_test else "test",
+    )
+    res.write(results_dir)
+    volume.commit()
+    return res.to_dict()
+
+
+@app.local_entrypoint()
+def main(
+    tasks: str = "all",
+    smoke_test: bool = False,
+    include_whisper: bool = True,
+    results_dir: str = "../results",
+) -> None:
+    all_tasks = ["afrimedqa", "iyawobench", "followups", "speech"]
+    selected = all_tasks if tasks == "all" else [t.strip() for t in tasks.split(",") if t.strip()]
+    if smoke_test and tasks == "all":
+        selected = ["afrimedqa", "speech"]
+
+    out_dir = Path(results_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    stock_results = run_stock_eval.remote(selected, smoke_test=smoke_test)
+    for task_name, payload in stock_results.items():
+        path = out_dir / f"{payload['model_id']}_{task_name}.json"
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {path}: {payload['metric']}={payload['value']}")
+
+    if include_whisper and "speech" in selected:
+        whisper_payload = run_whisper_baseline.remote(smoke_test=smoke_test)
+        wpath = out_dir / f"{whisper_payload['model_id']}_{whisper_payload['task']}.json"
+        wpath.write_text(json.dumps(whisper_payload, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {wpath}: {whisper_payload['metric']}={whisper_payload['value']}")

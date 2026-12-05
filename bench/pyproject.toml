@@ -1,0 +1,41 @@
+[project]
+name = "frontier-bench"
+version = "0.1.0"
+description = "Benchmark data, evaluation harness, and Modal fine-tuning scripts for Frontier Sentinel (MedGemma 2 E4B)"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=3.0.0",
+    "jiwer>=3.0.4",
+    "matplotlib>=3.9.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+modal = [
+    "modal>=1.0.0",
+]
+
+[project.scripts]
+frontier-bench = "frontier_bench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/frontier_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
