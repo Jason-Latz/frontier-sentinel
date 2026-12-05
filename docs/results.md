@@ -1,6 +1,33 @@
-# Results (as of 2026-12-05 09:55 ET)
+# Results (as of 2026-12-05 10:50 ET)
 
 The source of truth is [`results/ledger.json`](../results/ledger.json). This page is a readable view of it. Check that every number still matches its result file with `python3 results/check_ledger.py`. Numbers marked *chat* exist only in a chat transcript; recompute them before quoting them publicly.
+
+## Headline (sprint, 10:44 ET): the fixer improves every recognizer
+
+Same 1,000 held-out human AfriSpeech clips. The fixer is last night's frozen MedGemma 2 model, not retrained for any of these recognizers.
+
+| Recognizer | Alone WER | + our fixer WER | Rare words alone → fixed | Medical-term errors alone → fixed |
+|---|---:|---:|---:|---:|
+| Stock Whisper large-v3 | 33.15% | 17.19% | 67.55% → 78.36% | 56 → 36 |
+| AfriSpeech-tuned Whisper medium | 17.04% | 13.06% | 76.06% → 81.23% | 40 → 34 |
+| robello large-v3 clinical DoRA (best public) | 16.47% | **12.78%** | 79.45% → 81.41% | 39 → 35 |
+
+robello + fixer vs robello alone: rare-word recall +1.96 pp (speaker-paired 95% CI 1.01 to 2.94).
+
+## Outbreak words (held-out synthetic set, 240 clips)
+
+Eval-only voices and sentence templates; 1 in 4 place names and diseases never spoken in today's training clips. Scorer: `bench/scripts/score_oeval.py`.
+
+| System | WER | All outbreak terms | Diseases never trained on | Places never trained on | Drugs |
+|---|---:|---:|---:|---:|---:|
+| robello alone | 16.8% | 65.4% | 54.9% | 45.0% | 82.5% |
+| robello + fixer | 10.4% | 82.4% | 90.2% | 65.0% | 91.3% |
+| tuned medium alone | 14.1% | 67.4% | 48.8% | 55.0% | 77.0% |
+| tuned medium + fixer | 9.9% | **83.6%** | **92.7%** | **70.0%** | 87.3% |
+
+## Is more training on the same data worth it? (dev, 300 clips)
+
+The fixer's dev WER at step 750: 22.75%; step 1,500: 20.66%; step 2,250: 20.91%. It has flattened, so the retraining runs change the data (robello drafts, outbreak clips, two drafts) instead of training longer.
 
 ## Speech: 1,000 held-out clips (183 speakers, 565 medical terms)
 
@@ -47,8 +74,19 @@ The winning fixer trained on 16,000 human AfriSpeech clips plus 2,000 ElevenLabs
 
 ## Caveats
 
+- **The outbreak set is synthetic speech** (ElevenLabs), and last night's fixer may have heard some of the place names in its own synthetic clips. On real AfriSpeech test speech there are only 12 outbreak words (2 places, 10 diseases), too few to measure.
+- **Medical-term errors on real speech barely move** with the fixer on the best recognizer (39 → 35 of 565).
 - **We built this eval.** The clips and reference transcripts are AfriSpeech's, but we chose the subset, the normalization, the 269-term medical lexicon and the rare-word metric. Rare-word recall credits a word found anywhere in the clip.
 - **The 13.06% result is a post-hoc swap.** The fixer was trained on stock large-v3 drafts and then fed tuned-medium drafts. Dropping 8 test clips whose sentences repeat a training sentence leaves the result at 13.16% vs 17.14% (*chat*).
 - **ElevenLabs is unproven.** The 2,000 synthetic clips covered only 31 of the 269 lexicon terms, came from 8 templates and never mention Ebola. The only ablation was a same-size swap (rare recall 67.42% in both arms). The supplement test was never run.
-- **The robello adapter is untested on our test set.** It beat everything on dev but hasn't run on the 1,000 test clips or been paired with our fixer.
+- **robello's training data is unknown to us.** It is a public adapter labeled for AfriSpeech clinical audio; it may have seen some of these speakers. Our fixer has not.
 - **Open questions** are listed in the ledger under `open_questions`.
+
+## Final sprint scores (pulled 12:22 pm Dec 5; ledger `sprint.final_test_1000`, `sprint.final_oeval_240`)
+| System | Test WER | Test rare recall | Test medical errors /565 | Test negation errors /102 | Outbreak set (synthetic) medical errors /580 | Outbreak WER |
+|---|---:|---:|---:|---:|---:|---:|
+| robello alone | 16.47% | 79.45% | 39 | 2 | 78 | 16.81% |
+| robello + frozen fixer | 12.78% | 81.41% | 35 | 6 | 46 | 10.40% |
+| T1 fixer on robello drafts | 12.86% | 81.41% | 37 | 2 | 49 | 13.49% |
+| T2 = T1 + synthetic outbreak clips | 13.64% | 81.49% | 36 | 2 | 6 | 7.16% |
+| T3 two-draft fixer | 12.38% | 81.57% | 37 | 6 | 46 | 11.90% |

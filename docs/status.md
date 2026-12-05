@@ -2,6 +2,14 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Final model runs, Devin, live check, 12:30 pm (Claude)
+- **All sprint runs finished** (every bench app stopped by 12:04). Final scores in `results/sprint/final/*.json`, ledger `sprint.final_test_1000` and `sprint.final_oeval_240` (check_ledger: 0 mismatches).
+- **1,000 held-out AfriSpeech clips:** robello alone 16.47% WER, 39/565 medical errors. Best WER is T3 (two-draft fixer) 12.38%, rare recall 81.6%, 37/565 medical. T1 (fixer retrained on robello drafts) 12.86% WER, negation errors 2/102 (frozen fixer on robello: 6/102). Medical-term errors stay 34 to 39 of 565 across every system: no clear medical-word gain on read AfriSpeech.
+- **Synthetic outbreak set (240 clips, held-out voices and templates; SYNTHETIC speech):** robello 78/580 medical errors, 16.8% WER; T2 (trained with synthetic outbreak clips) 6/580, 7.2% WER, rare recall 92.0%. T2's training data matches this synthetic style, so say "synthetic" on stage.
+- Dialog T4 cross-validation and T5 predictions are on the volume (`sentinel/eval/sprint-dialog-t4_cv_*`, `t5_*`) but not yet scored.
+- **Devin:** all PRs #30 to #44 merged; local main pulled (26 commits). Live dashboard was stale (missing #42 map polish and #37 results chart): server tests 19 passed, redeployed, live files now match main.
+- **demo/check.py live: 10/10 green twice**, /consult 26 s (L40S warm).
+
 ## Live check and Devin wave 3, 11:30 am (Claude)
 Redeployed merged main (assistant L4 warm with fixer, dashboard). Server 19 and assistant 83 tests pass. `demo/check.py` live:
 8 of 9 steps green; /consult took 72 s online and 66 s for the offline sync (morning: about 45 s; cause not yet known).
