@@ -2,6 +2,14 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Phone answers on device, minimal screen, 12:45 pm (Claude)
+Jason (12:40): the server path is too slow (~30 s of thinking); advice must be fast on the phone, data robust on the server.
+Now: with a model ready, every answer comes from MedGemma 2 on the phone; the record and recording then sync to /consult in the
+background (Whisper + tuned fixer rebuild it) and show Sent with no tap; fields stay editable. Removed the Sentinel title,
+the New case button and the Online pill; a new report after the follow-ups starts a fresh case. Jason's real test at 12:40
+reached the map with Whisper "Meliandao" corrected to "Meliandou" and fired the alert. The UI test still taps the removed
+newCaseButton (not updated).
+
 ## iPhone fixes, 12:36 pm (Claude)
 Jason asked for live captions plus a waveform while recording, and for Review to be optional. Done and installed on his iPhone:
 the recorder shows Apple's on-device partial transcript and a 40-bar waveform (preview only; the m4a is still what is sent);

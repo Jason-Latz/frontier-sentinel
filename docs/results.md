@@ -1,8 +1,21 @@
-# Results (as of 2026-12-05 10:50 ET)
+# Results (as of 2026-12-05 12:40 ET)
 
 The source of truth is [`results/ledger.json`](../results/ledger.json). This page is a readable view of it. Check that every number still matches its result file with `python3 results/check_ledger.py`. Numbers marked *chat* exist only in a chat transcript; recompute them before quoting them publicly.
 
-## Headline (sprint, 10:44 ET): the fixer improves every recognizer
+## Headline (12:37 ET): real doctor-patient conversations, 19% fewer medical-word errors
+
+AfriSpeech-Dialog: all 17 recorded medical conversations (215 segments, 732 medical terms), an independent benchmark. Each conversation is fixed by a model retrained on the *other* conversations, never on itself (3-fold cross-validation). Whisper-normalized scoring. Source: `results/sprint/dialog/scores_crossval_all17.json`.
+
+| System | Medical-term errors | WER | Rare words | Negation errors |
+|---|---:|---:|---:|---:|
+| robello (best public African clinical Whisper) | 102 | 17.34% | 80.74% | 89 |
+| robello + last night's fixer | 98 | 21.29% | 83.98% | 199 |
+| **robello + conversation-tuned fixer (T4)** | **83** | **16.35%** | **84.90%** | **83** |
+| T4 + gated merge | 79 | 16.99% | 84.75% | 87 |
+
+T4 vs robello: 19 fewer medical-term errors (conversation-paired 95% CI 10 to 29 fewer), lower WER, fewer negation errors. With gated merge: 23 fewer (CI 14 to 33).
+
+## Read speech (sprint, 10:44 ET): the fixer improves every recognizer
 
 Same 1,000 held-out human AfriSpeech clips. The fixer is last night's frozen MedGemma 2 model, not retrained for any of these recognizers.
 
@@ -73,6 +86,9 @@ The winning fixer trained on 16,000 human AfriSpeech clips plus 2,000 ElevenLabs
 - **ElevenLabs:** 82,118 of 131,000 credits left.
 
 ## Caveats
+
+- **Dialog: two segments longer than 29 s were cut at 29 s for every system** (our audio loader), so their tails count as errors for all systems equally. A fix was written but did not finish before the deadline.
+- **Dialog cross-validation uses only 17 conversations,** so the CI rests on few clusters. T4's fold-A training set included one cut segment (audio cut, text not).
 
 - **The outbreak set is synthetic speech** (ElevenLabs), and last night's fixer may have heard some of the place names in its own synthetic clips. On real AfriSpeech test speech there are only 12 outbreak words (2 places, 10 diseases), too few to measure.
 - **Medical-term errors on real speech barely move** with the fixer on the best recognizer (39 → 35 of 565).

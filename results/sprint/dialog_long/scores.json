@@ -285,6 +285,30 @@
           8
         ]
       },
+      "robello_prompt_plus_fixer_gated": {
+        "default": {
+          "reference_words": 11113,
+          "medical_terms": 732,
+          "medical_term_errors": 105,
+          "negations": 609,
+          "negation_errors": 211,
+          "wer": 0.2345001349770539,
+          "rare_recall": 0.8184663536776213
+        },
+        "whisper_normalized": {
+          "wer": 0.17872117400419288,
+          "rare_recall": 0.8366718027734977,
+          "medical_terms": 732,
+          "medical_term_errors": 98,
+          "negations": 609,
+          "negation_errors": 95,
+          "reference_words": 11448
+        },
+        "medical_error_change_vs_robello_ci95": [
+          -15,
+          8
+        ]
+      },
       "t1_robello": {
         "default": {
           "reference_words": 11113,
@@ -780,6 +804,30 @@
           "medical_term_errors": 40,
           "negations": 198,
           "negation_errors": 66,
+          "reference_words": 3752
+        },
+        "medical_error_change_vs_robello_ci95": [
+          -4,
+          5
+        ]
+      },
+      "robello_prompt_plus_fixer_gated": {
+        "default": {
+          "reference_words": 3642,
+          "medical_terms": 268,
+          "medical_term_errors": 43,
+          "negations": 198,
+          "negation_errors": 71,
+          "wer": 0.2372322899505766,
+          "rare_recall": 0.8009259259259259
+        },
+        "whisper_normalized": {
+          "wer": 0.166044776119403,
+          "rare_recall": 0.8222222222222222,
+          "medical_terms": 268,
+          "medical_term_errors": 40,
+          "negations": 198,
+          "negation_errors": 22,
           "reference_words": 3752
         },
         "medical_error_change_vs_robello_ci95": [

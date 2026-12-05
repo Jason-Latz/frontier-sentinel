@@ -2263,6 +2263,165 @@
           "upper": 2
         }
       }
+    },
+    "dialog_crossval_all_17_conversations": {
+      "what": "AfriSpeech-Dialog, all 17 medical conversations (215 segments, 732 medical terms), Whisper-normalized scorer. T4/T5 cross-validated: each conversation fixed by a model retrained (3 epochs, warm start) on Dialog conversations outside its fold, never on itself. Two segments over 29 s are cut at 29 s for every system alike.",
+      "robello_alone.medical_term_errors": {
+        "value": 102,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_alone.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "robello_alone.wer": {
+        "value": 17.34,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_alone.whisper_normalized.wer",
+        "scale": 100
+      },
+      "robello_alone.rare_recall": {
+        "value": 80.74,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_alone.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "robello_alone.negation_errors": {
+        "value": 89,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_alone.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t4_crossval.medical_term_errors": {
+        "value": 83,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t4_crossval.wer": {
+        "value": 16.35,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval.whisper_normalized.wer",
+        "scale": 100
+      },
+      "t4_crossval.rare_recall": {
+        "value": 84.9,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "t4_crossval.negation_errors": {
+        "value": 83,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t4_crossval_gated.medical_term_errors": {
+        "value": 79,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval_gated.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t4_crossval_gated.wer": {
+        "value": 16.99,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval_gated.whisper_normalized.wer",
+        "scale": 100
+      },
+      "t4_crossval_gated.rare_recall": {
+        "value": 84.75,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval_gated.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "t4_crossval_gated.negation_errors": {
+        "value": 87,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval_gated.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t5_crossval.medical_term_errors": {
+        "value": 85,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t5_crossval.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t5_crossval.wer": {
+        "value": 16.5,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t5_crossval.whisper_normalized.wer",
+        "scale": 100
+      },
+      "t5_crossval.rare_recall": {
+        "value": 84.13,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t5_crossval.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "t5_crossval.negation_errors": {
+        "value": 87,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t5_crossval.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "robello_plus_fixer.medical_term_errors": {
+        "value": 98,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_plus_fixer.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "robello_plus_fixer.wer": {
+        "value": 21.29,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_plus_fixer.whisper_normalized.wer",
+        "scale": 100
+      },
+      "robello_plus_fixer.rare_recall": {
+        "value": 83.98,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_plus_fixer.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "robello_plus_fixer.negation_errors": {
+        "value": 199,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.robello_plus_fixer.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t1_robello.medical_term_errors": {
+        "value": 96,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t1_robello.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t1_robello.wer": {
+        "value": 20.82,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t1_robello.whisper_normalized.wer",
+        "scale": 100
+      },
+      "t1_robello.rare_recall": {
+        "value": 81.66,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t1_robello.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "t1_robello.negation_errors": {
+        "value": 177,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t1_robello.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t3_two_draft_gated.medical_term_errors": {
+        "value": 95,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t3_two_draft_gated.whisper_normalized.medical_term_errors",
+        "scale": 1
+      },
+      "t3_two_draft_gated.wer": {
+        "value": 17.13,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t3_two_draft_gated.whisper_normalized.wer",
+        "scale": 100
+      },
+      "t3_two_draft_gated.rare_recall": {
+        "value": 83.98,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t3_two_draft_gated.whisper_normalized.rare_recall",
+        "scale": 100
+      },
+      "t3_two_draft_gated.negation_errors": {
+        "value": 89,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t3_two_draft_gated.whisper_normalized.negation_errors",
+        "scale": 1
+      },
+      "t4_crossval.medical_error_change_ci95_low": {
+        "value": -29,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval.medical_error_change_vs_robello_ci95.0"
+      },
+      "t4_crossval.medical_error_change_ci95_high": {
+        "value": -10,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval.medical_error_change_vs_robello_ci95.1"
+      },
+      "t4_crossval_gated.medical_error_change_ci95_low": {
+        "value": -33,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval_gated.medical_error_change_vs_robello_ci95.0"
+      },
+      "t4_crossval_gated.medical_error_change_ci95_high": {
+        "value": -14,
+        "src": "results/sprint/dialog/scores_crossval_all17.json#sets.all_215.t4_crossval_gated.medical_error_change_vs_robello_ci95.1"
+      }
     }
   },
   "poll_opener_20th_century_killers": {
