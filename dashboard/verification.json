@@ -1,0 +1,7 @@
+{
+  "method": "Chrome on Linux in a 1440x900 virtual display, served by local FastAPI. Sample from the real SSE event through the canvas draw and the two-second requestAnimationFrame trace. Includes synthetic routine background cases, one watched cluster, and its threshold-crossing arrival; not a physical laptop benchmark.",
+  "cases": 301,
+  "sse_to_first_draw_ms": 23.7,
+  "frame_median_ms": 16.7,
+  "frame_p95_ms": 16.8
+}

@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071416">
-  <title>Sentinel | Gueckedou surveillance</title>
+  <meta name="theme-color" content="#f2f2f7">
+  <title>Sentinel | Guéckédou surveillance</title>
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="outbreak.css">
 </head>
 <body>
-  <main id="map" aria-label="Interactive map of Gueckedou"></main>
+  <main id="map" aria-label="Interactive map of Guéckédou"></main>
   <header class="hud identity">
-    <div class="wordmark"><span class="brand-icon" aria-hidden="true">◎</span><h1>Sentinel</h1></div>
-    <p class="eyebrow">Gueckedou prefecture · Guinea</p>
+    <div class="wordmark">
+      <svg class="brand-icon" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M7 19h6l3-7 4 12 3-5h6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><h1>Sentinel</h1><p>Guéckédou, Guinea</p></div>
+    </div>
     <div class="connection"><i id="connection-dot"></i><span id="connection" role="status">Connecting to live feed</span></div>
     <div class="mode" aria-label="Map mode">
       <button id="live" type="button" aria-pressed="true">Live</button>
@@ -22,13 +26,16 @@
   </header>
 
   <section id="alert" class="hud alert" data-level="quiet" aria-live="polite">
-    <span class="alert-icon" aria-hidden="true">!</span>
+    <svg class="alert-icon" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <circle cx="17" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M17 13v4.5m0 3.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
     <div><strong id="alert-title"></strong><p id="alert-message"></p></div>
   </section>
 
   <aside id="inspector" class="hud inspector" aria-labelledby="case-title" inert>
     <div class="drawer-head">
-      <div><p class="eyebrow">Case inspector</p><h2 id="case-title">Case details</h2></div>
+      <div><p class="eyebrow" id="case-kind">Case record</p><h2 id="case-title">Case details</h2></div>
       <button id="close-case" class="icon-button" type="button" aria-label="Close case inspector">×</button>
     </div>
     <div id="case-body"></div>
@@ -50,7 +57,7 @@
       <input id="scrubber" type="range" min="0" max="0" value="0" aria-label="Replay day">
     </div>
     <div class="legend" aria-label="Map legend">
-      <span><i class="case-key"></i>Case</span><span><i class="unusual-key"></i>Unusual</span>
+      <span><i class="case-key"></i>Case</span><span><i class="unusual-key"></i>Unusual</span><span><i class="alert-key"></i>Alert</span>
       <span><i class="event-key"></i>Shared event</span><span><i class="household-key"></i>Household</span>
       <span><i class="travel-key"></i>Travel</span><span><i class="nearby-key"></i>Nearby</span>
     </div>
