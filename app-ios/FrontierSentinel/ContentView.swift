@@ -230,6 +230,22 @@ struct ContentView: View {
                     .accessibilityIdentifier("nextQuestion")
                     .transition(.opacity)
             }
+            if isRecording && !recorder.useBundledClip {
+                VStack(spacing: 8) {
+                    WaveformBars(levels: recorder.levels)
+                        .frame(height: 36)
+                    Text(recorder.liveText.isEmpty ? "Listening…" : recorder.liveText)
+                        .font(.body)
+                        .foregroundStyle(recorder.liveText.isEmpty ? .secondary : .primary)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(4)
+                        .truncationMode(.head)
+                        .frame(maxWidth: .infinity)
+                        .accessibilityIdentifier("liveCaption")
+                }
+                .padding(.horizontal, 20)
+                .transition(.opacity)
+            }
             TapToTalkButton(isRecording: isRecording, level: recorder.level, size: talkSize,
                             question: answeringQuestion) {
                 model.toggleTalk()
@@ -412,6 +428,26 @@ struct TapToTalkButton: View {
         if isRecording { return "Stop and send" }
         if let question { return "Answer: \(question)" }
         return "Tap to talk"
+    }
+}
+
+/// Live mic waveform: one bar per recent loudness sample, newest on the right.
+struct WaveformBars: View {
+    var levels: [Float]
+    private let count = 40
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 3) {
+            ForEach(0..<count, id: \.self) { i in
+                let idx = levels.count - count + i
+                let v = idx >= 0 ? CGFloat(levels[idx]) : 0
+                Capsule()
+                    .fill(Theme.alarm.opacity(0.85))
+                    .frame(width: 3, height: max(3, v * 36))
+            }
+        }
+        .animation(.linear(duration: 0.08), value: levels.count)
+        .accessibilityHidden(true)
     }
 }
 
