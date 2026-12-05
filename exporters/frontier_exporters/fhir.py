@@ -105,7 +105,7 @@ def build_resources(rec: CaseRecord) -> list[dict[str, Any]]:
 
     conditions = []
     for kind, names in (("symptom", rec.symptoms), ("danger-sign", rec.danger_signs)):
-        for name in names:
+        for name in dict.fromkeys(names):
             cond: dict[str, Any] = {
                 "resourceType": "Condition",
                 "id": rec.stable_uuid("fhir", "condition", kind, name),

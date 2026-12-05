@@ -51,6 +51,23 @@ def test_references_resolve_inside_bundle(rec):
     assert refs and set(refs) <= full_urls
 
 
+def test_repeated_findings_do_not_duplicate_fhir_entries(raw):
+    raw["symptoms"] += [" Fever ", "unable to drink"]
+    raw["danger_signs"] += [" Unable to drink "]
+    bundle = to_fhir(load_record(raw))
+
+    full_urls = [entry["fullUrl"] for entry in bundle["entry"]]
+    assert len(full_urls) == len(set(full_urls))
+    conditions = by_type(bundle, "Condition")
+    assert [c["code"]["text"] for c in conditions] == [
+        "fever", "vomiting", "bleeding gums", "unable to drink", "unable to drink"
+    ]
+    (encounter,) = by_type(bundle, "Encounter")
+    assert encounter["reasonReference"] == [
+        {"reference": f"urn:uuid:{condition['id']}"} for condition in conditions
+    ]
+
+
 def test_conditions_and_observations(rec):
     bundle = to_fhir(rec)
     conds = by_type(bundle, "Condition")
