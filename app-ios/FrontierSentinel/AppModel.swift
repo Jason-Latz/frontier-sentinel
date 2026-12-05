@@ -8,6 +8,9 @@ enum SettingsKey {
     static let reporterId = "reporterId"
     static let village = "village"
     static let speakAnswers = "speakAnswers"
+    static let onDeviceWhenOffline = "onDeviceWhenOffline"
+    static let dashboardURL = "dashboardURL"
+    static let dashboardKey = "dashboardKey"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -17,6 +20,9 @@ enum SettingsKey {
             reporterId: "chw-014",
             village: "Meliandou",
             speakAnswers: true,
+            onDeviceWhenOffline: true,
+            dashboardURL: "https://jason-latz--frontier-sentinel-dashboard-web.us-east.modal.run",
+            dashboardKey: "",
         ])
     }
 }
@@ -50,10 +56,17 @@ final class AppModel: ObservableObject {
     @Published var isSending = false
     @Published var errorMessage: String?
     @Published var scrollAnchor: String?
+    /// On-device path: the transcript and the answer as it streams, shown before the turn is final.
+    @Published var liveTranscript: String?
+    @Published var liveAnswer: String?
+    @Published var isThinkingOnDevice = false
+    @Published var lastAnswerOnDevice = false
 
     let recorder = Recorder()
     let speaker = Speaker()
     let queue = UploadQueue()
+    let onDevice = OnDeviceEngine()
+    let recordSync = RecordSync()
     private var isFlushing = false
 
     init() {
@@ -61,14 +74,61 @@ final class AppModel: ObservableObject {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-resetState") {
             for k in [SettingsKey.mockMode, SettingsKey.baseURL, SettingsKey.simulateOffline,
-                      SettingsKey.reporterId, SettingsKey.village, SettingsKey.speakAnswers] {
+                      SettingsKey.reporterId, SettingsKey.village, SettingsKey.speakAnswers,
+                      SettingsKey.onDeviceWhenOffline] {
                 UserDefaults.standard.removeObject(forKey: k)
             }
             queue.clearAll()
+            recordSync.clearAll()
         }
         recorder.useBundledClip = args.contains("-useBundledClip")
         speaker.muted = args.contains("-muteSpeech")
         queue.onNetworkRestored = { [weak self] in self?.flush() }
+        // Anything left from a previous run without signal goes out as soon as the app is up.
+        Task { @MainActor [weak self] in self?.flush() }
+        if args.contains("-autoReport") { Task { await self.runAutoReport() } }
+        if defaults.bool(forKey: SettingsKey.onDeviceWhenOffline), OnDeviceEngine.findModel() != nil {
+            onDevice.prewarm()
+            Task {
+                if await OnDeviceSpeech.requestAuthorization() {
+                    OnDeviceSpeech.prepareVocabulary(village: UserDefaults.standard.string(forKey: SettingsKey.village))
+                }
+            }
+        }
+    }
+
+    var isOffline: Bool { defaults.bool(forKey: SettingsKey.simulateOffline) || !queue.networkAvailable }
+
+    /// The on-device model is switched on and loaded (or still loading, in which case we wait for it).
+    private var onDeviceAvailable: Bool {
+        guard defaults.bool(forKey: SettingsKey.onDeviceWhenOffline) else { return false }
+        return onDevice.state == .ready || onDevice.state == .loading
+    }
+
+    /// Use the phone's own model when there is no signal, and for follow-ups on a case it made
+    /// (the server has never seen that case).
+    private func shouldUseOnDevice(_ req: ConsultRequest) -> Bool {
+        guard onDeviceAvailable else { return false }
+        if isOffline { return true }
+        return req.question != nil && record?.modelId?.hasSuffix("-litertlm-ondevice") == true
+    }
+
+    /// Measurement hook (`-autoReport -useBundledClip`): once the model is loaded, sends the bundled demo report
+    /// through the normal hold-to-talk path, then answers the first follow-up. Inference is live as usual;
+    /// this only stands in for the finger on the button so the phone can be measured over USB.
+    private func runAutoReport() async {
+        while onDevice.state == .noModel || onDevice.state == .loading {
+            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        beginHold(.report)
+        try? await Task.sleep(nanoseconds: 1_500_000_000)
+        endHold()
+        while followUps.isEmpty { try? await Task.sleep(nanoseconds: 300_000_000) }
+        try? await Task.sleep(nanoseconds: 2_000_000_000)
+        beginHold(.followUp(0))
+        try? await Task.sleep(nanoseconds: 1_500_000_000)
+        endHold()
     }
 
     private var defaults: UserDefaults { .standard }
@@ -118,6 +178,7 @@ final class AppModel: ObservableObject {
 
     func newCase() {
         speaker.stop()
+        lastAnswerOnDevice = false
         turns = []; followUps = []; record = nil; errorMessage = nil
         scrollAnchor = "top"
     }
@@ -125,13 +186,20 @@ final class AppModel: ObservableObject {
     // MARK: Network
 
     private func send(_ req: ConsultRequest) async {
+        if shouldUseOnDevice(req) { await consultOnDevice(req); return }
         isSending = true
         defer { isSending = false }
         do {
             let resp = try await client.send(req, audioURL: queue.audioURL(for: req))
             queue.remove(req)
+            lastAnswerOnDevice = false
             apply(req, resp)
         } catch let e as ConsultError where e.shouldQueue {
+            if onDeviceAvailable {
+                isSending = false
+                await consultOnDevice(req)
+                return
+            }
             queue.enqueue(req)
             markQueued(req)
         } catch {
@@ -143,6 +211,41 @@ final class AppModel: ObservableObject {
         }
     }
 
+    // MARK: On device
+
+    private func consultOnDevice(_ req: ConsultRequest) async {
+        isThinkingOnDevice = true
+        liveTranscript = nil
+        liveAnswer = nil
+        defer { isThinkingOnDevice = false; liveTranscript = nil; liveAnswer = nil }
+        while onDevice.state == .loading { try? await Task.sleep(nanoseconds: 200_000_000) }
+        do {
+            let resp = try await onDevice.consult(
+                req, audioURL: queue.audioURL(for: req), current: record,
+                onTranscript: { [weak self] t in self?.liveTranscript = t; self?.scrollAnchor = "live" },
+                onPartial: { [weak self] t in self?.liveAnswer = t })
+            queue.remove(req)
+            lastAnswerOnDevice = true
+            liveTranscript = nil
+            liveAnswer = nil
+            apply(req, resp)
+            if let r = resp.record {
+                recordSync.enqueue(r)
+                syncRecords()
+            }
+        } catch {
+            // Never lose a report: keep the recording for the server path.
+            queue.enqueue(req)
+            markQueued(req)
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+        }
+    }
+
+    /// Posts records made on the phone to the dashboard when there is signal.
+    func syncRecords() {
+        recordSync.flush(dashboardURL: defaults.string(forKey: SettingsKey.dashboardURL) ?? "", offline: isOffline)
+    }
+
     private func markQueued(_ req: ConsultRequest) {
         if let q = req.question, let i = followUps.firstIndex(where: { $0.question == q }) {
             followUps[i].state = .queued
@@ -151,6 +254,7 @@ final class AppModel: ObservableObject {
 
     /// Sends everything in the outbox, oldest first. Stops at the first item that still cannot go out.
     func flush() {
+        syncRecords()
         guard !isFlushing, !queue.pending.isEmpty else { return }
         isFlushing = true
         Task {

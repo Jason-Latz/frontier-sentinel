@@ -4,6 +4,9 @@ options:
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
+packages:
+  LiteRTLM:
+    path: Packages/LiteRTLM
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -15,16 +18,21 @@ targets:
     platform: iOS
     sources:
       - path: FrontierSentinel
+    dependencies:
+      - package: LiteRTLM
+        product: LiteRTLM
     info:
       path: FrontierSentinel/Info.plist
       properties:
         CFBundleDisplayName: Sentinel
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSMicrophoneUsageDescription: Frontier Sentinel records your spoken field report so the assistant can answer and fill in the case record.
+        NSSpeechRecognitionUsageDescription: Sentinel turns your spoken report into text on the phone when there is no signal.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSMicrophoneUsageDescription: Sentinel records your spoken field report so the assistant can answer and fill in the case record.
         UILaunchScreen:
           UIColorName: ""
-        UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSAppTransportSecurity:

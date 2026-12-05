@@ -5,37 +5,56 @@ struct ContentView: View {
     @EnvironmentObject var queue: UploadQueue
     @EnvironmentObject var recorder: Recorder
     @EnvironmentObject var speaker: Speaker
-    @AppStorage(SettingsKey.mockMode) private var mockMode = true
+    @EnvironmentObject var onDevice: OnDeviceEngine
+    @EnvironmentObject var recordSync: RecordSync
     @AppStorage(SettingsKey.simulateOffline) private var simulateOffline = false
-    @AppStorage(SettingsKey.baseURL) private var baseURL = ""
     @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        statusStrip.id("top")
-                        if !queue.pending.isEmpty { QueueBanner(count: queue.pending.count) }
+                    VStack(alignment: .leading, spacing: Theme.spacing) {
+                        statusRow.id("top")
+                        if !recordSync.pending.isEmpty {
+                            StatusBanner(symbol: "arrow.triangle.2.circlepath",
+                                         title: recordSync.pending.count == 1 ? "1 record waiting to sync"
+                                                                               : "\(recordSync.pending.count) records waiting to sync",
+                                         detail: "Goes to the outbreak dashboard when signal returns.")
+                                .accessibilityIdentifier("recordSyncBanner")
+                        }
+                        if !queue.pending.isEmpty {
+                            StatusBanner(symbol: "tray.and.arrow.up.fill",
+                                         title: "\(queue.pending.count) waiting to send",
+                                         detail: "Saved on this phone. Sends automatically when signal returns.")
+                                .accessibilityIdentifier("queueBanner")
+                        }
                         if let err = model.errorMessage {
-                            Text(err)
-                                .font(.title3)
-                                .foregroundStyle(.white)
-                                .padding()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Theme.cardRaised, in: RoundedRectangle(cornerRadius: 16))
+                            Label(err, systemImage: "exclamationmark.circle.fill")
+                                .font(.body)
+                                .foregroundStyle(.primary)
+                                .symbolRenderingMode(.multicolor)
+                                .sentinelCard(padding: 16)
                                 .accessibilityIdentifier("errorMessage")
                         }
-                        if model.turns.isEmpty && queue.pending.isEmpty { intro }
+                        if model.turns.isEmpty && queue.pending.isEmpty && model.liveTranscript == nil
+                            && !model.isSending && !model.isThinkingOnDevice { emptyState }
                         ForEach(model.turns) { turn in
-                            TurnBubble(turn: turn).id(turn.id.uuidString)
+                            TurnView(turn: turn).id(turn.id.uuidString)
+                        }
+                        if let t = model.liveTranscript {
+                            TurnView(turn: Turn(speaker: .worker, text: t)).id("live")
+                        }
+                        if let a = model.liveAnswer, !a.isEmpty {
+                            TurnView(turn: Turn(speaker: .assistant, text: a))
+                        }
+                        if model.isThinkingOnDevice && (model.liveAnswer ?? "").isEmpty {
+                            ProgressRow(text: model.liveTranscript == nil ? "Listening on this phone" : "Thinking on this phone")
+                                .accessibilityIdentifier("onDeviceThinking")
                         }
                         if model.isSending {
-                            HStack(spacing: 12) {
-                                ProgressView().tint(.white)
-                                Text("Sending to assistant...").font(.title3).foregroundStyle(Theme.secondaryText)
-                            }
-                            .accessibilityIdentifier("sendingIndicator")
+                            ProgressRow(text: "Sending")
+                                .accessibilityIdentifier("sendingIndicator")
                         }
                         if !model.followUps.isEmpty {
                             FollowUpSection().id("followups")
@@ -43,9 +62,9 @@ struct ContentView: View {
                         if let record = model.record {
                             CaseRecordCard(record: record).id("record")
                         }
-                        Color.clear.frame(height: 8)
+                        Color.clear.frame(height: 4)
                     }
-                    .padding(.horizontal, 18)
+                    .padding(.horizontal, 20)
                     .padding(.top, 4)
                 }
                 .scrollIndicators(.hidden)
@@ -57,8 +76,10 @@ struct ContentView: View {
             }
             .background(Theme.background.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { talkBar }
-            .navigationTitle("Frontier Sentinel")
+            .navigationTitle("Sentinel")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { model.newCase() } label: { Image(systemName: "square.and.pencil") }
@@ -66,110 +87,169 @@ struct ContentView: View {
                         .accessibilityLabel("New case")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showSettings = true } label: { Image(systemName: "gearshape.fill") }
+                    Button { showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityIdentifier("settingsButton")
                         .accessibilityLabel("Settings")
                 }
             }
             .sheet(isPresented: $showSettings, onDismiss: { model.flush() }) {
                 SettingsView().environmentObject(model).environmentObject(queue)
+                    .environmentObject(onDevice).environmentObject(recordSync)
             }
         }
         .tint(Theme.accent)
     }
 
-    private var statusStrip: some View {
-        HStack(spacing: 10) {
-            Label(mockMode ? "Mock server" : (URL(string: baseURL)?.host ?? "Live server"),
-                  systemImage: mockMode ? "shippingbox.fill" : "antenna.radiowaves.left.and.right")
-            Spacer()
-            let online = !simulateOffline && queue.networkAvailable
-            Label(online ? "Online" : "Offline", systemImage: online ? "wifi" : "wifi.slash")
-                .accessibilityIdentifier("networkStatus")
-        }
-        .font(.headline)
-        .foregroundStyle(Theme.secondaryText)
-        .lineLimit(1)
+    private var online: Bool { !simulateOffline && queue.networkAvailable }
+
+    private var showOnDeviceBadge: Bool {
+        model.lastAnswerOnDevice || model.isThinkingOnDevice || (!online && onDevice.state != .noModel)
     }
 
-    private var intro: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Talk, do not fill in forms.")
-                .font(.largeTitle.bold())
-                .foregroundStyle(.white)
-            Text("Hold the button and describe the patient: age, symptoms, how long, any test results.")
-                .font(.title3)
-                .foregroundStyle(Theme.secondaryText)
+    private var statusRow: some View {
+        HStack(spacing: 8) {
+            StatusPill(symbol: online ? "wifi" : "wifi.slash", text: online ? "Online" : "Offline",
+                       highlighted: false)
+                .accessibilityIdentifier("networkStatus")
+            if showOnDeviceBadge { OnDeviceBadge() }
+            Spacer(minLength: 0)
         }
-        .padding(.top, 24)
+    }
+
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Image(systemName: "waveform")
+                .font(.system(size: 40, weight: .semibold))
+                .foregroundStyle(Theme.accent)
+                .padding(.bottom, 4)
+            Text("Describe the patient")
+                .font(.title.bold())
+            Text("Hold the button and say their age, symptoms, how long they have been sick, and any test results.")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.top, 36)
+        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("introText")
     }
 
+    private var hint: String {
+        if model.recordingTarget == .report { return "Listening. Release to send." }
+        if speaker.isSpeaking { return "Speaking. Hold to interrupt." }
+        return model.record == nil ? "Hold to talk" : "Hold to add to this case"
+    }
+
     private var talkBar: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             HoldToTalkButton(
                 isRecording: model.recordingTarget == .report,
                 level: recorder.level,
-                size: model.record == nil ? 108 : 76,
+                size: model.record == nil ? 96 : 76,
                 identifier: "holdToTalk",
                 onStart: { model.beginHold(.report) },
                 onEnd: { model.endHold() })
-            Text(model.recordingTarget == .report ? "Listening. Release to send." :
-                    (speaker.isSpeaking ? "Speaking answer. Hold to interrupt." :
-                        (model.record == nil ? "Hold to talk" : "Hold to add to this case")))
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.secondaryText)
+            Text(hint)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
                 .accessibilityIdentifier("talkHint")
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 8)
-        .padding(.bottom, 4)
-        .background(
-            Theme.background
-                .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.1)).frame(height: 1) }
-                .ignoresSafeArea(edges: .bottom))
+        .padding(.top, 6)
+        .padding(.bottom, 6)
+        .background(Theme.card)
+        .overlay(alignment: .top) { Divider() }
+        .animation(.spring(duration: 0.3), value: model.record == nil)
     }
 }
 
-struct QueueBanner: View {
-    let count: Int
+struct StatusPill: View {
+    let symbol: String
+    let text: String
+    var highlighted: Bool
+
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "tray.and.arrow.up.fill").font(.title2)
+        Label(text, systemImage: symbol)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(highlighted ? Theme.accent : .secondary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(highlighted ? AnyShapeStyle(Theme.accent.opacity(0.12)) : AnyShapeStyle(Theme.fill),
+                        in: Capsule())
+            .lineLimit(1)
+            .accessibilityElement(children: .combine)
+    }
+}
+
+struct StatusBanner: View {
+    let symbol: String
+    let title: String
+    let detail: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(count) waiting to send").font(.title3.bold())
-                Text("Saved on this phone. Sends automatically when signal returns.")
-                    .font(.body).foregroundStyle(Theme.secondaryText)
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .foregroundStyle(.white)
-        .padding()
-        .background(Theme.cardRaised, in: RoundedRectangle(cornerRadius: 16))
+        .sentinelCard(padding: 16)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("queueBanner")
     }
 }
 
-struct TurnBubble: View {
-    let turn: Turn
+struct ProgressRow: View {
+    let text: String
     var body: some View {
-        let mine = turn.speaker == .worker
-        VStack(alignment: .leading, spacing: 6) {
-            Text(mine ? "YOU SAID" : "ASSISTANT")
-                .font(.caption.weight(.heavy))
-                .kerning(1.2)
-                .foregroundStyle(mine ? Theme.secondaryText : Theme.accent)
-            Text(turn.text)
-                .font(mine ? .title3 : .title2.weight(.medium))
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
+        HStack(spacing: 10) {
+            ProgressView()
+            Text(text).font(.body).foregroundStyle(.secondary)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(mine ? Theme.card : Theme.cardRaised, in: RoundedRectangle(cornerRadius: 18))
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(mine ? "transcriptTurn" : "answerText")
+        .padding(.horizontal, 4)
+    }
+}
+
+/// The worker's words as a quiet quote; the assistant's reply as the answer card.
+struct TurnView: View {
+    let turn: Turn
+
+    var body: some View {
+        if turn.speaker == .worker {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "person.wave.2.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 2)
+                Text(turn.text)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("transcriptTurn")
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                Label("Sentinel", systemImage: "cross.case.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                Text(turn.text)
+                    .font(.title3)
+                    .foregroundStyle(.primary)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .sentinelCard()
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("answerText")
+        }
     }
 }
 
@@ -186,19 +266,21 @@ struct HoldToTalkButton: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Color.white.opacity(isRecording ? 0.55 : 0), lineWidth: 6)
-                .frame(width: size + 18 + CGFloat(level) * 26, height: size + 18 + CGFloat(level) * 26)
+                .fill(Theme.accent.opacity(isRecording ? 0.18 : 0))
+                .frame(width: pulseSize, height: pulseSize)
                 .animation(.easeOut(duration: 0.1), value: level)
             Circle()
-                .fill(isRecording ? Color.white : Theme.accent)
+                .fill(Theme.accent)
                 .frame(width: size, height: size)
+                .shadow(color: Theme.accent.opacity(0.35), radius: isRecording ? 14 : 8, y: 4)
                 .scaleEffect(pressed ? 0.94 : 1)
+                .animation(.spring(duration: 0.2), value: pressed)
             Image(systemName: isRecording ? "waveform" : "mic.fill")
-                .font(.system(size: size * 0.38, weight: .bold))
-                .foregroundStyle(Theme.background)
+                .font(.system(size: size * 0.36, weight: .semibold))
+                .foregroundStyle(.white)
                 .symbolEffect(.variableColor.iterative, isActive: isRecording)
         }
-        .frame(width: size + 46, height: size + 46)
+        .frame(width: size + 24, height: size + 24)
         .contentShape(Circle())
         .gesture(
             DragGesture(minimumDistance: 0)
@@ -210,9 +292,33 @@ struct HoldToTalkButton: View {
                     onEnd()
                 }
         )
+        .sensoryFeedback(.impact(weight: .medium), trigger: pressed)
         .accessibilityElement()
         .accessibilityLabel(label)
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifier)
+    }
+
+    private var pulseSize: CGFloat { size + 10 + CGFloat(level) * 14 }
+}
+
+/// "MedGemma 2 E4B on device" with the measured decode speed of the last answer.
+struct OnDeviceBadge: View {
+    @EnvironmentObject var onDevice: OnDeviceEngine
+
+    var body: some View {
+        StatusPill(symbol: "cpu", text: "\(onDevice.displayName) on device\(detail)", highlighted: true)
+            .accessibilityIdentifier("onDeviceBadge")
+    }
+
+    private var detail: String {
+        switch onDevice.state {
+        case .noModel: return ", no model"
+        case .loading: return ", loading"
+        case .failed: return ", failed"
+        case .ready:
+            guard let s = onDevice.lastStats, s.decodeTokensPerSecond > 0 else { return "" }
+            return String(format: ", %.1f tok/s", s.decodeTokensPerSecond)
+        }
     }
 }

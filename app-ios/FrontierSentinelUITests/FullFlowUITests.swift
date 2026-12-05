@@ -14,7 +14,7 @@ final class FullFlowUITests: XCTestCase {
     }
 
     func testFullVoiceFlow() {
-        XCTAssertTrue(app.descendants(matching: .any)["introText"].firstMatch.waitForExistence(timeout: 10) || app.staticTexts["Talk, do not fill in forms."].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["introText"].firstMatch.waitForExistence(timeout: 10))
         snap("01_home")
 
         // Hold to talk: field report.
@@ -26,11 +26,21 @@ final class FullFlowUITests: XCTestCase {
         snap("02_answer")
 
         // Answer each follow-up by voice.
+        let answer = app.descendants(matching: .any)["answerText"].firstMatch
+        answer.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9))
+            .press(forDuration: 0.1, thenDragTo: answer.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)),
+                   withVelocity: .slow, thenHoldForDuration: 0.2)
         for i in 0..<3 {
             let mic = app.descendants(matching: .any)["followUpMic_\(i)"].firstMatch
             XCTAssertTrue(mic.waitForExistence(timeout: 10), "follow-up \(i) missing")
             scrollIntoView(mic)
-            if i == 0 { snap("03_followups") }
+            if i == 0 {
+                for index in 0..<3 {
+                    XCTAssertTrue(app.descendants(matching: .any)["followUpMic_\(index)"].firstMatch.isHittable,
+                                  "follow-up \(index) not visible")
+                }
+                snap("03_followups")
+            }
             mic.press(forDuration: 1.2)
             XCTAssertTrue(app.descendants(matching: .any)["followUpAnswer_\(i)"].firstMatch.waitForExistence(timeout: 15))
             sleep(1)

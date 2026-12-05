@@ -1,14 +1,30 @@
 import SwiftUI
 
+/// Native iOS look: system backgrounds and text colors, one accent, and red reserved for urgent signals.
 enum Theme {
-    static let background = Color(red: 0.035, green: 0.04, blue: 0.055)
-    static let card = Color(red: 0.10, green: 0.11, blue: 0.13)
-    static let cardRaised = Color(red: 0.15, green: 0.16, blue: 0.19)
-    static let secondaryText = Color(white: 0.68)
-    static let accent = Color(red: 0.55, green: 0.78, blue: 1.0)
+    static let accent = Color(red: 0.0, green: 0.48, blue: 0.56)
+    static let background = Color(uiColor: .systemGroupedBackground)
+    static let card = Color(uiColor: .secondarySystemGroupedBackground)
+    static let fill = Color(uiColor: .tertiarySystemFill)
+    static let secondaryText = Color.secondary
+    static let alarm = Color(red: 0.75, green: 0.15, blue: 0.19)
 
-    // The single alarm color, amber to red, used only for urgent signals.
-    static let amber = Color(red: 1.0, green: 0.70, blue: 0.0)
-    static let red = Color(red: 0.94, green: 0.22, blue: 0.16)
-    static let alarm = LinearGradient(colors: [amber, red], startPoint: .leading, endPoint: .trailing)
+    static let cardRadius: CGFloat = 22
+    static let spacing: CGFloat = 20
+}
+
+extension View {
+    func sentinelCard(padding: CGFloat = 20) -> some View {
+        self
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+    }
+
+    func sectionLabel() -> some View {
+        self
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .textCase(.uppercase)
+    }
 }
