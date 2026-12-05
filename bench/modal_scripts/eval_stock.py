@@ -45,6 +45,7 @@ def run_stock_eval(
     lora_adapter_path: str | None = None,
     model_label: str = "medgemma-2-e4b-stock",
     limit: int | None = None,
+    text_batch_size: int = 1,
 ) -> dict[str, Any]:
     """Run MedGemma 2 E4B evaluation on selected held-out tasks and return Contract 3 dicts + predictions."""
     from frontier_bench.followups import (
@@ -84,11 +85,33 @@ def run_stock_eval(
     outputs: dict[str, dict[str, Any]] = {}
     predictions_by_task: dict[str, list[dict[str, Any]]] = {}
 
+    def answer(prompts: list[str], max_tokens: int) -> list[str]:
+        if text_batch_size == 1:
+            return [generate_text(model, processor, prompt, max_new_tokens=max_tokens) for prompt in prompts]
+        import torch
+
+        processor.tokenizer.padding_side = "left"
+        predictions = []
+        for start in range(0, len(prompts), text_batch_size):
+            messages = [
+                [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
+                for prompt in prompts[start:start + text_batch_size]
+            ]
+            inputs = processor.apply_chat_template(
+                messages, tokenize=True, add_generation_prompt=True, padding=True,
+                return_dict=True, return_tensors="pt",
+            ).to(model.device)
+            with torch.inference_mode():
+                ids = model.generate(**inputs, do_sample=False, max_new_tokens=max_tokens)
+            decoded = processor.batch_decode(ids[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+            predictions.extend(text.strip() for text in decoded)
+        return predictions
+
     if "afrimedqa" in tasks:
         raw_rows, src = load_afrimedqa_raw(cache_dir=cache_root / "afrimedqa")
         splits = build_clean_afrimedqa_splits(raw_rows, source=src)
         items = splits.test[:1] if smoke_test else splits.test
-        preds = [generate_text(model, processor, format_mcq_prompt(it), max_new_tokens=64) for it in items]
+        preds = answer([format_mcq_prompt(it) for it in items], 64)
         res = score_afrimedqa_predictions(
             items,
             preds,
@@ -105,7 +128,7 @@ def run_stock_eval(
     if "iyawobench" in tasks:
         vignettes, _ = load_iyawobench(cache_dir=cache_root / "iyawobench")
         items = vignettes[:1] if smoke_test else vignettes
-        preds = [generate_text(model, processor, format_triage_prompt(v), max_new_tokens=96) for v in items]
+        preds = answer([format_triage_prompt(v) for v in items], 96)
         res = score_iyawobench_predictions(
             items,
             preds,
@@ -122,10 +145,7 @@ def run_stock_eval(
     if "followups" in tasks:
         scenarios = load_followup_scenarios(split="test")
         items = scenarios[:1] if smoke_test else scenarios
-        preds = [
-            generate_text(model, processor, format_followup_prompt(sc), max_new_tokens=192)
-            for sc in items
-        ]
+        preds = answer([format_followup_prompt(sc) for sc in items], 192)
         res = score_followup_predictions(
             items,
             preds,
