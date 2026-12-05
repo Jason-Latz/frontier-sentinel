@@ -4,8 +4,13 @@
 linked signals raise an alert than today's status quo (weekly facility aggregates)?
 
 **Answer on this simulator (headline, false alarms matched at no more than 0.1 per district-month).**
-Run `uv run python bench.py`; numbers below are from `results/detection.json`
+One command reproduces every number on this page: `uv run python bench.py --all` (seeded; main benchmark,
+sensitivity sweep, then `results/headline.json`, `results/ledger_fragment.json` and the chart
+`results/detection.svg`). Every number below is a field of `results/headline.json`, which is derived only from
+`results/detection.json` and `results/sensitivity.json`; `uv run pytest -q` fails if any of them drift
 (900 cluster worlds, 200 null worlds of 365 days = 2,398 district-months).
+
+![Days from first case to alert, simulated](results/detection.svg)
 
 | Detector | Median days, first case to alert | 90th pct | P(alert before 10 cases) | P(alert before 30 cases) | False alarms / district-month |
 |---|---|---|---|---|---|
@@ -20,6 +25,33 @@ status quo (IQR 9 to 38 days; earlier in 84% of worlds, a miss counted as day 12
 medians, removing reporting delay and missing reports (B) recovers 14 days; the other 13 come from daily
 record-level reports grouped by a linking rule instead of one weekly district total. The scan alone (C') is
 only 7 days earlier than A (IQR -10 to 23).
+
+## Assumptions in plain words
+This is a simulator, not field data. These are the choices it makes; change any of them and the days change.
+All values are in `results/detection.json` under `params` and `grid`.
+- **Place.** One district laid out on 927 real place names and coordinates from OpenStreetMap (Gueckedou,
+  Guinea). No real people, no real case data: every patient is made up.
+- **Everyday illness.** About 30 sick people a day seek care across the district, fewer at weekends, with a
+  +-30% seasonal swing. 4% of them look unusual (a warning sign such as "fits no protocol"), so the detectors
+  always have background noise to ignore.
+- **The outbreak is a made-up chain, not a disease.** Each case leads to on average R later cases (R is 1.3,
+  1.6 or 2.0) about G days later (G is 7 or 12). These are a plain grid of numbers chosen to span slow and fast
+  chains; they are not the properties of any pathogen, and the simulator never names or models one. There is
+  one funeral early on, and cases spread within households, villages and to nearby villages. Only chains that
+  reach 10 cases are kept, capped at 200.
+- **Sick people seek care** 0 to 3 days after they fall ill. 70% of outbreak cases show a warning sign.
+- **Health worker channel (ours).** 70% of outbreak cases are seen by a community health worker, whose record
+  reaches the server 0 to 3 days later (the phone queues it while offline). The worker records the household
+  every time and the funeral 80% of the time.
+- **Clinic channel (today).** 50% of cases visit one of 15 clinics. Each clinic sends a weekly total; 75% of
+  those reports arrive on time, and the district reviews each week 7 days after it ends.
+- **Fair comparison.** Both channels see the same simulated people and use the same definition of "unusual".
+  Every detector is tuned to the same alarm budget: at most 0.1 false alarms per district-month, measured on
+  outbreak-free years.
+- **Scoring.** Days from the first case to the first alert, followed for 120 days. In the paired comparison a
+  missed outbreak counts as day 120, which can only understate the gap.
+- **What moves the answer most** is health worker coverage: at 40% coverage the gain drops to 14.5 days
+  (sensitivity table below).
 
 **What drives the gain (sensitivity, `results/sensitivity.json`, 300 cluster and 100 null worlds per row,
 one assumption changed at a time; rows that change a random draw re-draw the worlds, so A also moves by
@@ -46,7 +78,7 @@ nearby cases that the proximity rule catches on its own. Links would matter more
 scattering (few cases per village), which this generic branching process rarely produces.
 CHW coverage is the assumption that moves the result most.
 
-![days to alert](results/detection.png)
+Diagnostic chart with every detector and the speed vs false alarm tradeoff: `results/detection.png`.
 
 ## What is simulated
 - **Map.** The synthetic Gueckedou district already used by `server/`: 927 real OpenStreetMap places
@@ -117,7 +149,13 @@ CHW coverage is the assumption that moves the result most.
 ```
 cd surveillance
 uv sync
-uv run pytest -q              # scan finds a planted cluster, null calibration, determinism by seed
-uv run python bench.py        # about 2 minutes on 8 CPU cores; writes results/detection.*
-uv run python bench.py --sensitivity   # about 7 minutes; writes results/sensitivity.json
+uv run pytest -q                 # simulator, scan, and every quoted number traced to results/
+uv run python bench.py --all     # the one command: about 12 minutes on 8 CPU cores, rewrites results/*
+uv run python bench.py           # main benchmark only (about 3 minutes), then headline and chart
+uv run python bench.py --sensitivity   # sensitivity sweep only, then headline and chart
 ```
+Outputs in `results/`: `detection.json` (full sweep and per-world delays), `sensitivity.json`,
+`headline.json` (every quoted number), `ledger_fragment.json` (the same numbers in `results/ledger.json`
+format, `src` pointing at `headline.json`, for HQ to paste under a `detection` key), `detection.svg` (the
+results-page chart, Apple Health light style, self-contained, no fonts or scripts loaded) and `detection.png`
+(diagnostic).
