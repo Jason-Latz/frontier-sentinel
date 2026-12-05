@@ -110,7 +110,7 @@ struct ContentView: View {
             HoldToTalkButton(
                 isRecording: model.recordingTarget == .report,
                 level: recorder.level,
-                size: 108,
+                size: model.record == nil ? 108 : 76,
                 identifier: "holdToTalk",
                 onStart: { model.beginHold(.report) },
                 onEnd: { model.endHold() })
@@ -122,9 +122,12 @@ struct ContentView: View {
                 .accessibilityIdentifier("talkHint")
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 10)
-        .padding(.bottom, 6)
-        .background(Theme.background.opacity(0.96).ignoresSafeArea(edges: .bottom))
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+        .background(
+            Theme.background
+                .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.1)).frame(height: 1) }
+                .ignoresSafeArea(edges: .bottom))
     }
 }
 

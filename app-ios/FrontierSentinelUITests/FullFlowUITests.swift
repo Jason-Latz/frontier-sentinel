@@ -14,11 +14,11 @@ final class FullFlowUITests: XCTestCase {
     }
 
     func testFullVoiceFlow() {
-        XCTAssertTrue(app.otherElements["introText"].waitForExistence(timeout: 10) || app.staticTexts["Talk, do not fill in forms."].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["introText"].firstMatch.waitForExistence(timeout: 10) || app.staticTexts["Talk, do not fill in forms."].exists)
         snap("01_home")
 
         // Hold to talk: field report.
-        let talk = app.otherElements["holdToTalk"].firstMatch
+        let talk = app.descendants(matching: .any)["holdToTalk"].firstMatch
         XCTAssertTrue(talk.waitForExistence(timeout: 5))
         talk.press(forDuration: 1.5)
         XCTAssertTrue(app.descendants(matching: .any)["answerText"].firstMatch.waitForExistence(timeout: 15))
@@ -35,6 +35,10 @@ final class FullFlowUITests: XCTestCase {
             XCTAssertTrue(app.descendants(matching: .any)["followUpAnswer_\(i)"].firstMatch.waitForExistence(timeout: 15))
             sleep(1)
         }
+        let firstAnswer = app.descendants(matching: .any)["followUpAnswer_0"].firstMatch
+        var tries = 0
+        while tries < 6 && !firstAnswer.isHittable { app.swipeDown(velocity: .slow); tries += 1 }
+        sleep(1)
         snap("04_followups_answered")
 
         let card = app.descendants(matching: .any)["caseRecordCard"].firstMatch
