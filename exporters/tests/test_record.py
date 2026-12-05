@@ -27,7 +27,6 @@ def test_rejects_non_pseudonym_ref(raw, ref):
 @pytest.mark.parametrize(
     "mutate, match",
     [
-        (lambda r: r["signals"].append("made_up"), "unknown signals"),
         (lambda r: r.update(rdt_malaria="maybe"), "rdt_malaria"),
         (lambda r: r.update(record_id="not-a-uuid"), "UUID"),
         (lambda r: r.update(created_at="yesterday"), "ISO 8601"),
@@ -44,3 +43,11 @@ def test_rejects_contract_violations(raw, mutate, match):
 
 def test_stable_ids_are_deterministic(raw):
     assert load_record(raw).stable_uuid("x") == load_record(raw).stable_uuid("x")
+
+
+def test_tolerates_model_quirks(raw):
+    raw["signals"].append("made_up")
+    raw["onset_days_ago"] = 3.0
+    rec = load_record(raw)
+    assert "made_up" not in rec.signals
+    assert rec.onset_days_ago == 3

@@ -148,9 +148,8 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
     )
 
     signals = _str_list(data.get("signals"), "signals")
-    unknown = set(signals) - ALLOWED_SIGNALS
-    if unknown:
-        raise RecordError(f"unknown signals: {sorted(unknown)}")
+    # Drop signals outside the allowed set instead of rejecting the whole record (model output may add extras).
+    signals = tuple(s for s in signals if s in ALLOWED_SIGNALS)
 
     rdt = (data.get("rdt_malaria") or "not_done").lower()
     if rdt not in RDT_VALUES:
@@ -165,6 +164,8 @@ def load_record(data: dict[str, Any]) -> CaseRecord:
         events.append(ExposureEvent(type=_require(e, "type", f"events[{i}]"), date=d, village=e.get("village")))
 
     onset = data.get("onset_days_ago")
+    if isinstance(onset, float) and onset.is_integer():
+        onset = int(onset)
     if onset is not None and (not isinstance(onset, int) or onset < 0):
         raise RecordError("onset_days_ago must be a non-negative integer")
 
