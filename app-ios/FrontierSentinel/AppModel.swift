@@ -234,6 +234,9 @@ final class AppModel: ObservableObject {
             queue.remove(req)
             lastAnswerOnDevice = false
             apply(req, resp)
+            // The server already forwarded this record to the dashboard: it is sent. Review stays optional
+            // (an edit flips it back to Review so the corrected copy can be sent).
+            if let r = resp.record, !mockMode, editedFields.isEmpty { delivery[r.recordId] = .sent }
         } catch let e as ConsultError where e.shouldQueue {
             if onDeviceAvailable {
                 isSending = false
