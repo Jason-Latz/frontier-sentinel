@@ -1,7 +1,8 @@
+import Combine
 import Foundation
 
 /// Disk-backed outbox of case records made on the phone (on-device path). When there is signal:
-/// - if the record has its first report's recording and a server is set, it goes to `POST {base}/consult` with
+/// - if the record has no manual edits, has its first report's recording and a server is set, it goes to `POST {base}/consult` with
 ///   `record` (JSON) and `audio`. The server re-hears the audio (Whisper draft, then our trained MedGemma 2
 ///   fixer), rebuilds the record from the corrected transcript and forwards it to the dashboard itself.
 /// - otherwise, or if that pass fails, the phone's own record goes to `POST {dashboardURL}/records` (contract 4),
@@ -15,24 +16,42 @@ final class RecordSync: ObservableObject {
     /// The server-corrected copy of the last record that went through the accuracy pass.
     @Published private(set) var lastCorrected: CaseRecord?
 
-    private let directory: URL
-    private var isFlushing = false
+    private struct ReviewedRecord: Codable {
+        let record: CaseRecord
+    }
 
-    init() {
+    private let directory: URL
+    private let session: URLSession
+    private var isFlushing = false
+    private var manuallyEdited: Set<String> = []
+
+    init(directory: URL? = nil, session: URLSession = .shared) {
+        self.session = session
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        directory = base.appendingPathComponent("RecordOutbox", isDirectory: true)
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let files = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        self.directory = directory ?? base.appendingPathComponent("RecordOutbox", isDirectory: true)
+        try? FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
+        let files = (try? FileManager.default.contentsOfDirectory(at: self.directory, includingPropertiesForKeys: nil)) ?? []
         pending = files.filter { $0.pathExtension == "json" }
-            .compactMap { try? JSON.decoder.decode(CaseRecord.self, from: Data(contentsOf: $0)) }
+            .compactMap { file in
+                guard let data = try? Data(contentsOf: file) else { return nil }
+                if let reviewed = try? JSON.decoder.decode(ReviewedRecord.self, from: data) {
+                    manuallyEdited.insert(reviewed.record.recordId)
+                    return reviewed.record
+                }
+                return try? JSON.decoder.decode(CaseRecord.self, from: data)
+            }
             .sorted { ($0.createdAt ?? "") < ($1.createdAt ?? "") }
     }
 
     /// Queues a record. `audioFrom` is the first report's recording; it is copied once and kept with the record.
-    func enqueue(_ record: CaseRecord, audioFrom audio: URL? = nil) {
+    func enqueue(_ record: CaseRecord, audioFrom audio: URL? = nil, edited: Bool = false) {
+        if edited { manuallyEdited.insert(record.recordId) }
         if let i = pending.firstIndex(where: { $0.recordId == record.recordId }) { pending[i] = record }
         else { pending.append(record) }
-        if let data = try? JSON.encoder.encode(record) { try? data.write(to: url(record.recordId)) }
+        let data = manuallyEdited.contains(record.recordId)
+            ? try? JSON.encoder.encode(ReviewedRecord(record: record))
+            : try? JSON.encoder.encode(record)
+        try? data?.write(to: url(record.recordId), options: .atomic)
         let kept = audioURL(record.recordId)
         if let audio, !FileManager.default.fileExists(atPath: kept.path) {
             try? FileManager.default.copyItem(at: audio, to: kept)
@@ -44,6 +63,7 @@ final class RecordSync: ObservableObject {
             try? FileManager.default.removeItem(at: url(r.recordId))
             try? FileManager.default.removeItem(at: audioURL(r.recordId))
         }
+        manuallyEdited.removeAll()
         pending = []
     }
 
@@ -59,11 +79,13 @@ final class RecordSync: ObservableObject {
         isFlushing = true
         Task {
             var sentAll = true
-            for record in pending {
+            for queued in pending {
+                guard let record = pending.first(where: { $0.recordId == queued.recordId }) else { continue }
                 var delivered = false
                 var networkDown = false
                 let audio = audioURL(record.recordId)
-                if let consult, FileManager.default.fileExists(atPath: audio.path) {
+                let edited = manuallyEdited.contains(record.recordId)
+                if !edited, let consult, FileManager.default.fileExists(atPath: audio.path) {
                     switch await correct(record, audio: audio, at: consult) {
                     case .corrected(let fixed): delivered = true; lastCorrected = fixed
                     case .networkDown: networkDown = true
@@ -79,7 +101,8 @@ final class RecordSync: ObservableObject {
                 }
                 guard delivered else { sentAll = false; break }
                 // A follow-up may have replaced this record while it was in flight: keep the newer copy.
-                if pending.contains(record) {
+                if pending.contains(record), edited == manuallyEdited.contains(record.recordId) {
+                    manuallyEdited.remove(record.recordId)
                     pending.removeAll { $0 == record }
                     try? FileManager.default.removeItem(at: url(record.recordId))
                     try? FileManager.default.removeItem(at: audio)
@@ -111,7 +134,7 @@ final class RecordSync: ObservableObject {
         request.httpMethod = "POST"
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         do {
-            let (data, response) = try await URLSession.shared.upload(for: request, from: body)
+            let (data, response) = try await session.upload(for: request, from: body)
             guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
                   let resp = try? JSON.decoder.decode(ConsultResponse.self, from: data), let fixed = resp.record else {
                 lastError = "Accuracy pass unavailable; sending the phone's record instead."
@@ -133,7 +156,7 @@ final class RecordSync: ObservableObject {
         }
         request.httpBody = try? JSON.encoder.encode(record)
         do {
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await session.data(for: request)
             guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
                 let code = (response as? HTTPURLResponse)?.statusCode ?? 0
                 lastError = "Dashboard said \(code): \(String(data: data, encoding: .utf8)?.prefix(100) ?? "")"

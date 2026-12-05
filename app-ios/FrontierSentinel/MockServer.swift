@@ -15,7 +15,13 @@ actor MockServer {
     ]
 
     func consult(_ req: ConsultRequest) async throws -> ConsultResponse {
-        try await Task.sleep(nanoseconds: 900_000_000)
+        var delay: UInt64 = 900_000_000
+        #if DEBUG
+        if req.question == Self.followUps.first && ProcessInfo.processInfo.environment["SLOW_FIRST_FOLLOW_UP"] == "1" {
+            delay = 7_000_000_000
+        }
+        #endif
+        try await Task.sleep(nanoseconds: delay)
         if let rid = req.recordId, let question = req.question, var record = records[rid] {
             return answerFollowUp(question: question, record: &record)
         }

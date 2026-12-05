@@ -74,10 +74,7 @@ enum RecordFieldKey: String, CaseIterable, Identifiable {
         case .onset: return r.onsetDaysAgo.map { String($0) }
         case .dangerSigns: return Self.list(r.dangerSigns)
         case .rdt: return r.rdtMalaria
-        case .events:
-            let e = r.events ?? []
-            return e.isEmpty ? nil : e.map { [$0.type, $0.date, $0.village].compactMap { $0 }.joined(separator: ", ") }
-                .joined(separator: "\n")
+        case .events: return Self.events(r, forEditing: true)
         case .animalDeaths: return r.animalDeathsNearby.map { $0 ? "Yes" : "No" }
         case .outcome: return r.outcome
         }
@@ -85,7 +82,8 @@ enum RecordFieldKey: String, CaseIterable, Identifiable {
 
     /// How the field reads on the card.
     func display(_ r: CaseRecord) -> String? {
-        guard let v = value(r), !v.isEmpty else { return nil }
+        let text = self == .events ? Self.events(r, forEditing: false) : value(r)
+        guard let v = text, !v.isEmpty else { return nil }
         switch self {
         case .age: return v == "1" ? "1 year" : "\(v) years"
         case .onset: return v == "1" ? "1 day ago" : "\(v) days ago"
@@ -112,8 +110,11 @@ enum RecordFieldKey: String, CaseIterable, Identifiable {
         case .rdt: r.rdtMalaria = empty ? nil : text.lowercased()
         case .events:
             r.events = text.split(separator: "\n").compactMap { line in
-                let parts = line.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-                guard let type = parts.first, !type.isEmpty else { return nil }
+                let parts = line.split(separator: ",", omittingEmptySubsequences: false).map { part -> String? in
+                    let value = part.trimmingCharacters(in: .whitespaces)
+                    return value.isEmpty ? nil : value
+                }
+                guard let type = parts.first ?? nil else { return nil }
                 return CaseEvent(type: type.lowercased(), date: parts.count > 1 ? parts[1] : nil,
                                  village: parts.count > 2 ? parts[2] : nil)
             }
@@ -122,6 +123,14 @@ enum RecordFieldKey: String, CaseIterable, Identifiable {
             r.animalDeathsNearby = empty ? nil : (t.hasPrefix("y") || t == "true")
         case .outcome: r.outcome = empty ? nil : text.lowercased()
         }
+    }
+
+    private static func events(_ record: CaseRecord, forEditing: Bool) -> String? {
+        guard let events = record.events, !events.isEmpty else { return nil }
+        return events.map { event in
+            let date = event.date ?? (forEditing && event.village != nil ? "" : nil)
+            return [event.type, date, event.village].compactMap { $0 }.joined(separator: ", ")
+        }.joined(separator: "\n")
     }
 
     private static func list(_ items: [String]?) -> String? {

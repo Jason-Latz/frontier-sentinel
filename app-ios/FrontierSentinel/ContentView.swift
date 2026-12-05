@@ -53,7 +53,9 @@ struct ContentView: View {
                                 .accessibilityIdentifier(model.isSending ? "sendingIndicator" : "onDeviceThinking")
                         }
                         if !model.followUps.isEmpty {
-                            FollowUpSection().id("followups")
+                            FollowUpSection()
+                                .disabled(!isRecording && model.consultInProgress)
+                                .id("followups")
                         }
                         if let record = model.record {
                             ReviewCard(record: record,
@@ -202,6 +204,7 @@ struct ContentView: View {
 
     private var hint: String {
         if isRecording { return "Listening. Tap to stop." }
+        if model.consultInProgress { return thinkingText }
         if speaker.isSpeaking { return "Speaking. Tap to interrupt." }
         if answeringQuestion != nil { return "Tap to answer" }
         return "Tap to talk"
@@ -222,6 +225,8 @@ struct ContentView: View {
                             size: model.record == nil && model.turns.isEmpty ? 132 : 96) {
                 model.toggleTalk()
             }
+            .disabled(!isRecording && model.consultInProgress)
+            .opacity(!isRecording && model.consultInProgress ? 0.55 : 1)
             HStack(spacing: 6) {
                 Text(hint)
                 if let start = model.recordingStartedAt {
