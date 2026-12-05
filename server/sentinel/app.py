@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from .benchviews import load_benchmark_payload, load_compare_payload
+from .benchviews import DEFAULT_RESULTS_DIR, load_benchmark_payload, load_compare_payload
 from .engine import Engine, Settings
 from .geo import DASHBOARD_DIR, gazetteer
 
@@ -164,6 +164,13 @@ def create_app(engine: Engine | None = None, results_dir: Path | None = None) ->
         if not page.is_file():
             raise HTTPException(404, "benchmark.html not found")
         return FileResponse(page)
+
+    # Speech benchmark page (results_page/) reads ../results/<run>/ next to it.
+    page_dir = Path(os.environ.get("RESULTS_PAGE_DIR", DASHBOARD_DIR.parent / "results_page"))
+    res_dir = Path(results_dir) if results_dir is not None else DEFAULT_RESULTS_DIR
+    if page_dir.is_dir() and res_dir.is_dir():
+        app.mount("/results_page", StaticFiles(directory=page_dir, html=True), name="results_page")
+        app.mount("/results", StaticFiles(directory=res_dir), name="results")
 
     if DASHBOARD_DIR.is_dir():
         app.mount("/", StaticFiles(directory=DASHBOARD_DIR, html=True), name="dashboard")

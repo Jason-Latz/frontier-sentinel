@@ -157,6 +157,7 @@ class Engine:
             "live": not str(record.get("model_id") or "").startswith("synthetic"),
             "model_id": record.get("model_id"),
             "transcript": (record.get("transcript") or "")[:400],
+            "transcript_draft": (record.get("transcript_draft") or "")[:400] or None,
         }
         self.records[rid] = Rec(compact, parse_time(record.get("created_at")), village, household, event_ids, unusual)
         if not existing:

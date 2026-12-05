@@ -18,8 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("fastapi>=0.115", "uvicorn>=0.30", "pydantic>=2.7")
-    .env({"DASHBOARD_DIR": "/root/dashboard"})
+    .env({"DASHBOARD_DIR": "/root/dashboard", "RESULTS_DIR": "/root/results", "RESULTS_PAGE_DIR": "/root/results_page"})
     .add_local_dir(ROOT / "dashboard", "/root/dashboard", ignore=["tools", "STATUS.md", "*.png"])
+    .add_local_dir(ROOT / "results_page", "/root/results_page", ignore=["fixtures", "*.py", "STATUS.md", "README.md"])
+    .add_local_dir(ROOT / "results", "/root/results", ignore=["smoke"])
     .add_local_python_source("sentinel")
 )
 secrets = [modal.Secret.from_name("frontier-sentinel-dashboard")] if os.environ.get("SENTINEL_USE_SECRET") else []
