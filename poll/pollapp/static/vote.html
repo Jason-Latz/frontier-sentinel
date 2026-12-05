@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Quick poll</title>
+<style>
+  :root { --bg:#0b0f14; --card:#151b23; --line:#273140; --fg:#f2f5f8; --mute:#93a1b2; --accent:#4fd1a5; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); min-height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .brand { font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); }
+  .dots { display:flex; gap:6px; }
+  .dot { width:28px; height:6px; border-radius:3px; background:var(--line); }
+  .dot.on { background:var(--accent); }
+  .step { font-size:15px; color:var(--mute); margin:0 0 8px; }
+  h1 { font-size:23px; line-height:1.25; margin:0 0 16px; font-weight:700; }
+  .opts { display:flex; flex-direction:column; gap:10px; }
+  button.opt { width:100%; min-height:58px; padding:14px 18px; text-align:left; font-size:20px; font-weight:600; color:var(--fg);
+    background:var(--card); border:2px solid var(--line); border-radius:14px; cursor:pointer; }
+  button.opt:active, button.opt.sel { border-color:var(--accent); background:#183229; }
+  .back { margin-top:18px; background:none; border:none; color:var(--mute); font-size:17px; padding:12px 0; text-align:left; cursor:pointer; }
+  .center { flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+  .big { font-size:34px; font-weight:800; margin:0 0 10px; }
+  .sub { font-size:18px; color:var(--mute); line-height:1.4; margin:0; }
+  .note { margin-top:auto; padding-top:20px; font-size:13px; color:var(--mute); text-align:center; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><span class="brand">Frontier Sentinel poll</span><span class="dots" id="dots"></span></header>
+  <section id="q" class="hidden">
+    <p class="step" id="step"></p>
+    <h1 id="prompt"></h1>
+    <div class="opts" id="opts"></div>
+    <button class="back hidden" id="back" type="button">&larr; Back</button>
+  </section>
+  <section id="msg" class="center">
+    <p class="big" id="msgTitle">Loading</p>
+    <p class="sub" id="msgSub"></p>
+  </section>
+  <p class="note">Anonymous. No names, no emails. 4 taps, about 20 seconds.</p>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let qs = [], idx = 0, answers = {}, sending = false;
+
+  function show(title, sub) {
+    $("q").classList.add("hidden"); $("msg").classList.remove("hidden");
+    $("msgTitle").textContent = title; $("msgSub").textContent = sub || "";
+    $("dots").innerHTML = "";
+  }
+  function dots() {
+    $("dots").innerHTML = qs.map((_, i) => `<span class="dot${i <= idx ? " on" : ""}"></span>`).join("");
+  }
+  function render() {
+    const q = qs[idx];
+    $("msg").classList.add("hidden"); $("q").classList.remove("hidden");
+    $("step").textContent = `Question ${idx + 1} of ${qs.length}`;
+    $("prompt").textContent = q.prompt;
+    const box = $("opts"); box.innerHTML = "";
+    q.options.forEach((label, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (answers[q.id] === i ? " sel" : ""); b.textContent = label;
+      b.addEventListener("click", () => pick(q.id, i, b));
+      box.appendChild(b);
+    });
+    $("back").classList.toggle("hidden", idx === 0);
+    dots(); window.scrollTo(0, 0);
+  }
+  function pick(qid, i, el) {
+    if (sending) return;
+    answers[qid] = i;
+    el.classList.add("sel");
+    setTimeout(() => { if (idx < qs.length - 1) { idx++; render(); } else { submit(); } }, 160);
+  }
+  async function submit() {
+    sending = true; show("Sending", "");
+    try {
+      const r = await fetch("/api/vote", { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers }) });
+      if (r.ok) { localStorage.setItem("poll_done", "1"); show("Thanks!", "Your guesses are in. Watch the pitch to see how the room did."); }
+      else if (r.status === 409) { show("Already counted", "This phone has already voted. Thanks!"); }
+      else { sending = false; show("Something went wrong", "Tap to try again."); $("msg").onclick = () => { $("msg").onclick = null; submit(); }; }
+    } catch (e) { sending = false; show("No connection", "Tap to try again."); $("msg").onclick = () => { $("msg").onclick = null; submit(); }; }
+  }
+  $("back").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+  fetch("/api/questions", { credentials: "same-origin" }).then((r) => r.json()).then((d) => {
+    qs = d.questions;
+    if (d.voted) show("Already counted", "This phone has already voted. Thanks!"); else render();
+  }).catch(() => show("No connection", "Reload the page to try again."));
+})();
+</script>
+</body>
+</html>

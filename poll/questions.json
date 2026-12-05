@@ -1,0 +1,49 @@
+{
+  "title": "Frontier Sentinel: 4 quick guesses",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "NIH spent about how many times more on cancer than on pneumonia research in FY2025?",
+      "options": ["Less than 2x", "2x to 5x", "6x to 10x", "11x to 25x", "26x to 60x", "More than 60x"],
+      "answer": 4,
+      "truth": "49x",
+      "detail": "Cancer $7,853M vs pneumonia $159M (NIH RCDC, FY2025)",
+      "reveal": "The room guessed {room}; it is 49x.",
+      "source": "NIH RePORT, Estimates of Funding for Various RCDC Categories, FY2025 (read 2026-12-04); docs/neglect-data.md",
+      "source_url": "https://report.nih.gov/funding/categorical-spending"
+    },
+    {
+      "id": "q2",
+      "prompt": "After the first month of life, what is the single largest killer of children under 5 worldwide?",
+      "options": ["Pneumonia", "Diarrhoea", "Malaria", "Measles", "HIV/AIDS", "Injuries"],
+      "answer": 2,
+      "truth": "Malaria",
+      "detail": "17% of deaths after the first month (UN IGME 2024 data)",
+      "reveal": "The room said {room}; it is malaria.",
+      "source": "UNICEF press release on UN IGME 2024 estimates: \"Malaria remained the single largest killer in this age group (17 per cent)\"; docs/neglect-data.md",
+      "source_url": "https://www.unicef.org/press-releases/progress-reducing-child-deaths-slows-49-million-children-under-five-die-2024"
+    },
+    {
+      "id": "q3",
+      "prompt": "In the 2014 West Africa Ebola outbreak, how long from the first case until the world was notified?",
+      "options": ["Under 1 week", "1 to 4 weeks", "5 to 8 weeks", "9 to 13 weeks", "More than 13 weeks"],
+      "answer": 3,
+      "truth": "About 12 weeks",
+      "detail": "Index child fell ill 26 Dec 2013; WHO notified 23 Mar 2014 (87 days)",
+      "reveal": "The room guessed {room}; it was about 12 weeks.",
+      "source": "WHO, Ground zero in Guinea (2015) and Origins of the 2014 Ebola epidemic; docs/problems.md",
+      "source_url": "https://www.who.int/news/item/04-09-2015-ground-zero-in-guinea-the-ebola-outbreak-smoulders-undetected-for-more-than-3-months"
+    },
+    {
+      "id": "q4",
+      "prompt": "Who do you think is the first person to see a sick child in rural sub-Saharan Africa?",
+      "options": ["A doctor", "A nurse at a clinic", "A community health worker", "A traditional healer", "A drug shop or pharmacy"],
+      "answer": 2,
+      "truth": "A community health worker",
+      "detail": "Often a volunteer with a cheap phone and no signal",
+      "reveal": "The room said {room}; often it is a community health worker.",
+      "source": "Project framing in docs/context.md; NEEDS A PRIMARY SOURCE before the pitch (see poll/STATUS.md)",
+      "source_url": ""
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[project]
+name = "frontier-sentinel-poll"
+version = "0.1.0"
+description = "Live audience poll for the Frontier Sentinel pitch: phones vote, projector shows the room's guesses"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "segno>=1.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27", "playwright>=1.45"]
+deploy = ["modal>=1.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
