@@ -101,6 +101,8 @@ def test_failed_sync_does_not_replace_or_forward(failure):
 def test_fixer_conditions_on_audio_and_overnight_prompt():
     model = MedGemma.__new__(MedGemma)
     model._run = Mock(return_value="corrected")
+    model.processor = SimpleNamespace(tokenizer=Mock())
+    model.processor.tokenizer.encode.return_value = [1, 2, 3]
     model._fixer_adapter = "fixer"
     wav = np.zeros(TARGET_SAMPLE_RATE, dtype=np.float32)
     draft = "Draft with misheard words."
@@ -113,6 +115,24 @@ def test_fixer_conditions_on_audio_and_overnight_prompt():
     assert content[0]["type"] == "audio" and content[0]["audio"] is wav
     assert content[1] == {"type": "text", "text": prompt.format(draft=draft)}
     assert adapter == "fixer"
+
+
+@pytest.mark.parametrize(("draft_tokens", "limit"), [(1, 34), (3, 37), (120, 212), (200, 256)])
+def test_fixer_cap_uses_medgemma_draft_tokens(draft_tokens, limit):
+    model = MedGemma.__new__(MedGemma)
+    model._run = Mock(return_value="corrected")
+    tokenizer = Mock()
+    tokenizer.encode.return_value = [0] * draft_tokens
+    model.processor = SimpleNamespace(tokenizer=tokenizer)
+    model._fixer_adapter = "fixer"
+    model._consult_adapter = None
+    wav = np.zeros(TARGET_SAMPLE_RATE, dtype=np.float32)
+
+    assert model.fix_transcript(wav, "draft") == "corrected"
+    tokenizer.encode.assert_called_once_with("draft", add_special_tokens=False)
+    assert draft_tokens <= model._run.call_args.args[1] == limit
+    model.generate("JSON extraction")
+    assert model._run.call_args.args[1] == 700
 
 
 def test_fixer_adapter_is_separate_from_consult_adapter(monkeypatch):
