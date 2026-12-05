@@ -31,7 +31,9 @@ Modal spend guard: usage limit $220, spend limit $0, credits $230. Jason's card 
   malaria rapid test is negative, she cannot drink." Answer: urgent referral. Follow-ups: funerals, travel,
   facility visits. Signals `out_of_protocol`, `fever_rdt_negative_with_danger_sign`. Record appeared live on the dashboard.
 - **On-device (branch `claude/ondevice-d42818`, 13 commits):** MedGemma 2 E4B answers on device in the Simulator;
-  offline records sync when signal returns. Measuring on Jason's iPhone next.
+  offline records sync when signal returns. **Measured on Jason's iPhone 16 Pro (GPU): 17.6 tok/s decode, 1.19 s to first
+  token, 4.4 s from releasing the button to the full answer (follow-up 3.0 s), model load 2.6 to 4 s.** A no-signal record
+  synced to the live dashboard on reconnect (f84b8bed; carries a spurious animal_die_off from a reused test clip: reset before demo).
 - **Detection (simulated, 900 outbreaks in Gueckedou's real villages, matched at <= 0.1 false alarms per district-month):**
   median days from first case to alert: today's weekly reporting 55, linked CHW records 28. Paired: **21 days earlier**
   (IQR 9 to 38), earlier in 84% of outbreaks. Caught before 30 cases: 92% vs 20%. At 40% CHW coverage the gain is 14.5 days.
