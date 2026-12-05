@@ -2,6 +2,12 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Devin wave 2, 11:17 am (Claude)
+All 15 sprint PRs (#18 to #32) are merged to main; only the chief of staff is still working. Launched 4 fix-only Fusion
+QA sessions on merged main, with PRs due by an 11:55 code freeze: demo-rehearsal (demo/check.py plus every gate), map-qa,
+app-qa (simulator UI test) and numbers-audit (prose against the ledger). Next: Claude deploys the merged assistant and
+dashboard, runs demo/check.py live, then installs the app on Jason's iPhone.
+
 ## Poll opener added, 11 am (Claude)
 Jason wants the demo to open with "what killed the most people in the 20th century?" Answer: smallpox, about 300M
 (more than all the century's wars combined, about 231M, and about 6x the 1918 flu, about 50M). Added as `q0`, the first
