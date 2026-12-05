@@ -20,6 +20,7 @@
     a { color: #076653; text-underline-offset: .18em; }
     section { background: white; border: 1px solid #dbe4e8; border-radius: .8rem; padding: clamp(1rem, 3vw, 1.5rem); margin-bottom: 1rem; }
     .muted, .caption { color: #475b6b; }
+    tr.ours th, tr.ours td { background: #e9f5ee; font-weight: 600; }
     .caption { margin: .25rem 0 .9rem; font-size: .92rem; }
     .table-wrap { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
@@ -55,7 +56,7 @@
     <header>
       <div class="brand">Sentinel / Model evaluation</div>
       <h1>Speech benchmark</h1>
-      <p class="muted">How well do speech models catch rare words in African-accented clinical clips?</p>
+      <p class="muted">How well do speech models catch medical and rare words in African-accented clinical speech?</p>
       <nav aria-label="Benchmark views">
         <a href="#scores">Model scores</a>
         <a href="#transcripts">Compare transcripts</a>
@@ -63,15 +64,20 @@
       </nav>
     </header>
     <noscript><p>Enable JavaScript to load the benchmark files.</p></noscript>
-    <section id="scores">
-      <h2>Twin model scores</h2>
-      <p id="twin-caption" class="caption">Loading model scores…</p>
-      <div id="twin-table"></div>
-    </section>
     <section id="sentinel">
-      <h2>Sentinel model scores</h2>
+      <h2>Held-out test</h2>
       <p id="sentinel-caption" class="caption">Loading held-out test results…</p>
       <div id="sentinel-table"></div>
+    </section>
+    <section id="paired" hidden>
+      <h2>Sentinel against each Whisper, same clips</h2>
+      <p id="paired-caption" class="caption"></p>
+      <div id="paired-table"></div>
+    </section>
+    <section id="scores">
+      <h2>Development set: MedGemma 2 vs its general sibling</h2>
+      <p id="twin-caption" class="caption">Loading model scores…</p>
+      <div id="twin-table"></div>
     </section>
     <section id="checkpoints" hidden>
       <h2>Checkpoint scores</h2>
@@ -85,7 +91,7 @@
     </section>
     <section id="transcripts">
       <h2>Compare transcripts</h2>
-      <p id="clip-caption" class="caption" aria-live="polite">Loading Twin clips…</p>
+      <p id="clip-caption" class="caption" aria-live="polite">Loading clips…</p>
       <div class="filters" id="filters" hidden>
         <label>Accent <select id="accent"></select></label>
         <label>Clip <select id="clip"></select></label>
@@ -98,6 +104,9 @@
     <section id="caveats">
       <h2>Caveats</h2>
       <ul>
+        <li>Medical words are the 2,387 words in <code>bench/src/frontier_bench/assets/medical_lexicon.txt</code>, built from the WHO Model List of Essential Medicines, WHO ICD-10 titles and MeSH anatomy terms. Some are also everyday words (for example "pain").</li>
+        <li>Head-to-head intervals are paired bootstrap 95% intervals (2,000 resamples of clips) for the difference between two systems on the same clips.</li>
+        <li>The AfriSpeech-tuned Whisper is the community model <a href="https://huggingface.co/Professor/whisper-medium-afrispeech">Professor/whisper-medium-afrispeech</a>; we did not train it.</li>
         <li>Twin uses development clips. Do not treat it as a held-out test of tuning. Sentinel test scores are reported separately.</li>
         <li>Rare means English <a href="https://github.com/rspeer/wordfreq">wordfreq</a> Zipf frequency &lt; 4, excluding numbers made up only of digits. It is a proxy, not a medical vocabulary label.</li>
         <li>Recall counts each reference word occurrence found anywhere in the output, up to the reference count. It does not check word order. Word error rate (WER) counts substitutions, deletions and insertions; lower is better.</li>

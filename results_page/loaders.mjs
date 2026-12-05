@@ -1,5 +1,5 @@
 const scoreFields = ["rare_recall", "everyday_recall", "wer", "rare_ci_lo", "rare_ci_hi",
-  "everyday_ci_lo", "everyday_ci_hi", "wer_ci_lo", "wer_ci_hi"];
+  "everyday_ci_lo", "everyday_ci_hi", "wer_ci_lo", "wer_ci_hi", "lexicon_recall", "lexicon_ci_lo", "lexicon_ci_hi"];
 const reserved = new Set(["learning_curves", "checkpoints", "paired", "meta"]);
 
 function count(row) {

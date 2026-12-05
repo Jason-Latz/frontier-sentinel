@@ -1,0 +1,4063 @@
+{
+  "medgemma2-stock-alone": {
+    "wer": 0.41294901506373116,
+    "rare_recall": 0.6323681489141675,
+    "rare_ci_lo": 0.6104031209362809,
+    "rare_ci_hi": 0.6535350900078267,
+    "everyday_recall": 0.8314889336016097,
+    "wer_ci_lo": 0.360928349360133,
+    "wer_ci_hi": 0.47260916636593286,
+    "everyday_ci_lo": 0.8177617038376532,
+    "everyday_ci_hi": 0.8445911106527793,
+    "lexicon_recall": 0.8607214428857716,
+    "lexicon_ci_lo": 0.8371743486973948,
+    "lexicon_ci_hi": 0.884310618066561,
+    "auroc": 0.8688795977432591,
+    "auroc_ci_lo": 0.844106309596267,
+    "auroc_ci_hi": 0.893581247788484,
+    "auroc_n_right": 1706,
+    "auroc_n_wrong": 256,
+    "auroc_n_deleted": 34,
+    "n_clips": 1000,
+    "n_words": {
+      "wer": 13808,
+      "rare_recall": 3868,
+      "everyday_recall": 9940,
+      "lexicon_recall": 1996
+    },
+    "per_accent": {
+      "afemai": {
+        "n_clips": 1,
+        "wer": 1.0,
+        "rare_recall": 0.0,
+        "everyday_recall": 0.0,
+        "lexicon_recall": 0.0
+      },
+      "afo": {
+        "n_clips": 6,
+        "wer": 0.29508196721311475,
+        "rare_recall": 0.5714285714285714,
+        "everyday_recall": 0.9393939393939394,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "agatu": {
+        "n_clips": 20,
+        "wer": 0.4824120603015075,
+        "rare_recall": 0.6229508196721312,
+        "everyday_recall": 0.644927536231884,
+        "lexicon_recall": 0.8823529411764706
+      },
+      "akan": {
+        "n_clips": 6,
+        "wer": 0.19607843137254902,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.9848484848484849,
+        "lexicon_recall": 1.0
+      },
+      "akan (fante)": {
+        "n_clips": 7,
+        "wer": 0.7238095238095238,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.8266666666666667,
+        "lexicon_recall": 0.875
+      },
+      "anaang": {
+        "n_clips": 29,
+        "wer": 0.7029177718832891,
+        "rare_recall": 0.5853658536585366,
+        "everyday_recall": 0.7755905511811023,
+        "lexicon_recall": 0.7413793103448276
+      },
+      "angas": {
+        "n_clips": 9,
+        "wer": 0.6747967479674797,
+        "rare_recall": 0.2857142857142857,
+        "everyday_recall": 0.6022727272727273,
+        "lexicon_recall": 0.45454545454545453
+      },
+      "bagi": {
+        "n_clips": 5,
+        "wer": 0.3854166666666667,
+        "rare_recall": 0.625,
+        "everyday_recall": 0.8035714285714286,
+        "lexicon_recall": 0.9
+      },
+      "bajju": {
+        "n_clips": 15,
+        "wer": 0.1615720524017467,
+        "rare_recall": 0.7857142857142857,
+        "everyday_recall": 0.9308176100628931,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "bassa": {
+        "n_clips": 12,
+        "wer": 0.3218390804597701,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.8240740740740741,
+        "lexicon_recall": 0.95
+      },
+      "bassa-nge/nupe": {
+        "n_clips": 6,
+        "wer": 0.23529411764705882,
+        "rare_recall": 0.7586206896551724,
+        "everyday_recall": 0.9230769230769231,
+        "lexicon_recall": 1.0
+      },
+      "bekwarra": {
+        "n_clips": 5,
+        "wer": 0.7708333333333334,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 0.6111111111111112,
+        "lexicon_recall": 1.0
+      },
+      "berom": {
+        "n_clips": 21,
+        "wer": 0.46798029556650245,
+        "rare_recall": 0.6363636363636364,
+        "everyday_recall": 0.8108108108108109,
+        "lexicon_recall": 0.8518518518518519
+      },
+      "bini": {
+        "n_clips": 26,
+        "wer": 0.7153846153846154,
+        "rare_recall": 0.3804347826086957,
+        "everyday_recall": 0.5297619047619048,
+        "lexicon_recall": 0.7741935483870968
+      },
+      "brass": {
+        "n_clips": 18,
+        "wer": 0.19155844155844157,
+        "rare_recall": 0.8375,
+        "everyday_recall": 0.956140350877193,
+        "lexicon_recall": 1.0
+      },
+      "delta": {
+        "n_clips": 3,
+        "wer": 2.056603773584906,
+        "rare_recall": 0.6470588235294118,
+        "everyday_recall": 0.75,
+        "lexicon_recall": 1.0
+      },
+      "ebiobo": {
+        "n_clips": 1,
+        "wer": 0.29411764705882354,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.9,
+        "lexicon_recall": 1.0
+      },
+      "ebira": {
+        "n_clips": 6,
+        "wer": 0.3055555555555556,
+        "rare_recall": 0.7083333333333334,
+        "everyday_recall": 0.8333333333333334,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "efik": {
+        "n_clips": 5,
+        "wer": 0.5434782608695652,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 0.6486486486486487,
+        "lexicon_recall": null
+      },
+      "eggon": {
+        "n_clips": 1,
+        "wer": 0.3235294117647059,
+        "rare_recall": 0.5,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 0.8571428571428571
+      },
+      "ekene": {
+        "n_clips": 23,
+        "wer": 0.33756345177664976,
+        "rare_recall": 0.5859375,
+        "everyday_recall": 0.8195488721804511,
+        "lexicon_recall": 0.7721518987341772
+      },
+      "eket": {
+        "n_clips": 10,
+        "wer": 0.16326530612244897,
+        "rare_recall": 0.9,
+        "everyday_recall": 0.9117647058823529,
+        "lexicon_recall": 1.0
+      },
+      "ekpeye": {
+        "n_clips": 14,
+        "wer": 0.46524064171123,
+        "rare_recall": 0.5471698113207547,
+        "everyday_recall": 0.7388059701492538,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "eleme": {
+        "n_clips": 7,
+        "wer": 0.2545454545454545,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.8857142857142857,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "english": {
+        "n_clips": 27,
+        "wer": 0.7217194570135747,
+        "rare_recall": 0.6422764227642277,
+        "everyday_recall": 0.8463949843260188,
+        "lexicon_recall": 0.863013698630137
+      },
+      "epie": {
+        "n_clips": 7,
+        "wer": 0.2714285714285714,
+        "rare_recall": 0.7272727272727273,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 0.875
+      },
+      "esan": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "estako": {
+        "n_clips": 2,
+        "wer": 0.48484848484848486,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.8888888888888888,
+        "lexicon_recall": 0.875
+      },
+      "etche": {
+        "n_clips": 5,
+        "wer": 0.5106382978723404,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 0.631578947368421,
+        "lexicon_recall": 1.0
+      },
+      "etsako": {
+        "n_clips": 5,
+        "wer": 0.36538461538461536,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.8125,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "fulani": {
+        "n_clips": 18,
+        "wer": 0.27699530516431925,
+        "rare_recall": 0.6428571428571429,
+        "everyday_recall": 0.8280254777070064,
+        "lexicon_recall": 0.875
+      },
+      "gbagyi": {
+        "n_clips": 8,
+        "wer": 0.375,
+        "rare_recall": 0.45454545454545453,
+        "everyday_recall": 0.7424242424242424,
+        "lexicon_recall": 1.0
+      },
+      "hausa": {
+        "n_clips": 53,
+        "wer": 0.7268445839874411,
+        "rare_recall": 0.44155844155844154,
+        "everyday_recall": 0.7743271221532091,
+        "lexicon_recall": 0.8539325842696629
+      },
+      "hausa/fulani": {
+        "n_clips": 1,
+        "wer": 0.7272727272727273,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.8,
+        "lexicon_recall": 0.6666666666666666
+      },
+      "ibani": {
+        "n_clips": 11,
+        "wer": 0.2185430463576159,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.98,
+        "lexicon_recall": 1.0
+      },
+      "ibibio": {
+        "n_clips": 6,
+        "wer": 0.2956521739130435,
+        "rare_recall": 0.8085106382978723,
+        "everyday_recall": 0.8970588235294118,
+        "lexicon_recall": 1.0
+      },
+      "idah": {
+        "n_clips": 7,
+        "wer": 0.4421052631578947,
+        "rare_recall": 0.5333333333333333,
+        "everyday_recall": 0.676923076923077,
+        "lexicon_recall": 0.9375
+      },
+      "idoma": {
+        "n_clips": 5,
+        "wer": 0.30434782608695654,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.8222222222222222,
+        "lexicon_recall": 0.9090909090909091
+      },
+      "igala": {
+        "n_clips": 1,
+        "wer": 0.4,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.75,
+        "lexicon_recall": null
+      },
+      "igarra": {
+        "n_clips": 9,
+        "wer": 1.8270676691729324,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.6741573033707865,
+        "lexicon_recall": 0.6363636363636364
+      },
+      "igbo": {
+        "n_clips": 41,
+        "wer": 0.34408602150537637,
+        "rare_recall": 0.5874125874125874,
+        "everyday_recall": 0.8313253012048193,
+        "lexicon_recall": 0.8115942028985508
+      },
+      "igbo and yoruba": {
+        "n_clips": 2,
+        "wer": 0.08888888888888889,
+        "rare_recall": 0.9375,
+        "everyday_recall": 0.9310344827586207,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "ijaw": {
+        "n_clips": 3,
+        "wer": 0.44,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.65,
+        "lexicon_recall": 1.0
+      },
+      "ijaw(nembe)": {
+        "n_clips": 18,
+        "wer": 0.36538461538461536,
+        "rare_recall": 0.43478260869565216,
+        "everyday_recall": 0.8580246913580247,
+        "lexicon_recall": 0.6363636363636364
+      },
+      "ika": {
+        "n_clips": 6,
+        "wer": 0.08823529411764706,
+        "rare_recall": 0.9615384615384616,
+        "everyday_recall": 0.9736842105263158,
+        "lexicon_recall": 1.0
+      },
+      "ikulu": {
+        "n_clips": 9,
+        "wer": 0.41935483870967744,
+        "rare_recall": 0.38095238095238093,
+        "everyday_recall": 0.8536585365853658,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "ishan": {
+        "n_clips": 7,
+        "wer": 0.3058823529411765,
+        "rare_recall": 0.7058823529411765,
+        "everyday_recall": 0.7941176470588235,
+        "lexicon_recall": 1.0
+      },
+      "isixhosa": {
+        "n_clips": 5,
+        "wer": 0.16049382716049382,
+        "rare_recall": 0.7307692307692307,
+        "everyday_recall": 0.9454545454545454,
+        "lexicon_recall": 0.8823529411764706
+      },
+      "isizulu": {
+        "n_clips": 30,
+        "wer": 0.20086393088552915,
+        "rare_recall": 0.7358490566037735,
+        "everyday_recall": 0.9243697478991597,
+        "lexicon_recall": 0.9104477611940298
+      },
+      "isoko": {
+        "n_clips": 2,
+        "wer": 0.45454545454545453,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 0.625,
+        "lexicon_recall": null
+      },
+      "itsekiri": {
+        "n_clips": 4,
+        "wer": 0.16279069767441862,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9,
+        "lexicon_recall": 1.0
+      },
+      "jaba": {
+        "n_clips": 10,
+        "wer": 0.21052631578947367,
+        "rare_recall": 0.84,
+        "everyday_recall": 0.8857142857142857,
+        "lexicon_recall": 1.0
+      },
+      "jukun": {
+        "n_clips": 4,
+        "wer": 0.1896551724137931,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.92,
+        "lexicon_recall": 1.0
+      },
+      "kalabari": {
+        "n_clips": 9,
+        "wer": 0.5507246376811594,
+        "rare_recall": 0.35,
+        "everyday_recall": 0.7959183673469388,
+        "lexicon_recall": 0.6666666666666666
+      },
+      "kanuri": {
+        "n_clips": 1,
+        "wer": 0.23076923076923078,
+        "rare_recall": 0.7857142857142857,
+        "everyday_recall": 0.8333333333333334,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "khana": {
+        "n_clips": 9,
+        "wer": 0.9770114942528736,
+        "rare_recall": 0.037037037037037035,
+        "everyday_recall": 0.5,
+        "lexicon_recall": 0.375
+      },
+      "kikuyu": {
+        "n_clips": 5,
+        "wer": 0.13580246913580246,
+        "rare_recall": 0.8947368421052632,
+        "everyday_recall": 0.9354838709677419,
+        "lexicon_recall": 0.9
+      },
+      "kinyarwanda": {
+        "n_clips": 3,
+        "wer": 0.22727272727272727,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9032258064516129,
+        "lexicon_recall": 1.0
+      },
+      "kiswahili": {
+        "n_clips": 3,
+        "wer": 0.1875,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 0.75
+      },
+      "kubi": {
+        "n_clips": 14,
+        "wer": 0.23076923076923078,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 0.9210526315789473
+      },
+      "luganda": {
+        "n_clips": 7,
+        "wer": 0.2857142857142857,
+        "rare_recall": 0.625,
+        "everyday_recall": 0.8045977011494253,
+        "lexicon_recall": 0.875
+      },
+      "luhya": {
+        "n_clips": 26,
+        "wer": 0.35224586288416077,
+        "rare_recall": 0.6129032258064516,
+        "everyday_recall": 0.8939393939393939,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "luo": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "mada": {
+        "n_clips": 16,
+        "wer": 0.46381578947368424,
+        "rare_recall": 0.5714285714285714,
+        "everyday_recall": 0.7961165048543689,
+        "lexicon_recall": 0.8421052631578947
+      },
+      "mwaghavul": {
+        "n_clips": 17,
+        "wer": 0.4538152610441767,
+        "rare_recall": 0.5466666666666666,
+        "everyday_recall": 0.764367816091954,
+        "lexicon_recall": 0.8484848484848485
+      },
+      "ngas": {
+        "n_clips": 4,
+        "wer": 0.016129032258064516,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "nupe": {
+        "n_clips": 2,
+        "wer": 0.2727272727272727,
+        "rare_recall": 0.6,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "nyandang": {
+        "n_clips": 6,
+        "wer": 0.4430379746835443,
+        "rare_recall": 0.5555555555555556,
+        "everyday_recall": 0.7049180327868853,
+        "lexicon_recall": 1.0
+      },
+      "obolo": {
+        "n_clips": 8,
+        "wer": 0.1875,
+        "rare_recall": 0.6956521739130435,
+        "everyday_recall": 0.9041095890410958,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "ogbia": {
+        "n_clips": 16,
+        "wer": 0.7518248175182481,
+        "rare_recall": 0.4936708860759494,
+        "everyday_recall": 0.764102564102564,
+        "lexicon_recall": 0.7407407407407407
+      },
+      "ogoni": {
+        "n_clips": 8,
+        "wer": 0.2247191011235955,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.8695652173913043,
+        "lexicon_recall": 0.75
+      },
+      "oklo": {
+        "n_clips": 10,
+        "wer": 0.3141025641025641,
+        "rare_recall": 0.6341463414634146,
+        "everyday_recall": 0.782608695652174,
+        "lexicon_recall": 0.8148148148148148
+      },
+      "okrika": {
+        "n_clips": 3,
+        "wer": 0.21875,
+        "rare_recall": 0.5714285714285714,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 1.0
+      },
+      "pidgin": {
+        "n_clips": 3,
+        "wer": 0.3026315789473684,
+        "rare_recall": 0.5833333333333334,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 1.0
+      },
+      "sepedi": {
+        "n_clips": 4,
+        "wer": 0.6212121212121212,
+        "rare_recall": 0.4,
+        "everyday_recall": 0.5098039215686274,
+        "lexicon_recall": 0.46153846153846156
+      },
+      "sesotho": {
+        "n_clips": 6,
+        "wer": 1.3333333333333333,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.7833333333333333,
+        "lexicon_recall": 0.7777777777777778
+      },
+      "setswana": {
+        "n_clips": 7,
+        "wer": 0.14,
+        "rare_recall": 0.7586206896551724,
+        "everyday_recall": 0.9295774647887324,
+        "lexicon_recall": 0.9444444444444444
+      },
+      "shona": {
+        "n_clips": 3,
+        "wer": 0.27450980392156865,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.926829268292683,
+        "lexicon_recall": 0.8181818181818182
+      },
+      "sotho": {
+        "n_clips": 2,
+        "wer": 0.3125,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.8181818181818182,
+        "lexicon_recall": 0.75
+      },
+      "swahili": {
+        "n_clips": 71,
+        "wer": 0.24823321554770317,
+        "rare_recall": 0.7657992565055762,
+        "everyday_recall": 0.8980301274623407,
+        "lexicon_recall": 0.9364161849710982
+      },
+      "tshivenda": {
+        "n_clips": 8,
+        "wer": 0.15702479338842976,
+        "rare_recall": 0.6857142857142857,
+        "everyday_recall": 0.9883720930232558,
+        "lexicon_recall": 0.9285714285714286
+      },
+      "tswana": {
+        "n_clips": 2,
+        "wer": 0.2222222222222222,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 1.0
+      },
+      "twi": {
+        "n_clips": 14,
+        "wer": 0.531578947368421,
+        "rare_recall": 0.7346938775510204,
+        "everyday_recall": 0.8297872340425532,
+        "lexicon_recall": 0.9285714285714286
+      },
+      "ukwuani": {
+        "n_clips": 32,
+        "wer": 0.36419753086419754,
+        "rare_recall": 0.648854961832061,
+        "everyday_recall": 0.8169014084507042,
+        "lexicon_recall": 0.8088235294117647
+      },
+      "urhobo": {
+        "n_clips": 2,
+        "wer": 0.3,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.6,
+        "lexicon_recall": null
+      },
+      "xhosa": {
+        "n_clips": 5,
+        "wer": 0.40476190476190477,
+        "rare_recall": 0.47058823529411764,
+        "everyday_recall": 0.8059701492537313,
+        "lexicon_recall": 0.6666666666666666
+      },
+      "yala mbembe": {
+        "n_clips": 5,
+        "wer": 0.5081967213114754,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.7209302325581395,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "yoruba": {
+        "n_clips": 76,
+        "wer": 0.3735521235521235,
+        "rare_recall": 0.6038961038961039,
+        "everyday_recall": 0.8489010989010989,
+        "lexicon_recall": 0.8342857142857143
+      },
+      "yoruba, hausa": {
+        "n_clips": 5,
+        "wer": 0.208955223880597,
+        "rare_recall": 0.7647058823529411,
+        "everyday_recall": 0.88,
+        "lexicon_recall": 1.0
+      },
+      "zulu": {
+        "n_clips": 24,
+        "wer": 0.2732919254658385,
+        "rare_recall": 0.7283950617283951,
+        "everyday_recall": 0.8921161825726142,
+        "lexicon_recall": 0.8888888888888888
+      }
+    }
+  },
+  "whisper+sentinel-medgemma2": {
+    "wer": 0.17192931633835457,
+    "rare_recall": 0.7836091003102379,
+    "rare_ci_lo": 0.7660298351216959,
+    "rare_ci_hi": 0.8014553014553014,
+    "everyday_recall": 0.9154929577464789,
+    "wer_ci_lo": 0.14480932961293555,
+    "wer_ci_hi": 0.21019108280254778,
+    "everyday_ci_lo": 0.9050362570775802,
+    "everyday_ci_hi": 0.9255492270138324,
+    "lexicon_recall": 0.9428857715430862,
+    "lexicon_ci_lo": 0.9229219143576827,
+    "lexicon_ci_hi": 0.9599799899949975,
+    "auroc": 0.7995152766050598,
+    "auroc_ci_lo": 0.6692689584833214,
+    "auroc_ci_hi": 0.8972750720171502,
+    "auroc_n_right": 1881,
+    "auroc_n_wrong": 85,
+    "auroc_n_deleted": 30,
+    "n_clips": 1000,
+    "n_words": {
+      "wer": 13808,
+      "rare_recall": 3868,
+      "everyday_recall": 9940,
+      "lexicon_recall": 1996
+    },
+    "per_accent": {
+      "afemai": {
+        "n_clips": 1,
+        "wer": 1.0,
+        "rare_recall": 0.0,
+        "everyday_recall": 0.0,
+        "lexicon_recall": 0.0
+      },
+      "afo": {
+        "n_clips": 6,
+        "wer": 0.14754098360655737,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.9696969696969697,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "agatu": {
+        "n_clips": 20,
+        "wer": 0.25125628140703515,
+        "rare_recall": 0.7704918032786885,
+        "everyday_recall": 0.782608695652174,
+        "lexicon_recall": 1.0
+      },
+      "akan": {
+        "n_clips": 6,
+        "wer": 0.18627450980392157,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.9848484848484849,
+        "lexicon_recall": 1.0
+      },
+      "akan (fante)": {
+        "n_clips": 7,
+        "wer": 0.21904761904761905,
+        "rare_recall": 0.7666666666666667,
+        "everyday_recall": 0.8933333333333333,
+        "lexicon_recall": 1.0
+      },
+      "anaang": {
+        "n_clips": 29,
+        "wer": 0.19363395225464192,
+        "rare_recall": 0.7235772357723578,
+        "everyday_recall": 0.8582677165354331,
+        "lexicon_recall": 0.7931034482758621
+      },
+      "angas": {
+        "n_clips": 9,
+        "wer": 0.2601626016260163,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.8522727272727273,
+        "lexicon_recall": 0.8636363636363636
+      },
+      "bagi": {
+        "n_clips": 5,
+        "wer": 0.21875,
+        "rare_recall": 0.725,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 1.0
+      },
+      "bajju": {
+        "n_clips": 15,
+        "wer": 0.048034934497816595,
+        "rare_recall": 0.9,
+        "everyday_recall": 0.9748427672955975,
+        "lexicon_recall": 0.9487179487179487
+      },
+      "bassa": {
+        "n_clips": 12,
+        "wer": 0.1781609195402299,
+        "rare_recall": 0.803030303030303,
+        "everyday_recall": 0.8703703703703703,
+        "lexicon_recall": 1.0
+      },
+      "bassa-nge/nupe": {
+        "n_clips": 6,
+        "wer": 0.10294117647058823,
+        "rare_recall": 0.8275862068965517,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 0.8947368421052632
+      },
+      "bekwarra": {
+        "n_clips": 5,
+        "wer": 0.08333333333333333,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.9722222222222222,
+        "lexicon_recall": 1.0
+      },
+      "berom": {
+        "n_clips": 21,
+        "wer": 0.17733990147783252,
+        "rare_recall": 0.7818181818181819,
+        "everyday_recall": 0.8648648648648649,
+        "lexicon_recall": 0.9259259259259259
+      },
+      "bini": {
+        "n_clips": 26,
+        "wer": 1.323076923076923,
+        "rare_recall": 0.5543478260869565,
+        "everyday_recall": 0.6785714285714286,
+        "lexicon_recall": 0.9354838709677419
+      },
+      "brass": {
+        "n_clips": 18,
+        "wer": 0.05519480519480519,
+        "rare_recall": 0.9125,
+        "everyday_recall": 0.9780701754385965,
+        "lexicon_recall": 1.0
+      },
+      "delta": {
+        "n_clips": 3,
+        "wer": 0.20754716981132076,
+        "rare_recall": 0.7058823529411765,
+        "everyday_recall": 0.8888888888888888,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "ebiobo": {
+        "n_clips": 1,
+        "wer": 0.11764705882352941,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ebira": {
+        "n_clips": 6,
+        "wer": 0.1111111111111111,
+        "rare_recall": 0.7916666666666666,
+        "everyday_recall": 0.9285714285714286,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "efik": {
+        "n_clips": 5,
+        "wer": 0.2391304347826087,
+        "rare_recall": 0.5555555555555556,
+        "everyday_recall": 0.8108108108108109,
+        "lexicon_recall": null
+      },
+      "eggon": {
+        "n_clips": 1,
+        "wer": 0.2647058823529412,
+        "rare_recall": 0.6,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ekene": {
+        "n_clips": 23,
+        "wer": 0.19035532994923857,
+        "rare_recall": 0.7890625,
+        "everyday_recall": 0.9135338345864662,
+        "lexicon_recall": 0.9113924050632911
+      },
+      "eket": {
+        "n_clips": 10,
+        "wer": 0.10204081632653061,
+        "rare_recall": 0.8666666666666667,
+        "everyday_recall": 0.9558823529411765,
+        "lexicon_recall": 1.0
+      },
+      "ekpeye": {
+        "n_clips": 14,
+        "wer": 0.22994652406417113,
+        "rare_recall": 0.7358490566037735,
+        "everyday_recall": 0.835820895522388,
+        "lexicon_recall": 0.9583333333333334
+      },
+      "eleme": {
+        "n_clips": 7,
+        "wer": 0.11818181818181818,
+        "rare_recall": 0.825,
+        "everyday_recall": 0.9571428571428572,
+        "lexicon_recall": 1.0
+      },
+      "english": {
+        "n_clips": 27,
+        "wer": 0.06787330316742081,
+        "rare_recall": 0.9024390243902439,
+        "everyday_recall": 0.9498432601880877,
+        "lexicon_recall": 1.0
+      },
+      "epie": {
+        "n_clips": 7,
+        "wer": 0.14285714285714285,
+        "rare_recall": 0.8636363636363636,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 0.875
+      },
+      "esan": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "estako": {
+        "n_clips": 2,
+        "wer": 0.15151515151515152,
+        "rare_recall": 0.8666666666666667,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "etche": {
+        "n_clips": 5,
+        "wer": 0.2978723404255319,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.7894736842105263,
+        "lexicon_recall": 1.0
+      },
+      "etsako": {
+        "n_clips": 5,
+        "wer": 0.23076923076923078,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.90625,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "fulani": {
+        "n_clips": 18,
+        "wer": 0.18309859154929578,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.89171974522293,
+        "lexicon_recall": 0.9375
+      },
+      "gbagyi": {
+        "n_clips": 8,
+        "wer": 0.19318181818181818,
+        "rare_recall": 0.6818181818181818,
+        "everyday_recall": 0.8636363636363636,
+        "lexicon_recall": 1.0
+      },
+      "hausa": {
+        "n_clips": 53,
+        "wer": 0.18681318681318682,
+        "rare_recall": 0.7012987012987013,
+        "everyday_recall": 0.9006211180124224,
+        "lexicon_recall": 0.9887640449438202
+      },
+      "hausa/fulani": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ibani": {
+        "n_clips": 11,
+        "wer": 0.12582781456953643,
+        "rare_recall": 0.803921568627451,
+        "everyday_recall": 0.95,
+        "lexicon_recall": 1.0
+      },
+      "ibibio": {
+        "n_clips": 6,
+        "wer": 0.14782608695652175,
+        "rare_recall": 0.8297872340425532,
+        "everyday_recall": 0.9411764705882353,
+        "lexicon_recall": 1.0
+      },
+      "idah": {
+        "n_clips": 7,
+        "wer": 0.1368421052631579,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.9692307692307692,
+        "lexicon_recall": 1.0
+      },
+      "idoma": {
+        "n_clips": 5,
+        "wer": 0.2028985507246377,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.8444444444444444,
+        "lexicon_recall": 1.0
+      },
+      "igala": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": null
+      },
+      "igarra": {
+        "n_clips": 9,
+        "wer": 0.24812030075187969,
+        "rare_recall": 0.7045454545454546,
+        "everyday_recall": 0.8314606741573034,
+        "lexicon_recall": 0.7727272727272727
+      },
+      "igbo": {
+        "n_clips": 41,
+        "wer": 0.13799283154121864,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9132530120481928,
+        "lexicon_recall": 0.927536231884058
+      },
+      "igbo and yoruba": {
+        "n_clips": 2,
+        "wer": 0.022222222222222223,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.9655172413793104,
+        "lexicon_recall": 1.0
+      },
+      "ijaw": {
+        "n_clips": 3,
+        "wer": 0.2,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.85,
+        "lexicon_recall": 1.0
+      },
+      "ijaw(nembe)": {
+        "n_clips": 18,
+        "wer": 0.12980769230769232,
+        "rare_recall": 0.7391304347826086,
+        "everyday_recall": 0.9259259259259259,
+        "lexicon_recall": 1.0
+      },
+      "ika": {
+        "n_clips": 6,
+        "wer": 0.00980392156862745,
+        "rare_recall": 0.9615384615384616,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ikulu": {
+        "n_clips": 9,
+        "wer": 0.12903225806451613,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.975609756097561,
+        "lexicon_recall": 1.0
+      },
+      "ishan": {
+        "n_clips": 7,
+        "wer": 0.09411764705882353,
+        "rare_recall": 0.9411764705882353,
+        "everyday_recall": 0.9117647058823529,
+        "lexicon_recall": 1.0
+      },
+      "isixhosa": {
+        "n_clips": 5,
+        "wer": 0.1111111111111111,
+        "rare_recall": 0.8076923076923077,
+        "everyday_recall": 0.9454545454545454,
+        "lexicon_recall": 1.0
+      },
+      "isizulu": {
+        "n_clips": 30,
+        "wer": 0.0755939524838013,
+        "rare_recall": 0.839622641509434,
+        "everyday_recall": 0.9719887955182073,
+        "lexicon_recall": 0.9701492537313433
+      },
+      "isoko": {
+        "n_clips": 2,
+        "wer": 0.18181818181818182,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.875,
+        "lexicon_recall": null
+      },
+      "itsekiri": {
+        "n_clips": 4,
+        "wer": 0.09302325581395349,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9666666666666667,
+        "lexicon_recall": 1.0
+      },
+      "jaba": {
+        "n_clips": 10,
+        "wer": 0.06315789473684211,
+        "rare_recall": 0.92,
+        "everyday_recall": 0.9714285714285714,
+        "lexicon_recall": 1.0
+      },
+      "jukun": {
+        "n_clips": 4,
+        "wer": 0.017241379310344827,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.98,
+        "lexicon_recall": 1.0
+      },
+      "kalabari": {
+        "n_clips": 9,
+        "wer": 0.17391304347826086,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.9183673469387755,
+        "lexicon_recall": 1.0
+      },
+      "kanuri": {
+        "n_clips": 1,
+        "wer": 0.038461538461538464,
+        "rare_recall": 0.9285714285714286,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "khana": {
+        "n_clips": 9,
+        "wer": 0.5862068965517241,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 0.48333333333333334,
+        "lexicon_recall": 0.5
+      },
+      "kikuyu": {
+        "n_clips": 5,
+        "wer": 0.024691358024691357,
+        "rare_recall": 0.8947368421052632,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "kinyarwanda": {
+        "n_clips": 3,
+        "wer": 0.045454545454545456,
+        "rare_recall": 0.9230769230769231,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "kiswahili": {
+        "n_clips": 3,
+        "wer": 0.125,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 1.0
+      },
+      "kubi": {
+        "n_clips": 14,
+        "wer": 0.09615384615384616,
+        "rare_recall": 0.875,
+        "everyday_recall": 0.9513888888888888,
+        "lexicon_recall": 1.0
+      },
+      "luganda": {
+        "n_clips": 7,
+        "wer": 0.21008403361344538,
+        "rare_recall": 0.59375,
+        "everyday_recall": 0.896551724137931,
+        "lexicon_recall": 0.8125
+      },
+      "luhya": {
+        "n_clips": 26,
+        "wer": 0.17494089834515367,
+        "rare_recall": 0.7204301075268817,
+        "everyday_recall": 0.9272727272727272,
+        "lexicon_recall": 0.9615384615384616
+      },
+      "luo": {
+        "n_clips": 1,
+        "wer": 0.06666666666666667,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "mada": {
+        "n_clips": 16,
+        "wer": 0.16447368421052633,
+        "rare_recall": 0.7448979591836735,
+        "everyday_recall": 0.9368932038834952,
+        "lexicon_recall": 1.0
+      },
+      "mwaghavul": {
+        "n_clips": 17,
+        "wer": 0.1686746987951807,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.8793103448275862,
+        "lexicon_recall": 0.9696969696969697
+      },
+      "ngas": {
+        "n_clips": 4,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "nupe": {
+        "n_clips": 2,
+        "wer": 0.18181818181818182,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.8333333333333334,
+        "lexicon_recall": 1.0
+      },
+      "nyandang": {
+        "n_clips": 6,
+        "wer": 0.24050632911392406,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.8360655737704918,
+        "lexicon_recall": 1.0
+      },
+      "obolo": {
+        "n_clips": 8,
+        "wer": 0.125,
+        "rare_recall": 0.8260869565217391,
+        "everyday_recall": 0.8904109589041096,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "ogbia": {
+        "n_clips": 16,
+        "wer": 0.18248175182481752,
+        "rare_recall": 0.759493670886076,
+        "everyday_recall": 0.9025641025641026,
+        "lexicon_recall": 0.7962962962962963
+      },
+      "ogoni": {
+        "n_clips": 8,
+        "wer": 0.11235955056179775,
+        "rare_recall": 0.9,
+        "everyday_recall": 0.9130434782608695,
+        "lexicon_recall": 0.875
+      },
+      "oklo": {
+        "n_clips": 10,
+        "wer": 0.08333333333333333,
+        "rare_recall": 0.8536585365853658,
+        "everyday_recall": 0.9739130434782609,
+        "lexicon_recall": 0.9629629629629629
+      },
+      "okrika": {
+        "n_clips": 3,
+        "wer": 0.0625,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 0.96,
+        "lexicon_recall": 1.0
+      },
+      "pidgin": {
+        "n_clips": 3,
+        "wer": 0.07894736842105263,
+        "rare_recall": 0.9166666666666666,
+        "everyday_recall": 0.953125,
+        "lexicon_recall": 1.0
+      },
+      "sepedi": {
+        "n_clips": 4,
+        "wer": 1.2878787878787878,
+        "rare_recall": 0.4666666666666667,
+        "everyday_recall": 0.6274509803921569,
+        "lexicon_recall": 0.5384615384615384
+      },
+      "sesotho": {
+        "n_clips": 6,
+        "wer": 0.13333333333333333,
+        "rare_recall": 0.7333333333333333,
+        "everyday_recall": 0.95,
+        "lexicon_recall": 1.0
+      },
+      "setswana": {
+        "n_clips": 7,
+        "wer": 0.05,
+        "rare_recall": 0.8620689655172413,
+        "everyday_recall": 0.9859154929577465,
+        "lexicon_recall": 1.0
+      },
+      "shona": {
+        "n_clips": 3,
+        "wer": 0.058823529411764705,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.975609756097561,
+        "lexicon_recall": 0.8181818181818182
+      },
+      "sotho": {
+        "n_clips": 2,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "swahili": {
+        "n_clips": 71,
+        "wer": 0.09628975265017668,
+        "rare_recall": 0.8661710037174721,
+        "everyday_recall": 0.9501738122827347,
+        "lexicon_recall": 0.953757225433526
+      },
+      "tshivenda": {
+        "n_clips": 8,
+        "wer": 0.12396694214876033,
+        "rare_recall": 0.7714285714285715,
+        "everyday_recall": 0.9883720930232558,
+        "lexicon_recall": 1.0
+      },
+      "tswana": {
+        "n_clips": 2,
+        "wer": 0.1111111111111111,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.9375,
+        "lexicon_recall": 1.0
+      },
+      "twi": {
+        "n_clips": 14,
+        "wer": 0.15263157894736842,
+        "rare_recall": 0.7959183673469388,
+        "everyday_recall": 0.9574468085106383,
+        "lexicon_recall": 0.9642857142857143
+      },
+      "ukwuani": {
+        "n_clips": 32,
+        "wer": 0.13991769547325103,
+        "rare_recall": 0.7709923664122137,
+        "everyday_recall": 0.9380281690140845,
+        "lexicon_recall": 0.9852941176470589
+      },
+      "urhobo": {
+        "n_clips": 2,
+        "wer": 0.2,
+        "rare_recall": 0.8,
+        "everyday_recall": 1.0,
+        "lexicon_recall": null
+      },
+      "xhosa": {
+        "n_clips": 5,
+        "wer": 0.17857142857142858,
+        "rare_recall": 0.5882352941176471,
+        "everyday_recall": 0.9701492537313433,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "yala mbembe": {
+        "n_clips": 5,
+        "wer": 0.04918032786885246,
+        "rare_recall": 0.9444444444444444,
+        "everyday_recall": 0.9534883720930233,
+        "lexicon_recall": 1.0
+      },
+      "yoruba": {
+        "n_clips": 76,
+        "wer": 0.16891891891891891,
+        "rare_recall": 0.775974025974026,
+        "everyday_recall": 0.907967032967033,
+        "lexicon_recall": 0.9485714285714286
+      },
+      "yoruba, hausa": {
+        "n_clips": 5,
+        "wer": 0.08955223880597014,
+        "rare_recall": 0.8823529411764706,
+        "everyday_recall": 0.94,
+        "lexicon_recall": 1.0
+      },
+      "zulu": {
+        "n_clips": 24,
+        "wer": 0.09316770186335403,
+        "rare_recall": 0.8518518518518519,
+        "everyday_recall": 0.966804979253112,
+        "lexicon_recall": 0.9523809523809523
+      }
+    }
+  },
+  "whisper+stock-medgemma2": {
+    "wer": 0.2630359212050985,
+    "rare_recall": 0.7076008273009308,
+    "rare_ci_lo": 0.6882000520969003,
+    "rare_ci_hi": 0.7276013426284534,
+    "everyday_recall": 0.8909456740442656,
+    "wer_ci_lo": 0.23462270133164237,
+    "wer_ci_hi": 0.2985283296541575,
+    "everyday_ci_lo": 0.8788600933373051,
+    "everyday_ci_hi": 0.90166750884285,
+    "lexicon_recall": 0.9183366733466933,
+    "lexicon_ci_lo": 0.8980702622464126,
+    "lexicon_ci_hi": 0.9365325077399381,
+    "auroc": 0.8520822316234796,
+    "auroc_ci_lo": 0.8189771647641282,
+    "auroc_ci_hi": 0.8820864661654135,
+    "auroc_n_right": 1830,
+    "auroc_n_wrong": 124,
+    "auroc_n_deleted": 42,
+    "n_clips": 1000,
+    "n_words": {
+      "wer": 13808,
+      "rare_recall": 3868,
+      "everyday_recall": 9940,
+      "lexicon_recall": 1996
+    },
+    "per_accent": {
+      "afemai": {
+        "n_clips": 1,
+        "wer": 1.0,
+        "rare_recall": 0.0,
+        "everyday_recall": 0.0,
+        "lexicon_recall": 0.0
+      },
+      "afo": {
+        "n_clips": 6,
+        "wer": 0.22950819672131148,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.9090909090909091,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "agatu": {
+        "n_clips": 20,
+        "wer": 0.4321608040201005,
+        "rare_recall": 0.6229508196721312,
+        "everyday_recall": 0.7028985507246377,
+        "lexicon_recall": 0.8823529411764706
+      },
+      "akan": {
+        "n_clips": 6,
+        "wer": 0.23529411764705882,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.9545454545454546,
+        "lexicon_recall": 1.0
+      },
+      "akan (fante)": {
+        "n_clips": 7,
+        "wer": 0.4095238095238095,
+        "rare_recall": 0.7333333333333333,
+        "everyday_recall": 0.8533333333333334,
+        "lexicon_recall": 0.9375
+      },
+      "anaang": {
+        "n_clips": 29,
+        "wer": 0.3050397877984085,
+        "rare_recall": 0.6504065040650406,
+        "everyday_recall": 0.8110236220472441,
+        "lexicon_recall": 0.7413793103448276
+      },
+      "angas": {
+        "n_clips": 9,
+        "wer": 0.5203252032520326,
+        "rare_recall": 0.45714285714285713,
+        "everyday_recall": 0.8068181818181818,
+        "lexicon_recall": 0.7727272727272727
+      },
+      "bagi": {
+        "n_clips": 5,
+        "wer": 0.2604166666666667,
+        "rare_recall": 0.65,
+        "everyday_recall": 0.8571428571428571,
+        "lexicon_recall": 1.0
+      },
+      "bajju": {
+        "n_clips": 15,
+        "wer": 0.08296943231441048,
+        "rare_recall": 0.8285714285714286,
+        "everyday_recall": 0.9685534591194969,
+        "lexicon_recall": 0.9487179487179487
+      },
+      "bassa": {
+        "n_clips": 12,
+        "wer": 0.29310344827586204,
+        "rare_recall": 0.696969696969697,
+        "everyday_recall": 0.8240740740740741,
+        "lexicon_recall": 0.95
+      },
+      "bassa-nge/nupe": {
+        "n_clips": 6,
+        "wer": 0.17647058823529413,
+        "rare_recall": 0.7931034482758621,
+        "everyday_recall": 0.9487179487179487,
+        "lexicon_recall": 0.8947368421052632
+      },
+      "bekwarra": {
+        "n_clips": 5,
+        "wer": 0.2916666666666667,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.9166666666666666,
+        "lexicon_recall": 1.0
+      },
+      "berom": {
+        "n_clips": 21,
+        "wer": 0.2561576354679803,
+        "rare_recall": 0.7272727272727273,
+        "everyday_recall": 0.8716216216216216,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "bini": {
+        "n_clips": 26,
+        "wer": 0.7461538461538462,
+        "rare_recall": 0.45652173913043476,
+        "everyday_recall": 0.6071428571428571,
+        "lexicon_recall": 0.8064516129032258
+      },
+      "brass": {
+        "n_clips": 18,
+        "wer": 0.08766233766233766,
+        "rare_recall": 0.8875,
+        "everyday_recall": 0.9824561403508771,
+        "lexicon_recall": 1.0
+      },
+      "delta": {
+        "n_clips": 3,
+        "wer": 0.2830188679245283,
+        "rare_recall": 0.6470588235294118,
+        "everyday_recall": 0.8888888888888888,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "ebiobo": {
+        "n_clips": 1,
+        "wer": 0.11764705882352941,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ebira": {
+        "n_clips": 6,
+        "wer": 0.2222222222222222,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.8809523809523809,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "efik": {
+        "n_clips": 5,
+        "wer": 0.30434782608695654,
+        "rare_recall": 0.5555555555555556,
+        "everyday_recall": 0.7837837837837838,
+        "lexicon_recall": null
+      },
+      "eggon": {
+        "n_clips": 1,
+        "wer": 0.2647058823529412,
+        "rare_recall": 0.6,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ekene": {
+        "n_clips": 23,
+        "wer": 0.19035532994923857,
+        "rare_recall": 0.71875,
+        "everyday_recall": 0.9060150375939849,
+        "lexicon_recall": 0.8734177215189873
+      },
+      "eket": {
+        "n_clips": 10,
+        "wer": 0.1326530612244898,
+        "rare_recall": 0.8666666666666667,
+        "everyday_recall": 0.9264705882352942,
+        "lexicon_recall": 1.0
+      },
+      "ekpeye": {
+        "n_clips": 14,
+        "wer": 0.46524064171123,
+        "rare_recall": 0.5849056603773585,
+        "everyday_recall": 0.7985074626865671,
+        "lexicon_recall": 0.9583333333333334
+      },
+      "eleme": {
+        "n_clips": 7,
+        "wer": 0.3,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.8428571428571429,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "english": {
+        "n_clips": 27,
+        "wer": 0.1334841628959276,
+        "rare_recall": 0.8455284552845529,
+        "everyday_recall": 0.9310344827586207,
+        "lexicon_recall": 0.9726027397260274
+      },
+      "epie": {
+        "n_clips": 7,
+        "wer": 0.21428571428571427,
+        "rare_recall": 0.7727272727272727,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 0.875
+      },
+      "esan": {
+        "n_clips": 1,
+        "wer": 0.07142857142857142,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "estako": {
+        "n_clips": 2,
+        "wer": 0.45454545454545453,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.8333333333333334,
+        "lexicon_recall": 1.0
+      },
+      "etche": {
+        "n_clips": 5,
+        "wer": 0.2765957446808511,
+        "rare_recall": 0.5555555555555556,
+        "everyday_recall": 0.8157894736842105,
+        "lexicon_recall": 1.0
+      },
+      "etsako": {
+        "n_clips": 5,
+        "wer": 0.28846153846153844,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.90625,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "fulani": {
+        "n_clips": 18,
+        "wer": 0.3286384976525822,
+        "rare_recall": 0.5357142857142857,
+        "everyday_recall": 0.8407643312101911,
+        "lexicon_recall": 0.9375
+      },
+      "gbagyi": {
+        "n_clips": 8,
+        "wer": 0.25,
+        "rare_recall": 0.5909090909090909,
+        "everyday_recall": 0.8636363636363636,
+        "lexicon_recall": 1.0
+      },
+      "hausa": {
+        "n_clips": 53,
+        "wer": 0.4772370486656201,
+        "rare_recall": 0.6818181818181818,
+        "everyday_recall": 0.8467908902691511,
+        "lexicon_recall": 0.9662921348314607
+      },
+      "hausa/fulani": {
+        "n_clips": 1,
+        "wer": 0.45454545454545453,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.8,
+        "lexicon_recall": 0.6666666666666666
+      },
+      "ibani": {
+        "n_clips": 11,
+        "wer": 0.2251655629139073,
+        "rare_recall": 0.7058823529411765,
+        "everyday_recall": 0.94,
+        "lexicon_recall": 1.0
+      },
+      "ibibio": {
+        "n_clips": 6,
+        "wer": 0.22608695652173913,
+        "rare_recall": 0.8085106382978723,
+        "everyday_recall": 0.9264705882352942,
+        "lexicon_recall": 1.0
+      },
+      "idah": {
+        "n_clips": 7,
+        "wer": 0.30526315789473685,
+        "rare_recall": 0.5666666666666667,
+        "everyday_recall": 0.8307692307692308,
+        "lexicon_recall": 0.9375
+      },
+      "idoma": {
+        "n_clips": 5,
+        "wer": 0.36231884057971014,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.7777777777777778,
+        "lexicon_recall": 1.0
+      },
+      "igala": {
+        "n_clips": 1,
+        "wer": 0.4,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.5,
+        "lexicon_recall": null
+      },
+      "igarra": {
+        "n_clips": 9,
+        "wer": 0.3308270676691729,
+        "rare_recall": 0.6590909090909091,
+        "everyday_recall": 0.7640449438202247,
+        "lexicon_recall": 0.6818181818181818
+      },
+      "igbo": {
+        "n_clips": 41,
+        "wer": 0.24910394265232974,
+        "rare_recall": 0.6223776223776224,
+        "everyday_recall": 0.8819277108433735,
+        "lexicon_recall": 0.855072463768116
+      },
+      "igbo and yoruba": {
+        "n_clips": 2,
+        "wer": 0.044444444444444446,
+        "rare_recall": 0.9375,
+        "everyday_recall": 0.9655172413793104,
+        "lexicon_recall": 1.0
+      },
+      "ijaw": {
+        "n_clips": 3,
+        "wer": 0.44,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.65,
+        "lexicon_recall": 1.0
+      },
+      "ijaw(nembe)": {
+        "n_clips": 18,
+        "wer": 0.2403846153846154,
+        "rare_recall": 0.5652173913043478,
+        "everyday_recall": 0.9444444444444444,
+        "lexicon_recall": 1.0
+      },
+      "ika": {
+        "n_clips": 6,
+        "wer": 0.06862745098039216,
+        "rare_recall": 0.9615384615384616,
+        "everyday_recall": 0.9868421052631579,
+        "lexicon_recall": 1.0
+      },
+      "ikulu": {
+        "n_clips": 9,
+        "wer": 0.20967741935483872,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.8780487804878049,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "ishan": {
+        "n_clips": 7,
+        "wer": 0.08235294117647059,
+        "rare_recall": 0.9411764705882353,
+        "everyday_recall": 0.9264705882352942,
+        "lexicon_recall": 1.0
+      },
+      "isixhosa": {
+        "n_clips": 5,
+        "wer": 0.1111111111111111,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9636363636363636,
+        "lexicon_recall": 0.9411764705882353
+      },
+      "isizulu": {
+        "n_clips": 30,
+        "wer": 0.11231101511879049,
+        "rare_recall": 0.8207547169811321,
+        "everyday_recall": 0.9663865546218487,
+        "lexicon_recall": 0.9552238805970149
+      },
+      "isoko": {
+        "n_clips": 2,
+        "wer": 0.2727272727272727,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.75,
+        "lexicon_recall": null
+      },
+      "itsekiri": {
+        "n_clips": 4,
+        "wer": 0.13953488372093023,
+        "rare_recall": 0.6923076923076923,
+        "everyday_recall": 0.9333333333333333,
+        "lexicon_recall": 1.0
+      },
+      "jaba": {
+        "n_clips": 10,
+        "wer": 0.1368421052631579,
+        "rare_recall": 0.84,
+        "everyday_recall": 0.9142857142857143,
+        "lexicon_recall": 1.0
+      },
+      "jukun": {
+        "n_clips": 4,
+        "wer": 0.06896551724137931,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.96,
+        "lexicon_recall": 1.0
+      },
+      "kalabari": {
+        "n_clips": 9,
+        "wer": 0.43478260869565216,
+        "rare_recall": 0.45,
+        "everyday_recall": 0.8163265306122449,
+        "lexicon_recall": 1.0
+      },
+      "kanuri": {
+        "n_clips": 1,
+        "wer": 0.15384615384615385,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "khana": {
+        "n_clips": 9,
+        "wer": 0.8390804597701149,
+        "rare_recall": 0.14814814814814814,
+        "everyday_recall": 0.43333333333333335,
+        "lexicon_recall": 0.5
+      },
+      "kikuyu": {
+        "n_clips": 5,
+        "wer": 0.06172839506172839,
+        "rare_recall": 0.8947368421052632,
+        "everyday_recall": 0.9838709677419355,
+        "lexicon_recall": 1.0
+      },
+      "kinyarwanda": {
+        "n_clips": 3,
+        "wer": 0.11363636363636363,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9354838709677419,
+        "lexicon_recall": 1.0
+      },
+      "kiswahili": {
+        "n_clips": 3,
+        "wer": 0.21875,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 0.75
+      },
+      "kubi": {
+        "n_clips": 14,
+        "wer": 0.1971153846153846,
+        "rare_recall": 0.8125,
+        "everyday_recall": 0.9236111111111112,
+        "lexicon_recall": 1.0
+      },
+      "luganda": {
+        "n_clips": 7,
+        "wer": 0.25210084033613445,
+        "rare_recall": 0.59375,
+        "everyday_recall": 0.8735632183908046,
+        "lexicon_recall": 0.875
+      },
+      "luhya": {
+        "n_clips": 26,
+        "wer": 0.21749408983451538,
+        "rare_recall": 0.6451612903225806,
+        "everyday_recall": 0.9181818181818182,
+        "lexicon_recall": 0.9615384615384616
+      },
+      "luo": {
+        "n_clips": 1,
+        "wer": 0.06666666666666667,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "mada": {
+        "n_clips": 16,
+        "wer": 0.34539473684210525,
+        "rare_recall": 0.6224489795918368,
+        "everyday_recall": 0.8640776699029126,
+        "lexicon_recall": 1.0
+      },
+      "mwaghavul": {
+        "n_clips": 17,
+        "wer": 0.22088353413654618,
+        "rare_recall": 0.72,
+        "everyday_recall": 0.8908045977011494,
+        "lexicon_recall": 0.9393939393939394
+      },
+      "ngas": {
+        "n_clips": 4,
+        "wer": 0.04838709677419355,
+        "rare_recall": 0.95,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "nupe": {
+        "n_clips": 2,
+        "wer": 0.6363636363636364,
+        "rare_recall": 0.4,
+        "everyday_recall": 0.5,
+        "lexicon_recall": 1.0
+      },
+      "nyandang": {
+        "n_clips": 6,
+        "wer": 0.27848101265822783,
+        "rare_recall": 0.6111111111111112,
+        "everyday_recall": 0.8524590163934426,
+        "lexicon_recall": 1.0
+      },
+      "obolo": {
+        "n_clips": 8,
+        "wer": 0.13541666666666666,
+        "rare_recall": 0.6956521739130435,
+        "everyday_recall": 0.9452054794520548,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "ogbia": {
+        "n_clips": 16,
+        "wer": 0.28832116788321166,
+        "rare_recall": 0.5822784810126582,
+        "everyday_recall": 0.8923076923076924,
+        "lexicon_recall": 0.7777777777777778
+      },
+      "ogoni": {
+        "n_clips": 8,
+        "wer": 0.16853932584269662,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.927536231884058,
+        "lexicon_recall": 0.625
+      },
+      "oklo": {
+        "n_clips": 10,
+        "wer": 0.1858974358974359,
+        "rare_recall": 0.8048780487804879,
+        "everyday_recall": 0.9565217391304348,
+        "lexicon_recall": 0.9629629629629629
+      },
+      "okrika": {
+        "n_clips": 3,
+        "wer": 0.03125,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "pidgin": {
+        "n_clips": 3,
+        "wer": 0.14473684210526316,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.953125,
+        "lexicon_recall": 1.0
+      },
+      "sepedi": {
+        "n_clips": 4,
+        "wer": 0.5151515151515151,
+        "rare_recall": 0.4,
+        "everyday_recall": 0.5686274509803921,
+        "lexicon_recall": 0.46153846153846156
+      },
+      "sesotho": {
+        "n_clips": 6,
+        "wer": 0.26666666666666666,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.9166666666666666,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "setswana": {
+        "n_clips": 7,
+        "wer": 0.06,
+        "rare_recall": 0.8275862068965517,
+        "everyday_recall": 0.9859154929577465,
+        "lexicon_recall": 1.0
+      },
+      "shona": {
+        "n_clips": 3,
+        "wer": 0.09803921568627451,
+        "rare_recall": 0.9,
+        "everyday_recall": 0.9512195121951219,
+        "lexicon_recall": 0.8181818181818182
+      },
+      "sotho": {
+        "n_clips": 2,
+        "wer": 0.0625,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.9090909090909091,
+        "lexicon_recall": 1.0
+      },
+      "swahili": {
+        "n_clips": 71,
+        "wer": 0.13957597173144876,
+        "rare_recall": 0.8327137546468402,
+        "everyday_recall": 0.9455388180764774,
+        "lexicon_recall": 0.953757225433526
+      },
+      "tshivenda": {
+        "n_clips": 8,
+        "wer": 0.15702479338842976,
+        "rare_recall": 0.7714285714285715,
+        "everyday_recall": 0.9883720930232558,
+        "lexicon_recall": 1.0
+      },
+      "tswana": {
+        "n_clips": 2,
+        "wer": 0.2777777777777778,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.9375,
+        "lexicon_recall": 1.0
+      },
+      "twi": {
+        "n_clips": 14,
+        "wer": 0.18947368421052632,
+        "rare_recall": 0.7755102040816326,
+        "everyday_recall": 0.9361702127659575,
+        "lexicon_recall": 0.9285714285714286
+      },
+      "ukwuani": {
+        "n_clips": 32,
+        "wer": 0.22016460905349794,
+        "rare_recall": 0.7022900763358778,
+        "everyday_recall": 0.8929577464788733,
+        "lexicon_recall": 0.9264705882352942
+      },
+      "urhobo": {
+        "n_clips": 2,
+        "wer": 0.1,
+        "rare_recall": 0.8,
+        "everyday_recall": 1.0,
+        "lexicon_recall": null
+      },
+      "xhosa": {
+        "n_clips": 5,
+        "wer": 0.21428571428571427,
+        "rare_recall": 0.5294117647058824,
+        "everyday_recall": 0.9552238805970149,
+        "lexicon_recall": 0.9166666666666666
+      },
+      "yala mbembe": {
+        "n_clips": 5,
+        "wer": 0.9180327868852459,
+        "rare_recall": 0.8888888888888888,
+        "everyday_recall": 0.9534883720930233,
+        "lexicon_recall": 1.0
+      },
+      "yoruba": {
+        "n_clips": 76,
+        "wer": 0.2606177606177606,
+        "rare_recall": 0.6785714285714286,
+        "everyday_recall": 0.8983516483516484,
+        "lexicon_recall": 0.9257142857142857
+      },
+      "yoruba, hausa": {
+        "n_clips": 5,
+        "wer": 2.0,
+        "rare_recall": 0.7647058823529411,
+        "everyday_recall": 0.94,
+        "lexicon_recall": 1.0
+      },
+      "zulu": {
+        "n_clips": 24,
+        "wer": 0.30124223602484473,
+        "rare_recall": 0.8518518518518519,
+        "everyday_recall": 0.941908713692946,
+        "lexicon_recall": 0.9523809523809523
+      }
+    }
+  },
+  "whisper-large-v3": {
+    "wer": 0.33154692931633833,
+    "rare_recall": 0.6755429162357808,
+    "rare_ci_lo": 0.6554998681086784,
+    "rare_ci_hi": 0.694910941475827,
+    "everyday_recall": 0.885814889336016,
+    "wer_ci_lo": 0.28811808118081184,
+    "wer_ci_hi": 0.3925094165304527,
+    "everyday_ci_lo": 0.8741176470588236,
+    "everyday_ci_hi": 0.8971135472191492,
+    "lexicon_recall": 0.8992985971943888,
+    "lexicon_ci_lo": 0.8778424114225277,
+    "lexicon_ci_hi": 0.9199189052204765,
+    "auroc": null,
+    "auroc_ci_lo": null,
+    "auroc_ci_hi": null,
+    "auroc_n_right": 0,
+    "auroc_n_wrong": 0,
+    "auroc_n_deleted": 0,
+    "n_clips": 1000,
+    "n_words": {
+      "wer": 13808,
+      "rare_recall": 3868,
+      "everyday_recall": 9940,
+      "lexicon_recall": 1996
+    },
+    "per_accent": {
+      "afemai": {
+        "n_clips": 1,
+        "wer": 1.0,
+        "rare_recall": 0.0,
+        "everyday_recall": 0.0,
+        "lexicon_recall": 0.0
+      },
+      "afo": {
+        "n_clips": 6,
+        "wer": 0.26229508196721313,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.9090909090909091,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "agatu": {
+        "n_clips": 20,
+        "wer": 0.4221105527638191,
+        "rare_recall": 0.639344262295082,
+        "everyday_recall": 0.7101449275362319,
+        "lexicon_recall": 0.8823529411764706
+      },
+      "akan": {
+        "n_clips": 6,
+        "wer": 0.4019607843137255,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.8939393939393939,
+        "lexicon_recall": 1.0
+      },
+      "akan (fante)": {
+        "n_clips": 7,
+        "wer": 0.45714285714285713,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 0.875
+      },
+      "anaang": {
+        "n_clips": 29,
+        "wer": 0.36074270557029176,
+        "rare_recall": 0.5772357723577236,
+        "everyday_recall": 0.8031496062992126,
+        "lexicon_recall": 0.7241379310344828
+      },
+      "angas": {
+        "n_clips": 9,
+        "wer": 0.5365853658536586,
+        "rare_recall": 0.45714285714285713,
+        "everyday_recall": 0.7954545454545454,
+        "lexicon_recall": 0.7727272727272727
+      },
+      "bagi": {
+        "n_clips": 5,
+        "wer": 0.3854166666666667,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.8571428571428571,
+        "lexicon_recall": 0.85
+      },
+      "bajju": {
+        "n_clips": 15,
+        "wer": 0.21397379912663755,
+        "rare_recall": 0.8142857142857143,
+        "everyday_recall": 0.9622641509433962,
+        "lexicon_recall": 0.9487179487179487
+      },
+      "bassa": {
+        "n_clips": 12,
+        "wer": 0.3045977011494253,
+        "rare_recall": 0.6818181818181818,
+        "everyday_recall": 0.8333333333333334,
+        "lexicon_recall": 1.0
+      },
+      "bassa-nge/nupe": {
+        "n_clips": 6,
+        "wer": 0.17647058823529413,
+        "rare_recall": 0.7931034482758621,
+        "everyday_recall": 0.9487179487179487,
+        "lexicon_recall": 0.8947368421052632
+      },
+      "bekwarra": {
+        "n_clips": 5,
+        "wer": 0.3125,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.9444444444444444,
+        "lexicon_recall": 1.0
+      },
+      "berom": {
+        "n_clips": 21,
+        "wer": 0.3103448275862069,
+        "rare_recall": 0.7272727272727273,
+        "everyday_recall": 0.8108108108108109,
+        "lexicon_recall": 0.8518518518518519
+      },
+      "bini": {
+        "n_clips": 26,
+        "wer": 1.176923076923077,
+        "rare_recall": 0.44565217391304346,
+        "everyday_recall": 0.6011904761904762,
+        "lexicon_recall": 0.7741935483870968
+      },
+      "brass": {
+        "n_clips": 18,
+        "wer": 0.1396103896103896,
+        "rare_recall": 0.8625,
+        "everyday_recall": 0.9736842105263158,
+        "lexicon_recall": 0.9791666666666666
+      },
+      "delta": {
+        "n_clips": 3,
+        "wer": 0.3584905660377358,
+        "rare_recall": 0.5294117647058824,
+        "everyday_recall": 0.8888888888888888,
+        "lexicon_recall": 0.6666666666666666
+      },
+      "ebiobo": {
+        "n_clips": 1,
+        "wer": 0.23529411764705882,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ebira": {
+        "n_clips": 6,
+        "wer": 0.3148148148148148,
+        "rare_recall": 0.625,
+        "everyday_recall": 0.8690476190476191,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "efik": {
+        "n_clips": 5,
+        "wer": 0.43478260869565216,
+        "rare_recall": 0.5555555555555556,
+        "everyday_recall": 0.7567567567567568,
+        "lexicon_recall": null
+      },
+      "eggon": {
+        "n_clips": 1,
+        "wer": 0.29411764705882354,
+        "rare_recall": 0.5,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ekene": {
+        "n_clips": 23,
+        "wer": 0.23857868020304568,
+        "rare_recall": 0.6953125,
+        "everyday_recall": 0.8909774436090225,
+        "lexicon_recall": 0.8607594936708861
+      },
+      "eket": {
+        "n_clips": 10,
+        "wer": 0.19387755102040816,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.9117647058823529,
+        "lexicon_recall": 1.0
+      },
+      "ekpeye": {
+        "n_clips": 14,
+        "wer": 0.47058823529411764,
+        "rare_recall": 0.5283018867924528,
+        "everyday_recall": 0.7686567164179104,
+        "lexicon_recall": 0.9583333333333334
+      },
+      "eleme": {
+        "n_clips": 7,
+        "wer": 0.3090909090909091,
+        "rare_recall": 0.675,
+        "everyday_recall": 0.8428571428571429,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "english": {
+        "n_clips": 27,
+        "wer": 0.1583710407239819,
+        "rare_recall": 0.7642276422764228,
+        "everyday_recall": 0.9404388714733543,
+        "lexicon_recall": 0.9041095890410958
+      },
+      "epie": {
+        "n_clips": 7,
+        "wer": 0.22857142857142856,
+        "rare_recall": 0.6818181818181818,
+        "everyday_recall": 0.8958333333333334,
+        "lexicon_recall": 0.875
+      },
+      "esan": {
+        "n_clips": 1,
+        "wer": 0.21428571428571427,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "estako": {
+        "n_clips": 2,
+        "wer": 0.3939393939393939,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.8888888888888888,
+        "lexicon_recall": 1.0
+      },
+      "etche": {
+        "n_clips": 5,
+        "wer": 0.2978723404255319,
+        "rare_recall": 0.4444444444444444,
+        "everyday_recall": 0.8157894736842105,
+        "lexicon_recall": 1.0
+      },
+      "etsako": {
+        "n_clips": 5,
+        "wer": 0.2692307692307692,
+        "rare_recall": 0.65,
+        "everyday_recall": 0.90625,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "fulani": {
+        "n_clips": 18,
+        "wer": 0.37089201877934275,
+        "rare_recall": 0.48214285714285715,
+        "everyday_recall": 0.8343949044585988,
+        "lexicon_recall": 0.9375
+      },
+      "gbagyi": {
+        "n_clips": 8,
+        "wer": 0.29545454545454547,
+        "rare_recall": 0.5454545454545454,
+        "everyday_recall": 0.8484848484848485,
+        "lexicon_recall": 1.0
+      },
+      "hausa": {
+        "n_clips": 53,
+        "wer": 0.7943485086342229,
+        "rare_recall": 0.6038961038961039,
+        "everyday_recall": 0.8405797101449275,
+        "lexicon_recall": 0.9550561797752809
+      },
+      "hausa/fulani": {
+        "n_clips": 1,
+        "wer": 0.6363636363636364,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.8,
+        "lexicon_recall": 0.6666666666666666
+      },
+      "ibani": {
+        "n_clips": 11,
+        "wer": 0.2185430463576159,
+        "rare_recall": 0.7254901960784313,
+        "everyday_recall": 0.92,
+        "lexicon_recall": 1.0
+      },
+      "ibibio": {
+        "n_clips": 6,
+        "wer": 0.28695652173913044,
+        "rare_recall": 0.7872340425531915,
+        "everyday_recall": 0.9117647058823529,
+        "lexicon_recall": 1.0
+      },
+      "idah": {
+        "n_clips": 7,
+        "wer": 0.30526315789473685,
+        "rare_recall": 0.5666666666666667,
+        "everyday_recall": 0.8307692307692308,
+        "lexicon_recall": 0.9375
+      },
+      "idoma": {
+        "n_clips": 5,
+        "wer": 0.391304347826087,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.7777777777777778,
+        "lexicon_recall": 1.0
+      },
+      "igala": {
+        "n_clips": 1,
+        "wer": 0.4,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.5,
+        "lexicon_recall": null
+      },
+      "igarra": {
+        "n_clips": 9,
+        "wer": 1.2706766917293233,
+        "rare_recall": 0.5681818181818182,
+        "everyday_recall": 0.7303370786516854,
+        "lexicon_recall": 0.5454545454545454
+      },
+      "igbo": {
+        "n_clips": 41,
+        "wer": 0.33154121863799285,
+        "rare_recall": 0.6153846153846154,
+        "everyday_recall": 0.8722891566265061,
+        "lexicon_recall": 0.8985507246376812
+      },
+      "igbo and yoruba": {
+        "n_clips": 2,
+        "wer": 0.08888888888888889,
+        "rare_recall": 0.9375,
+        "everyday_recall": 0.9655172413793104,
+        "lexicon_recall": 1.0
+      },
+      "ijaw": {
+        "n_clips": 3,
+        "wer": 0.36,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.7,
+        "lexicon_recall": 1.0
+      },
+      "ijaw(nembe)": {
+        "n_clips": 18,
+        "wer": 0.25,
+        "rare_recall": 0.5652173913043478,
+        "everyday_recall": 0.9382716049382716,
+        "lexicon_recall": 0.9090909090909091
+      },
+      "ika": {
+        "n_clips": 6,
+        "wer": 0.12745098039215685,
+        "rare_recall": 0.9230769230769231,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ikulu": {
+        "n_clips": 9,
+        "wer": 0.27419354838709675,
+        "rare_recall": 0.5238095238095238,
+        "everyday_recall": 0.8780487804878049,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "ishan": {
+        "n_clips": 7,
+        "wer": 0.10588235294117647,
+        "rare_recall": 0.8823529411764706,
+        "everyday_recall": 0.9264705882352942,
+        "lexicon_recall": 1.0
+      },
+      "isixhosa": {
+        "n_clips": 5,
+        "wer": 0.2962962962962963,
+        "rare_recall": 0.7307692307692307,
+        "everyday_recall": 0.9454545454545454,
+        "lexicon_recall": 0.8823529411764706
+      },
+      "isizulu": {
+        "n_clips": 30,
+        "wer": 0.20950323974082075,
+        "rare_recall": 0.7924528301886793,
+        "everyday_recall": 0.9663865546218487,
+        "lexicon_recall": 0.9552238805970149
+      },
+      "isoko": {
+        "n_clips": 2,
+        "wer": 0.2727272727272727,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.75,
+        "lexicon_recall": null
+      },
+      "itsekiri": {
+        "n_clips": 4,
+        "wer": 0.18604651162790697,
+        "rare_recall": 0.5384615384615384,
+        "everyday_recall": 0.9333333333333333,
+        "lexicon_recall": 1.0
+      },
+      "jaba": {
+        "n_clips": 10,
+        "wer": 0.16842105263157894,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.9142857142857143,
+        "lexicon_recall": 1.0
+      },
+      "jukun": {
+        "n_clips": 4,
+        "wer": 0.15517241379310345,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.98,
+        "lexicon_recall": 1.0
+      },
+      "kalabari": {
+        "n_clips": 9,
+        "wer": 0.5072463768115942,
+        "rare_recall": 0.45,
+        "everyday_recall": 0.7959183673469388,
+        "lexicon_recall": 1.0
+      },
+      "kanuri": {
+        "n_clips": 1,
+        "wer": 0.15384615384615385,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "khana": {
+        "n_clips": 9,
+        "wer": 0.8620689655172413,
+        "rare_recall": 0.07407407407407407,
+        "everyday_recall": 0.43333333333333335,
+        "lexicon_recall": 0.5
+      },
+      "kikuyu": {
+        "n_clips": 5,
+        "wer": 0.16049382716049382,
+        "rare_recall": 0.8947368421052632,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "kinyarwanda": {
+        "n_clips": 3,
+        "wer": 0.29545454545454547,
+        "rare_recall": 0.7692307692307693,
+        "everyday_recall": 0.9354838709677419,
+        "lexicon_recall": 1.0
+      },
+      "kiswahili": {
+        "n_clips": 3,
+        "wer": 0.3125,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 0.75
+      },
+      "kubi": {
+        "n_clips": 14,
+        "wer": 0.24519230769230768,
+        "rare_recall": 0.796875,
+        "everyday_recall": 0.9166666666666666,
+        "lexicon_recall": 1.0
+      },
+      "luganda": {
+        "n_clips": 7,
+        "wer": 0.2857142857142857,
+        "rare_recall": 0.625,
+        "everyday_recall": 0.9080459770114943,
+        "lexicon_recall": 0.875
+      },
+      "luhya": {
+        "n_clips": 26,
+        "wer": 0.30969267139479906,
+        "rare_recall": 0.5806451612903226,
+        "everyday_recall": 0.9181818181818182,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "luo": {
+        "n_clips": 1,
+        "wer": 0.26666666666666666,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 0.0
+      },
+      "mada": {
+        "n_clips": 16,
+        "wer": 0.3980263157894737,
+        "rare_recall": 0.5510204081632653,
+        "everyday_recall": 0.8543689320388349,
+        "lexicon_recall": 1.0
+      },
+      "mwaghavul": {
+        "n_clips": 17,
+        "wer": 0.2289156626506024,
+        "rare_recall": 0.7066666666666667,
+        "everyday_recall": 0.8850574712643678,
+        "lexicon_recall": 0.9393939393939394
+      },
+      "ngas": {
+        "n_clips": 4,
+        "wer": 0.16129032258064516,
+        "rare_recall": 0.95,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "nupe": {
+        "n_clips": 2,
+        "wer": 0.6363636363636364,
+        "rare_recall": 0.4,
+        "everyday_recall": 0.5,
+        "lexicon_recall": 1.0
+      },
+      "nyandang": {
+        "n_clips": 6,
+        "wer": 0.26582278481012656,
+        "rare_recall": 0.6111111111111112,
+        "everyday_recall": 0.8524590163934426,
+        "lexicon_recall": 1.0
+      },
+      "obolo": {
+        "n_clips": 8,
+        "wer": 0.13541666666666666,
+        "rare_recall": 0.6956521739130435,
+        "everyday_recall": 0.9452054794520548,
+        "lexicon_recall": 0.9230769230769231
+      },
+      "ogbia": {
+        "n_clips": 16,
+        "wer": 0.291970802919708,
+        "rare_recall": 0.5822784810126582,
+        "everyday_recall": 0.8769230769230769,
+        "lexicon_recall": 0.7592592592592593
+      },
+      "ogoni": {
+        "n_clips": 8,
+        "wer": 0.21348314606741572,
+        "rare_recall": 0.65,
+        "everyday_recall": 0.8695652173913043,
+        "lexicon_recall": 0.5
+      },
+      "oklo": {
+        "n_clips": 10,
+        "wer": 0.24358974358974358,
+        "rare_recall": 0.7804878048780488,
+        "everyday_recall": 0.9565217391304348,
+        "lexicon_recall": 0.9629629629629629
+      },
+      "okrika": {
+        "n_clips": 3,
+        "wer": 0.03125,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "pidgin": {
+        "n_clips": 3,
+        "wer": 0.19736842105263158,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.953125,
+        "lexicon_recall": 1.0
+      },
+      "sepedi": {
+        "n_clips": 4,
+        "wer": 0.5757575757575758,
+        "rare_recall": 0.4,
+        "everyday_recall": 0.5294117647058824,
+        "lexicon_recall": 0.46153846153846156
+      },
+      "sesotho": {
+        "n_clips": 6,
+        "wer": 0.36,
+        "rare_recall": 0.5333333333333333,
+        "everyday_recall": 0.9,
+        "lexicon_recall": 0.7777777777777778
+      },
+      "setswana": {
+        "n_clips": 7,
+        "wer": 0.17,
+        "rare_recall": 0.7931034482758621,
+        "everyday_recall": 0.9859154929577465,
+        "lexicon_recall": 1.0
+      },
+      "shona": {
+        "n_clips": 3,
+        "wer": 0.19607843137254902,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.9512195121951219,
+        "lexicon_recall": 0.7272727272727273
+      },
+      "sotho": {
+        "n_clips": 2,
+        "wer": 0.375,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.7272727272727273,
+        "lexicon_recall": 1.0
+      },
+      "swahili": {
+        "n_clips": 71,
+        "wer": 0.22703180212014135,
+        "rare_recall": 0.7992565055762082,
+        "everyday_recall": 0.9420625724217845,
+        "lexicon_recall": 0.9421965317919075
+      },
+      "tshivenda": {
+        "n_clips": 8,
+        "wer": 0.2727272727272727,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.9883720930232558,
+        "lexicon_recall": 1.0
+      },
+      "tswana": {
+        "n_clips": 2,
+        "wer": 0.3888888888888889,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.9375,
+        "lexicon_recall": 1.0
+      },
+      "twi": {
+        "n_clips": 14,
+        "wer": 0.2894736842105263,
+        "rare_recall": 0.7551020408163265,
+        "everyday_recall": 0.950354609929078,
+        "lexicon_recall": 0.9642857142857143
+      },
+      "ukwuani": {
+        "n_clips": 32,
+        "wer": 0.29218106995884774,
+        "rare_recall": 0.6717557251908397,
+        "everyday_recall": 0.8816901408450705,
+        "lexicon_recall": 0.8088235294117647
+      },
+      "urhobo": {
+        "n_clips": 2,
+        "wer": 0.2,
+        "rare_recall": 0.8,
+        "everyday_recall": 1.0,
+        "lexicon_recall": null
+      },
+      "xhosa": {
+        "n_clips": 5,
+        "wer": 0.32142857142857145,
+        "rare_recall": 0.5294117647058824,
+        "everyday_recall": 0.9402985074626866,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "yala mbembe": {
+        "n_clips": 5,
+        "wer": 0.26229508196721313,
+        "rare_recall": 0.8888888888888888,
+        "everyday_recall": 0.9302325581395349,
+        "lexicon_recall": 1.0
+      },
+      "yoruba": {
+        "n_clips": 76,
+        "wer": 0.2953667953667954,
+        "rare_recall": 0.6688311688311688,
+        "everyday_recall": 0.9038461538461539,
+        "lexicon_recall": 0.9142857142857143
+      },
+      "yoruba, hausa": {
+        "n_clips": 5,
+        "wer": 0.208955223880597,
+        "rare_recall": 0.7647058823529411,
+        "everyday_recall": 0.92,
+        "lexicon_recall": 1.0
+      },
+      "zulu": {
+        "n_clips": 24,
+        "wer": 0.18944099378881987,
+        "rare_recall": 0.8148148148148148,
+        "everyday_recall": 0.9585062240663901,
+        "lexicon_recall": 0.9365079365079365
+      }
+    }
+  },
+  "whisper-medium-afrispeech-tuned": {
+    "wer": 0.17040845886442643,
+    "rare_recall": 0.7605997931747673,
+    "rare_ci_lo": 0.7409367557554909,
+    "rare_ci_hi": 0.7798256537982565,
+    "everyday_recall": 0.9147887323943662,
+    "wer_ci_lo": 0.15014734421045065,
+    "wer_ci_hi": 0.20070551921804952,
+    "everyday_ci_lo": 0.9042933810375671,
+    "everyday_ci_hi": 0.9244860177336062,
+    "lexicon_recall": 0.9168336673346693,
+    "lexicon_ci_lo": 0.8968085106382979,
+    "lexicon_ci_hi": 0.935251798561151,
+    "auroc": null,
+    "auroc_ci_lo": null,
+    "auroc_ci_hi": null,
+    "auroc_n_right": 0,
+    "auroc_n_wrong": 0,
+    "auroc_n_deleted": 0,
+    "n_clips": 1000,
+    "n_words": {
+      "wer": 13808,
+      "rare_recall": 3868,
+      "everyday_recall": 9940,
+      "lexicon_recall": 1996
+    },
+    "per_accent": {
+      "afemai": {
+        "n_clips": 1,
+        "wer": 1.0,
+        "rare_recall": 0.0,
+        "everyday_recall": 0.0,
+        "lexicon_recall": 0.0
+      },
+      "afo": {
+        "n_clips": 6,
+        "wer": 0.13114754098360656,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 0.9696969696969697,
+        "lexicon_recall": 1.0
+      },
+      "agatu": {
+        "n_clips": 20,
+        "wer": 0.22613065326633167,
+        "rare_recall": 0.8688524590163934,
+        "everyday_recall": 0.7753623188405797,
+        "lexicon_recall": 0.9411764705882353
+      },
+      "akan": {
+        "n_clips": 6,
+        "wer": 0.18627450980392157,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.9696969696969697,
+        "lexicon_recall": 1.0
+      },
+      "akan (fante)": {
+        "n_clips": 7,
+        "wer": 0.21904761904761905,
+        "rare_recall": 0.7,
+        "everyday_recall": 0.9466666666666667,
+        "lexicon_recall": 0.8125
+      },
+      "anaang": {
+        "n_clips": 29,
+        "wer": 0.16976127320954906,
+        "rare_recall": 0.7560975609756098,
+        "everyday_recall": 0.9015748031496063,
+        "lexicon_recall": 0.8620689655172413
+      },
+      "angas": {
+        "n_clips": 9,
+        "wer": 0.18699186991869918,
+        "rare_recall": 0.7142857142857143,
+        "everyday_recall": 0.8977272727272727,
+        "lexicon_recall": 0.7727272727272727
+      },
+      "bagi": {
+        "n_clips": 5,
+        "wer": 0.13541666666666666,
+        "rare_recall": 0.85,
+        "everyday_recall": 0.9107142857142857,
+        "lexicon_recall": 1.0
+      },
+      "bajju": {
+        "n_clips": 15,
+        "wer": 0.048034934497816595,
+        "rare_recall": 0.9,
+        "everyday_recall": 0.9811320754716981,
+        "lexicon_recall": 0.9743589743589743
+      },
+      "bassa": {
+        "n_clips": 12,
+        "wer": 0.22413793103448276,
+        "rare_recall": 0.7424242424242424,
+        "everyday_recall": 0.8611111111111112,
+        "lexicon_recall": 0.9
+      },
+      "bassa-nge/nupe": {
+        "n_clips": 6,
+        "wer": 0.08823529411764706,
+        "rare_recall": 0.896551724137931,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "bekwarra": {
+        "n_clips": 5,
+        "wer": 0.20833333333333334,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.8611111111111112,
+        "lexicon_recall": 1.0
+      },
+      "berom": {
+        "n_clips": 21,
+        "wer": 0.11330049261083744,
+        "rare_recall": 0.8727272727272727,
+        "everyday_recall": 0.9121621621621622,
+        "lexicon_recall": 1.0
+      },
+      "bini": {
+        "n_clips": 26,
+        "wer": 0.3576923076923077,
+        "rare_recall": 0.6195652173913043,
+        "everyday_recall": 0.7440476190476191,
+        "lexicon_recall": 0.8387096774193549
+      },
+      "brass": {
+        "n_clips": 18,
+        "wer": 0.06818181818181818,
+        "rare_recall": 0.875,
+        "everyday_recall": 0.9780701754385965,
+        "lexicon_recall": 0.9583333333333334
+      },
+      "delta": {
+        "n_clips": 3,
+        "wer": 0.20754716981132076,
+        "rare_recall": 0.5882352941176471,
+        "everyday_recall": 0.9444444444444444,
+        "lexicon_recall": 0.8333333333333334
+      },
+      "ebiobo": {
+        "n_clips": 1,
+        "wer": 0.17647058823529413,
+        "rare_recall": 0.5714285714285714,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ebira": {
+        "n_clips": 6,
+        "wer": 0.1111111111111111,
+        "rare_recall": 0.7916666666666666,
+        "everyday_recall": 0.9523809523809523,
+        "lexicon_recall": 1.0
+      },
+      "efik": {
+        "n_clips": 5,
+        "wer": 0.10869565217391304,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.918918918918919,
+        "lexicon_recall": null
+      },
+      "eggon": {
+        "n_clips": 1,
+        "wer": 0.2647058823529412,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.9166666666666666,
+        "lexicon_recall": 0.8571428571428571
+      },
+      "ekene": {
+        "n_clips": 23,
+        "wer": 0.1116751269035533,
+        "rare_recall": 0.8125,
+        "everyday_recall": 0.9398496240601504,
+        "lexicon_recall": 0.9113924050632911
+      },
+      "eket": {
+        "n_clips": 10,
+        "wer": 0.1326530612244898,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.9117647058823529,
+        "lexicon_recall": 1.0
+      },
+      "ekpeye": {
+        "n_clips": 14,
+        "wer": 0.25133689839572193,
+        "rare_recall": 0.660377358490566,
+        "everyday_recall": 0.835820895522388,
+        "lexicon_recall": 0.9583333333333334
+      },
+      "eleme": {
+        "n_clips": 7,
+        "wer": 0.15454545454545454,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.9,
+        "lexicon_recall": 1.0
+      },
+      "english": {
+        "n_clips": 27,
+        "wer": 0.08823529411764706,
+        "rare_recall": 0.8536585365853658,
+        "everyday_recall": 0.9498432601880877,
+        "lexicon_recall": 0.9726027397260274
+      },
+      "epie": {
+        "n_clips": 7,
+        "wer": 0.11428571428571428,
+        "rare_recall": 0.8181818181818182,
+        "everyday_recall": 0.9583333333333334,
+        "lexicon_recall": 0.875
+      },
+      "esan": {
+        "n_clips": 1,
+        "wer": 0.07142857142857142,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "estako": {
+        "n_clips": 2,
+        "wer": 0.2727272727272727,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.8888888888888888,
+        "lexicon_recall": 1.0
+      },
+      "etche": {
+        "n_clips": 5,
+        "wer": 0.19148936170212766,
+        "rare_recall": 0.5555555555555556,
+        "everyday_recall": 0.868421052631579,
+        "lexicon_recall": 1.0
+      },
+      "etsako": {
+        "n_clips": 5,
+        "wer": 0.17307692307692307,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.90625,
+        "lexicon_recall": 1.0
+      },
+      "fulani": {
+        "n_clips": 18,
+        "wer": 0.1596244131455399,
+        "rare_recall": 0.8035714285714286,
+        "everyday_recall": 0.8789808917197452,
+        "lexicon_recall": 1.0
+      },
+      "gbagyi": {
+        "n_clips": 8,
+        "wer": 0.2159090909090909,
+        "rare_recall": 0.6818181818181818,
+        "everyday_recall": 0.8939393939393939,
+        "lexicon_recall": 1.0
+      },
+      "hausa": {
+        "n_clips": 53,
+        "wer": 0.45839874411302983,
+        "rare_recall": 0.5714285714285714,
+        "everyday_recall": 0.8674948240165632,
+        "lexicon_recall": 0.898876404494382
+      },
+      "hausa/fulani": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "ibani": {
+        "n_clips": 11,
+        "wer": 0.1986754966887417,
+        "rare_recall": 0.7058823529411765,
+        "everyday_recall": 0.92,
+        "lexicon_recall": 0.9333333333333333
+      },
+      "ibibio": {
+        "n_clips": 6,
+        "wer": 0.14782608695652175,
+        "rare_recall": 0.8297872340425532,
+        "everyday_recall": 0.9705882352941176,
+        "lexicon_recall": 1.0
+      },
+      "idah": {
+        "n_clips": 7,
+        "wer": 0.11578947368421053,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.9076923076923077,
+        "lexicon_recall": 0.9375
+      },
+      "idoma": {
+        "n_clips": 5,
+        "wer": 0.17391304347826086,
+        "rare_recall": 0.875,
+        "everyday_recall": 0.8444444444444444,
+        "lexicon_recall": 1.0
+      },
+      "igala": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": null
+      },
+      "igarra": {
+        "n_clips": 9,
+        "wer": 0.18796992481203006,
+        "rare_recall": 0.6818181818181818,
+        "everyday_recall": 0.898876404494382,
+        "lexicon_recall": 0.7727272727272727
+      },
+      "igbo": {
+        "n_clips": 41,
+        "wer": 0.15949820788530467,
+        "rare_recall": 0.7342657342657343,
+        "everyday_recall": 0.9156626506024096,
+        "lexicon_recall": 0.9130434782608695
+      },
+      "igbo and yoruba": {
+        "n_clips": 2,
+        "wer": 0.08888888888888889,
+        "rare_recall": 0.8125,
+        "everyday_recall": 0.9655172413793104,
+        "lexicon_recall": 0.8461538461538461
+      },
+      "ijaw": {
+        "n_clips": 3,
+        "wer": 0.16,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.85,
+        "lexicon_recall": 1.0
+      },
+      "ijaw(nembe)": {
+        "n_clips": 18,
+        "wer": 0.12980769230769232,
+        "rare_recall": 0.7608695652173914,
+        "everyday_recall": 0.9320987654320988,
+        "lexicon_recall": 1.0
+      },
+      "ika": {
+        "n_clips": 6,
+        "wer": 0.0196078431372549,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.9736842105263158,
+        "lexicon_recall": 1.0
+      },
+      "ikulu": {
+        "n_clips": 9,
+        "wer": 0.12903225806451613,
+        "rare_recall": 0.8095238095238095,
+        "everyday_recall": 0.9024390243902439,
+        "lexicon_recall": 1.0
+      },
+      "ishan": {
+        "n_clips": 7,
+        "wer": 0.12941176470588237,
+        "rare_recall": 0.8235294117647058,
+        "everyday_recall": 0.9117647058823529,
+        "lexicon_recall": 1.0
+      },
+      "isixhosa": {
+        "n_clips": 5,
+        "wer": 0.1111111111111111,
+        "rare_recall": 0.8076923076923077,
+        "everyday_recall": 0.9636363636363636,
+        "lexicon_recall": 1.0
+      },
+      "isizulu": {
+        "n_clips": 30,
+        "wer": 0.10151187904967603,
+        "rare_recall": 0.8113207547169812,
+        "everyday_recall": 0.9523809523809523,
+        "lexicon_recall": 0.9253731343283582
+      },
+      "isoko": {
+        "n_clips": 2,
+        "wer": 0.36363636363636365,
+        "rare_recall": 0.3333333333333333,
+        "everyday_recall": 0.75,
+        "lexicon_recall": null
+      },
+      "itsekiri": {
+        "n_clips": 4,
+        "wer": 0.16279069767441862,
+        "rare_recall": 0.6923076923076923,
+        "everyday_recall": 0.9,
+        "lexicon_recall": 1.0
+      },
+      "jaba": {
+        "n_clips": 10,
+        "wer": 0.09473684210526316,
+        "rare_recall": 0.88,
+        "everyday_recall": 0.9428571428571428,
+        "lexicon_recall": 1.0
+      },
+      "jukun": {
+        "n_clips": 4,
+        "wer": 0.017241379310344827,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.98,
+        "lexicon_recall": 1.0
+      },
+      "kalabari": {
+        "n_clips": 9,
+        "wer": 0.2028985507246377,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.8775510204081632,
+        "lexicon_recall": 1.0
+      },
+      "kanuri": {
+        "n_clips": 1,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "khana": {
+        "n_clips": 9,
+        "wer": 0.5977011494252874,
+        "rare_recall": 0.37037037037037035,
+        "everyday_recall": 0.6333333333333333,
+        "lexicon_recall": 0.75
+      },
+      "kikuyu": {
+        "n_clips": 5,
+        "wer": 0.12345679012345678,
+        "rare_recall": 0.7368421052631579,
+        "everyday_recall": 0.9354838709677419,
+        "lexicon_recall": 1.0
+      },
+      "kinyarwanda": {
+        "n_clips": 3,
+        "wer": 0.11363636363636363,
+        "rare_recall": 0.6923076923076923,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "kiswahili": {
+        "n_clips": 3,
+        "wer": 0.15625,
+        "rare_recall": 0.8571428571428571,
+        "everyday_recall": 0.84,
+        "lexicon_recall": 0.75
+      },
+      "kubi": {
+        "n_clips": 14,
+        "wer": 0.11057692307692307,
+        "rare_recall": 0.796875,
+        "everyday_recall": 0.9583333333333334,
+        "lexicon_recall": 0.9473684210526315
+      },
+      "luganda": {
+        "n_clips": 7,
+        "wer": 0.226890756302521,
+        "rare_recall": 0.5625,
+        "everyday_recall": 0.8850574712643678,
+        "lexicon_recall": 0.8125
+      },
+      "luhya": {
+        "n_clips": 26,
+        "wer": 0.19858156028368795,
+        "rare_recall": 0.6021505376344086,
+        "everyday_recall": 0.9242424242424242,
+        "lexicon_recall": 0.8846153846153846
+      },
+      "luo": {
+        "n_clips": 1,
+        "wer": 0.06666666666666667,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "mada": {
+        "n_clips": 16,
+        "wer": 0.20723684210526316,
+        "rare_recall": 0.7857142857142857,
+        "everyday_recall": 0.8932038834951457,
+        "lexicon_recall": 0.9736842105263158
+      },
+      "mwaghavul": {
+        "n_clips": 17,
+        "wer": 0.1606425702811245,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.896551724137931,
+        "lexicon_recall": 0.9393939393939394
+      },
+      "ngas": {
+        "n_clips": 4,
+        "wer": 0.04838709677419355,
+        "rare_recall": 0.9,
+        "everyday_recall": 0.9761904761904762,
+        "lexicon_recall": 0.9285714285714286
+      },
+      "nupe": {
+        "n_clips": 2,
+        "wer": 0.36363636363636365,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.6666666666666666,
+        "lexicon_recall": 1.0
+      },
+      "nyandang": {
+        "n_clips": 6,
+        "wer": 0.20253164556962025,
+        "rare_recall": 0.7777777777777778,
+        "everyday_recall": 0.8688524590163934,
+        "lexicon_recall": 1.0
+      },
+      "obolo": {
+        "n_clips": 8,
+        "wer": 0.07291666666666667,
+        "rare_recall": 0.8260869565217391,
+        "everyday_recall": 0.958904109589041,
+        "lexicon_recall": 1.0
+      },
+      "ogbia": {
+        "n_clips": 16,
+        "wer": 0.30656934306569344,
+        "rare_recall": 0.6455696202531646,
+        "everyday_recall": 0.8923076923076924,
+        "lexicon_recall": 0.7592592592592593
+      },
+      "ogoni": {
+        "n_clips": 8,
+        "wer": 0.14606741573033707,
+        "rare_recall": 0.75,
+        "everyday_recall": 0.8840579710144928,
+        "lexicon_recall": 0.875
+      },
+      "oklo": {
+        "n_clips": 10,
+        "wer": 0.11538461538461539,
+        "rare_recall": 0.7560975609756098,
+        "everyday_recall": 0.9565217391304348,
+        "lexicon_recall": 0.9259259259259259
+      },
+      "okrika": {
+        "n_clips": 3,
+        "wer": 0.03125,
+        "rare_recall": 1.0,
+        "everyday_recall": 0.96,
+        "lexicon_recall": 1.0
+      },
+      "pidgin": {
+        "n_clips": 3,
+        "wer": 0.13157894736842105,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.921875,
+        "lexicon_recall": 1.0
+      },
+      "sepedi": {
+        "n_clips": 4,
+        "wer": 0.25757575757575757,
+        "rare_recall": 0.6,
+        "everyday_recall": 0.7843137254901961,
+        "lexicon_recall": 0.6923076923076923
+      },
+      "sesotho": {
+        "n_clips": 6,
+        "wer": 0.18666666666666668,
+        "rare_recall": 0.6666666666666666,
+        "everyday_recall": 0.9333333333333333,
+        "lexicon_recall": 0.8888888888888888
+      },
+      "setswana": {
+        "n_clips": 7,
+        "wer": 0.11,
+        "rare_recall": 0.7586206896551724,
+        "everyday_recall": 0.971830985915493,
+        "lexicon_recall": 1.0
+      },
+      "shona": {
+        "n_clips": 3,
+        "wer": 0.058823529411764705,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.975609756097561,
+        "lexicon_recall": 0.8181818181818182
+      },
+      "sotho": {
+        "n_clips": 2,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": 1.0
+      },
+      "swahili": {
+        "n_clips": 71,
+        "wer": 0.11219081272084806,
+        "rare_recall": 0.8178438661710037,
+        "everyday_recall": 0.9432213209733488,
+        "lexicon_recall": 0.9248554913294798
+      },
+      "tshivenda": {
+        "n_clips": 8,
+        "wer": 0.11570247933884298,
+        "rare_recall": 0.8,
+        "everyday_recall": 0.9767441860465116,
+        "lexicon_recall": 1.0
+      },
+      "tswana": {
+        "n_clips": 2,
+        "wer": 0.16666666666666666,
+        "rare_recall": 0.5,
+        "everyday_recall": 0.875,
+        "lexicon_recall": 1.0
+      },
+      "twi": {
+        "n_clips": 14,
+        "wer": 0.1631578947368421,
+        "rare_recall": 0.7755102040816326,
+        "everyday_recall": 0.8936170212765957,
+        "lexicon_recall": 0.8928571428571429
+      },
+      "ukwuani": {
+        "n_clips": 32,
+        "wer": 0.1646090534979424,
+        "rare_recall": 0.7175572519083969,
+        "everyday_recall": 0.9323943661971831,
+        "lexicon_recall": 0.8823529411764706
+      },
+      "urhobo": {
+        "n_clips": 2,
+        "wer": 0.0,
+        "rare_recall": 1.0,
+        "everyday_recall": 1.0,
+        "lexicon_recall": null
+      },
+      "xhosa": {
+        "n_clips": 5,
+        "wer": 0.2619047619047619,
+        "rare_recall": 0.47058823529411764,
+        "everyday_recall": 0.8955223880597015,
+        "lexicon_recall": 0.75
+      },
+      "yala mbembe": {
+        "n_clips": 5,
+        "wer": 0.09836065573770492,
+        "rare_recall": 0.8333333333333334,
+        "everyday_recall": 0.9534883720930233,
+        "lexicon_recall": 1.0
+      },
+      "yoruba": {
+        "n_clips": 76,
+        "wer": 0.1438223938223938,
+        "rare_recall": 0.788961038961039,
+        "everyday_recall": 0.9368131868131868,
+        "lexicon_recall": 0.9371428571428572
+      },
+      "yoruba, hausa": {
+        "n_clips": 5,
+        "wer": 0.05970149253731343,
+        "rare_recall": 0.8823529411764706,
+        "everyday_recall": 0.96,
+        "lexicon_recall": 1.0
+      },
+      "zulu": {
+        "n_clips": 24,
+        "wer": 0.20496894409937888,
+        "rare_recall": 0.654320987654321,
+        "everyday_recall": 0.8879668049792531,
+        "lexicon_recall": 0.8253968253968254
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+sentinel-medgemma2",
+      "metric": "wer",
+      "diff": 0.2410196987253766,
+      "ci_lo": 0.18053883202889826,
+      "ci_hi": 0.30353445726116535,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+sentinel-medgemma2",
+      "metric": "rare_recall",
+      "diff": -0.1512409513960704,
+      "ci_lo": -0.16683493185259968,
+      "ci_hi": -0.1352201257861636,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+sentinel-medgemma2",
+      "metric": "everyday_recall",
+      "diff": -0.08400402414486918,
+      "ci_lo": -0.09412814917675061,
+      "ci_hi": -0.07419758232596918,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+sentinel-medgemma2",
+      "metric": "lexicon_recall",
+      "diff": -0.0821643286573146,
+      "ci_lo": -0.0982318271119843,
+      "ci_hi": -0.06534547402249602,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+stock-medgemma2",
+      "metric": "wer",
+      "diff": 0.14991309385863266,
+      "ci_lo": 0.09329531329970026,
+      "ci_hi": 0.21108820497717568,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+stock-medgemma2",
+      "metric": "rare_recall",
+      "diff": -0.07523267838676329,
+      "ci_lo": -0.0902687190190451,
+      "ci_hi": -0.061239919354838745,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+stock-medgemma2",
+      "metric": "everyday_recall",
+      "diff": -0.05945674044265592,
+      "ci_lo": -0.06866518128418075,
+      "ci_hi": -0.05015923566878977,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper+stock-medgemma2",
+      "metric": "lexicon_recall",
+      "diff": -0.05761523046092176,
+      "ci_lo": -0.07373737373737377,
+      "ci_hi": -0.0407006697578568,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-large-v3",
+      "metric": "wer",
+      "diff": 0.08140208574739283,
+      "ci_lo": 0.009272205460298777,
+      "ci_hi": 0.15280765521845563,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-large-v3",
+      "metric": "rare_recall",
+      "diff": -0.043174767321613294,
+      "ci_lo": -0.05877823408624239,
+      "ci_hi": -0.028437255413514273,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-large-v3",
+      "metric": "everyday_recall",
+      "diff": -0.05432595573440635,
+      "ci_lo": -0.06361664773314057,
+      "ci_hi": -0.04472644060744757,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-large-v3",
+      "metric": "lexicon_recall",
+      "diff": -0.03857715430861719,
+      "ci_lo": -0.055863110216406664,
+      "ci_hi": -0.02125398512221044,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "wer",
+      "diff": 0.24254055619930473,
+      "ci_lo": 0.1989833505230588,
+      "ci_hi": 0.2941304033540552,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "rare_recall",
+      "diff": -0.12823164426059985,
+      "ci_lo": -0.146690518783542,
+      "ci_hi": -0.10958164642375168,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "everyday_recall",
+      "diff": -0.08329979879275651,
+      "ci_lo": -0.09460968429601058,
+      "ci_hi": -0.0719991806636624,
+      "n_clips": 1000
+    },
+    {
+      "a": "medgemma2-stock-alone",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "lexicon_recall",
+      "diff": -0.05611222444889774,
+      "ci_lo": -0.07476635514018692,
+      "ci_hi": -0.038159958180867704,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper+stock-medgemma2",
+      "metric": "wer",
+      "diff": -0.09110660486674393,
+      "ci_lo": -0.1315477952056822,
+      "ci_hi": -0.047674418604651186,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper+stock-medgemma2",
+      "metric": "rare_recall",
+      "diff": 0.07600827300930713,
+      "ci_lo": 0.06485753052917231,
+      "ci_hi": 0.08747412008281574,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper+stock-medgemma2",
+      "metric": "everyday_recall",
+      "diff": 0.024547283702213263,
+      "ci_lo": 0.01834770403047925,
+      "ci_hi": 0.03066790161572497,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper+stock-medgemma2",
+      "metric": "lexicon_recall",
+      "diff": 0.024549098196392838,
+      "ci_lo": 0.014873574615765883,
+      "ci_hi": 0.034222445898339116,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "wer",
+      "diff": -0.15961761297798377,
+      "ci_lo": -0.22210246461162605,
+      "ci_hi": -0.10575793184488838,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "rare_recall",
+      "diff": 0.10806618407445712,
+      "ci_lo": 0.09575309944605648,
+      "ci_hi": 0.11949685534591192,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "everyday_recall",
+      "diff": 0.029678068410462832,
+      "ci_lo": 0.023645615085303717,
+      "ci_hi": 0.03613341568869666,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "lexicon_recall",
+      "diff": 0.04358717434869741,
+      "ci_lo": 0.03179334326875305,
+      "ci_hi": 0.0549343704423918,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "wer",
+      "diff": 0.0015208574739281333,
+      "ci_lo": -0.036990243560047736,
+      "ci_hi": 0.04320725315200452,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "rare_recall",
+      "diff": 0.023009307135470558,
+      "ci_lo": 0.007483870967741946,
+      "ci_hi": 0.038573315719947154,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "everyday_recall",
+      "diff": 0.0007042253521126751,
+      "ci_lo": -0.0077821011673152585,
+      "ci_hi": 0.00898082744702322,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+sentinel-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "lexicon_recall",
+      "diff": 0.02605210420841686,
+      "ci_lo": 0.010956175298804771,
+      "ci_hi": 0.04041399704287829,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "wer",
+      "diff": -0.06851100811123984,
+      "ci_lo": -0.13037249283667618,
+      "ci_hi": -0.0154383513796717,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "rare_recall",
+      "diff": 0.03205791106514999,
+      "ci_lo": 0.02486260141324259,
+      "ci_hi": 0.03947368421052633,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "everyday_recall",
+      "diff": 0.0051307847082495694,
+      "ci_lo": 0.002219084123461834,
+      "ci_hi": 0.00807722616233253,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-large-v3",
+      "metric": "lexicon_recall",
+      "diff": 0.019038076152304573,
+      "ci_lo": 0.010452961672473893,
+      "ci_hi": 0.027962085308056772,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "wer",
+      "diff": 0.09262746234067207,
+      "ci_lo": 0.05553100603918104,
+      "ci_hi": 0.13162178159218704,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "rare_recall",
+      "diff": -0.05299896587383657,
+      "ci_lo": -0.07008229360233609,
+      "ci_hi": -0.03602676273803396,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "everyday_recall",
+      "diff": -0.023843058350100588,
+      "ci_lo": -0.032984714400643544,
+      "ci_hi": -0.015407554671968193,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper+stock-medgemma2",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "lexicon_recall",
+      "diff": 0.0015030060120240218,
+      "ci_lo": -0.014084507042253502,
+      "ci_hi": 0.017106549364613866,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper-large-v3",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "wer",
+      "diff": 0.1611384704519119,
+      "ci_lo": 0.11310304620317738,
+      "ci_hi": 0.22165209221652094,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper-large-v3",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "rare_recall",
+      "diff": -0.08505687693898656,
+      "ci_lo": -0.10240168910002634,
+      "ci_hi": -0.06783479349186483,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper-large-v3",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "everyday_recall",
+      "diff": -0.028973843058350157,
+      "ci_lo": -0.037988941224657014,
+      "ci_hi": -0.020858403529883662,
+      "n_clips": 1000
+    },
+    {
+      "a": "whisper-large-v3",
+      "b": "whisper-medium-afrispeech-tuned",
+      "metric": "lexicon_recall",
+      "diff": -0.01753507014028055,
+      "ci_lo": -0.03379040156709112,
+      "ci_hi": -0.001474926253687281,
+      "n_clips": 1000
+    }
+  ],
+  "learning_curves": {
+    "fixer": [
+      {
+        "step": 25,
+        "loss": 1.0384539900626988
+      },
+      {
+        "step": 50,
+        "loss": 0.5528298044018447
+      },
+      {
+        "step": 75,
+        "loss": 0.5389676628843881
+      },
+      {
+        "step": 100,
+        "loss": 0.5733558658650145
+      },
+      {
+        "step": 125,
+        "loss": 0.5230997323896736
+      },
+      {
+        "step": 150,
+        "loss": 0.5419234725413844
+      },
+      {
+        "step": 175,
+        "loss": 0.45838188323774376
+      },
+      {
+        "step": 200,
+        "loss": 0.4632416452944744
+      },
+      {
+        "step": 225,
+        "loss": 0.46752129634376616
+      },
+      {
+        "step": 250,
+        "loss": 0.4856840150372591
+      },
+      {
+        "step": 275,
+        "loss": 0.4583028402063064
+      },
+      {
+        "step": 300,
+        "loss": 0.4995029378030449
+      },
+      {
+        "step": 325,
+        "loss": 0.529323831833899
+      },
+      {
+        "step": 350,
+        "loss": 0.48127861835440855
+      },
+      {
+        "step": 375,
+        "loss": 0.47696600810508244
+      },
+      {
+        "step": 400,
+        "loss": 0.47210910481167956
+      },
+      {
+        "step": 425,
+        "loss": 0.58697085657157
+      },
+      {
+        "step": 450,
+        "loss": 0.48858627321082165
+      },
+      {
+        "step": 475,
+        "loss": 0.47305075060226953
+      },
+      {
+        "step": 500,
+        "loss": 0.49449782795039937
+      },
+      {
+        "step": 525,
+        "loss": 0.4191525462362915
+      },
+      {
+        "step": 550,
+        "loss": 0.4210575876350049
+      },
+      {
+        "step": 575,
+        "loss": 0.5319966837821994
+      },
+      {
+        "step": 600,
+        "loss": 0.477782123585348
+      },
+      {
+        "step": 625,
+        "loss": 0.46121693837994826
+      },
+      {
+        "step": 650,
+        "loss": 0.49456785042129925
+      },
+      {
+        "step": 675,
+        "loss": 0.48203685219341424
+      },
+      {
+        "step": 700,
+        "loss": 0.43294506278209155
+      },
+      {
+        "step": 725,
+        "loss": 0.41354470762584244
+      },
+      {
+        "step": 750,
+        "loss": 0.4691352738475689
+      },
+      {
+        "step": 775,
+        "loss": 0.42443057420750846
+      },
+      {
+        "step": 800,
+        "loss": 0.460244045532454
+      },
+      {
+        "step": 825,
+        "loss": 0.46542973605588484
+      },
+      {
+        "step": 850,
+        "loss": 0.40876680798915915
+      },
+      {
+        "step": 875,
+        "loss": 0.4150907042284962
+      },
+      {
+        "step": 900,
+        "loss": 0.5421179467362527
+      },
+      {
+        "step": 925,
+        "loss": 0.43522872822810316
+      },
+      {
+        "step": 950,
+        "loss": 0.4346514997704071
+      },
+      {
+        "step": 975,
+        "loss": 0.48120141434978
+      },
+      {
+        "step": 1000,
+        "loss": 0.5283736174780642
+      },
+      {
+        "step": 1025,
+        "loss": 0.46842634280998025
+      },
+      {
+        "step": 1050,
+        "loss": 0.4640671672351891
+      },
+      {
+        "step": 1075,
+        "loss": 0.4801750654295029
+      },
+      {
+        "step": 1100,
+        "loss": 0.4059301875561505
+      },
+      {
+        "step": 1125,
+        "loss": 0.4223412073150394
+      },
+      {
+        "step": 1150,
+        "loss": 0.47201464862440845
+      },
+      {
+        "step": 1175,
+        "loss": 0.3808671238122133
+      },
+      {
+        "step": 1200,
+        "loss": 0.4609560833193245
+      },
+      {
+        "step": 1225,
+        "loss": 0.4573746493581712
+      },
+      {
+        "step": 1250,
+        "loss": 0.402746925893498
+      },
+      {
+        "step": 1275,
+        "loss": 0.4402745663535097
+      },
+      {
+        "step": 1300,
+        "loss": 0.4403820169110122
+      },
+      {
+        "step": 1325,
+        "loss": 0.46014860768815197
+      },
+      {
+        "step": 1350,
+        "loss": 0.43541475144689684
+      },
+      {
+        "step": 1375,
+        "loss": 0.4005212747032056
+      },
+      {
+        "step": 1400,
+        "loss": 0.4623459552741042
+      },
+      {
+        "step": 1425,
+        "loss": 0.38674518953655024
+      },
+      {
+        "step": 1450,
+        "loss": 0.4094399805074863
+      },
+      {
+        "step": 1475,
+        "loss": 0.3978971964714765
+      },
+      {
+        "step": 1500,
+        "loss": 0.38724908292582766
+      },
+      {
+        "step": 1525,
+        "loss": 0.4108815770768706
+      },
+      {
+        "step": 1550,
+        "loss": 0.41521770361250676
+      },
+      {
+        "step": 1575,
+        "loss": 0.3734886860454935
+      },
+      {
+        "step": 1600,
+        "loss": 0.3493549837507453
+      },
+      {
+        "step": 1625,
+        "loss": 0.3954219908901723
+      },
+      {
+        "step": 1650,
+        "loss": 0.42489841043530757
+      },
+      {
+        "step": 1675,
+        "loss": 0.358413558684706
+      },
+      {
+        "step": 1700,
+        "loss": 0.45103013528425434
+      },
+      {
+        "step": 1725,
+        "loss": 0.40811360682786474
+      },
+      {
+        "step": 1750,
+        "loss": 0.3971675489100744
+      },
+      {
+        "step": 1775,
+        "loss": 0.39145958357354177
+      },
+      {
+        "step": 1800,
+        "loss": 0.36575063039634187
+      },
+      {
+        "step": 1825,
+        "loss": 0.42492498910874926
+      },
+      {
+        "step": 1850,
+        "loss": 0.41138749456424195
+      },
+      {
+        "step": 1875,
+        "loss": 0.42255892946448514
+      },
+      {
+        "step": 1900,
+        "loss": 0.4160376971855749
+      },
+      {
+        "step": 1925,
+        "loss": 0.4005043343781472
+      },
+      {
+        "step": 1950,
+        "loss": 0.42015975286258256
+      },
+      {
+        "step": 1975,
+        "loss": 0.3911257871878297
+      },
+      {
+        "step": 2000,
+        "loss": 0.44375811330993203
+      },
+      {
+        "step": 2025,
+        "loss": 0.38053441276348166
+      },
+      {
+        "step": 2050,
+        "loss": 0.40667930342502584
+      },
+      {
+        "step": 2075,
+        "loss": 0.33488536857412327
+      },
+      {
+        "step": 2100,
+        "loss": 0.46111321541739014
+      },
+      {
+        "step": 2125,
+        "loss": 0.3781299949598542
+      },
+      {
+        "step": 2150,
+        "loss": 0.34692923505806905
+      },
+      {
+        "step": 2175,
+        "loss": 0.30893243194444947
+      },
+      {
+        "step": 2200,
+        "loss": 0.4658794918610147
+      },
+      {
+        "step": 2225,
+        "loss": 0.356518144349393
+      },
+      {
+        "step": 2250,
+        "loss": 0.38473574239640584
+      }
+    ]
+  },
+  "checkpoints": {
+    "fixer": [
+      {
+        "tag": "third",
+        "step": 750,
+        "of": 2250,
+        "model": null
+      },
+      {
+        "tag": "two_thirds",
+        "step": 1500,
+        "of": 2250,
+        "model": null
+      },
+      {
+        "tag": "final",
+        "step": 2250,
+        "of": 2250,
+        "model": null
+      }
+    ]
+  },
+  "meta": {
+    "models": [
+      "medgemma2-stock-alone",
+      "whisper+sentinel-medgemma2",
+      "whisper+stock-medgemma2",
+      "whisper-large-v3",
+      "whisper-medium-afrispeech-tuned"
+    ],
+    "n_refs": 1000,
+    "n_clips": 1000,
+    "n_accents": 90,
+    "lexicon_size": 2387,
+    "rare_zipf_below": 4.0,
+    "bootstrap": 2000,
+    "seed": 0,
+    "common_clips_only": true,
+    "notes": "Recall counts reference word occurrences found anywhere in the hypothesis (multiset). CIs: 95% percentile bootstrap over clips. paired.diff = a - b on clips both models scored. auroc: lexicon words only; higher min token log-prob should mean right; deleted words excluded; null when the model has no token log-probs."
+  }
+}
