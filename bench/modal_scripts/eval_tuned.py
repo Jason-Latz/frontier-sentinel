@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from modal_scripts.common import app
-from modal_scripts.eval_stock import run_stock_eval
+from modal_scripts.eval_stock import run_tasks_parallel
 from modal_scripts.finetune_lora import LORA_OUTPUT_DIR
 
 
@@ -30,14 +30,12 @@ def eval_tuned_main(
     out_dir = Path(results_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    tuned_bundle = run_stock_eval.remote(
+    tuned_results, tuned_preds = run_tasks_parallel(
         selected,
         smoke_test=smoke_test,
         lora_adapter_path=adapter_path,
         model_label="medgemma-2-e4b-tuned",
     )
-    tuned_results = tuned_bundle["results"]
-    tuned_preds = tuned_bundle["predictions"]
     for task_name, payload in tuned_results.items():
         path = out_dir / f"{payload['model_id']}_{task_name}.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

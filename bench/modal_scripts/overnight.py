@@ -29,9 +29,9 @@ def train_then_eval(epochs: int = 1, max_steps: int = -1) -> dict[str, Any]:
         lora_adapter_path=LORA_OUTPUT_DIR,
         model_label="medgemma-2-e4b-tuned",
     )
-    for task, payload in tuned.items():
+    for task, payload in tuned["results"].items():
         print(f"TUNED {task}: {payload['metric']}={payload['value']}")
-    return {"train": summary, "tuned": tuned}
+    return {"train": summary, "tuned": tuned["results"]}
 
 
 @app.local_entrypoint()

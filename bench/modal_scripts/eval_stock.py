@@ -35,7 +35,7 @@ from modal_scripts.common import (
 @app.function(
     image=image,
     gpu=GPU_TYPE,
-    timeout=3600,
+    timeout=4 * 3600,  # one task per container; AfriMed-QA (712 items, sequential generate) alone exceeded 1 h
     secrets=[modal.Secret.from_name(HF_SECRET_NAME)],
     volumes={VOLUME_MOUNT: volume},
 )
@@ -44,6 +44,7 @@ def run_stock_eval(
     smoke_test: bool = False,
     lora_adapter_path: str | None = None,
     model_label: str = "medgemma-2-e4b-stock",
+    limit: int | None = None,
 ) -> dict[str, Any]:
     """Run MedGemma 2 E4B evaluation on selected held-out tasks and return Contract 3 dicts + predictions."""
     from frontier_bench.followups import (
@@ -97,6 +98,7 @@ def run_stock_eval(
         res.write(results_dir)
         pred_records = build_afrimedqa_prediction_records(items, preds)
         write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
+        volume.commit()
         outputs[res.task] = res.to_dict()
         predictions_by_task[res.task] = pred_records
 
@@ -113,6 +115,7 @@ def run_stock_eval(
         res.write(results_dir)
         pred_records = build_iyawobench_prediction_records(items, preds)
         write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
+        volume.commit()
         outputs[res.task] = res.to_dict()
         predictions_by_task[res.task] = pred_records
 
@@ -132,6 +135,7 @@ def run_stock_eval(
         res.write(results_dir)
         pred_records = build_followup_prediction_records(items, preds)
         write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
+        volume.commit()
         outputs[res.task] = res.to_dict()
         predictions_by_task[res.task] = pred_records
 
@@ -139,6 +143,8 @@ def run_stock_eval(
         speech_rows = load_afrispeech_dialog_metadata(cache_dir=cache_root / "afrispeech_dialog")
         speech_splits = build_afrispeech_medical_splits(speech_rows)
         segs = speech_splits.test_segments[:1] if smoke_test else speech_splits.test_segments
+        if limit:  # evenly spaced across the held-out conversations
+            segs = segs[:: max(1, len(segs) // limit)][:limit]
         audio_map = ensure_afrispeech_audio(
             [s.file_name for s in segs], cache_root / "afrispeech_dialog/audio"
         )
@@ -158,6 +164,7 @@ def run_stock_eval(
         res.write(results_dir)
         pred_records = build_speech_prediction_records(segs, hyps)
         write_predictions_jsonl(results_dir, model_label, res.task, pred_records)
+        volume.commit()
         outputs[res.task] = res.to_dict()
         predictions_by_task[res.task] = pred_records
 
@@ -171,7 +178,7 @@ def run_stock_eval(
     timeout=1800,
     volumes={VOLUME_MOUNT: volume},
 )
-def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
+def run_whisper_baseline(smoke_test: bool = False, limit: int | None = None) -> dict[str, Any]:
     """Evaluate Whisper large-v3 baseline on the exact same AfriSpeech-Dialog held-out segments."""
     import torch
     from transformers import pipeline
@@ -193,6 +200,8 @@ def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
     speech_rows = load_afrispeech_dialog_metadata(cache_dir=cache_root / "afrispeech_dialog")
     speech_splits = build_afrispeech_medical_splits(speech_rows)
     segs = speech_splits.test_segments[:1] if smoke_test else speech_splits.test_segments
+    if limit:  # same evenly spaced clips as run_stock_eval
+        segs = segs[:: max(1, len(segs) // limit)][:limit]
     audio_map = ensure_afrispeech_audio(
         [s.file_name for s in segs], cache_root / "afrispeech_dialog/audio"
     )
@@ -229,6 +238,28 @@ def run_whisper_baseline(smoke_test: bool = False) -> dict[str, Any]:
     return {"result": res.to_dict(), "predictions": pred_records}
 
 
+def run_tasks_parallel(
+    selected: list[str],
+    smoke_test: bool = False,
+    lora_adapter_path: str | None = None,
+    model_label: str = "medgemma-2-e4b-stock",
+) -> tuple[dict[str, Any], dict[str, list[dict[str, Any]]]]:
+    """Run each task in its own GPU container at the same time, then merge the bundles."""
+    calls = [
+        run_stock_eval.spawn(
+            [t], smoke_test=smoke_test, lora_adapter_path=lora_adapter_path, model_label=model_label
+        )
+        for t in selected
+    ]
+    results: dict[str, Any] = {}
+    preds: dict[str, list[dict[str, Any]]] = {}
+    for call in calls:
+        bundle = call.get()
+        results.update(bundle["results"])
+        preds.update(bundle["predictions"])
+    return results, preds
+
+
 @app.local_entrypoint()
 def main(
     tasks: str = "all",
@@ -246,9 +277,12 @@ def main(
     out_dir = Path(results_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    stock_bundle = run_stock_eval.remote(selected, smoke_test=smoke_test)
-    stock_results = stock_bundle["results"]
-    stock_preds = stock_bundle["predictions"]
+    stock_results, stock_preds = run_tasks_parallel(selected, smoke_test=smoke_test)
+    whisper_call = (
+        run_whisper_baseline.spawn(smoke_test=smoke_test)
+        if include_whisper and "speech" in selected
+        else None
+    )
     for task_name, payload in stock_results.items():
         path = out_dir / f"{payload['model_id']}_{task_name}.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -260,7 +294,7 @@ def main(
             print(f"Wrote {pred_path} ({len(stock_preds[task_name])} items)")
 
     if include_whisper and "speech" in selected:
-        whisper_bundle = run_whisper_baseline.remote(smoke_test=smoke_test)
+        whisper_bundle = whisper_call.get()
         whisper_payload = whisper_bundle["result"]
         wpath = out_dir / f"{whisper_payload['model_id']}_{whisper_payload['task']}.json"
         wpath.write_text(json.dumps(whisper_payload, indent=2) + "\n", encoding="utf-8")
