@@ -2,6 +2,12 @@
 
 One page for Jason. Read this first in the morning; HQ updates it when overnight results land.
 
+## Drug-name lines, 1:05 pm (Claude)
+Live /consult, macOS `say`: Whisper "artem otherlu mephentrine" -> Sentinel "artemether-lumefantrine"; "bethamethasone" -> "betamethasone";
+"Dwekutu" -> "Gueckedou"; "Miliandao"/"Meliandao" -> "Meliandou". Cotrimoxazole, metronidazole, ceftriaxone, paracetamol were right in both.
+Sync latency on reconnect ~28 s = server Whisper + fixer + record rebuild (expected). Repo made public at Jason's request (secret scan clean).
+Sonnet agent wrote docs/technical-merit.md (commit a9bfe60).
+
 ## Demo line test, 12:55 pm (Claude)
 Live /consult with macOS `say` (Samantha): Whisper got every medical word right in clear US English (convulsions, artesunate,
 amoxicillin, ceftriaxone, hematemesis), so the fixer only had place names to fix: Dwekudu -> Gueckedou, Miliandau -> Meliandou,
