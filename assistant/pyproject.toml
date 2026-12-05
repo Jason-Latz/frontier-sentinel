@@ -1,0 +1,19 @@
+[project]
+name = "frontier-assistant"
+version = "0.1.0"
+description = "Frontier Sentinel /consult assistant endpoint (contract 2) on MedGemma 2 E4B, served from Modal"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "uvicorn>=0.30"]
+deploy = ["modal>=1.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
