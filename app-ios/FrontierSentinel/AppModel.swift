@@ -53,8 +53,18 @@ struct FollowUp: Identifiable, Hashable {
     var state: State = .open
 }
 
+/// A finished case kept on the phone so the worker can reopen it from the home screen.
+struct PastCase: Identifiable {
+    let id = UUID()
+    var turns: [Turn]
+    var followUps: [FollowUp]
+    var record: CaseRecord?
+    var date = Date()
+}
+
 @MainActor
 final class AppModel: ObservableObject {
+    @Published var pastCases: [PastCase] = []
     @Published var turns: [Turn] = []
     @Published var followUps: [FollowUp] = []
     @Published var record: CaseRecord?
@@ -215,12 +225,24 @@ final class AppModel: ObservableObject {
         Task { await send(req) }
     }
 
+    /// Back to the home screen; the open case moves to Past patients.
     func newCase() {
+        if !turns.isEmpty || record != nil {
+            pastCases.insert(PastCase(turns: turns, followUps: followUps, record: record), at: 0)
+        }
         speaker.stop()
         lastAnswerOnDevice = false
         answeredOnPhone = false
         editedFields = []
         turns = []; followUps = []; record = nil; errorMessage = nil
+        scrollAnchor = "top"
+    }
+
+    func openPast(_ c: PastCase) {
+        guard recordingTarget == nil, !consultInProgress else { return }
+        newCase()
+        pastCases.removeAll { $0.id == c.id }
+        turns = c.turns; followUps = c.followUps; record = c.record
         scrollAnchor = "top"
     }
 

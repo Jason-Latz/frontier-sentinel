@@ -87,15 +87,28 @@ struct ContentView: View {
             .background(Theme.background.ignoresSafeArea())
             .overlay {
                 if showIntro {
-                    talkBar
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Theme.background.ignoresSafeArea())
+                    VStack(spacing: 24) {
+                        Spacer(minLength: 0)
+                        talkBar
+                        Spacer(minLength: 0)
+                        if !model.pastCases.isEmpty && !isRecording { pastPatients }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.background.ignoresSafeArea())
                 }
             }
             .safeAreaInset(edge: .bottom) { if !showIntro { talkBar } }
             .navigationTitle("Sentinel")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                if !showIntro {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { model.newCase() } label: { Image(systemName: "house") }
+                            .disabled(isRecording || model.consultInProgress)
+                            .accessibilityLabel("Home")
+                            .accessibilityIdentifier("homeButton")
+                    }
+                }
                 if !online {
                     ToolbarItem(placement: .topBarTrailing) {
                         Label("No signal", systemImage: "airplane")
@@ -189,6 +202,51 @@ struct ContentView: View {
         .padding(.top, 24)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("introText")
+    }
+
+    private var pastPatients: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Past patients")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
+            ScrollView {
+                VStack(spacing: 8) {
+                    ForEach(model.pastCases) { c in
+                        Button { model.openPast(c) } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(pastTitle(c)).font(.headline).foregroundStyle(.primary)
+                                    Text(pastDetail(c)).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                                }
+                                Spacer(minLength: 0)
+                                Text(c.date, style: .time).font(.footnote).foregroundStyle(.secondary)
+                            }
+                            .padding(12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Theme.accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .frame(maxHeight: 220)
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
+        .accessibilityIdentifier("pastPatients")
+    }
+
+    private func pastTitle(_ c: PastCase) -> String {
+        var parts: [String] = []
+        if let a = c.record?.patient?.ageYears { parts.append(a < 1 ? "Infant" : "\(Int(a)) y") }
+        if let v = c.record?.village?.name, !v.isEmpty { parts.append(v) }
+        return parts.isEmpty ? "Patient" : parts.joined(separator: " · ")
+    }
+
+    private func pastDetail(_ c: PastCase) -> String {
+        if let s = c.record?.symptoms, !s.isEmpty { return s.joined(separator: ", ") }
+        return c.turns.first?.text ?? ""
     }
 
     private var answeringQuestion: String? {
