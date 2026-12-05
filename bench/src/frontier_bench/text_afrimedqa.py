@@ -294,6 +294,23 @@ def build_clean_afrimedqa_splits(
         test_items.extend(bucket[:n_test])
         train_items.extend(bucket[n_test:])
 
+    # Drop held-out items that near-duplicate any LoRA train item (paraphrases across the split).
+    train_shingle_index: dict[Any, list[set[Any]]] = defaultdict(list)
+    for x in train_items:
+        sh = word_shingles(x.question, k=5)
+        for g in sh:
+            train_shingle_index[g].append(sh)
+    kept_test: list[AfriMedQAItem] = []
+    removed_near_dup_cross_split = 0
+    for x in test_items:
+        sh = word_shingles(x.question, k=5)
+        hits = {id(t): t for g in sh for t in train_shingle_index.get(g, ())}
+        if any(jaccard_similarity(sh, t) >= jaccard_threshold for t in hits.values()):
+            removed_near_dup_cross_split += 1
+            continue
+        kept_test.append(x)
+    test_items = kept_test
+
     # Hard zero-overlap assertions
     train_ids = {x.sample_id for x in train_items}
     test_ids = {x.sample_id for x in test_items}
@@ -317,6 +334,7 @@ def build_clean_afrimedqa_splits(
         "removed_exact_overlap_with_official_train": removed_train_overlap,
         "removed_near_dup_with_official_train": removed_near_dup_train,
         "removed_internal_duplicates": removed_internal_dup,
+        "removed_test_near_dup_of_lora_train": removed_near_dup_cross_split,
         "clean_expert_single_answer_mcq_total": len(candidates),
         "lora_train_count": len(train_items),
         "heldout_test_count": len(test_items),
