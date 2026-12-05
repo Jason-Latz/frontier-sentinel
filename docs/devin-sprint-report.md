@@ -42,19 +42,22 @@ Gates run by this session on merged `main` (`1b9de68`):
 | [#35](https://github.com/Jason-Latz/frontier-sentinel/pull/35) | wave 3 README | Judge-facing top section and screenshot strip (merge conflict with #34 resolved, both kept) |
 | [#36](https://github.com/Jason-Latz/frontier-sentinel/pull/36) | wave 2 demo | RUNBOOK aligned with merged code; seed village regression test |
 | [#37](https://github.com/Jason-Latz/frontier-sentinel/pull/37) | wave 3 results | Projector-ready recall hero chart |
+| [#39](https://github.com/Jason-Latz/frontier-sentinel/pull/39) | wave 3 workflows | `docs/workflows-qa.md` walkthroughs; FHIR no longer duplicates a repeated finding |
+| [#40](https://github.com/Jason-Latz/frontier-sentinel/pull/40) | wave 2 app QA | Edited records sync straight to `/records`, so Review-card edits reach the map; event without a date; one recording at a time |
+| [#41](https://github.com/Jason-Latz/frontier-sentinel/pull/41) | wave 2 app polish | Dynamic Type, native Settings form, reduced motion, haptics |
 
 All merges are merge commits; no squash. No PR changed `docs/contracts.md`, the fixer prompt, on-device model code or live URLs.
 
 ## What is open
 
-- Branch `devin/wave2-app-qa` (no PR yet when written): fixes the Review-card edit loss below, blocks a second recording while an answer is sending, keeps an event without a date. Reviewed the diff; it touches `RecordSync.swift`, not on-device model code.
-- Branch `devin/wave2-map-polish` (no PR yet when written): projector polish, keeps the open case across reloads. Dashboard tests 9/9 with main merged in.
+- Branch `devin/wave2-map-polish` (no PR yet at 11:50): projector polish, keeps the open case across reloads. Dashboard tests 9/9 with main merged in.
 - Follow-up fixes requested on merged PRs and not yet delivered: server save failure ([#22](https://github.com/Jason-Latz/frontier-sentinel/pull/22)), map reconnect ([#21](https://github.com/Jason-Latz/frontier-sentinel/pull/21)), all-empty Whisper drafts test ([#19](https://github.com/Jason-Latz/frontier-sentinel/pull/19)), e2e live reset guard ([#32](https://github.com/Jason-Latz/frontier-sentinel/pull/32)).
 
 ## What is risky for the 12:45 demo
 
 Demo path (iPhone to `/consult` to map, offline queue, alert):
-- **Review-card edits can be lost (app, [#30](https://github.com/Jason-Latz/frontier-sentinel/pull/30)).** A record that still has its first recording goes through `/consult`, and the server rebuilds the fields. Until `devin/wave2-app-qa` lands, do not edit fields on stage before sending.
+- **Edited case has no transcript diff ([#40](https://github.com/Jason-Latz/frontier-sentinel/pull/40)).** Edited records now skip `/consult` so the edits survive, which means no `transcript_draft`. Show the Whisper vs Sentinel diff on a case you did not edit.
+- **Rebuild the app.** #40 and #41 changed the iPhone app after #30. Install the build from current `main` before the demo.
 - **e2e wipes the live map ([#32](https://github.com/Jason-Latz/frontier-sentinel/pull/32)).** `e2e/` targets the live dashboard by default and its teardown calls `POST /reset`. Do not run it after 12:15, or set `E2E_BASE_URL` to a local server or `E2E_SKIP_RESET=1`.
 - **Feed reconnects every 45 s ([#21](https://github.com/Jason-Latz/frontier-sentinel/pull/21), [#22](https://github.com/Jason-Latz/frontier-sentinel/pull/22)).** The browser reconnects on its own (`retry: 1000`), but a reconnect can briefly show "Live feed unavailable", and a case that arrives during the gap appears without the arrival animation. Reload the map if it sticks.
 - **Modal Dict save failure rejects the record ([#22](https://github.com/Jason-Latz/frontier-sentinel/pull/22)).** A failed save returns 503 and drops the record from memory. The app keeps it queued and retries, so it shows up late rather than never.
