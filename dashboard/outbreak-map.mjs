@@ -19,7 +19,7 @@ export function traceLink(path, { from, control, to }, t = 1) {
 }
 
 export function createOutbreakMap(onSelect) {
-  const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 16, zoomSnap: .25 });
+  const map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 7, maxZoom: 16, zoomSnap: 0, zoomDelta: .5, wheelPxPerZoomLevel: 25, wheelDebounceTime: 10 });
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)');
   L.control.zoom({ position: "bottomright" }).addTo(map);
