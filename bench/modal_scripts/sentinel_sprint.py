@@ -40,6 +40,8 @@ DEV = ["dev_0", "dev_1", "dev_2"]
 TRAIN_SHARDS = [f"train_{i}" for i in range(16)]
 N_TRAIN = 3000
 N_SYNTH = 1000
+CLINICAL_PROMPT = ("A clinical consultation between a doctor and a patient in Nigeria about symptoms, "
+                   "medical history, medications and treatment.")
 TWO_DRAFT_PROMPT = (
     "Two speech recognizers produced these draft transcripts of the audio:\n"
     "Recognizer A: \"{a}\"\nRecognizer B: \"{b}\"\n"
@@ -96,7 +98,8 @@ def asr(model: str, jobs: list, part: str, tag: str) -> int:
     if not todo:
         return 0
     jobs = todo
-    if model == "robello":
+    gen = dict(WHISPER_DECODE)
+    if model in ("robello", "robello_prompt"):
         from peft import PeftModel
 
         base = AutoModelForSpeechSeq2Seq.from_pretrained(WHISPER_BASE[0], revision=WHISPER_BASE[1],
@@ -108,8 +111,13 @@ def asr(model: str, jobs: list, part: str, tag: str) -> int:
         net.eval()
         pipe = pipeline("automatic-speech-recognition", model=net, tokenizer=proc.tokenizer,
                         feature_extractor=proc.feature_extractor, dtype=torch.float16, device=0)
+        if model == "robello_prompt":  # generic clinical context, written before looking at any Dialog error
+            gen["prompt_ids"] = proc.get_prompt_ids(CLINICAL_PROMPT, return_tensors="pt").to("cuda")
     elif model == "medium":
         pipe = pipeline("automatic-speech-recognition", model=COMMUNITY_WHISPER, dtype=torch.float16, device="cuda")
+    elif model == "large":
+        pipe = pipeline("automatic-speech-recognition", model=WHISPER_BASE[0], revision=WHISPER_BASE[1],
+                        dtype=torch.float16, device="cuda")
     else:
         raise ValueError(model)
     d.mkdir(parents=True, exist_ok=True)
@@ -119,9 +127,10 @@ def asr(model: str, jobs: list, part: str, tag: str) -> int:
         if ids is not None:
             keep = set(ids)
             clips = [(m, w) for m, w in clips if m["id"] in keep]
-        outs = pipe([{"raw": w, "sampling_rate": 16000} for _, w in clips], batch_size=16,
-                    generate_kwargs=WHISPER_DECODE)
-        rows = [{"id": m["id"], "hyp": o["text"].strip()} for (m, _), o in zip(clips, outs, strict=True)]
+        outs = pipe([{"raw": w, "sampling_rate": 16000} for _, w in clips], batch_size=1 if "prompt_ids" in gen else 16,
+                    generate_kwargs=gen)
+        rows = [{"id": m["id"], "hyp": o["text"].replace(CLINICAL_PROMPT, "").strip()}
+                for (m, _), o in zip(clips, outs, strict=True)]
         (d / f"{shard}.{part}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         volume.commit()
         total += len(rows)
@@ -301,7 +310,7 @@ def _examples(items: list[list[str]], tag_a: str, tag_b: str | None) -> list[tup
 @app.function(image=image, volumes={VOLUME_MOUNT: volume}, secrets=[hf], gpu=GPU, timeout=5400, memory=65536,
               single_use_containers=True)
 def train(name: str, items: list[list[str]], tag_a: str, tag_b: str | None = None, lr: float = 5e-5,
-          accum: int = 8, wall_seconds: int = 3000) -> dict:
+          accum: int = 8, wall_seconds: int = 3000, epochs: int = 1, init: str = "") -> dict:
     """Warm-start last night's winning fixer (fresh optimizer) on new drafts."""
     import torch
 
@@ -310,9 +319,9 @@ def train(name: str, items: list[list[str]], tag_a: str, tag_b: str | None = Non
     if done.exists():
         return json.loads(done.read_text())
     torch.manual_seed(3)
-    data = _examples(items, tag_a, tag_b)
+    data = _examples(items, tag_a, tag_b) * epochs
     random.Random(3).shuffle(data)
-    model, proc = _load_fixer(WINNER, trainable=True)
+    model, proc = _load_fixer(init or WINNER, trainable=True)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.01)
     total = len(data) // accum
@@ -351,7 +360,7 @@ def train(name: str, items: list[list[str]], tag_a: str, tag_b: str | None = Non
                 break
     d = out / "final"
     model.save_pretrained(str(d))
-    meta = {"name": name, "step": step, "of": total, "examples": step * accum, "init": WINNER,
+    meta = {"name": name, "step": step, "of": total, "examples": step * accum, "init": init or WINNER,
             "tag_a": tag_a, "tag_b": tag_b, "lr": lr, "minutes": round((time.time() - t0) / 60, 1)}
     (d / "meta.json").write_text(json.dumps(meta))
     volume.commit()
@@ -405,7 +414,10 @@ def score_systems(split: str, systems: dict[str, str], baseline: str, out_name: 
     clinical = set(json.loads(Path("/root/src/frontier_bench/assets/lexicons.json").read_text())["medical_terms"])
     scored, missing = {}, {}
     for name, rel in systems.items():
-        rows = read_predictions(Path(ROOT) / rel, {}, split)
+        if split in ("test", "dev"):
+            rows = read_predictions(Path(ROOT) / rel, {}, split)
+        else:
+            rows = unique_rows([{"id": k, "hyp": v} for k, v in _draft_map(rel, split).items()])
         if set(rows) != set(refs):
             missing[name] = len(set(refs) - set(rows))
             continue
@@ -584,3 +596,283 @@ def sprint_smoke() -> None:
 def sprint_launch() -> None:
     call = coordinate.spawn(smoke=False)
     print("coordinator:", call.object_id)
+
+
+# ---------------------------------------------------------------- independent benchmark: AfriSpeech-Dialog
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=3600, cpu=4, memory=32768)
+def dialog_prepare() -> dict:
+    """All timestamped medical AfriSpeech-Dialog conversations as <=28 s segments, shard 'dialog_0'.
+    Neither the speech fixer nor robello's adapter was trained on AfriSpeech-Dialog by us."""
+    from modal_scripts.common import ensure_afrispeech_audio, load_audio_segment
+    from frontier_bench.speech_afrispeech import build_afrispeech_medical_splits, load_afrispeech_dialog_metadata
+
+    volume.reload()
+    if (Path(ROOT) / "data" / "dialog_0.json").exists():
+        return {"segments": len(_meta_ids("dialog_0")), "reused": True}
+    cache = Path(VOLUME_MOUNT) / "cache"
+    splits = build_afrispeech_medical_splits(load_afrispeech_dialog_metadata(cache_dir=cache / "afrispeech_dialog"))
+    segs = list(splits.test_segments) + list(splits.train_segments)
+    audio = ensure_afrispeech_audio(sorted({x.file_name for x in segs}), cache / "afrispeech_dialog/audio")
+    items = []
+    for k, x in enumerate(segs):
+        wav = load_audio_segment(audio[x.file_name], x.start_sec, x.end_sec)
+        items.append({"id": f"dlg{k}", "speaker": x.file_name, "accent": x.accent, "domain": "dialog_medical",
+                      "ref": x.text, "src": "afrispeech-dialog",
+                      "held_out_split": x in splits.test_segments, "wav": wav})
+    _write_shard("dialog_0", items)
+    volume.commit()
+    return {"segments": len(items), "conversations": len({x.file_name for x in segs}),
+            "minutes": round(sum(x.end_sec - x.start_sec for x in segs) / 60, 1)}
+
+
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=3 * 3600, cpu=1)
+def dialog_run() -> dict:
+    prep = dialog_prepare.remote()
+    _sprint_status(dialog_prepare=prep)
+    sh = "dialog_0"
+    drafts = _wait({m: asr.spawn(m, [[sh, None]], "all", f"draft_{m}_dialog") for m in ("robello", "medium", "large")},
+                   "dialog_drafts")
+    fixes = _wait({m: fix.spawn(f"sprint-dialog-{m}-fixer", sh, WINNER, f"draft_{m}_dialog")
+                   for m in ("robello", "medium", "large")}, "dialog_fixes")
+    systems = {f"{m}_alone": f"draft_{m}_dialog" for m in ("robello", "medium", "large")}
+    systems.update({f"{m}_plus_fixer": f"eval/sprint-dialog-{m}-fixer" for m in ("robello", "medium", "large")})
+    report = score_systems.remote(sh, systems, "robello_alone", "dialog_scores")
+    _sprint_status(dialog_scored=True)
+    return {"prep": prep, "drafts": drafts, "fixes": fixes, "models": report["models"]}
+
+
+@app.local_entrypoint()
+def sprint_dialog() -> None:
+    print("dialog coordinator:", dialog_run.spawn().object_id)
+
+
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=1800, cpu=4, memory=32768)
+def dialog_split() -> dict:
+    """Split dialog_0 into the standard held-out conversations (dialog_test) and the rest (dialog_train)."""
+    volume.reload()
+    clips = _read_shard("dialog_0")
+    drafts = _draft_map("draft_robello_dialog", "dialog_0")
+    out = {}
+    for name, held in (("dialog_test", True), ("dialog_train", False)):
+        if (Path(ROOT) / "data" / f"{name}.json").exists():
+            out[name] = len(_meta_ids(name))
+            continue
+        items = [{**m, "wav": w} for m, w in clips if bool(m.get("held_out_split")) == held]
+        ids = [it["id"] for it in items]
+        _write_shard(name, items)
+        d = Path(ROOT) / "draft_robello_dialog"
+        (d / f"{name}.all.jsonl").write_text("".join(json.dumps({"id": i, "hyp": drafts[i]}) + "\n" for i in ids))
+        out[name] = len(ids)
+    volume.commit()
+    return out
+
+
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=3 * 3600, cpu=1)
+def dialog_finetune_run() -> dict:
+    split = dialog_split.remote()
+    _sprint_status(dialog_split=split)
+    items = [["dialog_train", i] for i in _meta_ids("dialog_train")]
+    t4 = train.remote("t4_dialog", items, "draft_robello_dialog", None, 5e-5, 8, 1500, 3)
+    _sprint_status(t4=t4)
+    fixes = _wait({"t4": fix.spawn("sprint-t4-dialog", "dialog_test", f"{SPRINT}/ckpt/t4_dialog/final",
+                                   "draft_robello_dialog"),
+                   "frozen": fix.spawn("sprint-dialogtest-frozen", "dialog_test", WINNER, "draft_robello_dialog")},
+                  "dialog_t4_fixes")
+    report = score_systems.remote("dialog_test", {"robello_alone": "draft_robello_dialog",
+                                                  "robello_plus_frozen_fixer": "eval/sprint-dialogtest-frozen",
+                                                  "robello_plus_t4_dialog_fixer": "eval/sprint-t4-dialog"},
+                                  "robello_alone", "dialog_test_scores")
+    _sprint_status(dialog_t4_scored=True)
+    return {"split": split, "t4": t4, "models": report["models"]}
+
+
+@app.local_entrypoint()
+def sprint_dialog_t4() -> None:
+    print("dialog T4 coordinator:", dialog_finetune_run.spawn().object_id)
+
+
+def _ckpt_ready(name: str) -> bool:
+    volume.reload()
+    return (Path(SPRINT) / "ckpt" / name / "final" / "meta.json").exists()
+
+
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=2 * 3600, cpu=1)
+def dialog_push() -> dict:
+    """Queue: score every new fixer on all 215 Dialog segments the moment its checkpoint exists."""
+    sh = "dialog_0"
+    calls = {"prompt_drafts": asr.spawn("robello_prompt", [[sh, None]], "all", "draft_robello_prompt_dialog")}
+    pending = {"t1_robello": ("draft_robello_dialog", None),
+               "t2_robello_outbreak": ("draft_robello_dialog", None),
+               "t3_two_draft": ("draft_robello_dialog", "draft_medium_dialog")}
+    deadline = time.time() + 75 * 60
+    prompt_fixed = False
+    while (pending or not prompt_fixed) and time.time() < deadline:
+        for name in list(pending):
+            if _ckpt_ready(name):
+                a, b = pending.pop(name)
+                calls[name] = fix.spawn(f"sprint-dialog-{name}", sh, f"{SPRINT}/ckpt/{name}/final", a, b)
+        if not prompt_fixed and calls["prompt_drafts"].object_id:
+            try:
+                calls["prompt_drafts"].get(timeout=1)
+                calls["prompt_frozen"] = fix.spawn("sprint-dialog-prompt-frozen", sh, WINNER,
+                                                   "draft_robello_prompt_dialog")
+                prompt_fixed = True
+            except TimeoutError:
+                pass
+            except Exception as e:
+                _sprint_status(prompt_error=repr(e)[:400])
+                prompt_fixed = True
+        _sprint_status(dialog_push_pending=list(pending))
+        time.sleep(20)
+    done = _wait(calls, "dialog_push")
+    systems = {"robello_alone": "draft_robello_dialog", "robello_plus_fixer": "eval/sprint-dialog-robello-fixer",
+               "robello_prompt_alone": "draft_robello_prompt_dialog",
+               "robello_prompt_plus_fixer": "eval/sprint-dialog-prompt-frozen"}
+    systems.update({n: f"eval/sprint-dialog-{n}" for n in ("t1_robello", "t2_robello_outbreak", "t3_two_draft")})
+    report = score_systems.remote(sh, systems, "robello_alone", "dialog_push_scores")
+    _sprint_status(dialog_push_scored=True)
+    return {"done": done, "models": report["models"], "incomplete": report["incomplete"]}
+
+
+@app.local_entrypoint()
+def sprint_dialog_push() -> None:
+    print("dialog push coordinator:", dialog_push.spawn().object_id)
+
+
+# ---------------------------------------------------------------- long Dialog segments
+# _read_shard keeps only the first 29 s of each clip. A few Dialog segments are longer, so every system lost their
+# tail. Cut those segments into windows under 28 s at the quietest point (model-independent), transcribe and fix each
+# window, and stitch the windows back together locally. Every system, baselines included, gets the same windows.
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=1800, cpu=4)
+def dialog_windows(max_s: float = 28.0, min_s: float = 18.0) -> dict:
+    import numpy as np
+
+    import librosa
+    from modal_scripts.common import ensure_afrispeech_audio
+    from frontier_bench.speech_afrispeech import build_afrispeech_medical_splits, load_afrispeech_dialog_metadata
+
+    volume.reload()
+    d = Path(ROOT) / "data"
+    if (d / "dialog_long.json").exists() and _meta_ids("dialog_long"):
+        return {"windows": len(_meta_ids("dialog_long")), "reused": True}
+    cache = Path(VOLUME_MOUNT) / "cache"
+    splits = build_afrispeech_medical_splits(load_afrispeech_dialog_metadata(cache_dir=cache / "afrispeech_dialog"))
+    segs = list(splits.test_segments) + list(splits.train_segments)  # same order as dialog_prepare
+    meta = json.loads((d / "dialog_0.json").read_text())
+    assert len(meta) == len(segs) and all(m["ref"] == x.text for m, x in zip(meta, segs))
+    audio = ensure_afrispeech_audio(sorted({x.file_name for x in segs}), cache / "afrispeech_dialog/audio")
+    items, lengths = [], {}
+    if True:
+        for k, (m, x) in enumerate(zip(meta, segs)):
+            if x.end_sec - x.start_sec <= 29:
+                continue
+            w, _ = librosa.load(str(audio[x.file_name]), sr=16000, mono=True, offset=x.start_sec,
+                                duration=x.end_sec - x.start_sec)
+            lengths[m["id"]] = round(len(w) / 16000, 1)
+            hop = 160  # 10 ms frames
+            rms = np.sqrt(np.convolve(w.astype(np.float64) ** 2, np.ones(hop * 3) / (hop * 3), mode="same"))[::hop]
+            start, n = 0, 0
+            while start < len(w):
+                if len(w) - start <= max_s * 16000:
+                    end = len(w)
+                else:
+                    lo, hi = (start + int(min_s * 16000)) // hop, (start + int(max_s * 16000)) // hop
+                    end = (lo + int(np.argmin(rms[lo:hi]))) * hop
+                items.append({"id": f"{m['id']}__w{n}", "parent": m["id"], "window": n, "ref": "",
+                              "start_s": start / 16000, "end_s": end / 16000, "wav": w[start:end].copy()})
+                start, n = end, n + 1
+    _write_shard("dialog_long", items)
+    volume.commit()
+    return {"long_segments": lengths, "windows": len(items)}
+
+
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=2 * 3600, cpu=1)
+def dialog_long_run() -> dict:
+    win = dialog_windows.remote()
+    _sprint_status(dialog_windows=win)
+    sh = "dialog_long"
+    _wait({m: asr.spawn(m, [[sh, None]], "all", f"draft_{m}_dialog") for m in ("robello", "medium", "large")},
+          "dialog_long_drafts")
+    fixers = {"robello-fixer": (WINNER, "draft_robello_dialog", None),
+              "medium-fixer": (WINNER, "draft_medium_dialog", None),
+              "large-fixer": (WINNER, "draft_large_dialog", None),
+              "t1_robello": (f"{SPRINT}/ckpt/t1_robello/final", "draft_robello_dialog", None),
+              "t2_robello_outbreak": (f"{SPRINT}/ckpt/t2_robello_outbreak/final", "draft_robello_dialog", None),
+              "t3_two_draft": (f"{SPRINT}/ckpt/t3_two_draft/final", "draft_robello_dialog", "draft_medium_dialog"),
+              "t4_dialog": (f"{SPRINT}/ckpt/t4_dialog/final", "draft_robello_dialog", None)}
+    out = _wait({k: fix.spawn(f"sprint-dialog-{k}", sh, a, ta, tb) for k, (a, ta, tb) in fixers.items()},
+                "dialog_long_fixes")
+    return {"windows": win, "fixes": out}
+
+
+@app.local_entrypoint()
+def sprint_dialog_long() -> None:
+    print("dialog long coordinator:", dialog_long_run.spawn().object_id)
+
+
+# ---------------------------------------------------------------- Dialog cross-validation (T4 recipe, frozen)
+# T4 was scored on 6 held-out conversations. Folds B and C hold out the other 11 (6 + 5, sorted by file), each
+# trained on every conversation outside the fold with T4's exact recipe, so all 17 conversations get scored by a
+# fixer that never heard them. Segments over 29 s are left out of training (their audio was cut, the text was not).
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=3 * 3600, cpu=1)
+def dialog_cv_run() -> dict:
+    volume.reload()
+    clips = _read_shard("dialog_0")
+    meta = [m for m, _ in clips]
+    long_ids = {"dlg11", "dlg127"}
+    rest = sorted({m["speaker"] for m in meta if not m.get("held_out_split")})
+    folds = {"cv_b": set(rest[:6]), "cv_c": set(rest[6:])}
+    drafts = _draft_map("draft_robello_dialog", "dialog_0")
+    calls = {}
+    for name, convs in folds.items():
+        shard = f"dialog_{name}"
+        items = [{**m, "wav": w} for m, w in clips if m["speaker"] in convs]
+        if not (Path(ROOT) / "data" / f"{shard}.json").exists():
+            ids = [it["id"] for it in items]
+            _write_shard(shard, items)
+            (Path(ROOT) / "draft_robello_dialog" / f"{shard}.all.jsonl").write_text(
+                "".join(json.dumps({"id": i, "hyp": drafts[i]}) + "\n" for i in ids))
+            volume.commit()
+        train_items = [["dialog_0", m["id"]] for m in meta if m["speaker"] not in convs and m["id"] not in long_ids]
+        calls[name] = train.spawn(f"t4_{name}", train_items, "draft_robello_dialog", None, 5e-5, 8, 1500, 3)
+    trained = _wait(calls, "dialog_cv_train")
+    fixes = {}
+    for name in folds:
+        ad = f"{SPRINT}/ckpt/t4_{name}/final"
+        fixes[name] = fix.spawn(f"sprint-dialog-t4_{name}", f"dialog_{name}", ad, "draft_robello_dialog")
+        fixes[f"{name}_long"] = fix.spawn(f"sprint-dialog-t4_{name}", "dialog_long", ad, "draft_robello_dialog")
+    return {"folds": {k: sorted(v) for k, v in folds.items()}, "trained": trained,
+            "fixes": _wait(fixes, "dialog_cv_fixes")}
+
+
+@app.local_entrypoint()
+def sprint_dialog_cv() -> None:
+    print("dialog cv coordinator:", dialog_cv_run.spawn().object_id)
+
+
+# ---------------------------------------------------------------- T5: T4 recipe warm-started from T1 (robello-draft fixer)
+# Same 3 conversation folds as T4. Variant decided before seeing any fold-B/C result; both variants are reported.
+@app.function(image=image, volumes={VOLUME_MOUNT: volume}, timeout=3 * 3600, cpu=1)
+def dialog_t5_run() -> dict:
+    volume.reload()
+    meta = [m for m, _ in _read_shard("dialog_0")]
+    long_ids = {"dlg11", "dlg127"}
+    rest = sorted({m["speaker"] for m in meta if not m.get("held_out_split")})
+    folds = {"a": {m["speaker"] for m in meta if m.get("held_out_split")}, "cv_b": set(rest[:6]), "cv_c": set(rest[6:])}
+    shard = {"a": "dialog_test", "cv_b": "dialog_cv_b", "cv_c": "dialog_cv_c"}
+    t1 = f"{SPRINT}/ckpt/t1_robello/final"
+    calls = {k: train.spawn(f"t5_{k}", [["dialog_0", m["id"]] for m in meta
+                                        if m["speaker"] not in v and m["id"] not in long_ids],
+                            "draft_robello_dialog", None, 5e-5, 8, 1500, 3, t1) for k, v in folds.items()}
+    trained = _wait(calls, "dialog_t5_train")
+    fixes = {}
+    for k in folds:
+        ad = f"{SPRINT}/ckpt/t5_{k}/final"
+        fixes[k] = fix.spawn(f"sprint-dialog-t5_{k}", shard[k], ad, "draft_robello_dialog")
+        fixes[f"{k}_long"] = fix.spawn(f"sprint-dialog-t5_{k}", "dialog_long", ad, "draft_robello_dialog")
+    return {"trained": trained, "fixes": _wait(fixes, "dialog_t5_fixes")}
+
+
+@app.local_entrypoint()
+def sprint_dialog_t5() -> None:
+    print("dialog t5 coordinator:", dialog_t5_run.spawn().object_id)
