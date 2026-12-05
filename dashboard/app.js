@@ -173,6 +173,19 @@ function renderCase() {
   transcriptBlock(body, "Whisper heard", diff?.draft ?? [{ text: draft || "No draft attached." }], "del");
   transcriptBlock(body, "Sentinel", diff?.corrected ?? [{ text: corrected || "No transcript attached." }], "mark");
 
+  // Real held-out AfriSpeech clips (results/sentinel/transcripts): what stock Whisper misses with African accents.
+  body.append(element("h3", "From African-accent test clips"));
+  for (const [heard, fixed] of [
+    ["proper NALO administration", "propranolol administration"],
+    ["Captopreocon 6.25 mg", "Captopril 6.25 mg"],
+    ["recent cardiac infection", "recent cardiac infarction"],
+    ["beta-meta-son administered", "betamethasone administered"],
+  ]) {
+    const d = wordDiff(heard, fixed);
+    transcriptBlock(body, "Whisper heard", d.draft, "del");
+    transcriptBlock(body, "Sentinel", d.corrected, "mark");
+  }
+
   caseList(body, "Reported events", (record.events || []).filter((event) => event && typeof event === "object").map((ev) => [pretty(ev.type), ev.village, ev.date].filter(Boolean).join(" · ")));
   caseList(body, "Signals", record.signals || []);
 
