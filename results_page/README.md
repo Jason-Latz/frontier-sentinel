@@ -7,14 +7,14 @@ benchmark files directly. No build, backend, or external browser libraries are n
 - **Twin:** `results/twin/scores.json` is a model-keyed object. The clip picker
   joins `meta.json` to the Whisper, MedGemma, and combination JSONL files on
   `i`. The accent filter changes the transcript view only. The score caption
-  reports the clip count only if the score file supplies it.
+  reports the clip count as unavailable if the score file does not supply it.
 - **Sentinel:** The chart and head-to-head table use the committed
   `results/sentinel/scores.json`. Each
   model is a top-level object with a `wer` key and the same proportion fields
   as Twin. The chart ranks systems by `lexicon_recall`, takes the whiskers
   from `lexicon_ci_lo` and `lexicon_ci_hi`, and reads the confidence level from
-  `meta.notes`. The head-to-head table uses the paired differences in
-  `paired`; it does not infer a difference from the chart intervals.
+  `meta.notes`. The headline comparison with stock Whisper and the head-to-head
+  table use the paired differences in `paired`, not the chart intervals.
   The format also supports optional `everyday_ci_lo/hi`,
   `wer_ci_lo/hi`, model `n_clips`, and `meta.n_clips` for the set.
   Supply training logs as `learning_curves[variant] = [{step, loss}]` and
