@@ -1,0 +1,8 @@
+{
+ "what": "python demo/check.py live, 11:25 am Dec 5, after redeploying merged main (assistant L4 MIN_CONTAINERS=1 with fixer; dashboard). Log: results/demo_check_live_1125.log",
+ "consult_online_seconds": 72.48,
+ "consult_offline_sync_seconds": 66.13,
+ "steps_green": 8,
+ "steps_red": 1,
+ "red_step": "Confirm alert fired: checker bug (offline record used seed villages[0]=Bandalo); fixed to SEED_VILLAGE; manual repro with Meliandou fired 5/5 alert"
+}
