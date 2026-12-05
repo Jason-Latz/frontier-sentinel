@@ -1,54 +1,63 @@
-# Plan v2 (HQ, Fri 2026-12-04 9:30 pm ET). Supersedes v1 and the idea section of context.md.
+# Plan v3: Sentinel (Sat 2026-12-05, 2:45 am ET). Supersedes v2 (in git history) and context.md's idea section.
 
-## The product in one breath
-A voice-first medical assistant for aid workers in sub-Saharan Africa, built on MedGemma 2 (released 2026-12-03)
-and measurably better than stock MedGemma 2 at understanding African-accented medical speech and African
-clinical questions. Phase 1 earns trust (aid workers use it because it is better at their job). Phase 2 is the
-payoff: every conversation leaves a structured case record that flows into the systems ministries already run
-(Go.Data, DHIS2, EHRs via FHIR) and pools into an outbreak graph that surfaces clusters early.
+Launched 2:45 am after Jason said to build a robust plan and spend the credits; the $120 cap below is stated here for his review. Submit the repo by 12:30 pm, hard deadline 1:00, 3-minute screen-share demo.
 
-## Why this shape (judge feedback, Fri evening)
-- Sell to aid workers, not consumers. Win on a benchmark of their task, like OpenEvidence/Hippocratic.
-- Cloud is fine (records upload when there is signal), so the phone memory limit no longer binds.
-- Novelty anchor: MedGemma 2's E4B takes audio directly (audio is E4B-only). Nobody can have measured how it
-  handles African-accented medical speech; it is two days old.
+## The claim we are testing
+African health workers' speech is where medical AI breaks: drug names, diseases and village names get misheard,
+and those are the words a case record and an outbreak alert depend on. Google's MedGemma 2 (out Dec 3) is a medical
+model that listens. We measure whether its medical knowledge makes it hear medicine better, and train it to do so.
 
-## The benchmark (the technical core)
-1. Spoken: AfriSpeech-Dialog (open; 20 simulated doctor-patient conversations, ~2 h, Nigerian accents, with
-   transcripts). Metric: word error rate and medical-term error rate of MedGemma 2 E4B listening directly,
-   vs a Whisper baseline, vs our LoRA-tuned E4B. AfriSpeech-200 (200 h, clinical) requested Fri 9:20 pm;
-   approval is manual and other requests have sat for days, so plan without it.
-2. Text: AfriMed-QA v2 (15,275 rows, open to us). Caveat: MedGemma 1 trained on 1,003 AfriMed-QA examples
-   (MedGemma tech report), so remove that overlap and add a fresh held-out set.
-3. Chart: stock vs tuned, per task. "Better at what you do, measured."
+Honest ceiling: Intron's commercial Sahara (about 16,000 hours of data, by their account) leads published
+benchmarks. We cannot beat that overnight on 200 hours. Our defensible claim is "beats Whisper on medical words,
+open and offline-capable", and only if the numbers say so.
 
-## MedGemma 2 card facts (read Fri 10:15 pm)
-- Card reports MedGemma 2 4B AfriMed-QA accuracy 68: there is headroom.
-- Post-training data is described only as de-identified and licensed medical data; AfriSpeech is not named, so we cannot rule it in or out.
-- Audio evals on the card: de-identified medical dictation (WER 10-15%), not African accents.
-- Decision: remove overlap from AfriMed-QA and add a fresh held-out set; no contamination line on the slide.
+## Measured tonight (300 clinical clips, 26 accents, AfriSpeech-200 test speakers; `results/twin/`, ~$3)
+| Model | Rare words right | Everyday words right | WER |
+|---|---|---|---|
+| Gemma 4 E4B (MedGemma 2's general sibling) | 52.1% | 78.8% | 43.2% |
+| MedGemma 2 E4B | 57.3% | 80.7% | 45.2% |
+| Whisper large-v3 | 60.8% | 86.1% | 39.2% |
+| Whisper draft, then MedGemma 2 listens and fixes it (no training) | 63.8% | 87.0% | 35.2% |
+Paired bootstrap: MedGemma 2 vs its sibling on rare words +5.2 points (95% CI +2.8 to +7.7), on everyday +2.0;
+combination vs Whisper on rare words +3.0 (+1.7 to +4.3). "Rare" = Zipf frequency < 4 (mostly drugs, diseases,
+anatomy, names); a proxy, not entity labels. These 300 clips are now dev data and are excluded from the test set.
 
-## The demo (3:00)
-Neglect slide (NIH: cancer $7.85B vs pneumonia $159M) and the problem; Jason speaks a field report into the
-iPhone; it answers by voice and a structured case record appears; the record shows up in Go.Data/DHIS2/FHIR
-format ("fits your workflow" slide); pooled records light a cluster on the outbreak graph; benchmark chart.
+## Overnight run (Modal, detached: `bench/modal_scripts/sentinel_overnight.py`)
+1. Data: 10 of 28 AfriSpeech-200 train chunks (public copy `evie-8/afrispeech-200`, approved by Jason), 16,000
+   clips, both domains (Afonja et al. 2024: general-only training hurts clinical). Test: 1,000 clinical clips from
+   test speakers; train speakers that appear in test are dropped (asserted).
+2. ElevenLabs: up to 2,000 synthetic field reports (Nigerian-accented voices; Meliandou, Gueckedou, drug and
+   symptom vocabulary). Training only. Never tested on.
+3. Whisper large-v3 drafts for every clip.
+4. Three fine-tunes of MedGemma 2 in parallel, 3 h wall cap each, checkpoints at 1/3, 2/3, end:
+   fixer (audio + Whisper draft in, transcript out; LoRA), fixer_ear (same plus audio tower unfrozen),
+   ear (audio only; LoRA plus audio tower).
+5. Eval on the 1,000 test clips: stock MedGemma 2, stock fixer, every final checkpoint (mid checkpoints on 250),
+   a community AfriSpeech-fine-tuned Whisper (`Professor/whisper-medium-afrispeech`) as the fine-tuned-Whisper
+   reference. Per-token log-probs saved for the confidence AUROC (read-back feature).
+Hard Modal cap for this plan: $120 (estimate $40 to $70). Modal's own usage limit $220 and spend limit $0 stay.
+No extra rounds of tuning while Jason sleeps: only relaunch what crashes.
 
-## Tonight (Jason has until ~10:15)
-1. `modal setup` + redeem Modal credits (guide's Tools & Credits form). HF token (`hf auth login`).
-2. HQ commits + pushes docs so Devin can read them (Jason approves the commit).
-3. HQ starts the workstream sessions; MedGemma 2 smoke test on Modal before bed.
+## Outcomes and the story for each (decided before results)
+- Fine-tuned MedGemma 2 (ear) beats Whisper on rare words: lead with it.
+- Fixer beats Whisper and the fine-tuned Whisper: "Whisper hears, MedGemma 2 understands"; architecture slide.
+- Nothing beats Whisper after training: the twin result (medical training measurably improves hearing of medical
+  words, controlled against its own general sibling) plus the untrained combination (+3.0 points).
 
-## Saturday
-7:00 read HQ summary. 8:00-10:00 integrate at venue, walk every demo beat. 10:00 freeze. 10-11 slides +
-backup video. 11-12 rehearse 3x. 12:00-12:30 README, push, submit.
+## Product and demo (Jason scripts the demo; no slide deck)
+- On the phone, offline: MedGemma 2 answers in about 6 s (measured on Jason's iPhone 16 Pro, branch
+  `claude/ondevice-d42818`).
+- At sync, on the server: Whisper plus MedGemma 2 fixer makes the record right before it reaches DHIS2/Go.Data/FHIR.
+  Nobody waits on it, so latency is free. Privacy: the conversation stays on the phone; only the record travels.
+- Why accuracy matters: a misheard village cannot be linked to its cluster (Ebola 2014 went undetected for more
+  than 3 months while the cases looked like diarrhoea); a misheard drug is a wrong record.
+- Name: Sentinel.
 
-## Cut list (in order)
-1. Live posts to public DHIS2/FHIR servers (keep validated payloads). 2. Outbreak graph polish.
-3. Text benchmark (keep spoken). Never cut: voice in the app, the stock-vs-tuned chart, the workflow slide.
+## Morning (Jason up about 8:30)
+1. 8:30 read `docs/status.md`: the results table, learning curves, which outcome happened.
+2. Plug the winning model into `/consult` (record path) and the results page into the dashboard.
+3. Jason scripts and rehearses; README; submit by 12:30.
 
-## People to connect with (Jason asked, Fri 7:50 pm)
-- Raj Mehta, Percepta (judge; Percepta Transformation Prize $1,500 = fits real workflows).
-- Hippocratic AI: Vishal Parikh (CPO, judge). Jason already talked to him Fri evening. Ask him for a CEO intro if that matters.
-- Eashan Sinha, Cognition (judge). Devin can own one bounded workstream (exporters).
-- Tyler Olkowski, General Catalyst (judge): draft email in Gmail asking for his MedGemma 2 talk materials.
-- Best window: Sat 8:00-9:00 breakfast, before judging. Notes on each: Jason's people page (link in `event.md`).
+## Devin overnight (no GPU; branches and PRs; briefs in `docs/devin.md`)
+Results page, scorer v2 (medical lexicon, per-accent, AUROC), Sentinel app redesign, record-accuracy pass in
+`/consult`, fact sheet with primary sources.
